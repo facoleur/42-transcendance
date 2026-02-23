@@ -7,29 +7,28 @@ export async function serverRoutes(app: FastifyInstance) {
 
      app.get<{
             Querystring: ServersGetInput
-        }>("/api/servers/get", async (req, reply) => {
+        }>("/api/servers", async (req, reply) => {
     
             if (!req.user)
-                return reply.code(401).send({message: "Unauthorized"});
+                return reply.code(401).send({ message: "Unauthorized" });
     
             const res = await serverService.get(req.query);
     
             if (res.ok) {
-                console.log("[GET] /api/servers/get: Success");
+                console.log("[GET] /api/servers: Success");
                 return reply.code(200).send(res.data);
             }
-            console.log("[GET] /api/servers/get: Failure");
+            console.log("[GET] /api/servers: Failure");
             return reply.code(500).send(res.error);
-    
         })
 
 
     app.post<{ 
         Body: { name: string };         
-    }>("/api/servers/create", async (req, reply) => {
+    }>("/api/servers", async (req, reply) => {
 
         if (!req.user)
-            return reply.code(401).send({message: "Unauthorized"});
+            return reply.code(401).send({ message: "Unauthorized" });
     
         if (!req.body || !("name" in req.body))
             return reply.code(500).send({ message: "Error" });
@@ -39,11 +38,11 @@ export async function serverRoutes(app: FastifyInstance) {
             name: req.body.name
         });
 
-        if ('data' in res && res.ok) {
-            console.log("[POST] /api/servers/create: Success");
+        if (res.ok) {
+            console.log("[POST] /api/servers: Success");
             return reply.code(200).send(res.data);
         }
-        console.log("[POST] /api/servers/create: Failure");
+        console.log("[POST] /api/servers: Failure");
         return reply.code(500).send(res.error)
         
     });

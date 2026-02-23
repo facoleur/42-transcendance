@@ -35,7 +35,7 @@ export async function userRoutes(app: FastifyInstance) {
 
     app.get<{
         Querystring: UsersGetInput
-    }>("/api/users/get", async (req, reply) => {
+    }>("/api/users", async (req, reply) => {
 
         if (!req.user)
             return reply.code(401).send({ message: "Unauthorized" });
@@ -43,10 +43,10 @@ export async function userRoutes(app: FastifyInstance) {
         const res = await userService.get(req.query);
 
         if (res.ok) {
-            console.log("[GET] /api/users/get: Success");
+            console.log("[GET] /api/users: Success");
             return reply.code(200).send(res.data);
         }
-        console.log("[GET] /api/users/get: Failure");
+        console.log("[GET] /api/users: Failure");
         return reply.code(500).send(res.error);
 
     });

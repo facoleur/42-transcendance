@@ -13,9 +13,9 @@ wiki/
 
 **/node_modules/
 
-**/.env
+# **/.env
 **/dist/
 **/build/
 *.log
 **/.next/
-# .env
+

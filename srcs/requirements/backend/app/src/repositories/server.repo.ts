@@ -37,7 +37,6 @@ export const serverRepo = {
         }
     },
 
-
     async get(data: ServersGetInput) {
 
         try {

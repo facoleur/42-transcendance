@@ -6,7 +6,8 @@ export const serverService = {
 
     async create(data: ServerCreateInput) {
         if (!data.userId || !data.name)
-            return { ok: false, error: "Error" };
+            return { ok: false, error: { message: "Error" }};
+
         return await serverRepo.create(data);
     },
 
