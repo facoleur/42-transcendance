@@ -1,16 +1,3 @@
-// basic schema:
-//  - users
-//	- servers
-//	- channels
-//  - roles
-//  - messages
-//
-//  - missing/incomplete tables/features:
-//      - ban list
-//		- friendship
-//		- DmConversation
-//
-
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
@@ -21,83 +8,66 @@ datasource db {
 }
 
 model User {
-  id                String      @id @default(uuid())
-  username          String      @unique
-  bio               String?
-  avatar            String?
-  email             String      @unique
-  messages          Message[] 
-  channels          Channel[]   @relation("ChannelUsers")
-  servers           Server[]    @relation("ServerUsers")
-  friends           User[]      @relation("UserFriends")
-  friendof          User[]      @relation("UserFriends")
-  requestsSent      Request[]   @relation("Sender")
-  requestsReceived  Request[]   @relation("Receiver")
-  roles             ServerRole[]
-}
-
-enum ServerRole {
-	MEMBER
-	ADMIN
+  id               String       @id
+  username         String
+  bio              String?
+  avatar           String?
+  email            String
+  messages         Message[]
+  channels         Channel[]    @relation("ChannelUsers")
+  servers          Server[]     @relation("ServerUsers")
+  friends          User[]       @relation("UserFriends")
+  friendof         User[]       @relation("UserFriends")
+  requestsSent     Request[]    @relation("Sender")
+  requestsReceived Request[]    @relation("Receiver")
+  roles            ServerRole[]
+  createdAt        DateTime     @default(now())
 }
 
 model Server {
-  id            String    @id @default(uuid())
-  name          String    @unique
-  textChannels  TextChannel[]
-  voiceChannels VoiceChannel[]
-  users         User[]    @relation("ServerUsers")
-  roles         ServerRole[]
+  id       String       @id @default(cuid())
+  name     String       @unique
+  channels Channel[]
+  users    User[]       @relation("ServerUsers")
+  roles    ServerRole[]
 }
 
-model VoiceChannel {
-  voiceChannelId    String    @id @default(uuid())
-  voiceChannelName  String    @unique
-  [serverId, voiceChannelName]  String    @@unique
+model ServerRole {
+  id       String @id @default(cuid())
+  userId   String
+  serverId String
+  role     String
+  user     User   @relation(fields: [userId], references: [id])
+  server   Server @relation(fields: [serverId], references: [id])
+
+  @@unique([userId, serverId])
 }
 
-model TextChannel {
-  id            String    @id @default(uuid())
-  name          String
-  server        Server    @relation(fields: [serverId], references: [id])
-  serverId      String
-  messages      Message[]
+model Request {
+  id         String   @id @default(cuid())
+  senderId   String
+  sender     User     @relation("Sender", fields: [senderId], references: [id])
+  receiverId String
+  receiver   User     @relation("Receiver", fields: [receiverId], references: [id])
+  status     String
+  createdAt  DateTime @default(now())
 }
 
 model Message {
-  id             String      @id @default(uuid())
-  content        String
-  createdAt      DateTime    @default(now())
-  author         User        @relation(fields: [authorId], references: [id])
-  authorId       String
-  channel        TextChannel @relation(fields: [textChannelId], references: [id])
-  textChannelId  String
-  dmConv         dmConversation @relation(fields: [dmConvId], references: [id])
-  dmConvId       String
+  id        String   @id @default(cuid())
+  text      String
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  channelId String
+  channel   Channel  @relation(fields: [channelId], references: [id])
+  createdAt DateTime @default(now())
 }
 
-// model DmConversation {
-//	id  String    @id @default(uuid())
-//}
-//
-// model ServerRole {
-//     id          String  @id @default(uuid())
-//     userId      String
-//     serverId    String
-//     role        ServerRole
-//     user        User    @relation(fields: [userId], references: [id])
-//     server      Server  @relation(fields: [serverId], references: [id])
-// 
-//     @@unique([userId, serverId])
-// }
-// 
-// model Request {
-//   id         String   @id @default(uuid())
-//   senderId   String
-//   sender     User     @relation("Sender", fields: [senderId], references: [id])
-//   receiverId String
-//   receiver   User     @relation("Receiver", fields: [receiverId], references: [id])
-//   status     String   // pending / accepted / rejected
-// }
-
-
+model Channel {
+  id       String    @id @default(cuid())
+  name     String?
+  serverId String?
+  server   Server?   @relation(fields: [serverId], references: [id])
+  messages Message[]
+  users    User[]    @relation("ChannelUsers")
+}
