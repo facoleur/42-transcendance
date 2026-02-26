@@ -6,7 +6,7 @@
 #    By: francis <francis@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/02/10 15:00:54 by coffor            #+#    #+#              #
-#    Updated: 2026/02/26 19:06:03 by francis          ###   ########.fr        #
+#    Updated: 2026/02/26 20:16:00 by francis          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,9 +14,9 @@ RM := rm -rf
 
 NAME := concord
 DOCKER_COMPOSE := docker compose -f srcs/docker-compose.yml
-SERVICE ?=
+SERVICE ?= # USAGE for rules with $(SERVICE): "make logs SERVICE=nginx"
 
-.PHONY: all start stop clean fclean re buildprogress build create up upprogress down restart rebuild logs ps
+.PHONY: all start stop clean fclean re build create up down restart rebuild logs ps
 
 all: $(NAME)
 
@@ -31,9 +31,6 @@ create:
 
 up:
 	$(DOCKER_COMPOSE) up -d $(SERVICE)
-
-upprogress:
-	$(DOCKER_COMPOSE) up $(SERVICE)
 
 down:
 	$(DOCKER_COMPOSE) down
@@ -58,7 +55,6 @@ stop:
 
 clean:
 	$(DOCKER_COMPOSE) down
-	
 	
 fclean: clean
 	$(DOCKER_COMPOSE) down -v --rmi all --remove-orphans
