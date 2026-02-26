@@ -1,5 +1,4 @@
-FROM debian
-
+FROM debian:trixie
 RUN apt update && \
     apt install -y \ 
         wget \
