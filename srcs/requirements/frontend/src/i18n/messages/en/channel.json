@@ -1,0 +1,12 @@
+{
+  "createChannel": "Create Channel",
+  "text": "Text",
+  "textDescription": "Text channels are used to send and receive text messages.",
+  "voice": "Voice",
+  "voiceDescription": "Voice channels are used to send and receive voice messages.",
+  "createChannelDescription": "Create a new channel to start a conversation.",
+  "createChannelButton": "Create Channel",
+  "createChannelButtonDescription": "Create a new channel to start a conversation.",
+  "cancel": "Cancel",
+  "channelName": "Channel Name"
+}

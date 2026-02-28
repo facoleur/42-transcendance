@@ -190,3 +190,4 @@ Length: 1h30, grand max 2h
 - 11:00 am, lasted 1h40
 - Chika showed us his MVP for integration, using Fastify and with various services connecting via a Docker Compose network
 - Luca will check if the MVP works with his frontend work; if so we will merge coffor/auth-work into main and work from there
+- **Next meeting: Sunday 22 Feb 11:00**

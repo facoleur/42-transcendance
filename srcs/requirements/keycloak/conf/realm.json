@@ -1,0 +1,47 @@
+{
+  "realm": "concord",
+  "enabled": true,
+  "registrationAllowed": true,
+  "clients": [
+    {
+      "clientId": "frontend",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "redirectUris": [
+        "http://localhost/api/auth/exchange"
+      ],
+      "webOrigins": [
+        "http://localhost"
+      ]
+    },
+    {
+      "clientId": "backend",
+      "enabled": true,
+      "publicClient": false,  
+      "secret": "${CLIENT_SECRET}",  
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": true,
+      "redirectUris": [
+        "http://localhost/api/auth/exchange"
+      ],
+      "webOrigins": [
+        "http://localhost"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "service-account-backend",
+      "enabled": true,
+      "serviceAccountClientId": "backend",
+      "clientRoles": {
+        "realm-management": [
+          "view-users",
+          "manage-users"
+        ]
+      }
+    }
+  ]
+}

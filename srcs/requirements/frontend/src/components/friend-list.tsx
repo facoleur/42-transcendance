@@ -1,0 +1,144 @@
+import { AvatarStatus } from "@/components/avatar-status";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/typography";
+import { Friend } from "@/types/friend";
+import { useTranslations } from "next-intl";
+import { ReactNode } from "react";
+
+type Tab = {
+  id: string;
+  label: string;
+};
+
+type TabBarProps = {
+  tabs: Tab[];
+  activeTab: string;
+  onTabChange: (tabId: string) => void;
+};
+
+export const TabBar = ({ tabs, activeTab, onTabChange }: TabBarProps) => {
+  return (
+    <div>
+      {tabs.map((tab) => (
+        <Button
+          key={tab.id}
+          onClick={() => onTabChange(tab.id)}
+          aria-selected={activeTab === tab.id}
+          size={"xs"}
+          variant={activeTab === tab.id ? "default" : "outline"}
+        >
+          {tab.label}
+        </Button>
+      ))}
+    </div>
+  );
+};
+
+type PageHeaderProps = {
+  title: ReactNode;
+  tabs?: ReactNode;
+  actions?: ReactNode;
+};
+
+export const PageHeader = ({ title, tabs, actions }: PageHeaderProps) => {
+  return (
+    <div className="flex flex-row items-center gap-1">
+      <Label.Sm>{title}</Label.Sm>
+      {tabs && <nav>{tabs}</nav>}
+      {actions && <div>{actions}</div>}
+    </div>
+  );
+};
+
+type SearchInputProps = {
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+};
+
+export const SearchInput = ({
+  value,
+  onChange,
+  placeholder,
+}: SearchInputProps) => {
+  return (
+    <Input
+      type="search"
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      placeholder={placeholder}
+    />
+  );
+};
+
+type FriendListItemProps = {
+  friend: Friend;
+  actions?: ReactNode;
+};
+
+export const FriendListItem = ({ friend, actions }: FriendListItemProps) => {
+  return (
+    <div className="flex flex-row items-center justify-between gap-2">
+      <AvatarStatus
+        username={friend.username}
+        status={friend.status}
+        avatar={friend.avatarUrl}
+        size="sm"
+      />
+
+      {actions && <div>{actions}</div>}
+    </div>
+  );
+};
+
+type FriendListProps = {
+  searchBar: ReactNode;
+  children: ReactNode;
+  count?: number;
+};
+
+export const FriendList = ({ searchBar, children, count }: FriendListProps) => {
+  const t = useTranslations("friend");
+  return (
+    <div className="flex flex-1 flex-col">
+      {searchBar}
+      <Label.Sm>{t("count", { count: count ?? 0 })}</Label.Sm>
+      <div className="flex flex-col overflow-y-auto">{children}</div>
+    </div>
+  );
+};
+
+type FriendActionDropdownProps = {
+  children?: ReactNode;
+  actions: { label: string; value: string }[];
+  onAction: (value: string) => void;
+};
+
+export function FriendActionDropdown({
+  children,
+  actions,
+  onAction,
+}: FriendActionDropdownProps) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>{children}</DropdownMenuTrigger>
+      <DropdownMenuContent>
+        {actions.map((action) => (
+          <DropdownMenuItem
+            key={action.value}
+            onClick={() => onAction(action.value)}
+          >
+            {action.label}
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}

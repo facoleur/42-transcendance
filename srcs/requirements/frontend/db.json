@@ -1,0 +1,782 @@
+{
+  "messages": [
+    {
+      "id": "m-1",
+      "author": "Facoleur",
+      "authorAvatarUrl": "https://github.com/shadcn.png",
+      "content": "Welcome to Concord Labs! Please read the pinned rules before posting.",
+      "createdAt": "2026-01-28T09:00:00Z",
+      "channelId": "text-1"
+    },
+    {
+      "id": "m-2",
+      "author": "Facoleur",
+      "authorAvatarUrl": "https://github.com/shadcn.png",
+      "content": "We're moving standups to 9:30 AM starting next week.",
+      "createdAt": "2026-01-28T09:01:00Z",
+      "channelId": "text-1"
+    },
+    {
+      "id": "m-3",
+      "author": "Ari",
+      "authorAvatarUrl": "https://github.com/vercel.png",
+      "content": "Noted, updating my calendar now.",
+      "createdAt": "2026-01-28T09:03:00Z",
+      "channelId": "text-1"
+    },
+    {
+      "id": "m-4",
+      "author": "Facoleur",
+      "authorAvatarUrl": "https://github.com/shadcn.png",
+      "content": "Morning team! Here's the plan for today.",
+      "createdAt": "2026-01-29T08:42:00Z",
+      "channelId": "text-2"
+    },
+    {
+      "id": "m-5",
+      "author": "Facoleur",
+      "authorAvatarUrl": "https://github.com/shadcn.png",
+      "content": "I'll drop the docs link after standup.",
+      "createdAt": "2026-01-29T08:42:30Z",
+      "channelId": "text-2"
+    },
+    {
+      "id": "m-6",
+      "author": "Ari",
+      "authorAvatarUrl": "https://github.com/vercel.png",
+      "content": "Thanks! I can review the chat layout.",
+      "createdAt": "2026-01-29T08:43:10Z",
+      "channelId": "text-2"
+    },
+    {
+      "id": "m-7",
+      "author": "Milo",
+      "authorAvatarUrl": "https://github.com/tailwindlabs.png",
+      "content": "Anyone up for a quick design sync at 10:00?",
+      "createdAt": "2026-01-29T08:44:02Z",
+      "channelId": "text-2"
+    },
+    {
+      "id": "m-8",
+      "author": "Milo",
+      "authorAvatarUrl": "https://github.com/tailwindlabs.png",
+      "content": "I can prep the agenda if needed.",
+      "createdAt": "2026-01-29T08:44:21Z",
+      "channelId": "text-2"
+    },
+    {
+      "id": "m-9",
+      "author": "Jun",
+      "authorAvatarUrl": "https://github.com/gaearon.png",
+      "content": "I'm in. Let's cover sidebar states and avatars.",
+      "createdAt": "2026-01-29T08:45:05Z",
+      "channelId": "text-2"
+    },
+    {
+      "id": "m-10",
+      "author": "Facoleur",
+      "authorAvatarUrl": "https://github.com/shadcn.png",
+      "content": "Perfect. I'll open a checklist thread.",
+      "createdAt": "2026-01-29T08:46:18Z",
+      "channelId": "text-2"
+    },
+    {
+      "id": "m-11",
+      "author": "Ari",
+      "authorAvatarUrl": "https://github.com/vercel.png",
+      "content": "Added UI mock notes to the drive.",
+      "createdAt": "2026-01-29T08:47:02Z",
+      "channelId": "text-2"
+    },
+    {
+      "id": "m-12",
+      "author": "Milo",
+      "authorAvatarUrl": "https://github.com/tailwindlabs.png",
+      "content": "I pushed the new color tokens to the design branch.",
+      "createdAt": "2026-01-29T10:15:00Z",
+      "channelId": "text-3"
+    },
+    {
+      "id": "m-13",
+      "author": "Milo",
+      "authorAvatarUrl": "https://github.com/tailwindlabs.png",
+      "content": "Still deciding between 4px and 6px border radius for cards.",
+      "createdAt": "2026-01-29T10:15:45Z",
+      "channelId": "text-3"
+    },
+    {
+      "id": "m-14",
+      "author": "Ari",
+      "authorAvatarUrl": "https://github.com/vercel.png",
+      "content": "Go 6px, it feels more modern. I can mock it up if you want.",
+      "createdAt": "2026-01-29T10:17:00Z",
+      "channelId": "text-3"
+    },
+    {
+      "id": "m-15",
+      "author": "Jun",
+      "authorAvatarUrl": "https://github.com/gaearon.png",
+      "content": "Agreed, 6px looks cleaner with the shadow we're using.",
+      "createdAt": "2026-01-29T10:18:30Z",
+      "channelId": "text-3"
+    },
+    {
+      "id": "m-16",
+      "author": "Facoleur",
+      "authorAvatarUrl": "https://github.com/shadcn.png",
+      "content": "Has anyone tried the new Figma plugin for auto-layout? It's really good.",
+      "createdAt": "2026-01-29T10:20:00Z",
+      "channelId": "text-3"
+    },
+    {
+      "id": "m-17",
+      "author": "Milo",
+      "authorAvatarUrl": "https://github.com/tailwindlabs.png",
+      "content": "Hey everyone, welcome to Design Ops!",
+      "createdAt": "2026-01-28T11:00:00Z",
+      "channelId": "text-4"
+    },
+    {
+      "id": "m-18",
+      "author": "Ari",
+      "authorAvatarUrl": "https://github.com/vercel.png",
+      "content": "Excited to be here. What's the current sprint focus?",
+      "createdAt": "2026-01-28T11:02:00Z",
+      "channelId": "text-4"
+    },
+    {
+      "id": "m-19",
+      "author": "Milo",
+      "authorAvatarUrl": "https://github.com/tailwindlabs.png",
+      "content": "We're wrapping up the component library audit this week.",
+      "createdAt": "2026-01-28T11:03:00Z",
+      "channelId": "text-4"
+    },
+    {
+      "id": "m-20",
+      "author": "Jun",
+      "authorAvatarUrl": "https://github.com/gaearon.png",
+      "content": "I can take the button and input variants.",
+      "createdAt": "2026-01-28T11:05:00Z",
+      "channelId": "text-4"
+    },
+    {
+      "id": "m-21",
+      "author": "Facoleur",
+      "authorAvatarUrl": "https://github.com/shadcn.png",
+      "content": "The dropdown menu feels sluggish on mobile. Anyone else seeing this?",
+      "createdAt": "2026-01-29T14:00:00Z",
+      "channelId": "text-5"
+    },
+    {
+      "id": "m-22",
+      "author": "Ari",
+      "authorAvatarUrl": "https://github.com/vercel.png",
+      "content": "Yeah, I noticed it too. Might be the animation duration.",
+      "createdAt": "2026-01-29T14:02:00Z",
+      "channelId": "text-5"
+    },
+    {
+      "id": "m-23",
+      "author": "Milo",
+      "authorAvatarUrl": "https://github.com/tailwindlabs.png",
+      "content": "I'll cut it from 300ms to 150ms and see if that helps.",
+      "createdAt": "2026-01-29T14:04:00Z",
+      "channelId": "text-5"
+    },
+    {
+      "id": "m-24",
+      "author": "Jun",
+      "authorAvatarUrl": "https://github.com/gaearon.png",
+      "content": "Also consider using will-change on the transform property.",
+      "createdAt": "2026-01-29T14:05:30Z",
+      "channelId": "text-5"
+    },
+    {
+      "id": "m-25",
+      "author": "Jun",
+      "authorAvatarUrl": "https://github.com/gaearon.png",
+      "content": "Just migrated the auth module to the new API routes. No more edge runtime issues.",
+      "createdAt": "2026-01-29T09:00:00Z",
+      "channelId": "text-6"
+    },
+    {
+      "id": "m-26",
+      "author": "Facoleur",
+      "authorAvatarUrl": "https://github.com/shadcn.png",
+      "content": "Nice! Did you have to change the session handling?",
+      "createdAt": "2026-01-29T09:02:00Z",
+      "channelId": "text-6"
+    },
+    {
+      "id": "m-27",
+      "author": "Jun",
+      "authorAvatarUrl": "https://github.com/gaearon.png",
+      "content": "Yeah, switched from JWT to database sessions. Much simpler.",
+      "createdAt": "2026-01-29T09:03:00Z",
+      "channelId": "text-6"
+    },
+    {
+      "id": "m-28",
+      "author": "Ari",
+      "authorAvatarUrl": "https://github.com/vercel.png",
+      "content": "We should document that migration path for others.",
+      "createdAt": "2026-01-29T09:05:00Z",
+      "channelId": "text-6"
+    },
+    {
+      "id": "m-29",
+      "author": "Ari",
+      "authorAvatarUrl": "https://github.com/vercel.png",
+      "content": "Can someone review my PR? It's the React Query cache invalidation refactor.",
+      "createdAt": "2026-01-29T13:00:00Z",
+      "channelId": "text-7"
+    },
+    {
+      "id": "m-30",
+      "author": "Jun",
+      "authorAvatarUrl": "https://github.com/gaearon.png",
+      "content": "Looking at it now. Why did you switch from invalidateQueries to setQueryData?",
+      "createdAt": "2026-01-29T13:05:00Z",
+      "channelId": "text-7"
+    },
+    {
+      "id": "m-31",
+      "author": "Ari",
+      "authorAvatarUrl": "https://github.com/vercel.png",
+      "content": "Avoids the refetch waterfall. We already have the data from the mutation response.",
+      "createdAt": "2026-01-29T13:06:00Z",
+      "channelId": "text-7"
+    },
+    {
+      "id": "m-32",
+      "author": "Facoleur",
+      "authorAvatarUrl": "https://github.com/shadcn.png",
+      "content": "Good call. Approved, just left a nit on the type assertion.",
+      "createdAt": "2026-01-29T13:10:00Z",
+      "channelId": "text-7"
+    },
+    {
+      "id": "m-33",
+      "author": "Facoleur",
+      "authorAvatarUrl": "https://github.com/shadcn.png",
+      "content": "Found a great article on React Server Components patterns. Sharing here.",
+      "createdAt": "2026-01-28T16:00:00Z",
+      "channelId": "text-8"
+    },
+    {
+      "id": "m-34",
+      "author": "Jun",
+      "authorAvatarUrl": "https://github.com/gaearon.png",
+      "content": "Thanks! The section on streaming SSR is exactly what I needed.",
+      "createdAt": "2026-01-28T16:10:00Z",
+      "channelId": "text-8"
+    },
+    {
+      "id": "m-35",
+      "author": "Milo",
+      "authorAvatarUrl": "https://github.com/tailwindlabs.png",
+      "content": "Also bookmarking the Tailwind v4 migration guide. Lots of breaking changes.",
+      "createdAt": "2026-01-28T16:15:00Z",
+      "channelId": "text-8"
+    },
+    {
+      "id": "m-36",
+      "author": "Facoleur",
+      "authorAvatarUrl": "https://github.com/shadcn.png",
+      "content": "Who's still up? Just hit a weird hydration mismatch bug.",
+      "createdAt": "2026-01-30T01:30:00Z",
+      "channelId": "text-9"
+    },
+    {
+      "id": "m-37",
+      "author": "Jun",
+      "authorAvatarUrl": "https://github.com/gaearon.png",
+      "content": "Still here. What component is it in?",
+      "createdAt": "2026-01-30T01:32:00Z",
+      "channelId": "text-9"
+    },
+    {
+      "id": "m-38",
+      "author": "Facoleur",
+      "authorAvatarUrl": "https://github.com/shadcn.png",
+      "content": "The sidebar. It's using useMediaQuery which returns different values on server vs client.",
+      "createdAt": "2026-01-30T01:33:00Z",
+      "channelId": "text-9"
+    },
+    {
+      "id": "m-39",
+      "author": "Jun",
+      "authorAvatarUrl": "https://github.com/gaearon.png",
+      "content": "Classic. Wrap it in a useEffect or add suppressHydrationWarning.",
+      "createdAt": "2026-01-30T01:34:00Z",
+      "channelId": "text-9"
+    },
+    {
+      "id": "m-40",
+      "author": "Milo",
+      "authorAvatarUrl": "https://github.com/tailwindlabs.png",
+      "content": "Do you ever wonder if we'll still be writing CSS in 10 years?",
+      "createdAt": "2026-01-30T02:00:00Z",
+      "channelId": "text-10"
+    },
+    {
+      "id": "m-41",
+      "author": "Facoleur",
+      "authorAvatarUrl": "https://github.com/shadcn.png",
+      "content": "Probably, but it'll be generated by AI and we'll just argue about the output.",
+      "createdAt": "2026-01-30T02:02:00Z",
+      "channelId": "text-10"
+    },
+    {
+      "id": "m-42",
+      "author": "Jun",
+      "authorAvatarUrl": "https://github.com/gaearon.png",
+      "content": "Hot take: CSS is already the best part of frontend. Everything else is the problem.",
+      "createdAt": "2026-01-30T02:05:00Z",
+      "channelId": "text-10"
+    },
+    {
+      "id": "m-43",
+      "author": "Ari",
+      "authorAvatarUrl": "https://github.com/vercel.png",
+      "content": "Couldn't sleep so I'm refactoring my dotfiles. Normal Tuesday night.",
+      "createdAt": "2026-01-30T02:10:00Z",
+      "channelId": "text-10"
+    },
+    {
+      "id": "m-44",
+      "author": "Marline",
+      "authorAvatarUrl": "https://github.com/vercel.png",
+      "content": "Hey! How's the project going?",
+      "createdAt": "2026-01-30T14:28:00Z",
+      "recipientId": "dm-1"
+    },
+    {
+      "id": "m-45",
+      "author": "Facoleur",
+      "authorAvatarUrl": "https://github.com/shadcn.png",
+      "content": "Pretty good! Working on the chat system now.",
+      "createdAt": "2026-01-30T14:29:00Z",
+      "recipientId": "dm-1"
+    },
+    {
+      "id": "m-46",
+      "author": "Marline",
+      "authorAvatarUrl": "https://github.com/vercel.png",
+      "content": "Nice, let me know if you need help testing.",
+      "createdAt": "2026-01-30T14:30:00Z",
+      "recipientId": "dm-1"
+    },
+    {
+      "id": "m-47",
+      "author": "Feodor",
+      "authorAvatarUrl": "https://github.com/tailwindlabs.png",
+      "content": "Let me know when you're free",
+      "createdAt": "2026-01-30T10:15:00Z",
+      "recipientId": "dm-2"
+    },
+    {
+      "id": "9061",
+      "channelId": "text-4",
+      "content": "sdffsd",
+      "createdAt": "2026-02-17T23:18:48.292Z"
+    },
+    {
+      "id": "8c14",
+      "channelId": "text-4",
+      "content": "asd",
+      "createdAt": "2026-02-17T23:24:48.289Z"
+    },
+    {
+      "id": "9362",
+      "channelId": "text-1",
+      "content": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "createdAt": "2026-02-17T23:25:05.501Z"
+    },
+    {
+      "id": "50af",
+      "channelId": "text-1",
+      "content": "aaaaaaa",
+      "createdAt": "2026-02-17T23:25:08.997Z"
+    },
+    {
+      "id": "0629",
+      "channelId": "text-1",
+      "content": "asdads",
+      "createdAt": "2026-02-17T23:25:15.865Z"
+    }
+  ],
+  "servers": [
+    {
+      "id": "server-1",
+      "serverName": "Concord Labs",
+      "onlineCount": 3,
+      "membersCount": 4,
+      "description": "The main development server",
+      "logoUrl": "https://github.com/shadcn.png"
+    },
+    {
+      "id": "server-2",
+      "serverName": "Design Ops",
+      "onlineCount": 13,
+      "membersCount": 100,
+      "description": "This is a description of the server",
+      "logoUrl": "https://github.com/tailwindlabs.png"
+    },
+    {
+      "id": "server-3",
+      "serverName": "Frontend Guild",
+      "onlineCount": 7,
+      "membersCount": 100,
+      "description": "This is a description of the server"
+    },
+    {
+      "id": "server-4",
+      "serverName": "Night Owls",
+      "onlineCount": 3,
+      "membersCount": 100,
+      "description": "This is a description of the server"
+    }
+  ],
+  "members": [
+    {
+      "id": "member-1",
+      "username": "Facoleur",
+      "avatarUrl": "https://github.com/shadcn.png",
+      "status": "online",
+      "role": "owner"
+    },
+    {
+      "id": "member-2",
+      "username": "Ari",
+      "avatarUrl": "https://github.com/vercel.png",
+      "status": "online",
+      "role": "admin"
+    },
+    {
+      "id": "member-3",
+      "username": "Milo",
+      "avatarUrl": "https://github.com/tailwindlabs.png",
+      "status": "offline",
+      "role": "member"
+    },
+    {
+      "id": "member-4",
+      "username": "Jun",
+      "avatarUrl": "https://github.com/gaearon.png",
+      "status": "online",
+      "role": "member"
+    }
+  ],
+  "channels": [
+    {
+      "id": "voice-1",
+      "serverId": "server-1",
+      "type": "voice",
+      "name": "Sprint Room"
+    },
+    {
+      "id": "voice-2",
+      "serverId": "server-1",
+      "type": "voice",
+      "name": "Design Corner"
+    },
+    {
+      "id": "voice-3",
+      "serverId": "server-1",
+      "type": "voice",
+      "name": "Lounge"
+    },
+    {
+      "id": "text-1",
+      "serverId": "server-1",
+      "type": "text",
+      "name": "announcements"
+    },
+    {
+      "id": "text-2",
+      "serverId": "server-1",
+      "type": "text",
+      "name": "general"
+    },
+    {
+      "id": "text-3",
+      "serverId": "server-1",
+      "type": "text",
+      "name": "design"
+    },
+    {
+      "id": "text-4",
+      "serverId": "server-2",
+      "type": "text",
+      "name": "general"
+    },
+    {
+      "id": "text-5",
+      "serverId": "server-2",
+      "type": "text",
+      "name": "feedback"
+    },
+    {
+      "id": "voice-4",
+      "serverId": "server-2",
+      "type": "voice",
+      "name": "Design Review"
+    },
+    {
+      "id": "text-6",
+      "serverId": "server-3",
+      "type": "text",
+      "name": "general"
+    },
+    {
+      "id": "text-7",
+      "serverId": "server-3",
+      "type": "text",
+      "name": "code-review"
+    },
+    {
+      "id": "text-8",
+      "serverId": "server-3",
+      "type": "text",
+      "name": "resources"
+    },
+    {
+      "id": "voice-5",
+      "serverId": "server-3",
+      "type": "voice",
+      "name": "Pair Programming"
+    },
+    {
+      "id": "text-9",
+      "serverId": "server-4",
+      "type": "text",
+      "name": "general"
+    },
+    {
+      "id": "text-10",
+      "serverId": "server-4",
+      "type": "text",
+      "name": "late-night-thoughts"
+    },
+    {
+      "id": "voice-6",
+      "serverId": "server-4",
+      "type": "voice",
+      "name": "Night Lounge"
+    }
+  ],
+  "friends": [
+    {
+      "id": "1",
+      "displayName": "Marline",
+      "username": "mjacmard0",
+      "avatarUrl": "http://pen.io/suspendisse/potenti/cras.jpg",
+      "status": "offline"
+    },
+    {
+      "id": "2",
+      "displayName": "Feodor",
+      "username": "fmcclancy1",
+      "avatarUrl": "https://wikipedia.org/risus/auctor/sed/tristique/in.xml",
+      "status": "offline"
+    },
+    {
+      "id": "3",
+      "displayName": "Lindie",
+      "username": "lburress2",
+      "avatarUrl": "http://salon.com/nulla/ac/enim/in/tempor.png",
+      "status": "offline"
+    },
+    {
+      "id": "4",
+      "displayName": "Angela",
+      "username": "ajankin3",
+      "avatarUrl": "https://google.co.jp/etiam/faucibus.jpg",
+      "status": "online"
+    },
+    {
+      "id": "5",
+      "displayName": "Malva",
+      "username": "mtomini4",
+      "avatarUrl": "https://wisc.edu/mi/pede/malesuada/in.jsp",
+      "status": "online"
+    },
+    {
+      "id": "150",
+      "displayName": "Desiri",
+      "username": "dpordall45",
+      "avatarUrl": "http://addtoany.com/platea/dictumst/etiam/faucibus/cursus/urna/ut.jsp",
+      "status": "online"
+    }
+  ],
+  "friendProfile": {
+    "username": "facoleur",
+    "avatarUrl": "https://github.com/shadcn.png",
+    "status": "online",
+    "displayName": "Facoleur",
+    "bio": "I am a software engineer"
+  },
+  "voiceParticipants": [
+    {
+      "id": "vp-1",
+      "username": "facoleur!",
+      "avatarUrl": "https://github.com/shadcn.png",
+      "isSpeaking": true
+    }
+  ],
+  "dms": [
+    {
+      "id": "dm-1",
+      "recipientId": 1,
+      "recipientDisplayName": "Marline",
+      "recipientUsername": "mjacmard0",
+      "recipientAvatarUrl": "https://github.com/vercel.png",
+      "recipientStatus": "online",
+      "lastMessagePreview": "Hey! How's the project going?",
+      "lastMessageAt": "2026-01-30T14:30:00Z",
+      "unreadCount": 2
+    },
+    {
+      "id": "dm-2",
+      "recipientId": 2,
+      "recipientDisplayName": "Feodor",
+      "recipientUsername": "fmcclancy1",
+      "recipientAvatarUrl": "https://github.com/tailwindlabs.png",
+      "recipientStatus": "offline",
+      "lastMessagePreview": "Let me know when you're free",
+      "lastMessageAt": "2026-01-30T10:15:00Z"
+    },
+    {
+      "id": "dm-3",
+      "recipientId": 3,
+      "recipientDisplayName": "Lindie",
+      "recipientUsername": "lburress2",
+      "recipientAvatarUrl": "https://github.com/gaearon.png",
+      "recipientStatus": "online",
+      "lastMessagePreview": "Thanks for the help!",
+      "lastMessageAt": "2026-01-29T18:45:00Z"
+    },
+    {
+      "id": "dm-4",
+      "recipientId": 4,
+      "recipientDisplayName": "Angela",
+      "recipientUsername": "ajankin3",
+      "recipientAvatarUrl": "https://github.com/shadcn.png",
+      "recipientStatus": "online"
+    },
+    {
+      "id": "dm-5",
+      "recipientId": 5,
+      "recipientDisplayName": "Malva",
+      "recipientUsername": "mtomini4",
+      "recipientAvatarUrl": "https://github.com/kentcdodds.png",
+      "recipientStatus": "offline",
+      "lastMessagePreview": "See you tomorrow!",
+      "lastMessageAt": "2026-01-28T09:00:00Z"
+    }
+  ],
+  "pendingRequests": [
+    {
+      "id": "pending-request-1",
+      "displayName": "Marline",
+      "username": "mjacmard0",
+      "avatarUrl": "https://github.com/vercel.png",
+      "status": "online",
+      "direction": "received"
+    },
+    {
+      "id": "pending-request-2",
+      "displayName": "Feodor",
+      "username": "fmcclancy1",
+      "avatarUrl": "https://github.com/tailwindlabs.png",
+      "status": "offline",
+      "direction": "received"
+    },
+    {
+      "id": "pending-request-3",
+      "displayName": "Jun",
+      "username": "jundev",
+      "avatarUrl": "https://github.com/gaearon.png",
+      "status": "online",
+      "direction": "sent"
+    },
+    {
+      "id": "pending-request-4",
+      "displayName": "Kai",
+      "username": "kaidesign",
+      "avatarUrl": "https://github.com/shadcn.png",
+      "status": "offline",
+      "direction": "sent"
+    }
+  ],
+  "setup": {
+    "isMicrophoneMuted": false,
+    "isHeadphonesMuted": false,
+    "isInVoiceChannel": false
+  },
+  "settings": {
+    "id": "account",
+    "title": "Account",
+    "rows": [
+      {
+        "id": "email",
+        "label": "Email",
+        "value": "email@email.com",
+        "modal": {
+          "title": "Change email",
+          "type": "email"
+        }
+      },
+      {
+        "id": "displayName",
+        "label": "Display name",
+        "value": "Facoleur",
+        "modal": {
+          "title": "Change display name",
+          "type": "text"
+        }
+      },
+      {
+        "id": "password",
+        "label": "Password",
+        "value": "••••••••",
+        "display": "••••••••",
+        "modal": {
+          "title": "Change password",
+          "type": "password"
+        }
+      },
+      {
+        "id": "language",
+        "label": "Language",
+        "value": "en",
+        "modal": {
+          "title": "Change language",
+          "type": "select",
+          "options": [
+            {
+              "label": "English",
+              "value": "en"
+            },
+            {
+              "label": "Français",
+              "value": "fr"
+            }
+          ]
+        }
+      },
+      {
+        "id": "deleteAccount",
+        "label": "Delete account",
+        "value": "",
+        "modal": {
+          "title": "Delete account",
+          "type": "confirm",
+          "danger": true
+        }
+      }
+    ]
+  }
+}

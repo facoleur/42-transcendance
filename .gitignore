@@ -9,3 +9,14 @@ wiki/
 **/.vscode
 **/.claude
 .env
+**/.github
+**/.codex
+
+**/node_modules/
+**/.npm-cache/
+
+# **/.env
+**/dist/
+**/build/
+*.log
+**/.next/

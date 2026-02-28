@@ -1,0 +1,7 @@
+
+
+
+export type Room  = {
+    id: string;
+    users: string[]
+}
