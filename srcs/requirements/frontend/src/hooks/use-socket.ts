@@ -25,7 +25,7 @@ export function useSocket(): SocketContext {
     socketRef.current = socket;
 
     socket.on("connect", () => {
-        console.log("error socket:");
+      console.log("error socket:");
       setConnected(true);
     });
 
