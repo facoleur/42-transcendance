@@ -1,15 +1,3 @@
-# **************************************************************************** #
-#                                                                              #
-#                                                         :::      ::::::::    #
-#    Makefile                                           :+:      :+:    :+:    #
-#                                                     +:+ +:+         +:+      #
-#    By: francis <francis@student.42.fr>            +#+  +:+       +#+         #
-#                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2025/02/10 15:00:54 by coffor            #+#    #+#              #
-#    Updated: 2026/02/26 20:16:00 by francis          ###   ########.fr        #
-#                                                                              #
-# **************************************************************************** #
-
 RM := rm -rf
 
 NAME := concord
@@ -55,7 +43,7 @@ stop:
 
 clean:
 	$(DOCKER_COMPOSE) down
-	
+
 fclean: clean
 	$(DOCKER_COMPOSE) down -v --rmi all --remove-orphans
 
