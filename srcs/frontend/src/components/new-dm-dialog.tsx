@@ -99,7 +99,7 @@ const FriendRow = ({ friend, onSelect }: FriendRowProps) => (
     </Avatar>
     <div className="flex w-full flex-col leading-none">
       <span className="text-sm">{friend.displayName}</span>
-      <span className="text-muted-foreground text-xs">@{friend.username}</span>
+      <span className="text-base-600 text-xs">@{friend.username}</span>
     </div>
   </button>
 );

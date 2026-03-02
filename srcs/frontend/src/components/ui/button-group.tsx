@@ -15,7 +15,7 @@ const buttonGroupVariants = cva(
           "[&>[data-slot]:not(:has(~[data-slot]))]:rounded-b-md! flex-col [&>*:not(:first-child)]:rounded-t-none [&>*:not(:first-child)]:border-t-0 [&>*:not(:last-child)]:rounded-b-none",
       },
       hoverAll: {
-        true: "hover:[&>[data-slot=button]]:bg-300/25 hover:[&>[data-slot=button]]:text-foreground [&>[data-slot=button]:hover]:bg-base-300/25 hover:bg-base-300/25",
+        true: "hover:[&>[data-slot=button]]:bg-300/25 hover:[&>[data-slot=button]]:text-base-800 [&>[data-slot=button]:hover]:bg-base-300/25 hover:bg-base-300/25",
         false: "",
       },
     },
@@ -55,7 +55,7 @@ function ButtonGroupText({
   return (
     <Comp
       className={cn(
-        "bg-muted flex items-center gap-2 rounded-md border px-2.5 text-sm font-medium shadow-xs [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
+        "bg-base-200 flex items-center gap-2 rounded-md border px-2.5 text-sm font-medium shadow-xs [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}

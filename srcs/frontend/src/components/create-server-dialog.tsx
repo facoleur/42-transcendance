@@ -47,7 +47,7 @@ export const CreateServerDialog = ({
           <DialogClose asChild>
             <Button variant="ghost">{t("cancel")} </Button>
           </DialogClose>
-          <Button type="submit">{t("createServer")}</Button>
+          <Button variant={"default"} type="submit">{t("createServer")}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

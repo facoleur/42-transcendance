@@ -1,6 +1,7 @@
 "use client";
 
 import { IconX } from "@tabler/icons-react";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useRef, useState } from "react";
 
@@ -32,6 +33,8 @@ export const ImageDropzone = ({ onFileChange }: ImageDropzoneProps) => {
     onFileChange?.(null);
   };
 
+  const t = useTranslations("common.imageDropzone");
+
   return (
     <>
       <input
@@ -53,7 +56,7 @@ export const ImageDropzone = ({ onFileChange }: ImageDropzoneProps) => {
           <button
             type="button"
             onClick={handleRemove}
-            className="bg-muted/60 text-foreground absolute top-1 right-1 flex size-4 items-center justify-center opacity-0 backdrop-blur-3xl group-hover:opacity-100"
+            className="bg-base-0/60 hover:bg-base-0/80 text-base-600 absolute top-1 right-1 flex size-4 items-center justify-center opacity-0 backdrop-blur-3xl group-hover:opacity-100"
           >
             <IconX className="size-3" />
           </button>
@@ -62,9 +65,9 @@ export const ImageDropzone = ({ onFileChange }: ImageDropzoneProps) => {
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="border-base-200 hover:bg-base-100 flex h-20 w-20 cursor-pointer flex-col items-center justify-center border-[1.5px] border-dashed"
+          className="border-base-300 hover:border-base-400/50 hover:bg-base-200/30 flex h-20 w-20 cursor-pointer flex-col items-center justify-center border-[1.5px] border-dashed"
         >
-          <span className="text-muted-foreground text-xs">Upload</span>
+          <span className="text-base-500 text-xs">{t("placeholder")}</span>
         </button>
       )}
     </>

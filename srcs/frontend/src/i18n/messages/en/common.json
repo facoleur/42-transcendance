@@ -1,3 +1,6 @@
 {
-  "title": "Concord"
+  "title": "Concord",
+  "imageDropzone": {
+    "placeholder": "Upload1"
+  }
 }

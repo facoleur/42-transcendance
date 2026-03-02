@@ -15,6 +15,7 @@ const channel = {
   id: "1",
   name: "Channel 1",
   users: [],
+  
 };
 
 export default function ChannelsLayout({ children, sidebar }: Props) {

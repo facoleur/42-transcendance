@@ -198,7 +198,7 @@ const FriendRow = ({ friend, onInvite, inviteLabel }: FriendRowProps) => (
     </Avatar>
     <div className="flex w-full flex-col gap-[-10px] leading-none">
       <span className="text-sm">{friend.displayName}</span>
-      <span className="text-muted-foreground text-xs">{friend.username}</span>
+      <span className="text-base-600 text-xs">{friend.username}</span>
     </div>
     <Button variant="ghost" size="sm" onClick={() => onInvite(friend)}>
       {inviteLabel}

@@ -5,7 +5,7 @@ import { useTheme } from "next-themes";
 
 const MODES = [
   { id: "light", label: "Light", icon: IconSun },
-  { id: "dark",  label: "Dark",  icon: IconMoon },
+  { id: "dark", label: "Dark", icon: IconMoon },
 ] as const;
 
 export function SelectMode() {
@@ -20,7 +20,7 @@ export function SelectMode() {
           aria-label={label}
           aria-pressed={theme === id}
           onClick={() => setTheme(id)}
-          className="flex items-center gap-1.5 rounded px-3 py-1.5 text-sm transition-colors aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+          className="aria-pressed:bg-primary aria-pressed:text-primary-base-800 flex items-center gap-1.5 rounded px-3 py-1.5 text-sm transition-colors"
         >
           <Icon size={16} />
           {label}
