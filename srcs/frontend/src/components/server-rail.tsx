@@ -17,7 +17,7 @@ export const ServerRail = ({ servers }: { servers: BaseServer[] }) => {
   return (
     <div className="bg-base-100 flex h-full flex-col p-1">
       <div className="flex-1 overflow-y-auto">
-        <div className="flex flex-col gap-0.5">
+        <div className="text-base-800 flex flex-col gap-0.5">
           <Link href={`/channels/me`}>
             <RailItem tooltipContent={t("me")}>
               <div>
