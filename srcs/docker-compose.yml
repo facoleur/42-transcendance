@@ -27,6 +27,11 @@ services:
       - 4000:3000
     depends_on:
       - redis
+    develop:
+      watch:
+        - action: sync
+          path: ./backend
+          target: /app
 
   websocket: #3
     <<: *defaults
@@ -34,15 +39,25 @@ services:
     container_name: websocket
     volumes:
       - ./websocket/app:/app
+    develop:
+      watch:
+        - action: sync
+          path: ./websocket
+          target: /app
 
   frontend: #4
     <<: *defaults
     build: ./frontend
     container_name: frontend
-    volumes:
-      - ./frontend:/app
     ports:
       - 3000:3000
+    develop:
+      watch:
+        - action: sync
+          path: ./frontend
+          target: /app
+    environment:
+      - WATCHPACK_POLLING=true
 
   postgres: #5
     <<: *defaults
