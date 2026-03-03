@@ -1,28 +1,37 @@
-
 # Minimum features
 
-## Identity
-- User profile: avatar, username, bio
+## Users
+- User profile: avatar, username, bio (public profile can be accessed)
 - Change password
 - Change email
 - status (online/offline)
 
 ## Servers
+- Server icon
+- Search servers
 - Create server
-- Join server
+- Join server (all servers are public)
 - Leave server
 - Roles: admin, user
-- admins remove users
+- admins ban users (add to ban list; cannot rejoin)
 - admins add/remove admins
 
 ## Friendship
-- Add friend
+- Add friend (all users can be found)
+- Remove friend
 - Direct messages between friends
 
 ## Text channels
+- Create
+- Rename
+- Delete
 - Send message
 
 ## Voice channels
+(multiple can co-exist)
+- Create
+- Rename
+- Delete
 - Join
 - Talk
 - Leave
@@ -30,28 +39,23 @@
 - sound notif when someone (incl ourselves) joining or leaving
 
 ## Direct messages
+(not group DMs)
 - Send
-<!--- Reply
- - Reactions
-- invite to server
-- access user profile
-- chat history
-- typing indicators
-- read receipt -->
+- Voice chat
 
 ---
 
 
-## Explicitly not shipped
-- Notifications
-- Search
-- File uploads
+## Explicitly not shipped features
+- Reactions
+- invite to server
+- typing indicators
+- read receipt
+- Notifications (optional if time)
+- File uploads for messages
 - Screen sharing (?)
 - Bots (?)
 - Roles beyond admin and user
-
-### First end-to-end user flow
-Signup → join server → join voice channel → add friend.
 
 ### Real time guarantees
 - Join and leave events propagated to all clients under 500 ms
@@ -65,24 +69,31 @@ Signup → join server → join voice channel → add friend.
 - No desktop client
 - No mobile client
 
+## Project modules 
+### Certain
+- **Web framework: 2**
+- **Real time features: 2**
+- **Interacting users: 2**
+- **User management and auth: 2**
+- **ORM: 1**
+- **Design system: 1**
+- **Multiple languages: 1**
+- **Organization model: 2**
+- **Backend as microservices: 2**
 
-## Modules 
+=> 14 points
 
-**- Web framework: 2 (4)**
-**- Real time features: 2**
-**- Interacting users: 2**
-**- ORM: 1**
-- **PWA: optional (1)**
-- **Design system: optional (1)**
-**- Multiple languages: 1**
-**- User management and auth: 2**
+### Additional modules
+- **PWA: (1) quasi-certain (90%)** => Luca
+- **Advanced analytics: 2** => Ilia
+- **Log management or Monitoring system**=> Francis
+
+=> 19 points
+
+### Other possible modules
 - **OAuth (google, github etc login): optional (1)**
-**- Organization model: 2**
 - Content moderation: optional (1)
 - Advanced chat: optional (1)
 - Monitoring: optional (2)
-**- Advanced analytics: 2**
 - **Data export: optional (1)**
 - GDPR: optional (1)
-
-Total: 18
