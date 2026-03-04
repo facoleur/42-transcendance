@@ -19,6 +19,7 @@ export function useSocket(): SocketContext {
   useEffect(() => {
     const socket = io("http://localhost:3002", {
       transports: ["websocket"],
+      withCredentials: true,
     });
 
     socketRef.current = socket;

@@ -5,22 +5,27 @@ import { ServerRail } from "@/components/server-rail";
 import { UserControlPanel } from "@/components/user-control-panel";
 import useServers from "@/hooks/servers/use-servers";
 import useSetup from "@/hooks/setup/use-setup";
+import { useUser } from "@/hooks/use-user";
+import { VoiceChannel } from "@/types/server";
 
 type Props = {
   children: React.ReactNode;
   sidebar: React.ReactNode;
 };
 
-const channel = {
+const channel: VoiceChannel = {
   id: "1",
   name: "Channel 1",
   users: [],
-  
+  serverId: "1",
+  type: "voice",
 };
 
 export default function ChannelsLayout({ children, sidebar }: Props) {
   const { data: servers } = useServers();
   const { data: setup, toggleMute, toggleDeafen } = useSetup();
+
+  const { user } = useUser();
 
   return (
     <div className="flex h-full w-full gap-1 p-1">
@@ -35,6 +40,7 @@ export default function ChannelsLayout({ children, sidebar }: Props) {
         <div className="bg-base-100 outline-base-200 shrink-0 p-1 outline-4">
           {setup && (
             <UserControlPanel
+              user={user}
               setup={setup}
               channel={channel}
               onToggleMute={toggleMute}

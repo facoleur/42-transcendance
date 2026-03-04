@@ -1,5 +1,6 @@
 import "@/app/globals.css";
 import ClientProviders from "@/components/client-providers";
+import { AuthProvider } from "@/lib/auth-context";
 import { SocketProvider } from "@/lib/socket-context";
 import { NextIntlClientProvider } from "next-intl";
 import { Inter, Rubik } from "next/font/google";
@@ -19,11 +20,13 @@ export default function RootLayout({
         className={`${rubik.variable} bg-base-200 mx-auto w-full antialiased`}
       >
         <ClientProviders>
-          <NextIntlClientProvider>
-            <SocketProvider>
-              <div className="flex h-screen overflow-hidden">{children}</div>
-            </SocketProvider>
-          </NextIntlClientProvider>
+          <AuthProvider>
+            <NextIntlClientProvider>
+              <SocketProvider>
+                <div className="flex h-screen overflow-hidden">{children}</div>
+              </SocketProvider>
+            </NextIntlClientProvider>
+          </AuthProvider>
         </ClientProviders>
       </body>
     </html>

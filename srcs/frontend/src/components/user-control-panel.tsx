@@ -4,7 +4,7 @@ import { ButtonGroup } from "@/components/ui/button-group";
 import { Label } from "@/components/ui/typography";
 import { UserSettingsDialog } from "@/components/user-settings-dialog";
 import { VoiceChannel } from "@/types/server";
-import { UserControlPanelSetup } from "@/types/user";
+import { User, UserControlPanelSetup } from "@/types/user";
 import {
   IconChevronDown,
   IconHeadphones,
@@ -17,6 +17,7 @@ import {
 import { useTranslations } from "next-intl";
 
 type UserControlPanelProps = {
+  user: User;
   setup: UserControlPanelSetup;
   channel?: VoiceChannel;
   onToggleMute: () => void;
@@ -24,6 +25,7 @@ type UserControlPanelProps = {
 };
 
 export const UserControlPanel = ({
+  user,
   setup,
   channel,
   onToggleMute,
@@ -50,7 +52,7 @@ export const UserControlPanel = ({
 
       <div className="flex items-center justify-between gap-2">
         <AvatarStatus
-          username="John Doe"
+          username={user?.username}
           status="online"
           avatar="https://github.com/shadcn.png"
         />

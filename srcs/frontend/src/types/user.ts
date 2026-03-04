@@ -5,4 +5,13 @@ type UserControlPanelSetup = {
   isHeadphonesMuted: boolean;
 };
 
-export type { UserControlPanelSetup, UserStatus };
+type User = { id: string; username: string; email: string };
+
+type AuthCtx = {
+  user: User | null;
+  isLoading: boolean;
+  login: () => void;
+  logout: () => Promise<void>;
+};
+
+export type { AuthCtx, User, UserControlPanelSetup, UserStatus };
