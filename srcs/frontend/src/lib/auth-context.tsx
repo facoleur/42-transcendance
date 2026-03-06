@@ -20,10 +20,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     window.location.href = "/api/auth/login";
   };
 
-  const logout = async () => {
-    await fetch("/api/auth/logout", { credentials: "include" });
-    setUser(null);
-    window.location.href = "/";
+  const logout = () => {
+    window.location.href = "/api/auth/logout";
   };
 
   return (

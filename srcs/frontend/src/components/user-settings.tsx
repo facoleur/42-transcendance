@@ -1,5 +1,6 @@
 import { SelectMode } from "@/components/select-mode";
 import { SelectTheme } from "@/components/select-theme";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -9,6 +10,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import useSettings from "@/hooks/settings/use-settings";
+import { useAuth } from "@/lib/auth-context";
 import { SettingRow, SettingSection } from "@/types/settings";
 import { useState } from "react";
 
@@ -136,6 +138,8 @@ function UserSettings() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editValue, setEditValue] = useState("");
 
+  const { logout } = useAuth();
+
   function handleEdit(row: SettingRow) {
     setEditingId(row.id);
     setEditValue(row.value);
@@ -150,18 +154,21 @@ function UserSettings() {
     setEditingId(null);
   }
 
-  if (!settings) return null;
-
   return (
-    <SettingSectionView
-      section={settings}
-      editingId={editingId}
-      editValue={editValue}
-      onEdit={handleEdit}
-      onChange={setEditValue}
-      onCommit={handleCommit}
-      onCancel={handleCancel}
-    />
+    <>
+      {settings && (
+        <SettingSectionView
+          section={settings}
+          editingId={editingId}
+          editValue={editValue}
+          onEdit={handleEdit}
+          onChange={setEditValue}
+          onCommit={handleCommit}
+          onCancel={handleCancel}
+        />
+      )}
+      <Button onClick={logout}>Logout</Button>
+    </>
   );
 }
 

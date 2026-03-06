@@ -11,7 +11,7 @@ type AuthCtx = {
   user: User | null;
   isLoading: boolean;
   login: () => void;
-  logout: () => Promise<void>;
+  logout: () => void;
 };
 
 export type { AuthCtx, User, UserControlPanelSetup, UserStatus };

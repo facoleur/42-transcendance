@@ -5,7 +5,7 @@ import { ServerRail } from "@/components/server-rail";
 import { UserControlPanel } from "@/components/user-control-panel";
 import useServers from "@/hooks/servers/use-servers";
 import useSetup from "@/hooks/setup/use-setup";
-import { useUser } from "@/hooks/use-user";
+import { useRequireAuth } from "@/hooks/use-require-auth";
 import { VoiceChannel } from "@/types/server";
 
 type Props = {
@@ -25,7 +25,9 @@ export default function ChannelsLayout({ children, sidebar }: Props) {
   const { data: servers } = useServers();
   const { data: setup, toggleMute, toggleDeafen } = useSetup();
 
-  const { user } = useUser();
+  const { user, isLoading } = useRequireAuth();
+
+  if (isLoading || !user) return null;
 
   return (
     <div className="flex h-full w-full gap-1 p-1">
@@ -49,7 +51,6 @@ export default function ChannelsLayout({ children, sidebar }: Props) {
           )}
         </div>
       </div>
-
       <div className="bg-base-100 flex flex-1 overflow-hidden p-1">
         {children}
       </div>
