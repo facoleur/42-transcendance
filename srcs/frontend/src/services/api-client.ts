@@ -13,10 +13,10 @@ async function fetchAPI<T>(
   console.log("endpoint", `${BASE_URL}${endpoint}`);
 
   const res = await fetch(`${BASE_URL}${endpoint}`, {
+    credentials: "include",
     headers: {
       "Content-Type": "application/json",
       // ...(auth && (await getAuthHeader())),
-      credentials: "include",
       ...headers,
     },
     ...rest,

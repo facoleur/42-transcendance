@@ -18,6 +18,8 @@
   "addFriend": "Add Friend",
   "inviteFriends": "Invite Friends",
   "searchFriends": "Search Friends",
+  "addFriendSuccess": "Friend request sent!",
+  "addFriendError": "Could not send request. Check the username and try again.",
   "cancel": "Cancel",
   "removeFriend": "Remove Friend",
   "blockUser": "Block User",

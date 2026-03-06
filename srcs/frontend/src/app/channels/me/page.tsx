@@ -31,7 +31,6 @@ export default function FriendsPage() {
   const [search, setSearch] = useState("");
 
   const { data: friends } = useFriends();
-
   const filteredFriends = useMemo(() => {
     const tabFilter = tabFilters[activeTab];
 
@@ -41,6 +40,9 @@ export default function FriendsPage() {
       ) ?? []
     );
   }, [friends, activeTab, search]);
+
+  
+
 
   return (
     <div className="flex w-full flex-1 flex-col gap-2">
