@@ -1,15 +1,3 @@
-# **************************************************************************** #
-#                                                                              #
-#                                                         :::      ::::::::    #
-#    Makefile                                           :+:      :+:    :+:    #
-#                                                     +:+ +:+         +:+      #
-#    By: francis <francis@student.42.fr>            +#+  +:+       +#+         #
-#                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2025/02/10 15:00:54 by coffor            #+#    #+#              #
-#    Updated: 2026/02/26 20:16:00 by francis          ###   ########.fr        #
-#                                                                              #
-# **************************************************************************** #
-
 RM := rm -rf
 
 NAME := concord
@@ -21,7 +9,7 @@ SERVICE ?= # USAGE for rules with $(SERVICE): "make logs SERVICE=nginx"
 all: $(NAME)
 
 $(NAME):
-	$(DOCKER_COMPOSE) up -d
+	$(DOCKER_COMPOSE) up --watch
 
 build:
 	$(DOCKER_COMPOSE) build $(SERVICE)
@@ -30,7 +18,7 @@ create:
 	$(DOCKER_COMPOSE) create --build $(SERVICE)
 
 up:
-	$(DOCKER_COMPOSE) up -d $(SERVICE)
+	$(DOCKER_COMPOSE) up --watch  $(SERVICE)
 
 down:
 	$(DOCKER_COMPOSE) down
@@ -39,7 +27,7 @@ restart:
 	$(DOCKER_COMPOSE) restart $(SERVICE)
 
 rebuild:
-	$(DOCKER_COMPOSE) up -d --build $(SERVICE)
+	$(DOCKER_COMPOSE) up --watch --build $(SERVICE)
 
 logs:
 	$(DOCKER_COMPOSE) logs -f $(SERVICE)
@@ -55,7 +43,7 @@ stop:
 
 clean:
 	$(DOCKER_COMPOSE) down
-	
+
 fclean: clean
 	$(DOCKER_COMPOSE) down -v --rmi all --remove-orphans
 
