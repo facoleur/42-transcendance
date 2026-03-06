@@ -18,6 +18,7 @@ import { useTranslations } from "next-intl";
 
 type UserControlPanelProps = {
   user: User;
+  presenceStatus?: "online" | "offline";
   setup: UserControlPanelSetup;
   channel?: VoiceChannel;
   onToggleMute: () => void;
@@ -26,6 +27,7 @@ type UserControlPanelProps = {
 
 export const UserControlPanel = ({
   user,
+  presenceStatus = "online",
   setup,
   channel,
   onToggleMute,
@@ -53,7 +55,7 @@ export const UserControlPanel = ({
       <div className="flex items-center justify-between gap-2">
         <AvatarStatus
           username={user?.username}
-          status="online"
+          status={presenceStatus}
           avatar="https://github.com/shadcn.png"
         />
 
