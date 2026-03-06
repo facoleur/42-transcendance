@@ -37,12 +37,10 @@ services:
     <<: *defaults
     build: ./websocket
     container_name: websocket
-    volumes:
-      - ./websocket/app:/app
     develop:
       watch:
         - action: sync
-          path: ./websocket
+          path: ./websocket/app
           target: /app
 
   frontend: #4
@@ -58,6 +56,8 @@ services:
           target: /app
     environment:
       - WATCHPACK_POLLING=true
+      - NEXT_PUBLIC_BASE_URL=http://localhost
+      
 
   postgres: #5
     <<: *defaults
