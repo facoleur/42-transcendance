@@ -15,7 +15,7 @@ export default function DiscoverPage() {
 
   const filteredServers = useMemo(() => {
     return servers.filter((server) =>
-      server.serverName.toLowerCase().includes(search.toLowerCase()),
+      server.name.toLowerCase().includes(search.toLowerCase()),
     );
   }, [servers, search]);
 

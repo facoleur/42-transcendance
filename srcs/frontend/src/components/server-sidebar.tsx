@@ -16,7 +16,7 @@ export const ServerSidebar = ({ server }: ServerSidebarProps) => {
   return (
     <div className="flex flex-col gap-4">
       <Sidebar.Header
-        title={server.serverName}
+        title={server.name}
         actions={
           <Button variant="ghost" size="icon-sm" tooltip={t("serverSettings")}>
             <IconSettings size={20} />

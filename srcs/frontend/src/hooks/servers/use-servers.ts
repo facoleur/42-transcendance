@@ -11,8 +11,6 @@ function useServers(): UseQueryResult<BaseServer[]> {
     queryFn: () => serverQueries.list(),
   });
 
-  console.log(query.data);
-
   return query;
 }
 
