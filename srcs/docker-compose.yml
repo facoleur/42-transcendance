@@ -92,6 +92,11 @@ services:
       - 80:80
     volumes:
       - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - frontend
+      - backend
+      - websocket
+      - keycloak
 
 #  peerjs:    #9
 #   <<: *defaults
