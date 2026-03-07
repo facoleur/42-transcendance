@@ -27,15 +27,15 @@ export const ServerRail = ({ servers }: { servers: BaseServer[] }) => {
           </Link>
           {servers.map((server) => (
             <Link href={`/channels/${server.id}`} key={server.id}>
-              <RailItem key={server.id} tooltipContent={server.serverName}>
+              <RailItem key={server.id} tooltipContent={server.name}>
                 <Avatar>
                   <AvatarImage
                     className="rounded-none"
                     src={server.logoUrl}
-                    alt={server.serverName}
+                    alt={server.name}
                   />
                   <AvatarFallback className="border-none bg-transparent">
-                    {getInitials(server.serverName)}
+                    {getInitials(server.name)}
                   </AvatarFallback>
                 </Avatar>
               </RailItem>

@@ -12,9 +12,9 @@ export default function ServerPage() {
 
   const defaultChannel = textChannels[0];
 
-  if (!defaultChannel) {
-    redirect("/");
-  }
+  // if (!defaultChannel) {
+  //   redirect("/");
+  // }
 
-  redirect(`/channels/${serverId}/${defaultChannel.id}`);
+  redirect(`/channels/${serverId}/${defaultChannel?.id ?? "def"}`);
 }

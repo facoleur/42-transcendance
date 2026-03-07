@@ -19,7 +19,7 @@ const ServerCard = ({ server, joinServer }: ServerCardProps) => {
       <div className="items-top flex justify-between">
         <Image
           src={server.logoUrl || ""}
-          alt={server.serverName}
+          alt={server.name}
           width={32}
           height={32}
           className="h-8 w-8"
@@ -27,7 +27,7 @@ const ServerCard = ({ server, joinServer }: ServerCardProps) => {
       </div>
       <div className="space-y-1">
         <div>
-          <Label.Lg className="font-medium">{server.serverName}</Label.Lg>
+          <Label.Lg className="font-medium">{server.name}</Label.Lg>
         </div>
         <div>
           <Body.Sm className="text-base-700">{server.description}</Body.Sm>
