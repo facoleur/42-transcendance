@@ -4,9 +4,9 @@ import type { JWTVerifyResult } from "jose";
 import { createRemoteJWKSet, jwtVerify } from 'jose'
 import { app } from "../server";
 
-const keycloakIssuer = 'http://localhost/realms/concord';
+const keycloakIssuer = `${process.env.KC_PUBLIC_URL}/realms/concord`;
 const keycloakJWKS = createRemoteJWKSet(
-    new URL('http://keycloak:8080/realms/concord/protocol/openid-connect/certs')
+    new URL(`${process.env.KC_INTERNAL_URL}/realms/concord/protocol/openid-connect/certs`)
 )
 
 export const authService = {
@@ -19,19 +19,20 @@ export const authService = {
                 grant_type: "authorization_code",
                 code: code,
                 client_id: "backend",
-                redirect_uri: "http://localhost/api/auth/exchange",
-                client_secret: app.server.config.CLIENT_SECRET
+                redirect_uri: `${process.env.KC_PUBLIC_URL}/api/auth/exchange`,
             });
         } else {
             params = new URLSearchParams({
                 grant_type: "refresh_token",
                 refresh_token: code,
                 client_id: "backend",
-                redirect_uri: "http://localhost/api/auth/exchange",
-                client_secret: app.server.config.CLIENT_SECRET
+                redirect_uri: `${process.env.KC_PUBLIC_URL}/api/auth/exchange`,
             });
         }
-        const url = "http://keycloak:8080/realms/concord/protocol/openid-connect/token";
+
+        if (process.env.CLIENT_SECRET) 
+            params.set("client_secret", process.env.CLIENT_SECRET);
+        const url = `${process.env.KC_INTERNAL_URL}/realms/concord/protocol/openid-connect/token`;
 
         try {
             const result = await fetch(url, {
@@ -44,7 +45,6 @@ export const authService = {
             const data = await result.json();
             return { ok: true, data: data };
         } catch (err) {
-            console.error("[ ERROR: exchangeCode(): ", err);
             return { ok: false, message: "Error exchanging" }
         }        
 
@@ -57,18 +57,14 @@ export const authService = {
             const { payload }: JWTVerifyResult = await jwtVerify(token, keycloakJWKS, {
                 issuer: keycloakIssuer,
             });
-            // console.log("payload: ", payload);
-            if (!payload.sub || typeof payload.preferred_username !== "string") {
-                console.error("[LOG] Invalid JWT payload!");
+            if (!payload.sub || typeof payload.preferred_username !== "string")
                 return null;
-            }
             return { 
                 id: payload.sub, 
                 username: payload.preferred_username,
                 email: String(payload.email || ""),
             };
         } catch (err) {
-            console.error("[ERROR] JWT verification failed!; ", err);
             return null;
         }
     },
@@ -77,23 +73,20 @@ export const authService = {
         const params = new URLSearchParams({
             grant_type: "client_credentials",
             client_id: "backend",
-            client_secret: app.server.config.CLIENT_SECRET  
         });
+        if (process.env.CLIENT_SECRET) 
+            params.set("client_secret", process.env.CLIENT_SECRET);
 
         try {
-            const res = await fetch("http://keycloak:8080/realms/concord/protocol/openid-connect/token", {
+            const res = await fetch(`${process.env.KC_INTERNAL_URL}/realms/concord/protocol/openid-connect/token`, {
                 method: "POST",
                 body: params.toString(),
-                headers: {
-                    "Content-Type": "application/x-www-form-urlencoded"
-                }
+                headers: { "Content-Type": "application/x-www-form-urlencoded" }
             });
             const data = await res.json();
-            // console.log("service token: ", data);
             return data.access_token;
 
         } catch (err) {
-            console.log("[ERROR] getting service token: ", err);
             return null;
         }    
     },

@@ -49,6 +49,7 @@ class Server {
         this.server = Fastify({
             ajv: {
                 customOptions: {
+                    // strict: false,
                     removeAdditional: false,
                 }
             },
@@ -110,13 +111,13 @@ class Server {
             schema: schema,
             dotenv: true
         }
-        this.server.register(fastifyEnv, options)
-            .ready((err) => {
-                if (err)
-                    console.log("fastify env error: ", err);
-                console.log("fastify env: ", this.server.config);
-            }
-        );
+        // this.server.register(fastifyEnv, options)
+        //     .ready((err) => {
+        //         if (err)
+        //             console.log("fastify env error: ", err);
+        //         console.log("fastify env: ", this.server.config);
+        //     }
+        // );
 
         // this.server.setErrorHandler(async (err: FastifyError, req, reply) => {
         //     // console.log("ERRORRRRRR: ", err);

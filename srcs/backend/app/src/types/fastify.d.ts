@@ -14,10 +14,10 @@ declare module "fastify" {
         // };
     }
     interface FastifyInstance {
-        config: {
-            CLIENT_SECRET: string;
-            NODE_ENV: string;
-        };
+        // config: {
+        //     CLIENT_SECRET: string;
+        //     NODE_ENV: string;
+        // };
         requireAuth: (req: any, reply:any) => Promise<void>;
     }
     interface FastifyReply {

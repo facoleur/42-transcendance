@@ -35,11 +35,6 @@ export async function userRoutes(app: FastifyInstance) {
         handler: userHandler.deleteUser
     });
 
-    // app.delete("/api/users/:id", {
-    //     preHandler: app.requireAuth,
-    //     schema: userSchema.deleteUser,
-    //     handler: userHandler.deleteUser,
-    // });
 
     /// get user friends
     app.get("/api/users/me/friends", {
@@ -47,7 +42,6 @@ export async function userRoutes(app: FastifyInstance) {
         schema: userSchema.getUserFriends,
         handler: userHandler.getUserFriends
     });
-
 
     /// delete a user friend
     app.delete("/api/users/me/friends/:friendId", {
