@@ -1,0 +1,102 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Server {
+  id       String    @id @default(cuid())
+  name     String    @unique
+  ownerId  String
+  owner    User     @relation("ServerOwner", fields: [ownerId], references: [id])
+  channels Channel[]
+  roles    ServerRole[]
+  bans     Ban[]
+}
+
+model ServerRole {  /// change name to Role?
+    id          String  @id @default(cuid())
+    userId      String
+    serverId    String
+    role        String    // e.g 'owner', 'admin', 'user'
+    user        User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+    server      Server  @relation(fields: [serverId], references: [id], onDelete: Cascade)
+
+    @@unique([userId, serverId])
+}
+
+model Ban {
+    id          String  @id @default(cuid())
+    serverId    String
+    server      Server  @relation(fields: [serverId], references: [id], onDelete: Cascade)
+    userId      String
+    user        User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+    createdAt   DateTime    @default(now())
+
+    @@unique([userId, serverId])
+
+}
+
+model User {
+  id                String    @id
+  username          String
+  bio               String?
+  avatar            String?
+  email             String
+  messages          Message[] 
+  channels          Channel[]   @relation("ChannelUsers")
+  friends           User[]      @relation("UserFriends")
+  friendof          User[]      @relation("UserFriends")
+  requestsSent      Request[]   @relation("Sender")
+  requestsReceived  Request[]   @relation("Receiver")
+  roles             ServerRole[]
+  bans              Ban[]
+  ownedServers      Server[]    @relation("ServerOwner")
+  createdAt         DateTime    @default(now())
+}
+
+model Request {
+  id         String   @id @default(cuid())
+  senderId   String
+  sender     User     @relation("Sender", fields: [senderId], references: [id])
+  receiverId String
+  receiver   User     @relation("Receiver", fields: [receiverId], references: [id])
+  status     RequestStatus  @default(pending)   // pending / accepted / rejected 
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([senderId, receiverId])
+}
+
+enum RequestStatus {
+    pending
+    accepted
+    cancelled
+}
+
+
+model Message {
+  id        String      @id @default(cuid())
+  text      String
+  userId    String
+  user      User        @relation(fields: [userId], references: [id])
+  channelId String
+  channel   Channel     @relation(fields: [channelId], references: [id])
+  createdAt DateTime    @default(now())
+}
+
+model Channel {
+  id       String       @id @default(cuid())
+  name     String?
+  serverId String?
+  type     String       // 'dm', 'voice', 'text'
+  server   Server?    @relation(fields: [serverId], references: [id])
+  messages Message[]
+  users    User[]    @relation("ChannelUsers")
+
+}
