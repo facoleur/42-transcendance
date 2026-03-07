@@ -5,5 +5,9 @@ export const friendQueries = {
   list: () => api.get<Friend[]>(`/friends/`),
   pendingRequests: () => api.get<FriendRequest[]>(`/pendingRequests/`),
   sendRequest: (friendId: string) =>
-    api.get<void>(`/users/${friendId}/addFriend/`),
+    api.post<void>(
+      `/requests`,
+      {},
+      { headers: { "Content-Type": "application/json" } },
+    ),
 };

@@ -1,14 +1,16 @@
-FROM node:24-alpine
+
+FROM debian
+
 WORKDIR /app
 
-COPY package*.json ./
-COPY prisma ./prisma/
+RUN apt update && apt install -y curl
 
-RUN npm ci --include=dev
 
-COPY . .
+COPY app/ ./
+COPY ./entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
 
-RUN npx prisma generate
 
 EXPOSE 3000
-CMD ["npm", "run", "dev"]
+
+CMD ["/entrypoint.sh"]
