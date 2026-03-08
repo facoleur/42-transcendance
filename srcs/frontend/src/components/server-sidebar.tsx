@@ -1,3 +1,4 @@
+import { ServerSettingsDialog } from "@/components/server-settings-dialog";
 import { TextChannelItem } from "@/components/text-channel-list";
 import { Button } from "@/components/ui/button";
 import { Sidebar } from "@/components/ui/sidebar";
@@ -18,9 +19,11 @@ export const ServerSidebar = ({ server }: ServerSidebarProps) => {
       <Sidebar.Header
         title={server.name}
         actions={
-          <Button variant="ghost" size="icon-sm" tooltip={t("serverSettings")}>
-            <IconSettings size={20} />
-          </Button>
+          <ServerSettingsDialog server={server}>
+            <Button variant="ghost" size="icon-sm" tooltip={t("serverSettings")}>
+              <IconSettings size={20} />
+            </Button>
+          </ServerSettingsDialog>
         }
       />
       <Sidebar.Section title={t("voiceChannels")}>

@@ -10,12 +10,10 @@ async function fetchAPI<T>(
 ): Promise<T> {
   const { headers, ...rest } = options ?? {};
 
-  console.log("endpoint", `${BASE_URL}${endpoint}`);
-
   const res = await fetch(`${BASE_URL}${endpoint}`, {
     credentials: "include",
     headers: {
-      "Content-Type": "application/json",
+      ...(rest.body !== undefined && { "Content-Type": "application/json" }),
       // ...(auth && (await getAuthHeader())),
       ...headers,
     },

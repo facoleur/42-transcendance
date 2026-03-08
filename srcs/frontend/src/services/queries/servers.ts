@@ -20,4 +20,7 @@ export const serverQueries = {
         },
       },
     ),
+  rename: (serverId: string, name: string) =>
+    api.patch(`/servers/${serverId}`, { name }),
+  delete: (serverId: string) => api.delete(`/servers/${serverId}`),
 };

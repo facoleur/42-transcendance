@@ -18,6 +18,12 @@
   "banMember": "Ban Member",
   "me": "Direct Messages",
   "serverSettings": "Server Settings",
+  "renameServer": "Rename Server",
+  "save": "Save",
+  "dangerZone": "Danger Zone",
+  "deleteServer": "Delete Server",
+  "deleteServerDescription": "Are you sure you want to delete \"{serverName}\"? This action is irreversible.",
+  "confirmServerName": "Type the server name to confirm",
   "voiceChannels": "Voice Channels",
   "textChannels": "Text Channels"
 }
