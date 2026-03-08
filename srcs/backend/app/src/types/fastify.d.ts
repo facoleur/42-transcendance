@@ -7,6 +7,7 @@ declare module "fastify" {
             username: string;
             email: string;
         } | null;
+        metricsStartTime?: bigint;
         // cookies: {
         //     access_token?: string;
         //     refresh_token?: string;

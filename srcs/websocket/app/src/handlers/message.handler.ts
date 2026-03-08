@@ -1,3 +1,4 @@
+import { websocketEventsEmittedTotal } from "../metrics";
 import { io, rooms } from "../server";
 
 
@@ -12,6 +13,7 @@ export const messageHandler = {
         const channelId = msg.channelId;
         
         console.log("[onMessageNew]: ", msg);
+        websocketEventsEmittedTotal.inc({ event: channel });
         io.to(channelId).emit(channel, msg);
         
     }

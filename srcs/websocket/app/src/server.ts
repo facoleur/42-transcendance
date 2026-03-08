@@ -3,6 +3,12 @@ import { createServer } from "http";
 
 import { authService } from "./auth.service";
 import { RedisService } from './redis.service'
+import {
+    register,
+    websocketAuthFailuresTotal,
+    websocketConnectionsActive,
+    websocketConnectionsTotal,
+} from "./metrics";
 import { Room } from "./types/room.type";
 
 
@@ -12,7 +18,17 @@ redisService.register();
 export let rooms: Record<string, Room> = {};
 
 
-const httpServer = createServer();
+const httpServer = createServer(async (req, res) => {
+    if (req.url !== "/metrics") {
+        res.statusCode = 404;
+        res.end("Not found");
+        return;
+    }
+
+    res.statusCode = 200;
+    res.setHeader("Content-Type", register.contentType);
+    res.end(await register.metrics());
+});
 export const io = new Server(httpServer, {
     cors: {
         origin: "/",
@@ -25,12 +41,16 @@ io.use(async (socket, next) => {
 
     const token = authService.getToken(socket.handshake.headers.cookie);
     
-    if (!token)
+    if (!token) {
+        websocketAuthFailuresTotal.inc();
         return next(new Error("Unauthorized"));
+    }
 
     const user = await authService.isValidToken(token);
-    if (!user)
+    if (!user) {
+        websocketAuthFailuresTotal.inc();
         return next(new Error("Unauthorized"));
+    }
     
     console.log("io.use: ", user)
     socket.user = user;
@@ -40,6 +60,8 @@ io.use(async (socket, next) => {
 
 
 io.on("connection", async (socket) => {
+    websocketConnectionsActive.inc();
+    websocketConnectionsTotal.inc();
 
     Object.values(rooms).forEach(room => {
         if (room.users.includes(socket.user.id)) {
@@ -47,6 +69,10 @@ io.on("connection", async (socket) => {
             console.log(`socket ${socket.user.id} joined room ${room.id}`)
         }
     });    
+
+    socket.on("disconnect", () => {
+        websocketConnectionsActive.dec();
+    });
    
 });
 
@@ -55,4 +81,3 @@ io.on("connection", async (socket) => {
 httpServer.listen(3001, () => {
     console.log('server running at http://localhost:3001')
 });
-

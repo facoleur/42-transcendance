@@ -1,3 +1,4 @@
+import { websocketEventsEmittedTotal } from "../metrics";
 import { io, rooms } from "../server";
 
 
@@ -20,6 +21,7 @@ export const channelHandler = {
                 socket.join(id);                
             }
         });
+        websocketEventsEmittedTotal.inc({ event: "channel-new" });
         io.to(id).emit("channel-new", m);
         
     }

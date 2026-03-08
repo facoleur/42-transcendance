@@ -4,6 +4,7 @@ import cookie from "@fastify/cookie";
 import swagger from '@fastify/swagger';
 import swaggerUI from '@fastify/swagger-ui';
 import { authPlugin } from "./plugins/auth.plugin";
+import { metricsPlugin } from "./plugins/metrics.plugin";
 import { authRoutes } from "./routes/auth.routes";
 import { userRoutes } from "./routes/users.routes";
 import { channelRoutes } from "./routes/channels.routes";
@@ -95,6 +96,7 @@ class Server {
             routePrefix: '/api/docs',
             
         });
+        await this.server.register(metricsPlugin);
         await this.server.register(cookie);
         await this.server.register(authPlugin);
 

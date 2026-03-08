@@ -1,6 +1,7 @@
 import { Redis } from "ioredis";
 import { channelHandler } from "./handlers/channel.handler";
 import { messageHandler } from "./handlers/message.handler";
+import { websocketRedisMessagesTotal } from "./metrics";
 import { requestHandler } from "./handlers/request.handler";
 import { io, rooms } from "./server";
 
@@ -37,12 +38,9 @@ export class RedisService {
     this.redis.on("error", (err) => console.log("redis error:", err.message));
 
     this.redis.on("message", (channel, message) => {
+      websocketRedisMessagesTotal.inc({ channel });
       console.log("Got message from channel: ", channel);
       console.log("Message: ", message);
-    });
-
-    this.redis.on("message", (channel, message) => {
-      console.log("Got message from channel: ", channel);
 
       if (channel === "init") {
         if (!message) return;
