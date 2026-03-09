@@ -34,5 +34,8 @@
   "online": "Online",
   "offline": "Offline",
   "kickMember": "Kick",
-  "addFriend": "Add Friend"
+  "addFriend": "Add Friend",
+  "accessDenied": "Access Denied",
+  "accessDeniedDescription": "You no longer have access to this server. You may have been kicked or banned.",
+  "backToHome": "Back to Home"
 }

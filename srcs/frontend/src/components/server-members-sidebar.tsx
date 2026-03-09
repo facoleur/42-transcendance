@@ -45,7 +45,7 @@ function MemberRow({
   const t = useTranslations("server");
 
   return (
-    <div className="group/member hover:bg-base-200 flex items-center justify-between gap-2 px-1 py-1.5">
+    <div className="group/member hover:bg-base-200 flex items-center justify-between gap-2 px-1 py-1">
       <div className="flex min-w-0 items-center gap-2">
         <Avatar size={"sm"}>
           <AvatarImage src={member.avatarUrl} alt={member.username} />
@@ -127,7 +127,7 @@ export function ServerMembersSidebar({ serverId }: ServerMembersSidebarProps) {
   return (
     <div className="flex">
       {isOpen && (
-        <div className="bg-base-100 flex w-60 shrink-0 flex-col gap-3 overflow-y-auto p-1">
+        <div className="bg-base-100 flex w-60 shrink-0 flex-col gap-3 overflow-y-auto">
           <Sidebar.Header
             title={t("members")}
             actions={
@@ -136,7 +136,7 @@ export function ServerMembersSidebar({ serverId }: ServerMembersSidebarProps) {
                 size="icon-xs"
                 onClick={() => setIsOpen(false)}
               >
-                <IconChevronRight size={14} />
+                <IconChevronRight size={16} />
               </Button>
             }
           />
@@ -178,7 +178,6 @@ export function ServerMembersSidebar({ serverId }: ServerMembersSidebarProps) {
           size="icon-xs"
           onClick={() => setIsOpen(true)}
           tooltip={t("members")}
-          className="mt-1"
         >
           <IconChevronRight size={14} className="rotate-180" />
         </Button>
