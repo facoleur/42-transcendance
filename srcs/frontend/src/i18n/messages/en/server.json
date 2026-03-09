@@ -12,6 +12,7 @@
   "description": "Are you sure you want to leave the server {serverName}?",
   "confirmDeleteServer": "Confirm Delete Server",
   "joinServer": "Join Server",
+  "alreadyJoined": "Already Joined",
   "viewProfile": "View Profile",
   "makeAdmin": "Make Admin",
   "makeOwner": "Make Owner",
@@ -25,5 +26,13 @@
   "deleteServerDescription": "Are you sure you want to delete \"{serverName}\"? This action is irreversible.",
   "confirmServerName": "Type the server name to confirm",
   "voiceChannels": "Voice Channels",
-  "textChannels": "Text Channels"
+  "textChannels": "Text Channels",
+  "createVoiceChannel": "Create Voice Channel",
+  "createTextChannel": "Create Text Channel",
+  "members": "Members",
+  "all": "All",
+  "online": "Online",
+  "offline": "Offline",
+  "kickMember": "Kick",
+  "addFriend": "Add Friend"
 }

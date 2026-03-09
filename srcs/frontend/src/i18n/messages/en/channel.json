@@ -8,5 +8,13 @@
   "createChannelButton": "Create Channel",
   "createChannelButtonDescription": "Create a new channel to start a conversation.",
   "cancel": "Cancel",
-  "channelName": "Channel Name"
+  "channelName": "Channel Name",
+  "renameChannel": "Rename Channel",
+  "renameChannelDescription": "Enter a new name for {name}.",
+  "newChannelName": "New Channel Name",
+  "renameChannelSave": "Save",
+  "deleteChannel": "Delete Channel",
+  "deleteChannelTitle": "Delete {name}",
+  "deleteChannelDescription": "Are you sure you want to delete {name}? This action cannot be undone.",
+  "deleteChannelConfirm": "Delete Channel"
 }

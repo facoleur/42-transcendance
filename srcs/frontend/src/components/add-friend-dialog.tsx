@@ -50,7 +50,7 @@ export const AddFriendDialog = ({ trigger }: AddFriendDialogProps) => {
           )}
           {isError && (
             // <p className="text-sm text-red-500">{t("addFriendError")}</p>
-            <p className="text-sm text-red-500">{JSON.stringify(error)}</p>
+            <p className="text-sm text-red-500">{error?.message}</p>
           )}
         </div>
 

@@ -3,7 +3,7 @@
 import "@/app/globals.css";
 import { ServerRail } from "@/components/server-rail";
 import { UserControlPanel } from "@/components/user-control-panel";
-import useServers from "@/hooks/servers/use-servers";
+import { useUserServers } from "@/hooks/servers/use-user-servers";
 import useSetup from "@/hooks/setup/use-setup";
 import { useRequireAuth } from "@/hooks/use-require-auth";
 import { VoiceChannel } from "@/types/server";
@@ -11,6 +11,7 @@ import { VoiceChannel } from "@/types/server";
 type Props = {
   children: React.ReactNode;
   sidebar: React.ReactNode;
+  members: React.ReactNode;
 };
 
 const channel: VoiceChannel = {
@@ -21,8 +22,8 @@ const channel: VoiceChannel = {
   type: "voice",
 };
 
-export default function ChannelsLayout({ children, sidebar }: Props) {
-  const { data: servers } = useServers();
+export default function ChannelsLayout({ children, sidebar, members }: Props) {
+  const { data: servers } = useUserServers();
   const { data: setup, toggleMute, toggleDeafen } = useSetup();
 
   const { user, isLoading } = useRequireAuth();
@@ -51,9 +52,8 @@ export default function ChannelsLayout({ children, sidebar }: Props) {
           )}
         </div>
       </div>
-      <div className="bg-base-100 flex flex-1 overflow-hidden p-1">
-        {children}
-      </div>
+      <div className="bg-base-100 flex-1 p-1">{children}</div>
+      <div className="bg-base-100 flex overflow-hidden p-1">{members}</div>
     </div>
   );
 }
