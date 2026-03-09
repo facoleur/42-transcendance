@@ -11,27 +11,26 @@ export async function requestRoutes(app: FastifyInstance) {
         handler: requestHandler.getRequests
     });
 
-    app.get("/api/requests/:requestId", {
-        preHandler: app.requireAuth,
-        schema: requestSchema.getRequest,
-        handler: requestHandler.getRequest
-    });
-
     app.post("/api/requests", {
         preHandler: app.requireAuth,
         schema: requestSchema.createRequest,
         handler: requestHandler.createRequest
     });
 
+    app.get("/api/requests/:requestId", {
+        preHandler: [app.requireAuth, requestHandler.validate],
+        schema: requestSchema.getRequest,
+        handler: requestHandler.getRequest
+    });
 
     app.patch("/api/requests/:requestId", {
-        preHandler: app.requireAuth,
+        preHandler: [app.requireAuth, requestHandler.validate],
         schema: requestSchema.updateRequest,
         handler: requestHandler.updateRequest
     });  
     
     app.delete("/api/requests/:requestId", {
-        preHandler: app.requireAuth,
+        preHandler: [app.requireAuth, requestHandler.validate],
         schema: requestSchema.deleteRequest,
         handler: requestHandler.deleteRequest
     }); 

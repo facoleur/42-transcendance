@@ -13,10 +13,10 @@ import { requestRoutes } from "./routes/requests.routes";
 import { redis } from "./redis";
 import fastifyEnv from "@fastify/env"
 import { channelRepo } from "./repositories/channel.repo";
+import { HttpError } from "./errors";
 
 const port = 3000;
 const host = "0.0.0.0";
-
 
 const UserSchema = {
     $id: "User",
@@ -37,6 +37,48 @@ const ServerSchema = {
     properties: {
         id: { type: "string" },
         name: { type: "string" },
+    }
+};
+
+const ChannelSchema = {
+    $id: "Channel",
+    type: "object",
+    properties: {
+        id: { type: "string" },
+        name: { type: "string" },
+        serverId: { type: "string" },
+        type: { 
+            type: "string",
+            enum: ["voice", "text"] 
+        }
+    }
+};
+
+const MessageSchema = {
+    $id: "Message",
+    type: "object",
+    // additionalProperties: false,
+    required: ["id", "text", "userId", "channelId", "createdAt"],
+    properties: {
+        id: { type: "string" },
+        text: { type: "string" },
+        userId: { type: "string" },
+        channelId: { type: "string" },
+        createdAt: { type: "string", format: "date-time" }
+    }
+};
+
+const RequestSchema = {
+    $id: "Request",
+    type: "object",
+    properties: {
+        id: { type: "string" },
+        senderId: { type: "string" },
+        receiverId: { type: "string" },
+        status: { 
+            type: "string",
+            enum: ["pending", "accepted", "cancelled"]
+        }
     }
 };
 
@@ -63,8 +105,7 @@ class Server {
                             ignore: "pid,hostname,reqId",
                             translateTime: "SYS:standard",
                             singleLine: true,
-                        },
-            
+                        },            
                     },
                 }
         });
@@ -81,7 +122,10 @@ class Server {
 
         //////
         this.server.addSchema(UserSchema); /////
-        this.server.addSchema(ServerSchema)
+        this.server.addSchema(ServerSchema);
+        this.server.addSchema(ChannelSchema);
+        this.server.addSchema(MessageSchema);
+        this.server.addSchema(RequestSchema);
     }
 
     async setUpServer(): Promise<void> {
@@ -107,10 +151,10 @@ class Server {
                 }
             }
         }
-        const options = {
-            schema: schema,
-            dotenv: true
-        }
+        // const options = {
+        //     schema: schema,
+        //     dotenv: true
+        // }
         // this.server.register(fastifyEnv, options)
         //     .ready((err) => {
         //         if (err)
@@ -119,14 +163,27 @@ class Server {
         //     }
         // );
 
-        // this.server.setErrorHandler(async (err: FastifyError, req, reply) => {
-        //     // console.log("ERRORRRRRR: ", err);
-        //     req.log.error(err);
-        //     reply.status(err.statusCode || 500).send({
-        //         statusCode: err.statusCode,
-        //         message: err.message
-        //     })
-        // })
+        this.server.setErrorHandler((error: FastifyError, request, reply) => {
+
+            if (error.validation) {
+                return reply.status(400).send({
+                    statusCode: 400,
+                    message: "Bad request",
+                })
+            }
+            if (error instanceof HttpError) {
+                return reply.status(error.statusCode).send({
+                    statusCode: error.statusCode,
+                    message: error.message,
+                });
+            }
+
+            return reply.status(500).send({
+                statusCode: 500,
+                message: "Internal server error",
+            });
+
+        });
     }
 
     async start(port: number) {

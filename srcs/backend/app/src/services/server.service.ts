@@ -1,5 +1,5 @@
 import { HttpError } from "../errors";
-import { Prisma } from "../generated/prisma/client";
+import { ChannelType, Prisma } from "../generated/prisma/client";
 import { serverRepo } from "../repositories/server.repo";
 import { serverRoleRepo } from "../repositories/serverRole.repo";
 
@@ -72,7 +72,7 @@ export const serverService = {
         userId: string;
         serverId: string;
     }) {
-        const role = await serverRoleRepo.getUser(data);
+        const role = await serverRoleRepo.getRoleById(data);
         if (!role)
             return serverRepo.joinServer(data);
         return serverRepo.getServer(data);
@@ -83,7 +83,7 @@ export const serverService = {
         userId: string;
         serverId: string
     }) {
-        const role = await serverRoleRepo.getUser(data);
+        const role = await serverRoleRepo.getRoleById(data);
         console.log("user role in delete: ", role);
         if (!role)
             throw new HttpError(401, "Unauthorized");
@@ -98,7 +98,7 @@ export const serverService = {
         serverId: string;
         targetUserId: string
     }) {
-        const role = await serverRoleRepo.getUser(data);
+        const role = await serverRoleRepo.getRoleById(data);
         console.log("user role in kick: ", role);
         if (role && role.role === "owner" && data.userId != data.targetUserId)
             return serverRepo.kickServer(data);
@@ -115,7 +115,7 @@ export const serverService = {
         targetUserId: string
     }) {
         if (data.targetUserId) {
-            const role = await serverRoleRepo.getUser(data);
+            const role = await serverRoleRepo.getRoleById(data);
             console.log("user role in ban: ", role);
             if (role && role.role === "owner" && data.userId != data.targetUserId)
                 return serverRepo.banServer(data);
@@ -123,23 +123,30 @@ export const serverService = {
                 throw new HttpError(403, "Forbidden");
             if (data.userId === data.targetUserId)
                 throw new HttpError(409, "Can't ban yourself");
-            throw new HttpError(500, "Error");
         }
-        // return serverRepo.banServer(data);
+        throw new HttpError(500, "Error");        
     },
 
     async getServerChannels(data: {
         userId: string;
         serverId: string;
     }) {
-        // return serverRepo.banServer(data);
+        const role = await serverRoleRepo.getRoleById(data);
+        console.log("user role in get server channels: ", role);
+        if (!role) 
+            throw new HttpError(403, "Forbidden");
+        return serverRepo.getServerChannels(data);
     },
 
     async createServerChannel(data: {
         userId: string;
         serverId: string;
+        name: string;
+        type: ChannelType
     }) {
-        // return serverRepo.banServer(data);
+        if (!data.type || (data.type !== 'voice' && data.type !== 'text'))
+            throw new HttpError(400, "invalid payload");
+        return serverRepo.createServerChannel(data);
     },
 
 

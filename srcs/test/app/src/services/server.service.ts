@@ -2,6 +2,12 @@ import { userService } from "./user.service.js";
 
 const BASE_URL = 'http://localhost'
 
+export type Server = {
+    id: string;
+    name: string;
+    token: string;
+}
+
 export const serverService = {
 
     async getServers(token: string) {
@@ -162,19 +168,33 @@ export const serverService = {
         return { status: response.status, body: await response.json() }
     },
 
-    async createServerChannels(data: {
+    async createServerChannel(data: {
         token: string;
         serverId: string;
-        channelName: string;
-    }) {},
+        name: string;
+        type: string
+    }) {
+        const response = await fetch(`${BASE_URL}/api/servers/${data.serverId}/channels`, {
+            method: "POST",
+            headers: {
+                "Authorization": `Bearer ${data.token}`,
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                name: data.name,
+                type: data.type
+            })
+        });
+        return { status: response.status, body: await response.json() }
+    },
 
     async cleanUp(data: {
-        createdServers: { id: string; name: string }[],
+        createdServers: { id: string; name: string, token: string }[],
         createdUsers: { id: string; token: string }[]
     }) {
         for (const server of data.createdServers) {
             if (server?.id)
-                await serverService.deleteServer({ token: data.createdUsers[0].token, serverId: server.id });
+                await serverService.deleteServer({ token: server.token, serverId: server.id });
         }
         
         for (const user of data.createdUsers) {

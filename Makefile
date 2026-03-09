@@ -9,7 +9,7 @@ SERVICE ?= # USAGE for rules with $(SERVICE): "make logs SERVICE=nginx"
 all: $(NAME)
 
 $(NAME):
-	$(DOCKER_COMPOSE) up --watch
+	$(DOCKER_COMPOSE) up -d
 
 build:
 	$(DOCKER_COMPOSE) build $(SERVICE)

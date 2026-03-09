@@ -1,7 +1,6 @@
 import { type FastifyInstance } from "fastify";
 import { userHandler } from "../handlers/user.handler";
 import { userSchema } from "../schemas/user.schema";
-import { userService } from "../services/user.service";
 
 
 export async function userRoutes(app: FastifyInstance) {

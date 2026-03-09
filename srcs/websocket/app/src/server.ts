@@ -12,7 +12,12 @@ redisService.register();
 export let rooms: Record<string, Room> = {};
 
 
-const httpServer = createServer();
+const httpServer = createServer((req, res) => {
+    if (req.url === "/docs/")
+        console.log("socker server http:ee: ", req.url);
+});
+
+
 export const io = new Server(httpServer, {
     cors: {
         origin: "/",

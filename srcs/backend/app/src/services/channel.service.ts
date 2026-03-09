@@ -1,4 +1,7 @@
+import { HttpError } from "../errors";
+import { ChannelType, Prisma } from "../generated/prisma/client";
 import { channelRepo } from "../repositories/channel.repo";
+import { serverRepo } from "../repositories/server.repo";
 import { serverRoleRepo } from "../repositories/serverRole.repo";
 
 export const channelService = {
@@ -12,14 +15,25 @@ export const channelService = {
     async createChannel(data: {
         name: string;
         userId: string;
-        type: string;
-        friendId: string;
+        type: ChannelType;
         serverId: string;
-    }) {
-        // if (!(await serverRoleRepo.canCreateChannel(data.userId, data.serverId ?? null))) {
-        //     throw new Error("Permission denied");
-        // }
+    }) {        
+       
+        const role = await serverRoleRepo.getRoleById({
+            userId: data.userId,
+            serverId: data.serverId
+        });
+        console.log("role in channelservice: ", role);
+        if (!role || role.role !== 'owner')
+            throw new HttpError(403, "Forbidden");
         
+        try {
+            const channel = await channelRepo.createChannel(data);
+            return channel;
+        } catch(err: any) {
+            if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002')
+                throw new HttpError(409, "Channel name already exists")
+        }
         return channelRepo.createChannel(data);
     },
 
@@ -35,7 +49,13 @@ export const channelService = {
         userId: string;
         name: string
     }) {
-        // return channelRepo.editChannel(data);
+        try {
+            const channel = await channelRepo.updateChannel(data);
+            return channel;
+        } catch (err) {
+            if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002')
+                throw new HttpError(409, "Channel name already exists");
+        }
     },
 
     async deleteChannel(data: {
@@ -49,24 +69,46 @@ export const channelService = {
         channelId: string;
         userId: string;
     }) {
-        // return channelRepo.getChannel(data);
+        return channelRepo.getChannelMessages(data);
     },
 
 
     async createChannelMessage(data: {
         channelId: string;
         userId: string;
+        text: string
     }) {
-        // return channelRepo.deleteChannel(data);
+        return channelRepo.createChannelMessage(data);
     },
 
 
     async getChannelUsers(data: {
         channelId: string;
-        userId: string;
+        serverId: string;
+        type: string;
     }) {
-        // return channelRepo.deleteChannel(data);
+        let users;
+
+        if (data.type === 'dm') {
+            users = await channelRepo.getChannelUsers({
+                channelId: data.channelId
+            });
+        } else {
+            users = await serverRepo.getServerUsers({
+                serverId: data.serverId
+            });
+        }
+        return users;
+    },
+
+    async createDmChannel(data: {
+        userId: string;
+        friendId: string
+    }) {
+        return channelRepo.createDmChannel(data);
     }
+
+
 
 }
 

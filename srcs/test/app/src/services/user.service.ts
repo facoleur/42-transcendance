@@ -1,27 +1,47 @@
-// export const user = {
-//     username: "mike",
-//     password: "mike",
-// }
 
 const BASE_URL = 'http://localhost' // your Fastify service URL
 
+export type User = {
+    id: string;
+    username: string;
+    token: string;
+}
+
+
 export const userService = {
 
-    async createUser(data: {
+    async createUser(data?: Partial<{
         username: string;
-        email: string;
-        password: string;
-        firstName: string;
-        lastName: string;
-    }) {
+        email: string
+    }>) {
+        let payload = {
+            username: `user${Date.now()}`,
+            email: `user${Date.now()}@gmail.com`,
+            password: "user",
+            firstName: "user",
+            lastName: "user",
+            ...data
+        };
+
         const response = await fetch(`${BASE_URL}/api/users`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(data),
+            body: JSON.stringify(payload),
         });
 
         const json = await response.json();
-        return { status: response.status, body: json };
+        const s = response.status;
+        const b = json;
+        const { status, body } = await this.getToken({
+            username: payload.username, 
+            password: payload.password
+        });
+        const token = body.access_token;
+        return { 
+            status: response.status, 
+            body: json,
+            token: token
+        };
     },
 
     async getUserFriends(token: string) {
@@ -107,6 +127,16 @@ export const userService = {
             }
         });
         return { status: response.status, body: await response.json() }
+    },
+
+    async cleanUp(data: {
+        createdUsers: { id: string; token: string }[]
+    }) {
+        
+        for (const user of data.createdUsers) {
+            if (user?.id)
+                await this.deleteUser({ token: user.token });
+        }
     }
 
 }

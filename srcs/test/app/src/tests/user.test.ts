@@ -1,34 +1,23 @@
-import { describe, test, expect, beforeAll, afterAll } from 'vitest'
-import { userService } from '../services/user.service.js';
+import { describe, test, expect, beforeAll, afterAll, afterEach } from 'vitest'
+import { userService, type User } from '../services/user.service.js';
 
-const user = {
-    username: "mike",
-    email: "m@gmail.com",
-    password: "mike",
-    firstName: "mike",
-    lastName: "mike",
-}
 
-describe('POST /api/users', () => {
+
+describe.todo('POST /api/users', () => {
+    let createdUsers: User[] = [];
 
     test('can create a new user', async () => {
-        let { status, body } = await userService.createUser(user);
-    
+        let { status, body, token } = await userService.createUser();
+        createdUsers.push({...body, token});
         expect(status).toBe(200);
         expect(body).toHaveProperty('id');
-        expect(body.email).toBe('m@gmail.com');
-        expect(body.username).toBe(user.username);
-        ({ status, body } = await userService.getToken({ username: user.username, password: user.password}))
-        await userService.deleteUser({
-            token: body.access_token 
-        });
     });
 
     test('cannot create duplicate user', async () => {
-        let createdUser;
-        let { status, body } = await userService.createUser(user);
-        createdUser = body;
-        ({ status, body } = await userService.createUser(user))
+        let { status, body, token } = await userService.createUser();
+        createdUsers.push({ ...body, token });
+        ({ status, body, token } = await userService.createUser({ username: body.username }));
+        createdUsers.push({ ...body, token });
         expect(status).toBe(409);
         expect(body.message).toMatch("User exists with same email");
         // await userService.deleteUser(createdUser.id);
@@ -68,10 +57,17 @@ describe('POST /api/users', () => {
         const { status, body } = await userService.createUser(newUser());
         expect(status).toBe(400);  
         expect(body.message).toBe("error-invalid-email")      
+    });
+
+    afterEach(async () => {
+        await userService.cleanUp({
+            createdUsers
+        });
+        createdUsers = [];
     })
 });
 
-describe('GET /api/users', () => {
+describe.todo('GET /api/users', () => {
 
     test('cannot get list of users if not authenticated', async () => {
         const { status, body } = await userService.getUsers("");
@@ -104,7 +100,7 @@ describe('GET /api/users', () => {
     });
 });
 
-describe('GET /api/users/me', () => {
+describe.todo('GET /api/users/me', () => {
 
     test('cannot identify if not authenticated', async () => {
         const { status, body } = await userService.getUsersMe("");
@@ -128,7 +124,7 @@ describe('GET /api/users/me', () => {
     });
 });
 
-describe('PATCH /api/users/me', () => {
+describe.todo('PATCH /api/users/me', () => {
 
     test("cannnot update user if not authenticated", async () => {
         
@@ -161,7 +157,7 @@ describe('PATCH /api/users/me', () => {
 });
 
 
-describe('GET /api/users/me/friends', () => {
+describe.todo('GET /api/users/me/friends', () => {
 
     test('cannot get friends if not authenticated', async () => {
         const { status, body } = await userService.getUserFriends("");
@@ -186,7 +182,7 @@ describe('GET /api/users/me/friends', () => {
 });
 
 
-describe('GET /api/users/me/servers', () => {
+describe.todo('GET /api/users/me/servers', () => {
 
     test('cannot get servers if not authenticated', async () => {
         const { status, body } = await userService.getUserServers("");

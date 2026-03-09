@@ -1,3 +1,4 @@
+import type { ChannelType } from "../generated/prisma/enums";
 import prisma from "../prisma";
 
 export const serverRepo = {
@@ -157,6 +158,37 @@ export const serverRepo = {
                 }
             }
         });
+    },
+
+    async getServerChannels(data: {
+        userId: string;
+        serverId: string;
+    }) {
+        const server = await prisma.server.findUnique({
+            where: { id: data.serverId },
+            select: { channels: true }
+        });
+
+        return server?.channels ?? [];
+    },
+
+    async createServerChannel(data: {
+        userId: string;
+        serverId: string;
+        name: string;
+        type: ChannelType;
+    }) {
+        return prisma.server.update({
+            where: { id: data.serverId },
+            data: {
+                channels: {
+                    create: {
+                        name: data.name,
+                        type: data.type
+                    }
+                }
+            }
+        })
     }
 
 

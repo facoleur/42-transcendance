@@ -18,13 +18,13 @@ export async function messageRoutes(app: FastifyInstance) {
     });
 
     app.get("/api/messages/:messageId", {
-        preHandler: app.requireAuth,
+        preHandler: [app.requireAuth, messageHandler.validate],
         schema: messageSchema.getMessage,
         handler: messageHandler.getMessage
     });
 
     app.delete("/api/messages/:messageId", {
-        preHandler: app.requireAuth,
+        preHandler: [app.requireAuth, messageHandler.validate],
         schema: messageSchema.deleteMessage,
         handler: messageHandler.deleteMessage
     });

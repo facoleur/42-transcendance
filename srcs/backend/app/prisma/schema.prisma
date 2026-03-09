@@ -63,10 +63,10 @@ model User {
 model Request {
   id         String   @id @default(cuid())
   senderId   String
-  sender     User     @relation("Sender", fields: [senderId], references: [id])
+  sender     User     @relation("Sender", fields: [senderId], references: [id], onDelete: Cascade)
   receiverId String
-  receiver   User     @relation("Receiver", fields: [receiverId], references: [id])
-  status     RequestStatus  @default(pending)   // pending / accepted / rejected 
+  receiver   User     @relation("Receiver", fields: [receiverId], references: [id], onDelete: Cascade)
+  status     RequestStatus  @default(pending)   // pending / accepted / cancelled 
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 
@@ -84,9 +84,9 @@ model Message {
   id        String      @id @default(cuid())
   text      String
   userId    String
-  user      User        @relation(fields: [userId], references: [id])
+  user      User        @relation(fields: [userId], references: [id])  // onDelete: SetNull?
   channelId String
-  channel   Channel     @relation(fields: [channelId], references: [id])
+  channel   Channel     @relation(fields: [channelId], references: [id], onDelete: Cascade)
   createdAt DateTime    @default(now())
 }
 
@@ -94,9 +94,16 @@ model Channel {
   id       String       @id @default(cuid())
   name     String?
   serverId String?
-  type     String       // 'dm', 'voice', 'text'
-  server   Server?    @relation(fields: [serverId], references: [id])
+  type     ChannelType  @default(dm)       // 'dm', 'voice', 'text'
+  server   Server?    @relation(fields: [serverId], references: [id], onDelete: Cascade)
   messages Message[]
   users    User[]    @relation("ChannelUsers")
 
+  @@unique([name, serverId])
+}
+
+enum ChannelType {
+    dm
+    voice
+    text
 }

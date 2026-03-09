@@ -1,13 +1,13 @@
 
+import { connect } from "node:http2";
 import prisma  from "../prisma";
+import type { ChannelType } from "../generated/prisma/enums";
 
 export const channelRepo = {
 
-    async getChannels(
-        data: { 
-            userId: string 
-        }
-    ) {
+    async getChannels(data: { 
+        userId: string 
+    }) {
         return prisma.channel.findMany({
             where: {
                 users: {
@@ -18,83 +18,112 @@ export const channelRepo = {
     },
 
     async createChannel(data: {
-        name: string;
+        name?: string | null;
         userId: string;
-        type: string;
-        friendId: string;
-        serverId: string;
+        type: ChannelType;
+        serverId?: string | null;
+        friendId?: string | null;
     }) {
-
-        const userConnections = [{ id: data.userId }];
-        if (data.friendId)
-            userConnections.push({ id: data.friendId });
-
+        
+        const connectUsers = data.type === 'dm' && data.friendId
+            ? [{ id: data.userId }, { id: data.friendId }]
+            : undefined;
         return prisma.channel.create({
             data: {
-                name: data.name ?? "dm",
-                users: { connect: userConnections },
-                ...(data.serverId && {
-                    server: { connect: { id: data.serverId } }
-                }),
-                type: data.type                    
-            },
-            include: {
-                users: true
+                ...(data.name && { name: data.name }),
+                type: data.type,
+                ...(data.serverId && { serverId: data.serverId }),
+                ...(connectUsers && { users: { connect: connectUsers } })
             }
         });
     },
 
    
 
-    async getChannel(
-        data: { 
-            channelId: string; 
-            userId: string 
-        }
-    ) {
+    async getChannel(data: { 
+        channelId: string; 
+        userId: string 
+    }) {
         return prisma.channel.findUnique({
             where: {
-                id: data.channelId,
-                users: {
-                    some: { id: data.userId }
-                }                
+                id: data.channelId          
             }
         }); 
     },
 
-    async editChannel(
-        data: { 
-            channelId: string; 
-            userId: string;
-            name: string
-        }
-    ) {
+    async updateChannel(data: {
+        channelId: string;
+        name: string;
+    }) {
         return prisma.channel.update({
-            where: {
-                id: data.channelId,
-                users: {
-                    some: { id: data.userId }
-                }                
-            },
+            where: { id: data.channelId },
             data: { name: data.name }
-        }); 
+        })
     },
 
 
-    async deleteChannel(
-        data: {
-            channelId: string;
-            userId: string;
-        }
-    ) {
+
+    async deleteChannel(data: {
+        channelId: string;
+        userId: string;
+    }) {
         return prisma.channel.delete({
-            where: { 
-                id: data.channelId,
-                users: {
-                    some: { id: data.userId }
-                }
+            where: { id: data.channelId },
+        })
+    },
+
+    async getChannelMessages(data: {
+        channelId: string
+    }) {
+        return prisma.message.findMany({
+            where: {
+                channelId: data.channelId
+            }
+        });
+    },
+
+    async createChannelMessage(data: {
+        text: string;
+        channelId: string;
+        userId: string
+    }) {
+        return prisma.message.create({
+            data: {
+                text: data.text,
+                channel: { connect: { id: data.channelId } },
+                user: { connect: { id: data.userId } }
             },
-        
+            select: {
+                id: true,
+                text: true,
+                channelId: true,
+                userId: true,
+                createdAt: true
+            }
+        })
+    },
+
+    async getChannelUsers(data: {
+        channelId: string
+    }) {
+        const channel = await prisma.channel.findUnique({
+            where: { id: data.channelId },
+            select: { users: true }
+        });
+        return channel?.users;
+    },
+
+    async createDmChannel(data: {
+        userId: string;
+        friendId: string
+    }) {
+        return prisma.channel.create({
+            data: {
+                type: "dm",
+                users: {
+                    connect: [ {id: data.userId}, { id: data.friendId }]
+                }
+            }
         })
     }
 }

@@ -1,5 +1,6 @@
 import { type FastifyRequest } from "fastify";
 import { serverService } from "../services/server.service";
+import type { ChannelType } from "../generated/prisma/enums";
 
 
 export const serverHandler = {
@@ -143,13 +144,16 @@ export const serverHandler = {
 
     async createServerChannel(
         req: FastifyRequest<{
-            Params: { serverId: string }
+            Params: { serverId: string },
+            Body: { name: string; type: ChannelType }
         }>
     ) {
         if (req.user) {
             return serverService.createServerChannel({
                 userId: req.user.id,
-                serverId: req.params.serverId
+                serverId: req.params.serverId,
+                name: req.body.name,
+                type: req.body.type
             })
         }
     }

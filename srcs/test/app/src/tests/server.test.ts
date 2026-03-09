@@ -1,35 +1,7 @@
-import { describe, test, expect, afterAll, beforeAll, beforeEach, afterEach } from 'vitest'
+import { describe, test, expect, afterEach } from 'vitest'
 import { userService } from '../services/user.service.js';
 import { serverService } from '../services/server.service.js';
 
-
-const serveruser = {
-    username: "serveruser",
-    password: "serveruser",
-    firstName: "serveruser",
-    lastName: "serveruser",
-    email: "serveruser@gmail.com"
-}
-
-const createServerUser = async () => {
-
-    let createdUser;
-    const newUser = () => ({
-        ...serveruser, 
-        username: `serveruser${Date.now()}`,
-        email: `serveruser@gmail${Date.now()}`
-    });
-    const user = newUser();
-    let { status, body } = await userService.createUser(user);
-    
-    createdUser = { ...body };
-    ({ status, body } = await userService.getToken({
-        username: user.username,
-        password: user.password
-    }));
-    const token = body.access_token;
-    return { status, body: createdUser, token }
-}
 
 describe('GET /api/servers', () => {
   
@@ -44,7 +16,7 @@ describe('GET /api/servers', () => {
     });
 
     test('can get servers if authenticated', async () => {        
-        ({ status, body, token } = await createServerUser());
+        ({ status, body, token } = await userService.createUser());
         createdUser = { ...body };
         ({ status, body } = await serverService.getServers(token));
         expect(status).toBe(200);
@@ -77,7 +49,7 @@ describe('POST /api/servers', () => {
 
     test('can create server if authenticated', async () => {
 
-        ({ status, body, token } = await createServerUser());
+        ({ status, body, token } = await userService.createUser());
         createdUser = { ...body };
         ({ status, body } = await serverService.createServer({
             token: token,
@@ -90,7 +62,7 @@ describe('POST /api/servers', () => {
 
     test('cannot create server with same name', async () => {
       
-        ({ status, body, token } = await createServerUser());
+        ({ status, body, token } = await userService.createUser());
         createdUser = { ...body };
         ({ status, body } = await serverService.createServer({
             token: token,
@@ -109,7 +81,7 @@ describe('POST /api/servers', () => {
     });
 
     test('cannot create server without a name', async () => {
-        ({ status, body, token } = await createServerUser());
+        ({ status, body, token } = await userService.createUser());
         createdUser = { ...body };
         ({ status, body } = await serverService.createServer({
             token: token,
@@ -149,7 +121,7 @@ describe('GET /api/servers/:serverId', () => {
     let createdServer: { id: string, name: string };
 
     test("cannot get server if not authenticated", async () => {
-        ({ status, body, token } = await createServerUser());
+        ({ status, body, token } = await userService.createUser());
         createdUser = {...body};
         ({ status, body } = await serverService.createServer({
             token: token,
@@ -162,7 +134,7 @@ describe('GET /api/servers/:serverId', () => {
     });
 
     test("can get server if authenticated", async () => {
-        ({ status, body, token } = await createServerUser());
+        ({ status, body, token } = await userService.createUser());
         createdUser = {...body};
         ({ status, body } = await serverService.createServer({
             token: token,
@@ -191,7 +163,7 @@ describe('PATCH /api/servers/:serverId', () => {
     let body, status, token: string;
 
     test('cannot update server if not authenticated', async () => {
-        ({ status, body, token} = await createServerUser());
+        ({ status, body, token} = await userService.createUser());
         createdUser = {...body};
         ({ status, body } = await serverService.createServer({
             token: token,
@@ -208,7 +180,7 @@ describe('PATCH /api/servers/:serverId', () => {
     });
 
     test('can update server if authenticated', async () => {
-        ({ status, body, token } = await createServerUser());
+        ({ status, body, token } = await userService.createUser());
         createdUser = { ...body };
         ({ status, body } = await serverService.createServer({
             token: token,
@@ -229,7 +201,7 @@ describe('PATCH /api/servers/:serverId', () => {
     });
 
     test("cannot update server if name is empty", async () => {
-        ({ status, body, token } = await createServerUser());
+        ({ status, body, token } = await userService.createUser());
         createdUser = { ...body };
         ({ status, body } = await serverService.createServer({
             token: token,
@@ -250,7 +222,7 @@ describe('PATCH /api/servers/:serverId', () => {
     });
 
     test("cannot update server if name already exists", async () => {
-        ({ status, body, token } = await createServerUser());
+        ({ status, body, token } = await userService.createUser());
         createdUser = { ...body };
         ({ status, body } = await serverService.createServer({
             token: token,
@@ -311,7 +283,7 @@ describe('DELETE /api/servers/:serverId', () => {
     let createdServer: { id: string; name: string };
     let body, status, token: string;
     test('cannot delete a server if not authenticated', async () => {
-        ({ status, body, token } = await createServerUser());
+        ({ status, body, token } = await userService.createUser());
         createdUser = { ...body };
         ({ status, body } = await serverService.createServer({
             token: token,
@@ -331,7 +303,7 @@ describe('DELETE /api/servers/:serverId', () => {
     });
 
     test('can delete server if authenticated', async () => {
-        ({ status, body, token } = await createServerUser());
+        ({ status, body, token } = await userService.createUser());
         createdUser = { ...body };
         ({ status, body } = await serverService.createServer({
             token: token,
@@ -379,7 +351,7 @@ describe("GET / api/servers/:serverId/users", () => {
     let status, body, token: string;
 
     test('cannot get server users if not authenticated', async () => {
-        ({ status, body, token } = await createServerUser());
+        ({ status, body, token } = await userService.createUser());
         createdUser = ({...body});
         ({ status, body } = await serverService.createServer({
             token: token,
@@ -392,7 +364,7 @@ describe("GET / api/servers/:serverId/users", () => {
     });
 
     test('can get server users if authenticated', async () => {
-        ({ status, body, token } = await createServerUser());
+        ({ status, body, token } = await userService.createUser());
         createdUser = ({...body});
         ({ status, body } = await serverService.createServer({
             token: token,
@@ -413,14 +385,14 @@ describe("GET / api/servers/:serverId/users", () => {
 })
 
 describe("POST /api/servers/:serverId/users", () => {
-    let createdServers: { id: string; name: string }[] = [];
+    let createdServers: { id: string; name: string, token: string }[] = [];
     let createdUsers: { id: string, token: string }[] = [];
     let status, body, token: string;
 
     test('can join server', async () => {
-        ({ status, body, token } = await createServerUser());
+        ({ status, body, token } = await userService.createUser());
         createdUsers.push({ ...body, token });
-        ({ status, body, token } = await createServerUser());
+        ({ status, body, token } = await userService.createUser());
         createdUsers.push({ ...body, token });
 
         const main_user = createdUsers[0];
@@ -429,7 +401,7 @@ describe("POST /api/servers/:serverId/users", () => {
                 token: main_user.token,
                 name: `server${Date.now()}`
             }));
-            createdServers.push({...body});
+            createdServers.push({...body, token: main_user.token});
 
             ({ status, body } = await serverService.getServerUsers({ token: main_user.token, serverId: body.id}));
             expect(body).toBeInstanceOf(Array);
@@ -463,13 +435,13 @@ describe("POST /api/servers/:serverId/users", () => {
 
 describe('DELETE /api/servers/:serverId/users/me', () => {
     let createdUsers: { id: string, token: string }[] = [];
-    let createdServers: { id: string, name: string }[] = [];
+    let createdServers: { id: string, name: string, token: string }[] = [];
     let status, body, token;
 
     test('can leave server', async () => {
-        ({ status, body, token } = await createServerUser());
+        ({ status, body, token } = await userService.createUser());
         createdUsers.push({...body, token});
-        ({ status, body, token } = await createServerUser());
+        ({ status, body, token } = await userService.createUser());
         createdUsers.push({...body, token});
 
         const main_user = createdUsers[0];
@@ -478,7 +450,7 @@ describe('DELETE /api/servers/:serverId/users/me', () => {
                 token: main_user.token,
                 name: "serverleave",
             }));
-            createdServers.push({...body});
+            createdServers.push({...body, token: main_user.token});
             ({ status, body } = await serverService.getServerUsers({
                 token: main_user.token,
                 serverId: body.id
@@ -535,13 +507,13 @@ describe('DELETE /api/servers/:serverId/users/me', () => {
 
 describe('DELETE /api/servers/:serverId/users/:targetUserId', () => {
     let createdUsers: { id: string, token: string }[] = [];
-    let createdServers: { id: string, name: string }[] = [];
+    let createdServers: { id: string, name: string, token: string }[] = [];
     let status, body, token;
 
     test('can kick a user from server', async () => {
-        ({ status, body, token } = await createServerUser());
+        ({ status, body, token } = await userService.createUser());
         createdUsers.push({...body, token});
-        ({ status, body, token } = await createServerUser());
+        ({ status, body, token } = await userService.createUser());
         createdUsers.push({...body, token});
 
         const main_user = createdUsers[0];
@@ -550,7 +522,7 @@ describe('DELETE /api/servers/:serverId/users/:targetUserId', () => {
                 token: main_user.token,
                 name: "serverleave",
             }));
-            createdServers.push({...body});
+            createdServers.push({...body, token: main_user.token});
             ({ status, body } = await serverService.getServerUsers({
                 token: main_user.token,
                 serverId: body.id
@@ -612,13 +584,13 @@ describe('DELETE /api/servers/:serverId/users/:targetUserId', () => {
 
 describe('POST /api/servers/:serverId/bans', () => {
     let createdUsers: { id: string, token: string }[] = [];
-    let createdServers: { id: string, name: string }[] = [];
+    let createdServers: { id: string, name: string, token: string }[] = [];
     let status, body, token;
 
     test('cannot ban user if not authenticated', async () => {
-        ({ status, body, token } = await createServerUser());
+        ({ status, body, token } = await userService.createUser());
         createdUsers.push({...body, token});
-        ({ status, body, token } = await createServerUser());
+        ({ status, body, token } = await userService.createUser());
         createdUsers.push({...body, token});
         
         const main_user = createdUsers[0];
@@ -629,7 +601,7 @@ describe('POST /api/servers/:serverId/bans', () => {
                 token: main_user.token,
                 name: "serverban"
             }));
-            createdServers.push({...body});
+            createdServers.push({...body, token: main_user.token});
             const server = createdServers[0];
             if (second_user && server) {
                 ({ status, body } = await serverService.joinServer({
@@ -667,9 +639,9 @@ describe('POST /api/servers/:serverId/bans', () => {
     });
 
     test('can ban if owner(permitted)', async () => {
-        ({ status, body, token } = await createServerUser());
+        ({ status, body, token } = await userService.createUser());
         createdUsers.push({...body, token});
-        ({ status, body, token } = await createServerUser());
+        ({ status, body, token } = await userService.createUser());
         createdUsers.push({...body, token});
         
         const main_user = createdUsers[0];
@@ -680,7 +652,7 @@ describe('POST /api/servers/:serverId/bans', () => {
                 token: main_user.token,
                 name: "serverban"
             }));
-            createdServers.push({...body});
+            createdServers.push({...body, token: main_user.token});
             const server = createdServers[0];
             if (second_user && server) {
                 ({ status, body } = await serverService.joinServer({
@@ -702,7 +674,6 @@ describe('POST /api/servers/:serverId/bans', () => {
                     serverId: server.id,
                     targetUserId: second_user.id
                 }));
-                console.log("ban body: ", body);
                 expect(status).toBe(200);
                 ({ status, body } = await serverService.getServerUsers({
                     token: main_user.token,
@@ -728,30 +699,72 @@ describe('POST /api/servers/:serverId/bans', () => {
 
 describe('GET /api/servers/:serverId/channels', () => {
     let createdUsers: { id: string, token: string }[] = [];
-    let createdServers: { id: string, name: string }[] = [];
+    let createdServers: { id: string, name: string, token: string }[] = [];
     let status, body, token: string;
 
     test('cannot get server channels if not authenticated', async () => {
-        ({ status, body, token } = await createServerUser());
+        ({ status, body, token } = await userService.createUser());
         createdUsers.push({...body});
         ({ status, body } = await serverService.createServer({
             token: token,
             name: "serverchan"
         }));
-        createdServers.push({...body});
+        createdServers.push({...body, token: token});
         const server = createdServers[0];
         if (server) {
             ({ status, body } = await serverService.getServerChannels({
                 token: "",
                 serverId: server.id
             }));
-            console.log("server chan: ", body);
             expect(status).toBe(401);
             expect(body.message).toMatch("Unauthorized");
         }
     });
-    test.todo('cannot get server channels if not user in server');
-    test.todo('can get server channels if user in channel');
+    test('cannot get server channels if user in server', async () => {
+        for (let i = 0; i < 2; i++) {
+            ({ status, body, token } = await userService.createUser());
+            createdUsers.push({...body, token});
+        }
+        const first_user = createdUsers[0];
+        const second_user = createdUsers[1];
+        if (first_user && second_user) {
+            for (const i of createdUsers) {
+                ({ status, body } = await serverService.createServer({
+                    token: i.token,
+                    name: i.id
+                }));
+                createdServers.push({...body, token: i.token});
+            }
+            ({ status, body} = await serverService.getServers(first_user.token));
+            expect(status).toBe(200);
+            expect(body).toBeInstanceOf(Array);
+            expect(body.length).toBeGreaterThan(1);
+            const first_server = createdServers[0];
+            const second_server = createdServers[1];
+            if (first_server && second_server) {
+                ({ status, body } = await serverService.getServerChannels({
+                    token: first_user.token,
+                    serverId: first_server.id
+                }));
+                expect(status).toBe(200);
+                expect(body).toBeInstanceOf(Array);
+
+                ({ status, body } = await serverService.getServerChannels({
+                    token: first_user.token,
+                    serverId: second_server.id
+                }));
+                expect(status).toBe(403);
+                expect(body.message).toMatch("Forbidden");
+
+                ({ status, body } = await serverService.getServerChannels({
+                    token: second_user.token,
+                    serverId: second_server.id
+                }));
+                expect(status).toBe(200);
+                expect(body).toBeInstanceOf(Array);
+            } 
+        }
+    });
 
     afterEach(async () => {
         await serverService.cleanUp({
@@ -764,11 +777,41 @@ describe('GET /api/servers/:serverId/channels', () => {
 });
 
 describe('POST /api/servers/:serverId/channels', () => {
+    let createdUsers: { id: string, token: string }[] = [];
+    let createdServers: { id: string, name: string, token: string }[] = [];
+    let status, body, token: string;
+
     test.todo('cannot create a server channel if not authenticated');
     test.todo('cannot create a server channel if user is not owner');
-    test.todo('can create server channel');
+    test('can create server channel', async () => {
+        ({ status, body, token } = await userService.createUser());
+        createdUsers.push({...body});
+        ({ status, body } = await serverService.createServer({
+            token: token,
+            name: "serverchannel",
+        }));
+        createdServers.push({...body, token});
+        ({ status, body } = await serverService.createServerChannel({
+            token: token,
+            serverId: body.id,
+            name: "serverChannelName",
+            type: "text"
+        }));
+        // console.log("server create channel body: ", body);
+        expect(status).toBe(200);
+        
+
+    });
     test.todo('cannot create duplicate channel name in same server');
     
+    afterEach(async () => {
+        await serverService.cleanUp({
+            createdServers,
+            createdUsers
+        });
+        createdServers = [];
+        createdUsers = [];
+    });
 })
 
 

@@ -16,3 +16,12 @@ export const RequestStatus = {
 } as const
 
 export type RequestStatus = (typeof RequestStatus)[keyof typeof RequestStatus]
+
+
+export const ChannelType = {
+  dm: 'dm',
+  voice: 'voice',
+  text: 'text'
+} as const
+
+export type ChannelType = (typeof ChannelType)[keyof typeof ChannelType]

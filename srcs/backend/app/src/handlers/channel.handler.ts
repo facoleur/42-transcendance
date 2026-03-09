@@ -1,47 +1,63 @@
 import { type FastifyRequest } from "fastify";
 import { channelService } from "../services/channel.service";
+import { HttpError } from "../errors";
+import type { ChannelType } from "../generated/prisma/enums";
 
 
 export const channelHandler = {
 
+    async validate(req: FastifyRequest<{
+        Params: { channelId: string }
+    }>) {
+        const { channelId } = req.params;
+        const userId = req.user!.id;
+        if (!channelId)
+            throw new HttpError(400, "Bad request");
+        const channel = await channelService.getChannel({
+            channelId,
+            userId,
+        });
+        if (!channel) 
+            throw new HttpError(404, "Not found");
+
+        const users = await channelService.getChannelUsers({
+            channelId: channelId,
+            serverId: channel.serverId ?? "",
+            type: channel.type,
+        });
+        if (!(users?.some(u => u.id === userId)))
+            throw new HttpError(403, "Forbidden");
+        req.channel = channel;
+    },
+
     async getChannels(req: FastifyRequest) {
-        if (req.user) {
-            return channelService.getChannels({
-                userId: req.user.id
-            });
-        } 
+        
+        return channelService.getChannels({
+            userId: req.user!.id
+        });        
     },
 
     async createChannel(
         req: FastifyRequest<{
-            Body: {
-                name: string,
-                type: string,
-                serverId: string,
-                friendId: string,
-            }
+            Body: { 
+                name: string; 
+                type: ChannelType; 
+                serverId: string }
         }>
     ) {
-        if (req.user) {
-            return channelService.createChannel({
-                name: req.body.name,
-                userId: req.user.id,
-                type: req.body.type,
-                friendId: req.body.friendId,
-                serverId: req.body.serverId,
-            });
-        } 
+        const { name, type, serverId } = req.body;
+        return channelService.createChannel({
+            name: name,
+            userId: req.user!.id,
+            type,
+            serverId: serverId,
+        });
     },
 
     async getChannel(
         req: FastifyRequest<{ Params: { channelId: string } }>
     ) {
-        if (req.user) {
-            return channelService.getChannel({
-                userId: req.user.id,
-                channelId: req.params.channelId
-            });
-        } 
+        return req.channel;
     },
 
     async updateChannel(
@@ -49,58 +65,56 @@ export const channelHandler = {
             Params: { channelId: string },
             Body: { name: string }
         }>
-    ) {
-        if (req.user) {
-            return channelService.updateChannel({
-                userId: req.user.id,
-                channelId: req.params.channelId,
-                name: req.body.name,
-            });
-        }
+    ) {       
+        return channelService.updateChannel({
+            userId: req.user!.id,
+            channelId: req.channel!.id,
+            name: req.body.name,
+        });        
     },
 
     async deleteChannel(
         req: FastifyRequest<{ Params: { channelId: string } }>
     ) {
-        if (req.user) {
-            return channelService.deleteChannel({
-                userId: req.user.id,
-                channelId: req.params.channelId
-            })
-        }
+       return channelService.deleteChannel({
+            userId: req.user!.id,
+            channelId: req.params.channelId
+        });
+
     },
 
     async getChannelMessages(
         req: FastifyRequest<{ Params: { channelId: string } }>
     ) {
-        if (req.user) {
-            return channelService.getChannelMessages({
-                userId: req.user.id,
-                channelId: req.params.channelId
-            })
-        }
+        return channelService.getChannelMessages({
+            userId: req.user!.id,
+            channelId: req.params.channelId
+        });      
     },
 
     async createChannelMessage(
-        req: FastifyRequest<{ Params: { channelId: string } }>
+        req: FastifyRequest<{ 
+            Params: { channelId: string },
+            Body: { text: string }
+        }>
     ) {
-        if (req.user) {
-            return channelService.createChannelMessage({
-                userId: req.user.id,
-                channelId: req.params.channelId
-            })
-        }
+        return channelService.createChannelMessage({
+            userId: req.user!.id,
+            channelId: req.params.channelId,
+            text: req.body.text
+        });
+       
     },
 
     async getChannelUsers(
         req: FastifyRequest<{ Params: { channelId: string } }>
     ) {
-        if (req.user) {
-            return channelService.getChannelUsers({
-                userId: req.user.id,
-                channelId: req.params.channelId
-            })
-        }
+        
+        return channelService.getChannelUsers({
+            channelId: req.params.channelId,
+            serverId: req.channel!.serverId ?? "",
+            type: req.channel!.type
+        });
     },
 
 
