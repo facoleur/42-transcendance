@@ -6,29 +6,22 @@ import { UserControlPanel } from "@/components/user-control-panel";
 import { useUserServers } from "@/hooks/servers/use-user-servers";
 import useSetup from "@/hooks/setup/use-setup";
 import { useRequireAuth } from "@/hooks/use-require-auth";
+import { VoiceProvider, useVoice } from "@/lib/voice-context";
 import { VoiceChannel } from "@/types/server";
 
-type Props = {
-  children: React.ReactNode;
-  sidebar: React.ReactNode;
-  members: React.ReactNode;
-};
+type Props = { children: React.ReactNode; sidebar: React.ReactNode; members: React.ReactNode };
 
-const channel: VoiceChannel = {
-  id: "1",
-  name: "Channel 1",
-  users: [],
-  serverId: "1",
-  type: "voice",
-};
-
-export default function ChannelsLayout({ children, sidebar, members }: Props) {
+function Layout({ children, sidebar, members }: Props) {
   const { data: servers } = useUserServers();
-  const { data: setup, toggleMute, toggleDeafen } = useSetup();
-
+  const { data: setup, toggleDeafen } = useSetup();
   const { user, isLoading } = useRequireAuth();
+  const { activeChannelId, activeChannelName, isMuted, leave, toggleMute } = useVoice();
 
   if (isLoading || !user) return null;
+
+  const activeVoiceChannel: VoiceChannel | undefined = activeChannelId
+    ? { id: activeChannelId, name: activeChannelName ?? "", users: [], serverId: "", type: "voice" }
+    : undefined;
 
   return (
     <div className="flex h-full w-full gap-1 p-1">
@@ -39,15 +32,15 @@ export default function ChannelsLayout({ children, sidebar, members }: Props) {
           </div>
           <div className="bg-base-100 w-60 overflow-y-auto p-1">{sidebar}</div>
         </div>
-
         <div className="bg-base-100 outline-base-200 shrink-0 p-1 outline-4">
           {setup && (
             <UserControlPanel
               user={user}
-              setup={setup}
-              channel={channel}
+              setup={{ ...setup, isMicrophoneMuted: isMuted }}
+              channel={activeVoiceChannel}
               onToggleMute={toggleMute}
               onToggleDeafen={toggleDeafen}
+              onLeave={leave}
             />
           )}
         </div>
@@ -56,4 +49,8 @@ export default function ChannelsLayout({ children, sidebar, members }: Props) {
       <div className="bg-base-100 flex overflow-hidden p-1">{members}</div>
     </div>
   );
+}
+
+export default function ChannelsLayout(props: Props) {
+  return <VoiceProvider><Layout {...props} /></VoiceProvider>;
 }

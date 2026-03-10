@@ -96,13 +96,12 @@ services:
       - backend
       - websocket
       - keycloak
+      - peerjs
 
-#  peerjs:    #9
-#   <<: *defaults
-#   image: peerjs/peerjs-server
-#   container_name: peerjs
-#   ports:
-#    - 9000:9000
+  peerjs: #9
+    <<: *defaults
+    image: peerjs/peerjs-server
+    container_name: peerjs
 
 networks:
   concord:

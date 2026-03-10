@@ -1,0 +1,35 @@
+"use client";
+
+import { useRef } from "react";
+
+/**
+ * Manages one <audio> element per remote peer, appended to document.body.
+ * Handles play and cleanup.
+ */
+export function useAudioElements() {
+  const elements = useRef<Map<string, HTMLAudioElement>>(new Map());
+
+  function play(peerId: string, stream: MediaStream) {
+    if (elements.current.has(peerId)) return;
+    const el = document.createElement("audio");
+    el.srcObject = stream;
+    el.autoplay = true;
+    document.body.appendChild(el);
+    elements.current.set(peerId, el);
+  }
+
+  function stop(peerId: string) {
+    const el = elements.current.get(peerId);
+    if (!el) return;
+    el.pause();
+    el.srcObject = null;
+    el.remove();
+    elements.current.delete(peerId);
+  }
+
+  function stopAll() {
+    elements.current.forEach((_, peerId) => stop(peerId));
+  }
+
+  return { play, stop, stopAll };
+}

@@ -23,6 +23,7 @@ type UserControlPanelProps = {
   channel?: VoiceChannel;
   onToggleMute: () => void;
   onToggleDeafen: () => void;
+  onLeave?: () => void;
 };
 
 export const UserControlPanel = ({
@@ -32,6 +33,7 @@ export const UserControlPanel = ({
   channel,
   onToggleMute,
   onToggleDeafen,
+  onLeave,
 }: UserControlPanelProps) => {
   const t = useTranslations("userControlPanel");
 
@@ -46,7 +48,7 @@ export const UserControlPanel = ({
             <Label.Xs className="text-base-600">{channel.name}</Label.Xs>
           </div>
 
-          <Button variant="ghost" size="icon-sm">
+          <Button variant="ghost" size="icon-sm" onClick={onLeave}>
             <IconPhoneEnd />
           </Button>
         </div>
