@@ -19,8 +19,13 @@ const createRequestBody = {
 const updateRequestBody = {
     type: 'object',
     properties: {
-        status: { type: 'string' }
+        status: { 
+            type: 'string',
+            enum: ["accepted", "cancelled"]
+        },
+        
     },
+    required: ['status']
 };
 
 

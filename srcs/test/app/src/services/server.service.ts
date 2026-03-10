@@ -1,4 +1,5 @@
-import { userService } from "./user.service.js";
+import { channelService, type Channel } from "./channel.service.js";
+import { userService, type User } from "./user.service.js";
 
 const BASE_URL = 'http://localhost'
 
@@ -10,11 +11,13 @@ export type Server = {
 
 export const serverService = {
 
-    async getServers(token: string) {
+    async getServers(data: {
+        token: string
+    }) {
         const response = await fetch(`${BASE_URL}/api/servers`, {
             method: "GET",
             headers: {
-                "Authorization": `Bearer ${token}`
+                "Authorization": `Bearer ${data.token}`
             }
         });
         return { status: response.status, body: await response.json() }
@@ -189,14 +192,20 @@ export const serverService = {
     },
 
     async cleanUp(data: {
-        createdServers: { id: string; name: string, token: string }[],
-        createdUsers: { id: string; token: string }[]
+        createdServers: Server[],
+        createdUsers: User[],
+        createdChannels: Channel[]
     }) {
         for (const server of data.createdServers) {
             if (server?.id)
                 await serverService.deleteServer({ token: server.token, serverId: server.id });
         }
         
+        for (const channel of data.createdChannels) {
+            if (channel?.id)
+                await channelService.deleteChannel({ token: channel.token, channelId: channel.id });
+        }
+
         for (const user of data.createdUsers) {
             if (user?.id)
                 await userService.deleteUser({ token: user.token });

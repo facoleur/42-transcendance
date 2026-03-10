@@ -37,6 +37,8 @@ export const requestService = {
         status: RequestStatus
     }) {
         const request = await requestRepo.getRequest({ requestId: data.requestId });
+        if (data.status !== 'accepted' && data.status !== 'cancelled')
+            throw new HttpError(400, "Bad request");
         if (data.status === 'accepted') {
             await userRepo.addFriend({
                 userId: request!.senderId,
@@ -46,9 +48,9 @@ export const requestService = {
                 userId: request!.senderId,
                 friendId: request!.receiverId
             });
-        }
+        }       
+        return requestRepo.deleteRequest({ requestId: request!.id });
         
-        return requestRepo.deleteRequest(data);
     },
 
 

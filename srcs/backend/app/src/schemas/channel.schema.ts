@@ -24,7 +24,7 @@ const createChannelBody = {
 const createChannelMessageBody = {
     type: 'object',
     properties: {
-        text: { type: "string" },
+        text: { type: "string", minLength: 1 },
     },
     required: ["text"]
 };

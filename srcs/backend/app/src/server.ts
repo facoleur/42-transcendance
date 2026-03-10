@@ -165,6 +165,7 @@ class Server {
 
         this.server.setErrorHandler((error: FastifyError, request, reply) => {
 
+            
             if (error.validation) {
                 return reply.status(400).send({
                     statusCode: 400,

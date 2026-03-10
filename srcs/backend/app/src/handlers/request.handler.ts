@@ -18,7 +18,7 @@ export const requestHandler = {
             throw new HttpError(404, "Not found");
         if (request.senderId !== userId && request.receiverId !== userId)
             throw new HttpError(403, "Forbidden");
-        req.request = request;
+        req.requestEntity = request;
     },
 
     async getRequests(
@@ -34,7 +34,7 @@ export const requestHandler = {
             Params: { requestId: string }
         }>
     ) {
-        return req.request;
+        return req.requestEntity;
     },
 
     async createRequest(

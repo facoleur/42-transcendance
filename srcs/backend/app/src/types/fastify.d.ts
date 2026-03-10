@@ -21,11 +21,22 @@ declare module "fastify" {
             channelId: string;
             createdAt: Date;
         } | null;
-        request: {
+        requestEntity: {
             id: string;
             senderId: string;
             receiverId: string;
             status: RequestStatus;
+        } | null;
+        serverEntity: {
+            id: string;
+            name: string;
+            ownerId: string;
+        } | null;
+        serverRole: {
+            id: string;
+            userId: string;
+            serverId: string;
+            role: string;
         } | null;
     }
     

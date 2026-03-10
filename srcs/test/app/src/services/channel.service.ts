@@ -12,10 +12,12 @@ export type Channel = {
 
 export const channelService = {
 
-    async getChannels(token: string) {
+    async getChannels(data: {
+        token: string 
+    }) {
         const response = await fetch(`${BASE_URL}/api/channels`, {
             method: "GET",
-            headers: { "Authorization": `Bearer ${token}` }
+            headers: { "Authorization": `Bearer ${data.token}` }
         });
         return { status: response.status, body: await response.json() }
     },

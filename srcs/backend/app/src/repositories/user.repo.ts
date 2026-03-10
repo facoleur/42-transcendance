@@ -132,5 +132,19 @@ export const userRepo = {
         return roles.map(r => r.server);
     },
 
+    async deleteUserFriend(data: {
+        userId: string;
+        targetUserId: string
+    }) {
+        return prisma.user.update({
+            where: { id: data.userId },
+            data: {
+                friends: {
+                    disconnect: { id: data.targetUserId }
+                }
+            }
+        })
+    }
+
 
 }

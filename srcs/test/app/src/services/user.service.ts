@@ -12,7 +12,10 @@ export const userService = {
 
     async createUser(data?: Partial<{
         username: string;
-        email: string
+        email: string;
+        password: string;
+        firstName: string;
+        lastName: string
     }>) {
         let payload = {
             username: `user${Date.now()}`,
@@ -44,10 +47,12 @@ export const userService = {
         };
     },
 
-    async getUserFriends(token: string) {
+    async getUserFriends(data: {
+        token: string
+    }) {
         const response = await fetch(`${BASE_URL}/api/users/me/friends`, {
             headers: {
-                "Authorization": `Bearer ${token}`
+                "Authorization": `Bearer ${data.token}`
             }
         });
         const json = await response.json();
@@ -74,11 +79,13 @@ export const userService = {
         return { status: response.status, body: await response.json() }
     },
 
-    async getUsers(token: string) {
+    async getUsers(data: {
+        token: string
+    }) {
         const response = await fetch(`${BASE_URL}/api/users`, {
             method: "GET",
             headers: {
-                "Authorization": `Bearer ${token}`
+                "Authorization": `Bearer ${data.token}`
             }
         });
         return { status: response.status, body: await response.json() }
@@ -100,11 +107,13 @@ export const userService = {
         return { status: response.status, body: await response.json() }
     },
 
-    async getUsersMe(token: string) {
+    async getUsersMe(data: {
+        token: string
+    }) {
         const response = await fetch(`${BASE_URL}/api/users/me`, {
             method: "GET",
             headers: {
-                "Authorization": `Bearer ${token}`
+                "Authorization": `Bearer ${data.token}`
             }
         })
         return { status: response.status, body: await response.json(),
@@ -115,9 +124,7 @@ export const userService = {
         token: string;
         bio?: string;
     }) {
-        const payload = {
-            bio: user.bio
-        }
+        const payload = { bio: user.bio }
         const response = await fetch(`${BASE_URL}/api/users/me`, {
             method: "PATCH",
             body: JSON.stringify(payload),
@@ -129,8 +136,21 @@ export const userService = {
         return { status: response.status, body: await response.json() }
     },
 
+    async deleteUserFriend(data: {
+        token: string;
+        targetUserId: string;
+    }) {
+        const response = await fetch(`${BASE_URL}/api/users/me/friends/${data.targetUserId}`, {
+            method: "DELETE",
+            headers: { 
+                "Authorization": `Bearer ${data.token}`
+            }
+        });
+        return { status: response.status, body: await response.json() }
+    },
+
     async cleanUp(data: {
-        createdUsers: { id: string; token: string }[]
+        createdUsers: { id: string; token: string }[],
     }) {
         
         for (const user of data.createdUsers) {

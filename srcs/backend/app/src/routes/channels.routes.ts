@@ -4,7 +4,6 @@ import { channelSchema } from "../schemas/channel.schema";
 
 export async function channelRoutes(app: FastifyInstance) {
 
-    // get channels
     app.get("/api/channels", { 
         preHandler: app.requireAuth,
         schema: channelSchema.getChannels,

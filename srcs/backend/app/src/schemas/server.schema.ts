@@ -15,24 +15,24 @@ const conflictError = {
     }
 };
 
-const requiredError = {
-    description: 'Server name required',
-    type: 'object',
-    properties: {
-        statusCode: { type: "number", const: 400 },
-        message: { type: "string" }
-    },
-    required: ["statusCode", "message"],
-    example: {
-        statusCode: 400,
-        message: "Server name required"
-    }
-}
+// const requiredError = {
+//     description: 'Server name required',
+//     type: 'object',
+//     properties: {
+//         statusCode: { type: "number", const: 400 },
+//         message: { type: "string" }
+//     },
+//     required: ["statusCode", "message"],
+//     example: {
+//         statusCode: 400,
+//         message: "Server name required"
+//     }
+// }
 
 const serverParams = {
     type: 'object',
     properties: {
-        serverId: { type: 'string' }
+        serverId: { type: 'string', minLength: 1 }
     },
     required: ['serverId']
 }
@@ -40,7 +40,7 @@ const serverParams = {
 const createServerBody = {
     type: 'object',
     properties: {
-        name: { type: 'string' }
+        name: { type: 'string', minLength: 1 }
     },
     required: ['name']
 };
@@ -48,7 +48,7 @@ const createServerBody = {
 const createServerChannelBody = {
     type: 'object',
     properties: {
-        name: { type: 'string' },
+        name: { type: 'string', minLength: 1 },
         type: { 
             type: 'string',
             enum: ["voice", "text"]
@@ -60,7 +60,7 @@ const createServerChannelBody = {
 
 export const serverSchema = {
     getServers: {
-        summary: "Get servers",
+        summary: "Get public servers",
         tags: ["Servers"],
         response: {
             200: {
@@ -70,7 +70,22 @@ export const serverSchema = {
                 required: ["id", "name"]
             },
             ...responseSchema.unauthorized,
-            ...responseSchema.internalServerError
+            ...responseSchema.internalServerError,
+        }
+    },
+
+    getServersMe: {
+        summary: "Get servers user belongs to",
+        tags: ["Servers"],
+        response: {
+            200: {
+                description: "list of servers",
+                type: 'array',
+                items: { $ref: "Server#"},
+                required: ["id", "name"]
+            },
+            ...responseSchema.unauthorized,
+            ...responseSchema.internalServerError,
         }
     },
 
@@ -85,7 +100,9 @@ export const serverSchema = {
             },
             ...responseSchema.unauthorized,
             ...responseSchema.notFound,
-            ...responseSchema.internalServerError
+            ...responseSchema.internalServerError,
+            ...responseSchema.forbidden,
+            ...responseSchema.badRequest
         }
     },
      
@@ -100,8 +117,9 @@ export const serverSchema = {
             },
             ...responseSchema.unauthorized,
             ...responseSchema.internalServerError,
+            ...responseSchema.badRequest,
             409: conflictError,
-            400: requiredError
+            
         }
     },
 
@@ -118,6 +136,8 @@ export const serverSchema = {
             ...responseSchema.unauthorized,
             ...responseSchema.notFound,
             ...responseSchema.internalServerError,
+            ...responseSchema.badRequest,
+            ...responseSchema.forbidden,
             409: conflictError
         }
     },
@@ -134,7 +154,8 @@ export const serverSchema = {
             ...responseSchema.unauthorized,
             ...responseSchema.notFound,
             ...responseSchema.forbidden,
-            ...responseSchema.internalServerError
+            ...responseSchema.internalServerError,
+            ...responseSchema.badRequest
         }
     },
 
@@ -151,7 +172,9 @@ export const serverSchema = {
             },
             ...responseSchema.unauthorized,
             ...responseSchema.internalServerError,
-            ...responseSchema.notFound
+            ...responseSchema.notFound,
+            ...responseSchema.badRequest,
+            ...responseSchema.forbidden
         }        
     },
 
@@ -166,7 +189,8 @@ export const serverSchema = {
             },
             ...responseSchema.unauthorized,
             ...responseSchema.notFound,
-            ...responseSchema.internalServerError
+            ...responseSchema.internalServerError,
+            ...responseSchema.badRequest,
         }
     },
 
@@ -181,7 +205,9 @@ export const serverSchema = {
             },
             ...responseSchema.unauthorized,
             ...responseSchema.notFound,
-            ...responseSchema.internalServerError
+            ...responseSchema.internalServerError,
+            ...responseSchema.badRequest,
+            ...responseSchema.forbidden
         }
     },
 
@@ -192,7 +218,8 @@ export const serverSchema = {
             type: "object",
             properties: {
                 ...serverParams.properties,
-                targetUserId: { type: "string" }
+                targetUserId: { type: "string", minLength: 1 }
+
             },
             required: [...serverParams.required, "targetUserId"]
 
@@ -205,7 +232,8 @@ export const serverSchema = {
             ...responseSchema.unauthorized,
             ...responseSchema.forbidden,
             ...responseSchema.notFound,
-            ...responseSchema.internalServerError
+            ...responseSchema.internalServerError,
+            ...responseSchema.badRequest
         }
     },
 
@@ -216,7 +244,7 @@ export const serverSchema = {
         body: {
             type: 'object',
             properties: {
-                targetUserId: { type: 'string' }
+                targetUserId: { type: 'string', minLength: 1 }
             },
             required: ['targetUserId']
         },
@@ -228,7 +256,8 @@ export const serverSchema = {
             ...responseSchema.unauthorized,
             ...responseSchema.forbidden,
             ...responseSchema.notFound,
-            ...responseSchema.internalServerError
+            ...responseSchema.internalServerError,
+            ...responseSchema.badRequest
             
         }
     },
@@ -246,7 +275,8 @@ export const serverSchema = {
             ...responseSchema.unauthorized,
             ...responseSchema.forbidden,
             ...responseSchema.notFound,
-            ...responseSchema.internalServerError
+            ...responseSchema.internalServerError,
+            ...responseSchema.badRequest
         }
     },
 

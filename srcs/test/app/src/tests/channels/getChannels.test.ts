@@ -20,7 +20,7 @@ describe('GET /api/channels', () => {
     test('200', async () => {
         const first_user = createdUsers[0];
         if (first_user) {
-            ({ status, body } = await channelService.getChannels(first_user.token));
+            ({ status, body } = await channelService.getChannels({ token: first_user.token }));
             expect(status).toBe(200);
             expect(body).toBeInstanceOf(Array);
         }
@@ -28,7 +28,7 @@ describe('GET /api/channels', () => {
 
     test('401', async () => {
         
-        ({ status, body } = await channelService.getChannels(""));
+        ({ status, body } = await channelService.getChannels({ token: "" }));
         expect(status).toBe(401);
         expect(body.statusCode).toEqual(401);
         expect(body.message).toMatch("Unauthorized");

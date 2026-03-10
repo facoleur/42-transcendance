@@ -1,5 +1,7 @@
 import { type FastifyRequest } from "fastify";
 import { userService } from "../services/user.service";
+import { HttpError } from "../errors";
+import { userRepo } from "../repositories/user.repo";
 
 
 export const userHandler = {
@@ -63,21 +65,18 @@ export const userHandler = {
     async deleteUser(
         req: FastifyRequest
     ) {
-        if (req.user) {
-            return userService.deleteUser({
-                userId: req.user.id
-            })
-        }
+        return userService.deleteUser({
+            userId: req.user!.id
+        });
+        
     },
 
     async getUserFriends(
         req: FastifyRequest
     ) {
-        if (req.user) {
-            return userService.getUserFriends({
-                userId: req.user.id
-            });
-        }
+        return userService.getUserFriends({
+            userId: req.user!.id
+        });
     },
 
 
@@ -88,12 +87,17 @@ export const userHandler = {
             }
         }>
     ) {
-        if (req.user) {
-            return userService.deleteUserFriend({
-                userId: req.user.id,
-                targetUserId: req.body.targetUserId
-            });
-        }
+        const { targetUserId } = req.body;
+        if (!targetUserId || targetUserId === req.user!.id)
+            throw new HttpError(400, "Bad Request");
+        const friend = await userRepo.findById({ userId: targetUserId });
+        if (!friend)
+            throw new HttpError(404, "Not found");
+        
+        return userService.deleteUserFriend({
+            userId: req.user!.id,
+            targetUserId: req.body.targetUserId
+        });
     },
 
 

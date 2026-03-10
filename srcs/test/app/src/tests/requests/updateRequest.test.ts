@@ -58,12 +58,11 @@ describe('PATCH /api/requests/:requestId', () => {
                     token: second_user.token,
                     channelId: body.id
                 });
-            }
-            
+            }            
         }
     });
 
-    test.todo('200 (cancelled)', async () => {
+    test('200 (cancelled)', async () => {
         const first_user = createdUsers[0];
         const second_user = createdUsers[1];
         const request = createdRequests[0];
@@ -78,16 +77,17 @@ describe('PATCH /api/requests/:requestId', () => {
             expect(body).toHaveProperty("senderId");
             expect(body).toHaveProperty("receiverId");
             expect(body).toHaveProperty("status");
-            expect(body.status).toMatch("accepted");
+            expect(body.status).toMatch("pending");
             expect(body.senderId).toEqual(first_user.id);
             expect(body.receiverId).toEqual(second_user.id);
 
             ({ status, body} = await userService.getUserFriends(first_user.token));
-            console.log("new friend: ", body);
+            expect(body).toBeInstanceOf(Array);
+            expect(body.length).toEqual(0);
         }
     });
 
-    test('400', async () => {
+    test('400 (empty request id)', async () => {
         const first_user = createdUsers[0];
         const second_user = createdUsers[1];
         const request = createdRequests[0];
@@ -96,6 +96,36 @@ describe('PATCH /api/requests/:requestId', () => {
                 token: first_user.token,
                 requestId: '',
                 status: "accepted",
+            }));
+            expect(status).toBe(400);
+            expect(body.message).toMatch("Bad request");
+        }
+    });
+
+    test('400 (empty status)', async () => {
+        const first_user = createdUsers[0];
+        const second_user = createdUsers[1];
+        const request = createdRequests[0];
+        if (first_user && second_user && request) {
+            ({ status, body } = await requestService.updateRequest({
+                token: first_user.token,
+                requestId: request.id,
+                status: "",
+            }));
+            expect(status).toBe(400);
+            expect(body.message).toMatch("Bad request");
+        }
+    });
+
+    test('400 (wrong status)', async () => {
+        const first_user = createdUsers[0];
+        const second_user = createdUsers[1];
+        const request = createdRequests[0];
+        if (first_user && second_user && request) {
+            ({ status, body } = await requestService.updateRequest({
+                token: first_user.token,
+                requestId: request.id,
+                status: "acceptedd",
             }));
             expect(status).toBe(400);
             expect(body.message).toMatch("Bad request");

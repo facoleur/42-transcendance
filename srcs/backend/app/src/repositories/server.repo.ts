@@ -25,18 +25,25 @@ export const serverRepo = {
         return prisma.server.findMany();
     },
 
-    async getServer(data: { 
-        serverId: string; 
+    async getServersMe(data: {
         userId: string
     }) {
-        return prisma.server.findFirst({
+        return prisma.server.findMany({
             where: {
-                id: data.serverId,
                 roles: {
                     some: { userId: data.userId }
                 }
-            },
-               
+            }
+        });
+    },
+
+    async getServer(data: { 
+        serverId: string; 
+    }) {
+        return prisma.server.findUnique({
+            where: {
+                id: data.serverId,
+            },               
         });
     },
 
@@ -55,13 +62,11 @@ export const serverRepo = {
     },
 
     async deleteServer(data: {
-        userId: string;
         serverId: string
     }) {
         return prisma.server.delete({
             where: { 
                id: data.serverId,
-               ownerId: data.userId
             }
         })
     },
@@ -189,7 +194,9 @@ export const serverRepo = {
                 }
             }
         })
-    }
+    },
 
+
+   
 
 }
