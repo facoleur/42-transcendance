@@ -18,16 +18,32 @@ redisService.register();
 export let rooms: Record<string, Room> = {};
 
 
-const httpServer = createServer(async (req, res) => {
+const METRICS_TIMEOUT_MS = 5000;
+
+const httpServer = createServer((req, res) => {
     if (req.url !== "/metrics") {
         res.statusCode = 404;
         res.end("Not found");
         return;
     }
 
-    res.statusCode = 200;
-    res.setHeader("Content-Type", register.contentType);
-    res.end(await register.metrics());
+    const metricsPromise = register.metrics();
+    const timeoutPromise = new Promise<never>((_, reject) => {
+        setTimeout(() => reject(new Error("metrics collection timeout")), METRICS_TIMEOUT_MS);
+    });
+
+    Promise.race([metricsPromise, timeoutPromise])
+        .then((metrics) => {
+            res.statusCode = 200;
+            res.setHeader("Content-Type", register.contentType);
+            res.end(metrics);
+        })
+        .catch((err) => {
+            console.error("metrics endpoint error:", err);
+            res.statusCode = 500;
+            res.setHeader("Content-Type", "text/plain; charset=utf-8");
+            res.end("metrics collection failed");
+        });
 });
 export const io = new Server(httpServer, {
     cors: {
