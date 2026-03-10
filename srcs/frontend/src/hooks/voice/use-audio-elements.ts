@@ -8,12 +8,14 @@ import { useRef } from "react";
  */
 export function useAudioElements() {
   const elements = useRef<Map<string, HTMLAudioElement>>(new Map());
+  const deafened = useRef(false);
 
   function play(peerId: string, stream: MediaStream) {
     if (elements.current.has(peerId)) return;
     const el = document.createElement("audio");
     el.srcObject = stream;
     el.autoplay = true;
+    el.muted = deafened.current;
     document.body.appendChild(el);
     elements.current.set(peerId, el);
   }
@@ -31,5 +33,12 @@ export function useAudioElements() {
     elements.current.forEach((_, peerId) => stop(peerId));
   }
 
-  return { play, stop, stopAll };
+  function setDeafened(value: boolean) {
+    deafened.current = value;
+    elements.current.forEach((el) => {
+      el.muted = value;
+    });
+  }
+
+  return { play, stop, stopAll, setDeafened };
 }

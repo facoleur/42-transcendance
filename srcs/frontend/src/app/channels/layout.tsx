@@ -13,9 +13,9 @@ type Props = { children: React.ReactNode; sidebar: React.ReactNode; members: Rea
 
 function Layout({ children, sidebar, members }: Props) {
   const { data: servers } = useUserServers();
-  const { data: setup, toggleDeafen } = useSetup();
+  const { data: setup } = useSetup();
   const { user, isLoading } = useRequireAuth();
-  const { activeChannelId, activeChannelName, isMuted, leave, toggleMute } = useVoice();
+  const { activeChannelId, activeChannelName, isMuted, isDeafened, leave, toggleMute, toggleDeafen } = useVoice();
 
   if (isLoading || !user) return null;
 
@@ -36,7 +36,7 @@ function Layout({ children, sidebar, members }: Props) {
           {setup && (
             <UserControlPanel
               user={user}
-              setup={{ ...setup, isMicrophoneMuted: isMuted }}
+              setup={{ ...setup, isMicrophoneMuted: isMuted, isHeadphonesMuted: isDeafened }}
               channel={activeVoiceChannel}
               onToggleMute={toggleMute}
               onToggleDeafen={toggleDeafen}
