@@ -110,7 +110,20 @@ services:
     ports:
       - 9090:9090
 
-  postgres_exporter: #10
+  grafana: #10
+    <<: *defaults
+    image: grafana/grafana:12.4.0
+    container_name: grafana
+    depends_on:
+      - prometheus
+    ports:
+      - 3002:3000
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafanadata:/var/lib/grafana
+
+  postgres_exporter: #11
     <<: *defaults
     image: quay.io/prometheuscommunity/postgres-exporter:latest
     container_name: postgres_exporter
@@ -119,22 +132,27 @@ services:
     environment:
       - DATA_SOURCE_NAME=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?sslmode=disable
 
-  redis_exporter: #11
+  redis_exporter: #12
     <<: *defaults
     image: oliver006/redis_exporter:latest
     container_name: redis_exporter
     environment:
       - REDIS_ADDR=redis://redis:6379
 
-  cadvisor: #12
+  cadvisor: #13
     <<: *defaults
     image: gcr.io/cadvisor/cadvisor:latest
     container_name: cadvisor
+    privileged: true
+    command:
+      - --store_container_labels=true
+      - --whitelisted_container_labels=com.docker.compose.project,com.docker.compose.service,com.docker.compose.container-number
     volumes:
       - /:/rootfs:ro
       - /var/run:/var/run:ro
       - /sys:/sys:ro
       - /var/lib/docker:/var/lib/docker:ro
+      - /dev/disk/:/dev/disk:ro
       - /var/run/docker.sock:/var/run/docker.sock
 
 #  peerjs:    #9
@@ -151,3 +169,4 @@ networks:
 volumes:
   pgdata:
   prometheusdata:
+  grafanadata:

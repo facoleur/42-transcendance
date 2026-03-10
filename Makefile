@@ -18,7 +18,7 @@ create:
 	$(DOCKER_COMPOSE) create --build $(SERVICE)
 
 up:
-	$(DOCKER_COMPOSE) up --watch  $(SERVICE)
+	$(DOCKER_COMPOSE) up $(SERVICE)
 
 down:
 	$(DOCKER_COMPOSE) down

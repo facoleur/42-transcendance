@@ -34,3 +34,11 @@ export const websocketEventsEmittedTotal = new client.Counter({
   labelNames: ["event"] as const,
   registers: [register],
 });
+
+// Initialize known label values so time series exist before first event emit.
+websocketRedisMessagesTotal.labels("init").inc(0);
+websocketRedisMessagesTotal.labels("/api/channels/create").inc(0);
+websocketRedisMessagesTotal.labels("/api/messages/create").inc(0);
+websocketRedisMessagesTotal.labels("/api/requests/create").inc(0);
+websocketEventsEmittedTotal.labels("channel-new").inc(0);
+websocketEventsEmittedTotal.labels("/api/messages/create").inc(0);
