@@ -2,6 +2,19 @@ import { responseSchema } from "./utils.schema"
 
 export const userSchema = {
     
+    user: {
+        $id: "User",
+        type: 'object',
+        properties: {
+            id: { type: "string" },
+            username: { type: "string" },
+            bio: { type: ["string", "null"] },
+            avatar: { type: ["string", "null"] },
+            email: { type: "string" },
+            createdAt: { type: "string", format: "date-time" }
+        }
+    },
+    
     getUsers: {
         summary: "Get users",
         tags: ["Users"],
@@ -96,8 +109,8 @@ export const userSchema = {
         tags: ["Users"],
         response: {
             200: {
-                type: 'array',
-                items: { $ref: "User#" }
+                description: "deleted user data",
+                $ref: "User#"
             },
             ...responseSchema.unauthorized,
             ...responseSchema.internalServerError

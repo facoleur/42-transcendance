@@ -1,4 +1,3 @@
-import { channelSchema } from "./channel.schema";
 import { channelErrors, responseSchema } from "./utils.schema";
 
 const conflictError = {
@@ -14,20 +13,6 @@ const conflictError = {
         message: "Server name already exists"
     }
 };
-
-// const requiredError = {
-//     description: 'Server name required',
-//     type: 'object',
-//     properties: {
-//         statusCode: { type: "number", const: 400 },
-//         message: { type: "string" }
-//     },
-//     required: ["statusCode", "message"],
-//     example: {
-//         statusCode: 400,
-//         message: "Server name required"
-//     }
-// }
 
 const serverParams = {
     type: 'object',
@@ -59,6 +44,15 @@ const createServerChannelBody = {
 
 
 export const serverSchema = {
+    server: {
+        $id: "Server",
+        type: 'object',
+        properties: {
+            id: { type: "string" },
+            name: { type: "string" },
+        }
+    },
+
     getServers: {
         summary: "Get public servers",
         tags: ["Servers"],
@@ -288,7 +282,7 @@ export const serverSchema = {
         response: {
             200: {
                 description: "server channel",
-                $ref: "Server#"
+                $ref: "Channel#"
             },
             ...responseSchema.unauthorized,
             ...responseSchema.forbidden,

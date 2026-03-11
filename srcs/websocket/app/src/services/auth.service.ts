@@ -1,6 +1,7 @@
 import * as cookie from 'cookie';
 import type { JWTVerifyResult } from "jose";
 import { createRemoteJWKSet, jwtVerify } from 'jose'
+import { Socket } from 'socket.io';
 
 
 const keycloakIssuer = 'http://localhost/realms/concord';
@@ -10,11 +11,19 @@ const keycloakJWKS = createRemoteJWKSet(
 
 export const authService = {
 
-    getToken (raw_cookie: string) {
-        if (!raw_cookie)
-            return null;
-        const cookies = cookie.parseCookie(raw_cookie);
-        return cookies.access_token;
+    getToken (handshake: Socket['handshake']) {
+        let token: string;
+
+        const raw_cookie = handshake.headers.cookie;
+        if (raw_cookie) {
+            const cookies = cookie.parseCookie(raw_cookie)
+            token = cookies.access_token;
+        } else {
+            const auth = handshake.auth;
+            if (auth)
+                token = auth.token;
+        }
+        return token;
     },
 
     async isValidToken(token: string) {
@@ -25,7 +34,6 @@ export const authService = {
             const { payload }: JWTVerifyResult = await jwtVerify(token, keycloakJWKS, {
                 issuer: keycloakIssuer,
             });
-            // console.log("payload: ", payload);
             if (!payload.sub || typeof payload.preferred_username !== "string") {
                 console.error("[ LOG: Invalid JWT payload! ]");
                 return null;

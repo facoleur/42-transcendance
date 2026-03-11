@@ -30,7 +30,6 @@ declare module "fastify" {
         serverEntity: {
             id: string;
             name: string;
-            ownerId: string;
         } | null;
         serverRole: {
             id: string;

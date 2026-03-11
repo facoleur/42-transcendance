@@ -6,6 +6,7 @@ import { banService } from "../services/ban.service";
 import { serverRoleRepo } from "../repositories/serverRole.repo";
 import { userService } from "../services/user.service";
 import { channelService } from "../services/channel.service";
+import { redis } from "../redis";
 
 
 export const serverHandler = {
@@ -63,10 +64,18 @@ export const serverHandler = {
     async createServer(
         req: FastifyRequest<{ Body: { name: string }}>
     ) {
-        return serverService.createServer({
+
+        const server =  await serverService.createServer({
             userId: req.user!.id, 
             name: req.body.name
         });
+
+        if (server) {
+            redis.publish(
+                "server:created", 
+                JSON.stringify({...server,  userId: req.user!.id }));
+        }
+        return server;
     },
 
     async getServer(
@@ -127,10 +136,17 @@ export const serverHandler = {
     async joinServer(
         req: FastifyRequest<{ Params: { serverId: string } }>
     ) {
-        return serverService.joinServer({
+        const server = await serverService.joinServer({
             userId: req.user!.id,
             serverId: req.params.serverId
-        });         
+        });       
+        
+        redis.publish(
+            "server:joined", 
+            JSON.stringify({...server, userId: req.user!.id})
+        );
+        
+        return server;
     },
 
     async leaveServer(

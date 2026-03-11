@@ -39,6 +39,8 @@ describe('POST /api/servers/:serverId/channels', () => {
             expect(status).toBe(200);
             expect(body).toHaveProperty('id');
             expect(body).toHaveProperty('name');
+            expect(body).toHaveProperty('serverId');
+            expect(body).toHaveProperty('type');
             expect(body.name).toEqual("serverChannelName");
         }
 

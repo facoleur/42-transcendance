@@ -8,7 +8,6 @@ CREATE TYPE "ChannelType" AS ENUM ('dm', 'voice', 'text');
 CREATE TABLE "Server" (
     "id" TEXT NOT NULL,
     "name" TEXT NOT NULL,
-    "ownerId" TEXT NOT NULL,
 
     CONSTRAINT "Server_pkey" PRIMARY KEY ("id")
 );
@@ -73,7 +72,7 @@ CREATE TABLE "Channel" (
     "id" TEXT NOT NULL,
     "name" TEXT,
     "serverId" TEXT,
-    "type" "ChannelType" NOT NULL DEFAULT 'dm',
+    "type" "ChannelType" NOT NULL DEFAULT 'text',
 
     CONSTRAINT "Channel_pkey" PRIMARY KEY ("id")
 );
@@ -114,9 +113,6 @@ CREATE INDEX "_UserFriends_B_index" ON "_UserFriends"("B");
 
 -- CreateIndex
 CREATE INDEX "_ChannelUsers_B_index" ON "_ChannelUsers"("B");
-
--- AddForeignKey
-ALTER TABLE "Server" ADD CONSTRAINT "Server_ownerId_fkey" FOREIGN KEY ("ownerId") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "ServerRole" ADD CONSTRAINT "ServerRole_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;

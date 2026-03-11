@@ -2,6 +2,7 @@ import { type FastifyRequest } from "fastify";
 import { channelService } from "../services/channel.service";
 import { HttpError } from "../errors";
 import type { ChannelType } from "../generated/prisma/enums";
+import { redis } from "../redis";
 
 
 export const channelHandler = {
@@ -46,12 +47,13 @@ export const channelHandler = {
         }>
     ) {
         const { name, type, serverId } = req.body;
-        return channelService.createChannel({
+        const channel = await channelService.createChannel({
             name: name,
             userId: req.user!.id,
             type,
             serverId: serverId,
         });
+        return channel;
     },
 
     async getChannel(

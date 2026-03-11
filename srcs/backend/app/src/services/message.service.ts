@@ -1,4 +1,5 @@
 import { HttpError } from "../errors";
+import { redis } from "../redis";
 import { messageRepo } from "../repositories/message.repo";
 import { channelService } from "./channel.service";
 
@@ -29,10 +30,13 @@ export const messageService = {
             serverId: channel.serverId ?? "",
             type: channel.type,
         })
-         if (!(users?.some(u => u.id === data.userId)))
+        if (!(users?.some(u => u.id === data.userId)))
             throw new HttpError(403, "Forbidden");
 
-        return messageRepo.createMessage(data);
+        const msg = await messageRepo.createMessage(data);
+        redis.publish("message:created", JSON.stringify(msg));
+
+        return msg;
     },
 
     async getMessage(data: {

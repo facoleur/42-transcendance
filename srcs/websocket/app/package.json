@@ -15,7 +15,7 @@
     "typescript": "^5.9.3"
   },
   "scripts": {
-    "generate-docs": "asyncapi generate fromTemplate ./src/asyncapi.yaml @asyncapi/html-template -o ./docs --force-write",
+    "generate-docs": "npx @asyncapi/cli validate ./src/asyncapi.yaml && asyncapi generate fromTemplate ./src/asyncapi.yaml @asyncapi/html-template -o ../../socketdocs --force-write",
     "build": "tsc -p tsconfig.json",
     "start": "node dist/server.js",
     "dev": "tsx watch src/server.ts"

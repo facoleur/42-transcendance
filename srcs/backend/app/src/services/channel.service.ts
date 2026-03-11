@@ -1,5 +1,6 @@
 import { HttpError } from "../errors";
 import { ChannelType, Prisma } from "../generated/prisma/client";
+import { redis } from "../redis";
 import { channelRepo } from "../repositories/channel.repo";
 import { serverRepo } from "../repositories/server.repo";
 import { serverRoleRepo } from "../repositories/serverRole.repo";
@@ -29,12 +30,12 @@ export const channelService = {
         
         try {
             const channel = await channelRepo.createChannel(data);
+            redis.publish("channel:created", JSON.stringify(channel));
             return channel;
         } catch(err: any) {
             if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002')
                 throw new HttpError(409, "Channel name already exists")
         }
-        return channelRepo.createChannel(data);
     },
 
     async getChannel(data: { 

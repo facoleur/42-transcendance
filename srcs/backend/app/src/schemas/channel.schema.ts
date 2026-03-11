@@ -39,6 +39,20 @@ const updateChannelBody = {
 
 export const channelSchema = {
 
+    channel: {
+        $id: "Channel",
+        type: "object",
+        properties: {
+            id: { type: "string" },
+            name: { type: "string" },
+            serverId: { type: "string" },
+            type: { 
+                type: "string",
+                enum: ["voice", "text"] 
+            }
+        }
+    },
+
     getChannels: {
         summary: "Get channels",
         tags: ["Channels"],    

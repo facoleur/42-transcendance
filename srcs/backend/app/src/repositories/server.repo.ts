@@ -10,7 +10,6 @@ export const serverRepo = {
         return prisma.server.create({
             data: {
                 name: data.name,
-                ownerId: data.userId,
                 roles: {
                     create: {
                         userId: data.userId,
@@ -55,7 +54,6 @@ export const serverRepo = {
         return prisma.server.update({
             where: {
                 id: data.serverId,
-                ownerId: data.userId,              
             },
             data: { name: data.name }
         }); 

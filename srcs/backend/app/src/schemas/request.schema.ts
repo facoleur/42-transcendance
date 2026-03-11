@@ -29,21 +29,21 @@ const updateRequestBody = {
 };
 
 
-const conflictError = {
-    description: 'Conflict error',
-    type: "object",
-    properties: {
-        statusCode: { type: "number", const: 409 },
-        message: { type: "string" }
-    },
-    required: ["statusCode", "message"],
-    example: {
-        statusCode: 409,
-        message: "Request to user already exists"
-    }
-};
-
 export const requestSchema = {
+
+    request: {
+        $id: "Request",
+        type: "object",
+        properties: {
+            id: { type: "string" },
+            senderId: { type: "string" },
+            receiverId: { type: "string" },
+            status: { 
+                type: "string",
+                enum: ["pending", "accepted", "cancelled"]
+            }
+        }
+    },
 
     getRequests: {
         summary: "Get requests",

@@ -31,6 +31,20 @@ const messageParams = {
 
 export const messageSchema = {
 
+    message: {
+        $id: "Message",
+        type: "object",
+        // additionalProperties: false,
+        required: ["id", "text", "userId", "channelId", "createdAt"],
+        properties: {
+            id: { type: "string" },
+            text: { type: "string" },
+            userId: { type: "string" },
+            channelId: { type: "string" },
+            createdAt: { type: "string", format: "date-time" }
+        }
+    },
+
     getMessages: {
         summary: "Get messages",
         tags: ["Messages"],

@@ -39,6 +39,9 @@ describe("POST /api/servers/:serverId/users", () => {
                 token: second_user.token, 
                 serverId: server.id 
             }));
+            expect(status).toBe(200);
+            expect(body).toHaveProperty('id');
+            expect(body).toHaveProperty('name');
             ({ status, body } = await serverService.getServerUsers({ 
                 token: second_user.token, 
                 serverId: server.id

@@ -12,8 +12,6 @@ datasource db {
 model Server {
   id       String    @id @default(cuid())
   name     String    @unique
-  ownerId  String
-  owner    User     @relation("ServerOwner", fields: [ownerId], references: [id])
   channels Channel[]
   roles    ServerRole[]
   bans     Ban[]
@@ -56,7 +54,6 @@ model User {
   requestsReceived  Request[]   @relation("Receiver")
   roles             ServerRole[]
   bans              Ban[]
-  ownedServers      Server[]    @relation("ServerOwner")
   createdAt         DateTime    @default(now())
 }
 
@@ -94,7 +91,7 @@ model Channel {
   id       String       @id @default(cuid())
   name     String?
   serverId String?
-  type     ChannelType  @default(dm)       // 'dm', 'voice', 'text'
+  type     ChannelType  @default(text)       // 'dm', 'voice', 'text'
   server   Server?    @relation(fields: [serverId], references: [id], onDelete: Cascade)
   messages Message[]
   users    User[]    @relation("ChannelUsers")

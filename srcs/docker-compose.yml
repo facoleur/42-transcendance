@@ -12,22 +12,16 @@ services:
     container_name: keycloak
     env_file:
      - .env
-    # ports:
-    #   - 8080:8080
-    
-
+  
   backend: #2
     <<: *defaults
     build: ./backend
     container_name: backend
     volumes:
      - ./backend/app:/app
+     - ./socketdocs:/app/socketdocs
     env_file:
      - .env
-    # ports:
-    #   - 4000:3000
-    # depends_on:
-    #   - redis
     # develop:
     #   watch:
     #     - action: sync
@@ -40,6 +34,9 @@ services:
     container_name: websocket
     volumes:
       - ./websocket/app:/app
+    ports:
+     - 3001:3001
+    
     # develop:
     #   watch:
     #     - action: sync
@@ -60,7 +57,7 @@ services:
     environment:
       - WATCHPACK_POLLING=true
       - NEXT_PUBLIC_BASE_URL=http://localhost
-      
+
 
   postgres: #5
     <<: *defaults

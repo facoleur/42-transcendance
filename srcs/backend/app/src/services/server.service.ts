@@ -1,5 +1,5 @@
 import { HttpError } from "../errors";
-import { ChannelType, Prisma } from "../generated/prisma/client";
+import { Prisma } from "../generated/prisma/client";
 import { serverRepo } from "../repositories/server.repo";
 import { serverRoleRepo } from "../repositories/serverRole.repo";
 
@@ -10,8 +10,8 @@ export const serverService = {
         userId: string
     }) {
 
-        if (!data.name)
-            throw new HttpError(400, "Server name required");
+        // if (!data.name)
+        //     throw new HttpError(400, "Server name required");
         try {
             const server = await serverRepo.createServer(data);
             return server;
@@ -77,7 +77,7 @@ export const serverService = {
         serverId: string;
     }) {
         const isMember = await serverRoleRepo.getRoleById(data);
-        if (!isMember)
+        if (!isMember) 
             return serverRepo.joinServer(data);
         throw new HttpError(400, "Bad request");
     },

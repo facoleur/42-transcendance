@@ -1,61 +1,45 @@
-asyncapi: 2.6.0
+asyncapi: 3.1.0
 
 info:
-  title: Chat Socket.IO API
+  title: Concord Socket.IO API
   version: 1.0.0
   description: WebSocket API for chat communication.
 
 servers:
   development:
-    url: localhost
-    protocol: socketio
+    host: localhost
+    protocol: socket.io
     description: NGINX WebSocket endpoint
 
 channels:
-  chat:send:
-    description: Client sends a new chat message
-    subscribe:
-      summary: Receive message from client
-      message:
-        $ref: '#/components/messages/NewChatMessage'
+  messageCreated:
+    address: message:created
+    messages:
+      messageCreated:
+        $ref: "#/components/messages/messageCreated"
 
-  chat:message:
-    description: Broadcast message to clients
-    publish:
-      summary: Server broadcasts chat message
-      message:
-        $ref: '#/components/messages/ChatMessage'
-
+operations:
+  onMessageCreated:
+    action: receive
+    channel:
+      $ref: '#/channels/messageCreated'
+      
 components:
   messages:
-    ChatMessage:
-      name: ChatMessage
-      contentType: application/json
+    messageCreated:
       payload:
-        $ref: '#/components/schemas/ChatMessage'
-
-    NewChatMessage:
-      name: NewChatMessage
-      contentType: application/json
-      payload:
-        $ref: '#/components/schemas/NewChatMessage'
+        $ref: "#/components/schemas/messageCreated"
 
   schemas:
-    ChatMessage:
+    messageCreated:
       type: object
       properties:
-        user:
+        channelId:
+          type: integer
+        userId:
           type: string
-          example: "john"
-        message:
+        text:
           type: string
-          example: "Hello everyone!"
-        timestamp:
+        createdAt:
           type: string
           format: date-time
-    NewChatMessage:
-      type: object
-      properties:
-        message:
-          type: string
-          example: "Hello!"
