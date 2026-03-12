@@ -10,8 +10,8 @@ export const serverService = {
         userId: string
     }) {
 
-        if (!data.name)
-            throw new HttpError(400, "Server name required");
+        // if (!data.name)
+        //     throw new HttpError(400, "Server name required");
         try {
             const server = await serverRepo.createServer(data);
             return server;
@@ -25,12 +25,16 @@ export const serverService = {
         return serverRepo.getServers();
     },
 
+
+    async getServersMe(data: {
+        userId: string
+    }) {        
+        return serverRepo.getServersMe(data);
+    },
+
     async getServer(data: {
         serverId: string;
-        userId: string
     }) {   
-        if (!data.serverId)
-            throw new Error("Server ID is required");
         return serverRepo.getServer(data);
     },
 
@@ -49,7 +53,6 @@ export const serverService = {
             }
         }            
         return serverRepo.getServer({
-            userId: data.userId,
             serverId: data.serverId
         });
 
@@ -64,6 +67,7 @@ export const serverService = {
 
     async getServerUsers(data: {
         serverId: string;
+        userId: string
     }) {
         return serverRepo.getServerUsers(data);
     },
@@ -72,10 +76,10 @@ export const serverService = {
         userId: string;
         serverId: string;
     }) {
-        const role = await serverRoleRepo.getUser(data);
-        if (!role)
+        const isMember = await serverRoleRepo.getRoleById(data);
+        if (!isMember) 
             return serverRepo.joinServer(data);
-        return serverRepo.getServer(data);
+        throw new HttpError(400, "Bad request");
     },
 
   
@@ -83,14 +87,7 @@ export const serverService = {
         userId: string;
         serverId: string
     }) {
-        const role = await serverRoleRepo.getUser(data);
-        console.log("user role in delete: ", role);
-        if (!role)
-            throw new HttpError(401, "Unauthorized");
-        if (role.role !== 'owner')
-            return serverRepo.leaveServer(data);
-
-        return serverRepo.getServer(data);
+        return serverRepo.leaveServer(data);
     },
 
     async kickServer(data: {
@@ -98,15 +95,7 @@ export const serverService = {
         serverId: string;
         targetUserId: string
     }) {
-        const role = await serverRoleRepo.getUser(data);
-        console.log("user role in kick: ", role);
-        if (role && role.role === "owner" && data.userId != data.targetUserId)
-            return serverRepo.kickServer(data);
-        if (role && role.role !== "owner")
-            throw new HttpError(403, "Forbidden");
-        if (data.userId === data.targetUserId)
-            throw new HttpError(409, "Can't kick yourself")
-        throw new HttpError(500, "Error");
+        return serverRepo.kickServer(data);
     },
 
     async banServer(data: {
@@ -114,33 +103,18 @@ export const serverService = {
         serverId: string;
         targetUserId: string
     }) {
-        if (data.targetUserId) {
-            const role = await serverRoleRepo.getUser(data);
-            console.log("user role in ban: ", role);
-            if (role && role.role === "owner" && data.userId != data.targetUserId)
-                return serverRepo.banServer(data);
-            if (role && role.role !== 'owner')
-                throw new HttpError(403, "Forbidden");
-            if (data.userId === data.targetUserId)
-                throw new HttpError(409, "Can't ban yourself");
-            throw new HttpError(500, "Error");
-        }
-        // return serverRepo.banServer(data);
+        return serverRepo.banServer(data);
     },
 
     async getServerChannels(data: {
         userId: string;
         serverId: string;
     }) {
-        // return serverRepo.banServer(data);
+        const role = await serverRoleRepo.getRoleById(data);
+        console.log("user role in get server channels: ", role);
+        if (!role) 
+            throw new HttpError(403, "Forbidden");
+        return serverRepo.getServerChannels(data);
     },
-
-    async createServerChannel(data: {
-        userId: string;
-        serverId: string;
-    }) {
-        // return serverRepo.banServer(data);
-    },
-
 
 }

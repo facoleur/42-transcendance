@@ -1,3 +1,4 @@
+import type { ChannelType } from "../generated/prisma/enums";
 import prisma from "../prisma";
 
 export const serverRepo = {
@@ -9,7 +10,6 @@ export const serverRepo = {
         return prisma.server.create({
             data: {
                 name: data.name,
-                ownerId: data.userId,
                 roles: {
                     create: {
                         userId: data.userId,
@@ -24,18 +24,25 @@ export const serverRepo = {
         return prisma.server.findMany();
     },
 
-    async getServer(data: { 
-        serverId: string; 
+    async getServersMe(data: {
         userId: string
     }) {
-        return prisma.server.findFirst({
+        return prisma.server.findMany({
             where: {
-                id: data.serverId,
                 roles: {
                     some: { userId: data.userId }
                 }
-            },
-               
+            }
+        });
+    },
+
+    async getServer(data: { 
+        serverId: string; 
+    }) {
+        return prisma.server.findUnique({
+            where: {
+                id: data.serverId,
+            },               
         });
     },
 
@@ -47,20 +54,17 @@ export const serverRepo = {
         return prisma.server.update({
             where: {
                 id: data.serverId,
-                ownerId: data.userId,              
             },
             data: { name: data.name }
         }); 
     },
 
     async deleteServer(data: {
-        userId: string;
         serverId: string
     }) {
         return prisma.server.delete({
             where: { 
                id: data.serverId,
-               ownerId: data.userId
             }
         })
     },
@@ -157,7 +161,40 @@ export const serverRepo = {
                 }
             }
         });
-    }
+    },
 
+    async getServerChannels(data: {
+        userId: string;
+        serverId: string;
+    }) {
+        const server = await prisma.server.findUnique({
+            where: { id: data.serverId },
+            select: { channels: true }
+        });
+
+        return server?.channels ?? [];
+    },
+
+    async createServerChannel(data: {
+        userId: string;
+        serverId: string;
+        name: string;
+        type: ChannelType;
+    }) {
+        return prisma.server.update({
+            where: { id: data.serverId },
+            data: {
+                channels: {
+                    create: {
+                        name: data.name,
+                        type: data.type
+                    }
+                }
+            }
+        })
+    },
+
+
+   
 
 }

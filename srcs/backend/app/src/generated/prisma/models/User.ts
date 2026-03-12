@@ -198,7 +198,6 @@ export type UserWhereInput = {
   requestsReceived?: Prisma.RequestListRelationFilter
   roles?: Prisma.ServerRoleListRelationFilter
   bans?: Prisma.BanListRelationFilter
-  ownedServers?: Prisma.ServerListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -216,7 +215,6 @@ export type UserOrderByWithRelationInput = {
   requestsReceived?: Prisma.RequestOrderByRelationAggregateInput
   roles?: Prisma.ServerRoleOrderByRelationAggregateInput
   bans?: Prisma.BanOrderByRelationAggregateInput
-  ownedServers?: Prisma.ServerOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -237,7 +235,6 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   requestsReceived?: Prisma.RequestListRelationFilter
   roles?: Prisma.ServerRoleListRelationFilter
   bans?: Prisma.BanListRelationFilter
-  ownedServers?: Prisma.ServerListRelationFilter
 }, "id">
 
 export type UserOrderByWithAggregationInput = {
@@ -279,7 +276,6 @@ export type UserCreateInput = {
   requestsReceived?: Prisma.RequestCreateNestedManyWithoutReceiverInput
   roles?: Prisma.ServerRoleCreateNestedManyWithoutUserInput
   bans?: Prisma.BanCreateNestedManyWithoutUserInput
-  ownedServers?: Prisma.ServerCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -297,7 +293,6 @@ export type UserUncheckedCreateInput = {
   requestsReceived?: Prisma.RequestUncheckedCreateNestedManyWithoutReceiverInput
   roles?: Prisma.ServerRoleUncheckedCreateNestedManyWithoutUserInput
   bans?: Prisma.BanUncheckedCreateNestedManyWithoutUserInput
-  ownedServers?: Prisma.ServerUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUpdateInput = {
@@ -315,7 +310,6 @@ export type UserUpdateInput = {
   requestsReceived?: Prisma.RequestUpdateManyWithoutReceiverNestedInput
   roles?: Prisma.ServerRoleUpdateManyWithoutUserNestedInput
   bans?: Prisma.BanUpdateManyWithoutUserNestedInput
-  ownedServers?: Prisma.ServerUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -333,7 +327,6 @@ export type UserUncheckedUpdateInput = {
   requestsReceived?: Prisma.RequestUncheckedUpdateManyWithoutReceiverNestedInput
   roles?: Prisma.ServerRoleUncheckedUpdateManyWithoutUserNestedInput
   bans?: Prisma.BanUncheckedUpdateManyWithoutUserNestedInput
-  ownedServers?: Prisma.ServerUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -403,20 +396,6 @@ export type UserMinOrderByAggregateInput = {
   avatar?: Prisma.SortOrder
   email?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-}
-
-export type UserCreateNestedOneWithoutOwnedServersInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutOwnedServersInput, Prisma.UserUncheckedCreateWithoutOwnedServersInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOwnedServersInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
-export type UserUpdateOneRequiredWithoutOwnedServersNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutOwnedServersInput, Prisma.UserUncheckedCreateWithoutOwnedServersInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOwnedServersInput
-  upsert?: Prisma.UserUpsertWithoutOwnedServersInput
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutOwnedServersInput, Prisma.UserUpdateWithoutOwnedServersInput>, Prisma.UserUncheckedUpdateWithoutOwnedServersInput>
 }
 
 export type UserCreateNestedOneWithoutRolesInput = {
@@ -607,90 +586,6 @@ export type UserUncheckedUpdateManyWithoutChannelsNestedInput = {
   deleteMany?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
 }
 
-export type UserCreateWithoutOwnedServersInput = {
-  id: string
-  username: string
-  bio?: string | null
-  avatar?: string | null
-  email: string
-  createdAt?: Date | string
-  messages?: Prisma.MessageCreateNestedManyWithoutUserInput
-  channels?: Prisma.ChannelCreateNestedManyWithoutUsersInput
-  friends?: Prisma.UserCreateNestedManyWithoutFriendofInput
-  friendof?: Prisma.UserCreateNestedManyWithoutFriendsInput
-  requestsSent?: Prisma.RequestCreateNestedManyWithoutSenderInput
-  requestsReceived?: Prisma.RequestCreateNestedManyWithoutReceiverInput
-  roles?: Prisma.ServerRoleCreateNestedManyWithoutUserInput
-  bans?: Prisma.BanCreateNestedManyWithoutUserInput
-}
-
-export type UserUncheckedCreateWithoutOwnedServersInput = {
-  id: string
-  username: string
-  bio?: string | null
-  avatar?: string | null
-  email: string
-  createdAt?: Date | string
-  messages?: Prisma.MessageUncheckedCreateNestedManyWithoutUserInput
-  channels?: Prisma.ChannelUncheckedCreateNestedManyWithoutUsersInput
-  friends?: Prisma.UserUncheckedCreateNestedManyWithoutFriendofInput
-  friendof?: Prisma.UserUncheckedCreateNestedManyWithoutFriendsInput
-  requestsSent?: Prisma.RequestUncheckedCreateNestedManyWithoutSenderInput
-  requestsReceived?: Prisma.RequestUncheckedCreateNestedManyWithoutReceiverInput
-  roles?: Prisma.ServerRoleUncheckedCreateNestedManyWithoutUserInput
-  bans?: Prisma.BanUncheckedCreateNestedManyWithoutUserInput
-}
-
-export type UserCreateOrConnectWithoutOwnedServersInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutOwnedServersInput, Prisma.UserUncheckedCreateWithoutOwnedServersInput>
-}
-
-export type UserUpsertWithoutOwnedServersInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutOwnedServersInput, Prisma.UserUncheckedUpdateWithoutOwnedServersInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutOwnedServersInput, Prisma.UserUncheckedCreateWithoutOwnedServersInput>
-  where?: Prisma.UserWhereInput
-}
-
-export type UserUpdateToOneWithWhereWithoutOwnedServersInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutOwnedServersInput, Prisma.UserUncheckedUpdateWithoutOwnedServersInput>
-}
-
-export type UserUpdateWithoutOwnedServersInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.StringFieldUpdateOperationsInput | string
-  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  messages?: Prisma.MessageUpdateManyWithoutUserNestedInput
-  channels?: Prisma.ChannelUpdateManyWithoutUsersNestedInput
-  friends?: Prisma.UserUpdateManyWithoutFriendofNestedInput
-  friendof?: Prisma.UserUpdateManyWithoutFriendsNestedInput
-  requestsSent?: Prisma.RequestUpdateManyWithoutSenderNestedInput
-  requestsReceived?: Prisma.RequestUpdateManyWithoutReceiverNestedInput
-  roles?: Prisma.ServerRoleUpdateManyWithoutUserNestedInput
-  bans?: Prisma.BanUpdateManyWithoutUserNestedInput
-}
-
-export type UserUncheckedUpdateWithoutOwnedServersInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.StringFieldUpdateOperationsInput | string
-  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  messages?: Prisma.MessageUncheckedUpdateManyWithoutUserNestedInput
-  channels?: Prisma.ChannelUncheckedUpdateManyWithoutUsersNestedInput
-  friends?: Prisma.UserUncheckedUpdateManyWithoutFriendofNestedInput
-  friendof?: Prisma.UserUncheckedUpdateManyWithoutFriendsNestedInput
-  requestsSent?: Prisma.RequestUncheckedUpdateManyWithoutSenderNestedInput
-  requestsReceived?: Prisma.RequestUncheckedUpdateManyWithoutReceiverNestedInput
-  roles?: Prisma.ServerRoleUncheckedUpdateManyWithoutUserNestedInput
-  bans?: Prisma.BanUncheckedUpdateManyWithoutUserNestedInput
-}
-
 export type UserCreateWithoutRolesInput = {
   id: string
   username: string
@@ -705,7 +600,6 @@ export type UserCreateWithoutRolesInput = {
   requestsSent?: Prisma.RequestCreateNestedManyWithoutSenderInput
   requestsReceived?: Prisma.RequestCreateNestedManyWithoutReceiverInput
   bans?: Prisma.BanCreateNestedManyWithoutUserInput
-  ownedServers?: Prisma.ServerCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutRolesInput = {
@@ -722,7 +616,6 @@ export type UserUncheckedCreateWithoutRolesInput = {
   requestsSent?: Prisma.RequestUncheckedCreateNestedManyWithoutSenderInput
   requestsReceived?: Prisma.RequestUncheckedCreateNestedManyWithoutReceiverInput
   bans?: Prisma.BanUncheckedCreateNestedManyWithoutUserInput
-  ownedServers?: Prisma.ServerUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutRolesInput = {
@@ -755,7 +648,6 @@ export type UserUpdateWithoutRolesInput = {
   requestsSent?: Prisma.RequestUpdateManyWithoutSenderNestedInput
   requestsReceived?: Prisma.RequestUpdateManyWithoutReceiverNestedInput
   bans?: Prisma.BanUpdateManyWithoutUserNestedInput
-  ownedServers?: Prisma.ServerUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRolesInput = {
@@ -772,7 +664,6 @@ export type UserUncheckedUpdateWithoutRolesInput = {
   requestsSent?: Prisma.RequestUncheckedUpdateManyWithoutSenderNestedInput
   requestsReceived?: Prisma.RequestUncheckedUpdateManyWithoutReceiverNestedInput
   bans?: Prisma.BanUncheckedUpdateManyWithoutUserNestedInput
-  ownedServers?: Prisma.ServerUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutBansInput = {
@@ -789,7 +680,6 @@ export type UserCreateWithoutBansInput = {
   requestsSent?: Prisma.RequestCreateNestedManyWithoutSenderInput
   requestsReceived?: Prisma.RequestCreateNestedManyWithoutReceiverInput
   roles?: Prisma.ServerRoleCreateNestedManyWithoutUserInput
-  ownedServers?: Prisma.ServerCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutBansInput = {
@@ -806,7 +696,6 @@ export type UserUncheckedCreateWithoutBansInput = {
   requestsSent?: Prisma.RequestUncheckedCreateNestedManyWithoutSenderInput
   requestsReceived?: Prisma.RequestUncheckedCreateNestedManyWithoutReceiverInput
   roles?: Prisma.ServerRoleUncheckedCreateNestedManyWithoutUserInput
-  ownedServers?: Prisma.ServerUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutBansInput = {
@@ -839,7 +728,6 @@ export type UserUpdateWithoutBansInput = {
   requestsSent?: Prisma.RequestUpdateManyWithoutSenderNestedInput
   requestsReceived?: Prisma.RequestUpdateManyWithoutReceiverNestedInput
   roles?: Prisma.ServerRoleUpdateManyWithoutUserNestedInput
-  ownedServers?: Prisma.ServerUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBansInput = {
@@ -856,7 +744,6 @@ export type UserUncheckedUpdateWithoutBansInput = {
   requestsSent?: Prisma.RequestUncheckedUpdateManyWithoutSenderNestedInput
   requestsReceived?: Prisma.RequestUncheckedUpdateManyWithoutReceiverNestedInput
   roles?: Prisma.ServerRoleUncheckedUpdateManyWithoutUserNestedInput
-  ownedServers?: Prisma.ServerUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutFriendofInput = {
@@ -873,7 +760,6 @@ export type UserCreateWithoutFriendofInput = {
   requestsReceived?: Prisma.RequestCreateNestedManyWithoutReceiverInput
   roles?: Prisma.ServerRoleCreateNestedManyWithoutUserInput
   bans?: Prisma.BanCreateNestedManyWithoutUserInput
-  ownedServers?: Prisma.ServerCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutFriendofInput = {
@@ -890,7 +776,6 @@ export type UserUncheckedCreateWithoutFriendofInput = {
   requestsReceived?: Prisma.RequestUncheckedCreateNestedManyWithoutReceiverInput
   roles?: Prisma.ServerRoleUncheckedCreateNestedManyWithoutUserInput
   bans?: Prisma.BanUncheckedCreateNestedManyWithoutUserInput
-  ownedServers?: Prisma.ServerUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutFriendofInput = {
@@ -912,7 +797,6 @@ export type UserCreateWithoutFriendsInput = {
   requestsReceived?: Prisma.RequestCreateNestedManyWithoutReceiverInput
   roles?: Prisma.ServerRoleCreateNestedManyWithoutUserInput
   bans?: Prisma.BanCreateNestedManyWithoutUserInput
-  ownedServers?: Prisma.ServerCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutFriendsInput = {
@@ -929,7 +813,6 @@ export type UserUncheckedCreateWithoutFriendsInput = {
   requestsReceived?: Prisma.RequestUncheckedCreateNestedManyWithoutReceiverInput
   roles?: Prisma.ServerRoleUncheckedCreateNestedManyWithoutUserInput
   bans?: Prisma.BanUncheckedCreateNestedManyWithoutUserInput
-  ownedServers?: Prisma.ServerUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutFriendsInput = {
@@ -995,7 +878,6 @@ export type UserCreateWithoutRequestsSentInput = {
   requestsReceived?: Prisma.RequestCreateNestedManyWithoutReceiverInput
   roles?: Prisma.ServerRoleCreateNestedManyWithoutUserInput
   bans?: Prisma.BanCreateNestedManyWithoutUserInput
-  ownedServers?: Prisma.ServerCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutRequestsSentInput = {
@@ -1012,7 +894,6 @@ export type UserUncheckedCreateWithoutRequestsSentInput = {
   requestsReceived?: Prisma.RequestUncheckedCreateNestedManyWithoutReceiverInput
   roles?: Prisma.ServerRoleUncheckedCreateNestedManyWithoutUserInput
   bans?: Prisma.BanUncheckedCreateNestedManyWithoutUserInput
-  ownedServers?: Prisma.ServerUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutRequestsSentInput = {
@@ -1034,7 +915,6 @@ export type UserCreateWithoutRequestsReceivedInput = {
   requestsSent?: Prisma.RequestCreateNestedManyWithoutSenderInput
   roles?: Prisma.ServerRoleCreateNestedManyWithoutUserInput
   bans?: Prisma.BanCreateNestedManyWithoutUserInput
-  ownedServers?: Prisma.ServerCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutRequestsReceivedInput = {
@@ -1051,7 +931,6 @@ export type UserUncheckedCreateWithoutRequestsReceivedInput = {
   requestsSent?: Prisma.RequestUncheckedCreateNestedManyWithoutSenderInput
   roles?: Prisma.ServerRoleUncheckedCreateNestedManyWithoutUserInput
   bans?: Prisma.BanUncheckedCreateNestedManyWithoutUserInput
-  ownedServers?: Prisma.ServerUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutRequestsReceivedInput = {
@@ -1084,7 +963,6 @@ export type UserUpdateWithoutRequestsSentInput = {
   requestsReceived?: Prisma.RequestUpdateManyWithoutReceiverNestedInput
   roles?: Prisma.ServerRoleUpdateManyWithoutUserNestedInput
   bans?: Prisma.BanUpdateManyWithoutUserNestedInput
-  ownedServers?: Prisma.ServerUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRequestsSentInput = {
@@ -1101,7 +979,6 @@ export type UserUncheckedUpdateWithoutRequestsSentInput = {
   requestsReceived?: Prisma.RequestUncheckedUpdateManyWithoutReceiverNestedInput
   roles?: Prisma.ServerRoleUncheckedUpdateManyWithoutUserNestedInput
   bans?: Prisma.BanUncheckedUpdateManyWithoutUserNestedInput
-  ownedServers?: Prisma.ServerUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUpsertWithoutRequestsReceivedInput = {
@@ -1129,7 +1006,6 @@ export type UserUpdateWithoutRequestsReceivedInput = {
   requestsSent?: Prisma.RequestUpdateManyWithoutSenderNestedInput
   roles?: Prisma.ServerRoleUpdateManyWithoutUserNestedInput
   bans?: Prisma.BanUpdateManyWithoutUserNestedInput
-  ownedServers?: Prisma.ServerUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRequestsReceivedInput = {
@@ -1146,7 +1022,6 @@ export type UserUncheckedUpdateWithoutRequestsReceivedInput = {
   requestsSent?: Prisma.RequestUncheckedUpdateManyWithoutSenderNestedInput
   roles?: Prisma.ServerRoleUncheckedUpdateManyWithoutUserNestedInput
   bans?: Prisma.BanUncheckedUpdateManyWithoutUserNestedInput
-  ownedServers?: Prisma.ServerUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutMessagesInput = {
@@ -1163,7 +1038,6 @@ export type UserCreateWithoutMessagesInput = {
   requestsReceived?: Prisma.RequestCreateNestedManyWithoutReceiverInput
   roles?: Prisma.ServerRoleCreateNestedManyWithoutUserInput
   bans?: Prisma.BanCreateNestedManyWithoutUserInput
-  ownedServers?: Prisma.ServerCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutMessagesInput = {
@@ -1180,7 +1054,6 @@ export type UserUncheckedCreateWithoutMessagesInput = {
   requestsReceived?: Prisma.RequestUncheckedCreateNestedManyWithoutReceiverInput
   roles?: Prisma.ServerRoleUncheckedCreateNestedManyWithoutUserInput
   bans?: Prisma.BanUncheckedCreateNestedManyWithoutUserInput
-  ownedServers?: Prisma.ServerUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutMessagesInput = {
@@ -1213,7 +1086,6 @@ export type UserUpdateWithoutMessagesInput = {
   requestsReceived?: Prisma.RequestUpdateManyWithoutReceiverNestedInput
   roles?: Prisma.ServerRoleUpdateManyWithoutUserNestedInput
   bans?: Prisma.BanUpdateManyWithoutUserNestedInput
-  ownedServers?: Prisma.ServerUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMessagesInput = {
@@ -1230,7 +1102,6 @@ export type UserUncheckedUpdateWithoutMessagesInput = {
   requestsReceived?: Prisma.RequestUncheckedUpdateManyWithoutReceiverNestedInput
   roles?: Prisma.ServerRoleUncheckedUpdateManyWithoutUserNestedInput
   bans?: Prisma.BanUncheckedUpdateManyWithoutUserNestedInput
-  ownedServers?: Prisma.ServerUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutChannelsInput = {
@@ -1247,7 +1118,6 @@ export type UserCreateWithoutChannelsInput = {
   requestsReceived?: Prisma.RequestCreateNestedManyWithoutReceiverInput
   roles?: Prisma.ServerRoleCreateNestedManyWithoutUserInput
   bans?: Prisma.BanCreateNestedManyWithoutUserInput
-  ownedServers?: Prisma.ServerCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutChannelsInput = {
@@ -1264,7 +1134,6 @@ export type UserUncheckedCreateWithoutChannelsInput = {
   requestsReceived?: Prisma.RequestUncheckedCreateNestedManyWithoutReceiverInput
   roles?: Prisma.ServerRoleUncheckedCreateNestedManyWithoutUserInput
   bans?: Prisma.BanUncheckedCreateNestedManyWithoutUserInput
-  ownedServers?: Prisma.ServerUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutChannelsInput = {
@@ -1302,7 +1171,6 @@ export type UserUpdateWithoutFriendofInput = {
   requestsReceived?: Prisma.RequestUpdateManyWithoutReceiverNestedInput
   roles?: Prisma.ServerRoleUpdateManyWithoutUserNestedInput
   bans?: Prisma.BanUpdateManyWithoutUserNestedInput
-  ownedServers?: Prisma.ServerUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFriendofInput = {
@@ -1319,7 +1187,6 @@ export type UserUncheckedUpdateWithoutFriendofInput = {
   requestsReceived?: Prisma.RequestUncheckedUpdateManyWithoutReceiverNestedInput
   roles?: Prisma.ServerRoleUncheckedUpdateManyWithoutUserNestedInput
   bans?: Prisma.BanUncheckedUpdateManyWithoutUserNestedInput
-  ownedServers?: Prisma.ServerUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutFriendofInput = {
@@ -1345,7 +1212,6 @@ export type UserUpdateWithoutFriendsInput = {
   requestsReceived?: Prisma.RequestUpdateManyWithoutReceiverNestedInput
   roles?: Prisma.ServerRoleUpdateManyWithoutUserNestedInput
   bans?: Prisma.BanUpdateManyWithoutUserNestedInput
-  ownedServers?: Prisma.ServerUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFriendsInput = {
@@ -1362,7 +1228,6 @@ export type UserUncheckedUpdateWithoutFriendsInput = {
   requestsReceived?: Prisma.RequestUncheckedUpdateManyWithoutReceiverNestedInput
   roles?: Prisma.ServerRoleUncheckedUpdateManyWithoutUserNestedInput
   bans?: Prisma.BanUncheckedUpdateManyWithoutUserNestedInput
-  ownedServers?: Prisma.ServerUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutFriendsInput = {
@@ -1388,7 +1253,6 @@ export type UserUpdateWithoutChannelsInput = {
   requestsReceived?: Prisma.RequestUpdateManyWithoutReceiverNestedInput
   roles?: Prisma.ServerRoleUpdateManyWithoutUserNestedInput
   bans?: Prisma.BanUpdateManyWithoutUserNestedInput
-  ownedServers?: Prisma.ServerUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutChannelsInput = {
@@ -1405,7 +1269,6 @@ export type UserUncheckedUpdateWithoutChannelsInput = {
   requestsReceived?: Prisma.RequestUncheckedUpdateManyWithoutReceiverNestedInput
   roles?: Prisma.ServerRoleUncheckedUpdateManyWithoutUserNestedInput
   bans?: Prisma.BanUncheckedUpdateManyWithoutUserNestedInput
-  ownedServers?: Prisma.ServerUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutChannelsInput = {
@@ -1431,7 +1294,6 @@ export type UserCountOutputType = {
   requestsReceived: number
   roles: number
   bans: number
-  ownedServers: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1443,7 +1305,6 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   requestsReceived?: boolean | UserCountOutputTypeCountRequestsReceivedArgs
   roles?: boolean | UserCountOutputTypeCountRolesArgs
   bans?: boolean | UserCountOutputTypeCountBansArgs
-  ownedServers?: boolean | UserCountOutputTypeCountOwnedServersArgs
 }
 
 /**
@@ -1512,13 +1373,6 @@ export type UserCountOutputTypeCountBansArgs<ExtArgs extends runtime.Types.Exten
   where?: Prisma.BanWhereInput
 }
 
-/**
- * UserCountOutputType without action
- */
-export type UserCountOutputTypeCountOwnedServersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ServerWhereInput
-}
-
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1535,7 +1389,6 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   requestsReceived?: boolean | Prisma.User$requestsReceivedArgs<ExtArgs>
   roles?: boolean | Prisma.User$rolesArgs<ExtArgs>
   bans?: boolean | Prisma.User$bansArgs<ExtArgs>
-  ownedServers?: boolean | Prisma.User$ownedServersArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1576,7 +1429,6 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   requestsReceived?: boolean | Prisma.User$requestsReceivedArgs<ExtArgs>
   roles?: boolean | Prisma.User$rolesArgs<ExtArgs>
   bans?: boolean | Prisma.User$bansArgs<ExtArgs>
-  ownedServers?: boolean | Prisma.User$ownedServersArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1593,7 +1445,6 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     requestsReceived: Prisma.$RequestPayload<ExtArgs>[]
     roles: Prisma.$ServerRolePayload<ExtArgs>[]
     bans: Prisma.$BanPayload<ExtArgs>[]
-    ownedServers: Prisma.$ServerPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2004,7 +1855,6 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   requestsReceived<T extends Prisma.User$requestsReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$requestsReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   roles<T extends Prisma.User$rolesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$rolesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ServerRolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   bans<T extends Prisma.User$bansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$bansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  ownedServers<T extends Prisma.User$ownedServersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ownedServersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ServerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2617,30 +2467,6 @@ export type User$bansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   take?: number
   skip?: number
   distinct?: Prisma.BanScalarFieldEnum | Prisma.BanScalarFieldEnum[]
-}
-
-/**
- * User.ownedServers
- */
-export type User$ownedServersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Server
-   */
-  select?: Prisma.ServerSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Server
-   */
-  omit?: Prisma.ServerOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ServerInclude<ExtArgs> | null
-  where?: Prisma.ServerWhereInput
-  orderBy?: Prisma.ServerOrderByWithRelationInput | Prisma.ServerOrderByWithRelationInput[]
-  cursor?: Prisma.ServerWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.ServerScalarFieldEnum | Prisma.ServerScalarFieldEnum[]
 }
 
 /**

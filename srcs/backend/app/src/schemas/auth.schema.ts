@@ -62,8 +62,8 @@ export const authSchema = {
         querystring: authExchangeQuery,
         response: {
             ...responseSchema.redirectResponse,
-            ...responseSchema.unauthorizedErrorResponse,
-            ...responseSchema.internalErrorResponse
+            ...responseSchema.unauthorized,
+            ...responseSchema.internalServerError
         },
     },
 
@@ -79,8 +79,8 @@ export const authSchema = {
                 properties: { statusCode: { type: "number" }, message: { type: "string" } },
                 example: { statusCode: 400, message: "Missing username or password" }
             },
-            ...responseSchema.unauthorizedErrorResponse,
-            ...responseSchema.internalErrorResponse
+            ...responseSchema.unauthorized,
+            ...responseSchema.internalServerError
         }
     },
 

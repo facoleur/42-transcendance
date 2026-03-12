@@ -1,4 +1,5 @@
 
+import type { RequestStatus } from "../generated/prisma/enums";
 import  prisma  from "../prisma";
 
 export const requestRepo = {
@@ -16,7 +17,24 @@ export const requestRepo = {
         });            
     },
 
-    async findById(data: {
+    async createRequest(data: {
+        userId: string;
+        receiverId: string;
+
+    }) {
+        return prisma.request.create({
+            data: {
+                sender: { 
+                    connect: {  id:  data.userId  }
+                },
+                receiver: {
+                    connect: { id: data.receiverId }
+                }
+            }
+        })
+    },
+
+    async getRequest(data: {
         requestId: string;
     }) {
         return prisma.request.findUnique({
@@ -24,18 +42,14 @@ export const requestRepo = {
         });
     },
 
-    async find(data: {
-        userId1: string;
-        userId2: string;
+    async updateRequest(data: {
+        requestId: string;
+        status: RequestStatus;
     }) {
-        return prisma.request.findFirst({
-            where: {
-                OR: [
-                    { senderId: data.userId1, receiverId: data.userId2 },
-                    { receiverId: data.userId2, senderId: data.userId1 },
-                ]
-            }
-        });
+        return prisma.request.update({
+            where: { id: data.requestId },
+            data: { status: data.status }
+        })
     },
 
     async deleteRequest(data: {
@@ -44,41 +58,6 @@ export const requestRepo = {
         return prisma.request.delete({
             where: { id: data.requestId }
         });
-    },
-
-    async sendRequest(data: {
-        userId: string;
-        targetUserId: string
-    }) {
-        return prisma.request.create({
-            data: { 
-                senderId: data.userId,
-                receiverId: data.targetUserId,
-                status: "pending"
-            }
-        });            
-    },
-    async acceptRequest(data: {
-        requestId: string;
-    }) {
-        return prisma.request.update({
-            where: { 
-                id: data.requestId             
-            },
-            data: {
-                status: "accepted"
-            }
-        });            
-    },
-
-
-    async cancelRequest(data: {
-        requestId: string
-    }) {
-        return prisma.request.update({
-            where: { id: data.requestId },
-            data: { status: "cancelled" }
-        });            
     },
 
 

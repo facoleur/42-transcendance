@@ -1,16 +1,4 @@
-
-const unauthorizedError = {
-    description: 'Unauthorized access',
-    type: 'object',
-    properties: {
-        statusCode: { type: 'number' },
-        message: { type: 'string' },
-    },
-    example: {
-        statusCode: 401,
-        message: 'Unauthorized'
-    }
-}
+import { channelErrors, responseSchema } from "./utils.schema";
 
 const conflictError = {
     description: 'Conflict error',
@@ -26,54 +14,47 @@ const conflictError = {
     }
 };
 
-const requiredError = {
-    description: 'Server name required',
-    type: 'object',
-    properties: {
-        statusCode: { type: "number", const: 400 },
-        message: { type: "string" }
-    },
-    required: ["statusCode", "message"],
-    example: {
-        statusCode: 400,
-        message: "Server name required"
-    }
-}
-
-const PermissionDeniedError = {
-    description: 'Not permitted',
-    type: 'object',
-    properties: {
-        statusCode: { type: "number", const: 403 },
-        message: { type: "string" }
-    },
-    required: ["statusCode", "message"],
-    example: {
-        statusCode: 403,
-        message: "Forbidden"
-    }
-}
-
 const serverParams = {
     type: 'object',
     properties: {
-        serverId: { type: 'string' }
+        serverId: { type: 'string', minLength: 1 }
     },
     required: ['serverId']
 }
 
-const serverBody = {
+const createServerBody = {
     type: 'object',
     properties: {
-        name: { type: 'string' }
+        name: { type: 'string', minLength: 1 }
     },
     required: ['name']
-}
+};
+
+const createServerChannelBody = {
+    type: 'object',
+    properties: {
+        name: { type: 'string', minLength: 1 },
+        type: { 
+            type: 'string',
+            enum: ["voice", "text"]
+        },
+    },
+    required: ['name', 'type']
+};
 
 
 export const serverSchema = {
+    server: {
+        $id: "Server",
+        type: 'object',
+        properties: {
+            id: { type: "string" },
+            name: { type: "string" },
+        }
+    },
+
     getServers: {
-        summary: "Get servers",
+        summary: "Get public servers",
         tags: ["Servers"],
         response: {
             200: {
@@ -82,7 +63,23 @@ export const serverSchema = {
                 items: { $ref: "Server#"},
                 required: ["id", "name"]
             },
-            401: unauthorizedError
+            ...responseSchema.unauthorized,
+            ...responseSchema.internalServerError,
+        }
+    },
+
+    getServersMe: {
+        summary: "Get servers user belongs to",
+        tags: ["Servers"],
+        response: {
+            200: {
+                description: "list of servers",
+                type: 'array',
+                items: { $ref: "Server#"},
+                required: ["id", "name"]
+            },
+            ...responseSchema.unauthorized,
+            ...responseSchema.internalServerError,
         }
     },
 
@@ -92,39 +89,49 @@ export const serverSchema = {
         params: serverParams,
         response: {
             200: {
-                description: "get a server",
+                description: "server",
                 $ref: 'Server#'
             },
-            401: unauthorizedError
+            ...responseSchema.unauthorized,
+            ...responseSchema.notFound,
+            ...responseSchema.internalServerError,
+            ...responseSchema.forbidden,
+            ...responseSchema.badRequest
         }
     },
      
     createServer: {
         summary: "Create a server",
         tags: ["Servers"],
-        body: serverBody,
+        body: createServerBody,
         response: {
             200: {
                 description: "created server",
                 $ref: "Server#"
             },
-            401: unauthorizedError,
+            ...responseSchema.unauthorized,
+            ...responseSchema.internalServerError,
+            ...responseSchema.badRequest,
             409: conflictError,
-            400: requiredError
+            
         }
     },
 
     updateServer: {
         summary: "Update a server",
         tags: ["Servers"],
-        body: serverBody,
+        body: createServerBody,
         params: serverParams,
         response: {
             200: {
-                description: "update server",
+                description: "updated server",
                 $ref: "Server#"
             },
-            401: unauthorizedError,
+            ...responseSchema.unauthorized,
+            ...responseSchema.notFound,
+            ...responseSchema.internalServerError,
+            ...responseSchema.badRequest,
+            ...responseSchema.forbidden,
             409: conflictError
         }
     },
@@ -135,10 +142,14 @@ export const serverSchema = {
         params: serverParams,
         response: {
             200: {
-                description: "delete server",
+                description: "deleted server",
                 $ref: "Server#"
             },
-            401: unauthorizedError
+            ...responseSchema.unauthorized,
+            ...responseSchema.notFound,
+            ...responseSchema.forbidden,
+            ...responseSchema.internalServerError,
+            ...responseSchema.badRequest
         }
     },
 
@@ -153,7 +164,11 @@ export const serverSchema = {
                 items: { $ref: "User#"},
                 required: ["id", "username"]
             },
-            401: unauthorizedError
+            ...responseSchema.unauthorized,
+            ...responseSchema.internalServerError,
+            ...responseSchema.notFound,
+            ...responseSchema.badRequest,
+            ...responseSchema.forbidden
         }        
     },
 
@@ -166,7 +181,10 @@ export const serverSchema = {
                 description: "join server",
                 $ref: "Server#"
             },
-            401: unauthorizedError
+            ...responseSchema.unauthorized,
+            ...responseSchema.notFound,
+            ...responseSchema.internalServerError,
+            ...responseSchema.badRequest,
         }
     },
 
@@ -179,7 +197,11 @@ export const serverSchema = {
                 description: "leave server",
                 $ref: "Server#"
             },
-            401: unauthorizedError
+            ...responseSchema.unauthorized,
+            ...responseSchema.notFound,
+            ...responseSchema.internalServerError,
+            ...responseSchema.badRequest,
+            ...responseSchema.forbidden
         }
     },
 
@@ -190,7 +212,8 @@ export const serverSchema = {
             type: "object",
             properties: {
                 ...serverParams.properties,
-                targetUserId: { type: "string" }
+                targetUserId: { type: "string", minLength: 1 }
+
             },
             required: [...serverParams.required, "targetUserId"]
 
@@ -200,8 +223,11 @@ export const serverSchema = {
                 description: "kick from server",
                 $ref: "Server#"
             },
-            401: unauthorizedError,
-            403: PermissionDeniedError
+            ...responseSchema.unauthorized,
+            ...responseSchema.forbidden,
+            ...responseSchema.notFound,
+            ...responseSchema.internalServerError,
+            ...responseSchema.badRequest
         }
     },
 
@@ -212,7 +238,7 @@ export const serverSchema = {
         body: {
             type: 'object',
             properties: {
-                targetUserId: { type: 'string' }
+                targetUserId: { type: 'string', minLength: 1 }
             },
             required: ['targetUserId']
         },
@@ -221,8 +247,11 @@ export const serverSchema = {
                 description: "ban from server",
                 $ref: "Server#"
             },
-            401: unauthorizedError,
-            403: PermissionDeniedError,
+            ...responseSchema.unauthorized,
+            ...responseSchema.forbidden,
+            ...responseSchema.notFound,
+            ...responseSchema.internalServerError,
+            ...responseSchema.badRequest
             
         }
     },
@@ -232,15 +261,37 @@ export const serverSchema = {
         tags: ["Servers"],
         params: serverParams,
         response: {
-            401: unauthorizedError
+            200: {
+                description: "server channels",
+                type: 'array',
+                items: { $ref: 'Channel#' }
+            },
+            ...responseSchema.unauthorized,
+            ...responseSchema.forbidden,
+            ...responseSchema.notFound,
+            ...responseSchema.internalServerError,
+            ...responseSchema.badRequest
         }
     },
 
     createServerChannel: {
-        summary: "create server channel",
+        summary: "create a server channel",
         tags: ["Servers"],
+        params: serverParams,
+        body: createServerChannelBody,
         response: {
-            401: unauthorizedError
+            200: {
+                description: "server channel",
+                $ref: "Channel#"
+            },
+            ...responseSchema.unauthorized,
+            ...responseSchema.forbidden,
+            ...responseSchema.notFound,
+            ...responseSchema.internalServerError,
+            ...responseSchema.badRequest,
+            409: channelErrors.conflict,
+            
+
         }
     }
 }

@@ -1,4 +1,5 @@
 import 'fastify'
+import type { RequestStatus } from '../generated/prisma/enums';
 
 declare module "fastify" {
     interface FastifyRequest {
@@ -7,22 +8,41 @@ declare module "fastify" {
             username: string;
             email: string;
         } | null;
-        // cookies: {
-        //     access_token?: string;
-        //     refresh_token?: string;
-        //     [key: string]: string | undefined;
-        // };
+        channel: {
+            id: string;
+            name: string | null;
+            serverId: string | null;
+            type: string
+        } | null;
+        message: {
+            id: string;
+            text: string;
+            userId: string;
+            channelId: string;
+            createdAt: Date;
+        } | null;
+        requestEntity: {
+            id: string;
+            senderId: string;
+            receiverId: string;
+            status: RequestStatus;
+        } | null;
+        serverEntity: {
+            id: string;
+            name: string;
+        } | null;
+        serverRole: {
+            id: string;
+            userId: string;
+            serverId: string;
+            role: string;
+        } | null;
     }
+    
     interface FastifyInstance {
-        // config: {
-        //     CLIENT_SECRET: string;
-        //     NODE_ENV: string;
-        // };
         requireAuth: (req: any, reply:any) => Promise<void>;
     }
-    interface FastifyReply {
-        getResponseTime: () => Number
-    }
+   
 
 }
 

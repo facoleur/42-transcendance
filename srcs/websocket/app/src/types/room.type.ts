@@ -3,5 +3,6 @@
 
 export type Room  = {
     id: string;
-    users: string[]
+    users: Set<string>;
+    channels: Set<string>;
 }
