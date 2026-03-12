@@ -4,7 +4,7 @@ import { friendQueries } from "@/services/queries/friends";
 import { queryKeys } from "@/services/query-keys";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-function useAddFriend() {
+function useSendFriendRequest() {
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -15,4 +15,4 @@ function useAddFriend() {
   });
 }
 
-export default useAddFriend;
+export { useSendFriendRequest };

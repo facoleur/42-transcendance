@@ -56,8 +56,7 @@ services:
           target: /app
     environment:
       - WATCHPACK_POLLING=true
-      - NEXT_PUBLIC_BASE_URL=http://localhost
-
+      - NEXT_PUBLIC_BASE_URL=http://localhost/api
 
   postgres: #5
     <<: *defaults

@@ -11,8 +11,6 @@ function useFriends(): UseQueryResult<Friend[]> {
     queryFn: () => friendQueries.list(),
   });
 
-  console.log("friends", query.data);
-
   return query;
 }
 
