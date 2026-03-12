@@ -21,8 +21,6 @@ export const io = new Server(httpServer, {
 
 io.use(async (socket, next) => {
 
-    const token = authService.getToken(socket.handshake.headers.cookie);
-
     const token = authService.getToken(socket.handshake);
 
     if (!token)
