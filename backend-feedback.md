@@ -8,3 +8,10 @@ We dont want the frontend to fetch the whole list of users to match the username
 ### `api/servers/member`: should return 403 or 401 if the user is not a member of the server
 
 ### `api/requests`: should return the friends objects, at least: username
+
+### add `blockUser` endpoint
+
+### `api/users/me/friends/{friendId}` returns a 500 in all cases
+
+### server api should have an endpoint to know if user is admin of a server or not
+

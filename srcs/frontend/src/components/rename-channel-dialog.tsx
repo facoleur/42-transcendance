@@ -13,12 +13,12 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import useRenameChannel from "@/hooks/channels/use-rename-channel";
-import { TextChannel } from "@/types/server";
+import { TextChannel, VoiceChannel } from "@/types/server";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 type RenameChannelDialogProps = {
-  channel: TextChannel;
+  channel: TextChannel | VoiceChannel;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 };

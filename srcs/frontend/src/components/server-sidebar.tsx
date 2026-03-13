@@ -60,7 +60,11 @@ export const ServerSidebar = ({ server }: ServerSidebarProps) => {
         }
       >
         {server.voiceChannels.map((channel) => (
-          <VoiceChannelItem key={channel.id} channel={channel} />
+          <VoiceChannelItem
+            key={channel.id}
+            channel={channel}
+            isAdmin={isAdmin}
+          />
         ))}
       </Sidebar.Section>
 

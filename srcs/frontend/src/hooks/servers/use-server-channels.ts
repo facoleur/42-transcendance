@@ -9,7 +9,7 @@ import { useMemo } from "react";
 function useServerChannels(serverId: string) {
   const query = useQuery({
     queryKey: queryKeys.channels.byServer(serverId),
-    queryFn: () => channelQueries.byServer(serverId),
+    queryFn: () => channelQueries.list(serverId),
   });
 
   const textChannels: TextChannel[] = useMemo(
@@ -37,11 +37,19 @@ function useServerChannels(serverId: string) {
         users: [],
       }));
 
-    // if (fromApi.length === 0 && query.data !== undefined) {
-      return [{ id: `${serverId}-general-voice`, serverId, type: "voice" as const, name: "General", users: [] }];
-    // }
+    // // if (fromApi.length === 0 && query.data !== undefined) {
+    // return [
+    //   {
+    //     id: `${serverId}-general-voice`,
+    //     serverId,
+    //     type: "voice" as const,
+    //     name: "General",
+    //     users: [],
+    //   },
+    // ];
+    // // }
 
-    // return fromApi;
+    return fromApi;
   }, [query.data, serverId]);
 
   return {

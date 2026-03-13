@@ -20,4 +20,6 @@ export const friendQueries = {
     api.delete<void>(`/requests/${requestId}`),
   removeFriend: (friendId: string) =>
     api.delete<void>(`/users/me/friends/${friendId}`),
+  blockFriend: (friendId: string) =>
+    api.delete<void>(`/users/me/friends/block/${friendId}`),
 };

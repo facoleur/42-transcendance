@@ -89,7 +89,7 @@ export default function FriendsPage() {
                     </Button>
                   </RemoveFriendDialog>
 
-                  <BlockUserDialog username={friend.username}>
+                  <BlockUserDialog friend={friend} >
                     <Button size="icon-sm" variant="ghost" tooltip={t("blockUser")}>
                       <IconBan size={16} />
                     </Button>
