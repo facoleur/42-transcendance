@@ -12,6 +12,10 @@ services:
     container_name: keycloak
     env_file:
      - .env
+   command: start-dev --import-realm
+   volumes:
+     - ./keycloak/themes:/keycloak-26.5.2/themes
+     - ./keycloak/realm-export.json:/opt/keycloak/data/import/realm-export.json
 
   backend: #2
     <<: *defaults
