@@ -1,6 +1,8 @@
 import { HttpError } from "../errors";
+import type { RequestStatus } from "../generated/prisma/enums";
 import { requestRepo } from "../repositories/request.repo";
 import { userRepo } from "../repositories/user.repo";
+import { channelService } from "./channel.service";
 
 export const requestService = {
 
@@ -11,73 +13,52 @@ export const requestService = {
     },
 
     async getRequest(data: {
-        userId: string;
-        requestId: string
+        requestId: string;
+        userId: string
     }) {
-        const request = await requestRepo.findById({ requestId: data.requestId });
-        if (!request)
-            throw new HttpError(404, "Request not found");
-
-        if (request.senderId !== data.userId && request.receiverId !== data.userId)
-            throw new HttpError(403, "Access denied");
-        
-        return request;
+       
+        return requestRepo.getRequest(data);
     },
 
 
     async createRequest(data: {
         userId: string;
-        targetUserId: string
+        receiverId: string
     }) {
-        
-        // const targetUser = await userRepo.findById({ userId: data.userId });
-        // if (!targetUser)
-        //     throw new HttpError(404, "Target user not found");
-
-        // return requestRepo.createRequest(data);
+        if (data.userId === data.receiverId)
+            throw new HttpError(400, "Bad request");
+        return requestRepo.createRequest(data);
     },
 
 
     async updateRequest(data: {
+        requestId: string;
         userId: string;
-        targetUserId: string
+        status: RequestStatus
     }) {
-        // const targetUser = await userRepo.findById({ userId: data.userId });
-        // if (!targetUser)
-        //     throw new HttpError(404, "Target user not found");
-
-        // const request = await requestRepo.find({
-        //     userId1: data.userId,
-        //     userId2: data.targetUserId
-        // });
-
-        // if (!request)
-        //     throw new HttpError(404, "Request not found");
-
-        // return requestRepo.acceptRequest({
-        //     requestId: request.id
-        // });
+        const request = await requestRepo.getRequest({ requestId: data.requestId });
+        if (data.status !== 'accepted' && data.status !== 'cancelled')
+            throw new HttpError(400, "Bad request");
+        if (data.status === 'accepted') {
+            await userRepo.addFriend({
+                userId: request!.senderId,
+                targetUserId: request!.receiverId
+            });
+            await channelService.createDmChannel({
+                userId: request!.senderId,
+                friendId: request!.receiverId
+            });
+        }       
+        return requestRepo.deleteRequest({ requestId: request!.id });
+        
     },
 
 
     async deleteRequest(data: {
-        userId: string;
-        targetUserId: string
+        requestId: string;
+        userId: string
     }) {
-        // const targetUser = await userRepo.findById({ userId: data.userId });
-        // if (!targetUser)
-        //     throw new HttpError(404, "Target user not found");
-
-        // const request = await requestRepo.find({
-        //     userId1: data.userId,
-        //     userId2: data.targetUserId,
-        // });
-
-        // if (!request)
-        //     throw new HttpError(404, "Request not found");
-
-        // requestRepo.cancelRequest({ requestId: request.id });
-        // return requestRepo.deleteRequest({ requestId: request.id });
+        return requestRepo.deleteRequest(data);
     },
 
 }

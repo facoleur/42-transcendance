@@ -44,23 +44,44 @@ export const CreateChannelDialog = ({
   const [type, setType] = useState<"text" | "voice">(defaultType);
   const [name, setName] = useState("");
 
+  const [open, setOpen] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const { mutate } = useCreateChannel(serverId);
 
   const handleSubmit = () => {
     if (!name.trim()) return;
+    setError(null);
     mutate(
       { name: name.trim(), type, serverId },
       {
         onSuccess: () => {
+          setOpen(false);
           setName("");
           setType(defaultType);
+        },
+        onError: async (err) => {
+          try {
+            const data = await (err as Response).json();
+            setError(data.message ?? "Failed to create channel");
+          } catch {
+            setError("Failed to create channel");
+          }
         },
       },
     );
   };
 
+  const handleOpenChange = (next: boolean) => {
+    setOpen(next);
+    if (!next) {
+      setName("");
+      setType(defaultType);
+      setError(null);
+    }
+  };
+
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent>
         <DialogHeader>
@@ -97,6 +118,7 @@ export const CreateChannelDialog = ({
             onChange={(e) => setName(e.target.value.replace(/\s/g, "-"))}
             onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
           />
+          {error && <p className="text-destructive text-sm">{error}</p>}
         </div>
 
         <DialogFooter>

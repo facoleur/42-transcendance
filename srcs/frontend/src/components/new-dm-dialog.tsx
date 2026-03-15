@@ -91,7 +91,7 @@ type FriendRowProps = {
 const FriendRow = ({ friend, onSelect }: FriendRowProps) => (
   <button
     onClick={() => onSelect(friend)}
-    className="hover:bg-accent flex w-full flex-row items-center gap-2 rounded-md p-2 text-left transition-colors"
+    className="hover:bg-base-200 flex w-full flex-row items-center gap-2 rounded-md p-1 text-left transition-colors"
   >
     <Avatar>
       <AvatarImage src={friend.avatarUrl} alt={friend.displayName} />

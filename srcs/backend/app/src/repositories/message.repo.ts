@@ -1,43 +1,55 @@
 
+import { connect } from "node:http2";
 import prisma from "../prisma";
 
 
 export const messageRepo = {
     
-    // async create(data: MessageCreateInput) {
 
-    //     try {
-    //         const message = await prisma.message.create({
-    //             data: {
-    //                 text: data.text,
-    //                 user: { connect: { id: data.userId } },
-    //                 channel: { connect: { id: data.channelId } }
-    //             },
-    //             include: {
-    //                 user: true
-    //             }
-    //         });
-            
-    //         return { ok: true, data: message }
+    async getMessages(data: {
+        userId: string,
+    }) {
 
-    //     } catch (err) {            
-    //         return { ok: false, error: { message: "Error" } }
-    //     }
-    // },
+        return prisma.message.findMany({
+            where: {
+                userId: data.userId
+            }
+        });
+    },
 
-    // async get(data: MessagesGetInput) {
+    async createMessage(data: {
+        userId: string;
+        channelId: string;
+        text: string
+    }) {
 
-    //     try {
-    //         const messages = await prisma.message.findMany({
-    //             where: {
-    //                 ...(data.userId && { userId: data.userId}),
-    //                 ...(data.channelId && { channelId: data.channelId }),
-    //                 ...(data.messageId && { id: data.messageId })
-    //             }
-    //         });
-    //         return { ok: true, data: messages }
-    //     } catch (err) {
-    //         return { ok: false, error: { messahe: "Error" }}
-    //     }
-    // }
+        return prisma.message.create({
+            data: {
+                text: data.text,
+                channel: {
+                    connect: { id: data.channelId }
+                },
+                user: {
+                    connect: { id: data.userId }
+                }
+            }
+        });
+    },
+
+    async getMessage(data: {
+        messageId: string;
+    }) {
+
+        return prisma.message.findUnique({
+            where: { id: data.messageId }
+        });
+    },    
+    
+    async deleteMessage(data: {
+        messageId: string
+    }) {
+        return prisma.message.delete({
+            where: { id: data.messageId }
+        });
+    }
 }

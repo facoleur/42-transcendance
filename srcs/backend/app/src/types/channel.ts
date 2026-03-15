@@ -6,7 +6,6 @@ import type { User } from './user';
 export type Channel = {
     id: string;  
     name: string | null;
-    key: string | null;
     serverId: string | null;
     server: Server | null;
     messages: Message[];

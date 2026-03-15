@@ -11,11 +11,11 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import useDeleteChannel from "@/hooks/channels/use-delete-channel";
-import { TextChannel } from "@/types/server";
+import { TextChannel, VoiceChannel } from "@/types/server";
 import { useTranslations } from "next-intl";
 
 type DeleteChannelDialogProps = {
-  channel: TextChannel;
+  channel: TextChannel | VoiceChannel;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 };

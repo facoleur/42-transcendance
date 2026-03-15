@@ -1,0 +1,45 @@
+asyncapi: 3.1.0
+
+info:
+  title: Concord Socket.IO API
+  version: 1.0.0
+  description: WebSocket API for chat communication.
+
+servers:
+  development:
+    host: localhost
+    protocol: socket.io
+    description: NGINX WebSocket endpoint
+
+channels:
+  messageCreated:
+    address: message:created
+    messages:
+      messageCreated:
+        $ref: "#/components/messages/messageCreated"
+
+operations:
+  onMessageCreated:
+    action: receive
+    channel:
+      $ref: '#/channels/messageCreated'
+      
+components:
+  messages:
+    messageCreated:
+      payload:
+        $ref: "#/components/schemas/messageCreated"
+
+  schemas:
+    messageCreated:
+      type: object
+      properties:
+        channelId:
+          type: integer
+        userId:
+          type: string
+        text:
+          type: string
+        createdAt:
+          type: string
+          format: date-time

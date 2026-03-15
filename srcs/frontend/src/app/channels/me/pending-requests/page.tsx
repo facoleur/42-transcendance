@@ -7,7 +7,12 @@ import {
   SearchInput,
 } from "@/components/friend-list";
 import { FriendsHeader } from "@/components/friends-header";
+import { Button } from "@/components/ui/button";
+import { useAcceptFriendRequest } from "@/hooks/friends/use-accept-friend-request";
 import useFriendRequests from "@/hooks/friends/use-pending-requests";
+import { useRejectFriendRequest } from "@/hooks/friends/use-reject-friend-request";
+import { useRequireAuth } from "@/hooks/use-require-auth";
+import logger from "@/lib/logger";
 import { matchesSearch } from "@/lib/match-search";
 import { FriendRequest } from "@/types/friend";
 import { useTranslations } from "next-intl";
@@ -16,9 +21,12 @@ import { useMemo, useState } from "react";
 const TABS = ["received", "sent"] as const;
 type TabId = (typeof TABS)[number];
 
-const tabFilters: Record<TabId, (request: FriendRequest) => boolean> = {
-  received: (request) => request.direction === "received",
-  sent: (request) => request.direction === "sent",
+const tabFilters: Record<
+  TabId,
+  (request: FriendRequest, userId: string) => boolean
+> = {
+  received: (request, userId) => request.senderId === userId,
+  sent: (request, userId) => request.receiverId === userId,
 };
 
 export default function FriendRequestsPage() {
@@ -27,13 +35,19 @@ export default function FriendRequestsPage() {
   const [activeTab, setActiveTab] = useState<TabId>("received");
   const [search, setSearch] = useState("");
 
-  const { data: friendRequests = [] } = useFriendRequests();
+  const { user, isLoading: isUserLoading } = useRequireAuth();
+
+  const { data: friendRequests = [], isLoading } = useFriendRequests();
+  const { mutate: acceptRequest } = useAcceptFriendRequest();
+  const { mutate: rejectRequest } = useRejectFriendRequest();
+
+  logger.info({ friendRequests });
 
   const filteredFriendRequests = useMemo(() => {
     const filterFn = tabFilters[activeTab];
     return friendRequests.filter(
       (friendRequest) =>
-        filterFn(friendRequest) &&
+        filterFn(friendRequest, user!.id) &&
         matchesSearch<FriendRequest>(friendRequest, search),
     );
   }, [friendRequests, search, activeTab]);
@@ -69,10 +83,42 @@ export default function FriendRequestsPage() {
               placeholder={t("searchPlaceholder")}
             />
           }
-          count={filteredFriendRequests.length}
+          // count={filteredFriendRequests.length}
+          count={friendRequests.length}
         >
           {filteredFriendRequests.map((pendingRequest) => (
-            <FriendListItem key={pendingRequest.id} friend={pendingRequest} />
+            <FriendListItem
+              key={pendingRequest.id}
+              friend={pendingRequest}
+              actions={
+                activeTab === "received" ? (
+                  <>
+                    <Button
+                      size="xs"
+                      variant="ghost"
+                      onClick={() => acceptRequest(pendingRequest.id)}
+                    >
+                      {t("acceptRequest")}
+                    </Button>
+                    <Button
+                      size="xs"
+                      variant="ghost"
+                      onClick={() => rejectRequest(pendingRequest.id)}
+                    >
+                      {t("rejectRequest")}
+                    </Button>
+                  </>
+                ) : (
+                  <Button
+                    size="xs"
+                    variant="ghost"
+                    onClick={() => rejectRequest(pendingRequest.id)}
+                  >
+                    {t("cancelRequest")}
+                  </Button>
+                )
+              }
+            />
           ))}
         </FriendList>
 
@@ -82,7 +128,7 @@ export default function FriendRequestsPage() {
               key={pendingRequest.id}
               friend={pendingRequest}
               actions={
-                pendingRequest.direction === "received" ? (
+                pendingRequest.status === "received" ? (
                   <>
                     <Button size={"sm"} variant="ghost">
                       {t("acceptRequest")}

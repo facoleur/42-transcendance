@@ -9,6 +9,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Sidebar } from "@/components/ui/sidebar";
 import { Label } from "@/components/ui/typography";
+import { useSendFriendRequest } from "@/hooks/friends/use-add-friend";
 import useBanMember from "@/hooks/servers/use-ban-member";
 import useKickMember from "@/hooks/servers/use-kick-member";
 import useServerMembers from "@/hooks/servers/use-server-members";
@@ -17,7 +18,9 @@ import { useRequireAuth } from "@/hooks/use-require-auth";
 import { cn } from "@/lib/utils";
 import { ServerMember } from "@/types/server";
 import {
+  IconCheck,
   IconChevronRight,
+  IconLoader2,
   IconShieldX,
   IconUserMinus,
   IconUserPlus,
@@ -33,6 +36,7 @@ type MemberRowProps = {
   isPending: boolean;
   onKick: () => void;
   onBan: () => void;
+  // onSendFriendRequest: () => void;
 };
 
 function MemberRow({
@@ -41,8 +45,21 @@ function MemberRow({
   isPending,
   onKick,
   onBan,
+  // onSendFriendRequest,
 }: MemberRowProps) {
   const t = useTranslations("server");
+
+  const { user } = useRequireAuth();
+  const isUser = member.id === user?.id;
+
+  // const { mutate: sendFriendRequest, isPending: isSendingFriendRequest } =
+  //   useSendFriendRequest();
+
+  const {
+    mutate: sendFriendRequest,
+    isPending: isSendingFriendRequest,
+    isSuccess,
+  } = useSendFriendRequest();
 
   return (
     <div className="group/member hover:bg-base-200 flex items-center justify-between gap-2 px-1 py-1">
@@ -67,12 +84,28 @@ function MemberRow({
             <Label.Xs className="text-base-500 block">Admin</Label.Xs>
           )}
         </div>
+        {isUser && (
+          <Label.Xs className="text-base-500 block italic">{t("you")}</Label.Xs>
+        )}
       </div>
 
       <div className="flex items-center gap-0.5 opacity-0 group-hover/member:opacity-100">
-        <Button variant="ghost" size="icon-xs" tooltip={t("addFriend")}>
-          <IconUserPlus size={14} />
-        </Button>
+        {!isUser && (
+          <Button
+            variant="ghost"
+            size="icon-xs"
+            tooltip={t("addFriend")}
+            onClick={() => sendFriendRequest(member.id)}
+          >
+            {isPending ? (
+              <IconLoader2 className="animate-spin" size={14} />
+            ) : isSuccess ? (
+              <IconCheck size={14} />
+            ) : (
+              <IconUserPlus size={14} />
+            )}
+          </Button>
+        )}
         {canModerate && (
           <>
             <Button
@@ -114,6 +147,7 @@ export function ServerMembersSidebar({ serverId }: ServerMembersSidebarProps) {
   const { data: members = [] } = useServerMembers(serverId);
   const { mutate: kick, isPending: isKicking } = useKickMember(serverId);
   const { mutate: ban, isPending: isBanning } = useBanMember(serverId);
+
   const isPending = isKicking || isBanning;
 
   const filtered = members.filter((m) => {
@@ -166,6 +200,7 @@ export function ServerMembersSidebar({ serverId }: ServerMembersSidebarProps) {
                 isPending={isPending}
                 onKick={() => kick(member.id)}
                 onBan={() => ban(member.id)}
+                // onSendFriendRequest={() => sendFriendRequest(member.id)}
               />
             ))}
           </div>

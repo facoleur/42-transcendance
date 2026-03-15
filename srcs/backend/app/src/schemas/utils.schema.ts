@@ -1,7 +1,42 @@
 
+export const channelErrors = {
+
+    conflict: {
+        description: 'Conflict error',
+        type: "object",
+        properties: {
+            statusCode: { type: "number", const: 409 },
+            message: { type: "string" }
+        },
+        required: ["statusCode", "message"],
+        example: {
+            statusCode: 409,
+            message: "Channel name already exists"
+        }
+    },
+
+    // required: {
+    //     description: 'Required',
+    //     type: 'object',
+    //     properties: {
+    //         statusCode: { type: "number", const: 400 },
+    //         message: { 
+    //             type: "string",
+    //             enum: ["Channel name required", "Channel type required"]
+    //         }
+    //     },
+    //     required: ["statusCode", "message"],
+    //     example: {
+    //         statusCode: 400,
+    //         message: "Channel name required"
+    //     }
+    // },
+}
+
+
 export const responseSchema = {
 
-    unauthorizedErrorResponse: {
+    unauthorized: {
         401: {
             description: 'Unauthorized access',
             type: 'object',
@@ -16,7 +51,7 @@ export const responseSchema = {
         }
     },
 
-    internalErrorResponse: {
+    internalServerError: {
         500: {
             description: "Internal server error",
             type: "object",
@@ -41,7 +76,55 @@ export const responseSchema = {
                 }
             }
         }
-    }
+    },
+
+    forbidden: {
+        403: {
+            description: 'Forbidden',
+            type: 'object',
+            properties: {
+                statusCode: { type: "number", const: 403 },
+                message: { type: "string" }
+            },
+            required: ["statusCode", "message"],
+            example: {
+                statusCode: 403,
+                message: "Forbidden"
+            }
+        }
+    },
+
+    notFound: {
+        404: {
+            description: 'Not found',
+            type: 'object',
+            properties: {
+                statusCode: { type: "number", const: 404 },
+                message: { type: "string" }
+            },
+            required: ["statusCode", "message"],
+            example: {
+                statusCode: 404,
+                message: "Not found"
+            }
+        }
+    },
+
+    badRequest: {
+        400: {
+            description: 'Bad request',
+            type: 'object',
+            properties: {
+                statusCode: { type: "number", const: 400 },
+                message: { type: "string" }
+            },
+            required: ["statusCode", "message"],
+            example: {
+                statusCode: 400,
+                message: "Bad request"
+            }
+        }
+    },
 
 }
 
