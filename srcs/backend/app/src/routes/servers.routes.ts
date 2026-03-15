@@ -4,86 +4,80 @@ import { serverSchema } from "../schemas/server.schema";
 
 export async function serverRoutes(app: FastifyInstance) {
 
-    /// get all servers
     app.get("/api/servers", { 
         preHandler: app.requireAuth,
         schema: serverSchema.getServers,
         handler: serverHandler.getServers
     });
 
-    /// get a server
-    app.get("/api/servers/:serverId", { 
+    app.get("/api/servers/me", { 
         preHandler: app.requireAuth,
-        schema: serverSchema.getServer,
-        handler: serverHandler.getServer
+        schema: serverSchema.getServersMe,
+        handler: serverHandler.getServersMe
     });
 
-    /// create server
-    app.post("/api/servers", { 
+     app.post("/api/servers", { 
         preHandler: app.requireAuth,
         schema: serverSchema.createServer,
         handler: serverHandler.createServer
     });
 
-    /// update server info    
+    app.get("/api/servers/:serverId", { 
+        preHandler: [app.requireAuth, serverHandler.validate, serverHandler.validateServerRole],
+        schema: serverSchema.getServer,
+        handler: serverHandler.getServer
+    });
+
     app.patch('/api/servers/:serverId', {
-        preHandler: app.requireAuth,
+        preHandler: [app.requireAuth, serverHandler.validate, serverHandler.validateServerRole],
         schema: serverSchema.updateServer, 
         handler: serverHandler.updateServer
     });
 
     app.delete('/api/servers/:serverId', {
-        preHandler: app.requireAuth,
+        preHandler: [app.requireAuth, serverHandler.validate, serverHandler.validateServerRole],
         schema: serverSchema.deleteServer,
         handler: serverHandler.deleteServer
     });
 
-    /// get server users
     app.get("/api/servers/:serverId/users", {
-        preHandler: app.requireAuth,
+        preHandler: [app.requireAuth, serverHandler.validate, serverHandler.validateServerRole],
         schema: serverSchema.getServerUsers,
         handler: serverHandler.getServerUsers
     });
 
-    /// join server
     app.post("/api/servers/:serverId/users", {
-        preHandler: app.requireAuth,
+        preHandler: [app.requireAuth, serverHandler.validate, serverHandler.validateServerRole],
         schema: serverSchema.joinServer,
         handler: serverHandler.joinServer
     });
 
-    // leave server
     app.delete("/api/servers/:serverId/users/me", {
-        preHandler: app.requireAuth,
+        preHandler: [app.requireAuth, serverHandler.validate, serverHandler.validateServerRole],
         schema: serverSchema.leaveServer,
         handler: serverHandler.leaveServer,    
     });
 
-    // kick from server (if authorized to)
     app.delete("/api/servers/:serverId/users/:targetUserId", {
-        preHandler: app.requireAuth,
+        preHandler: [app.requireAuth, serverHandler.validate, serverHandler.validateServerRole],
         schema: serverSchema.kickServer,
         handler: serverHandler.kickServer
     });
 
-    /// ban user
     app.post("/api/servers/:serverId/bans", {
-        preHandler: app.requireAuth,
+        preHandler: [app.requireAuth, serverHandler.validate, serverHandler.validateServerRole],
         schema: serverSchema.banServer,
         handler: serverHandler.banServer,
     });
 
-
-    /// get server channels
     app.get("/api/servers/:serverId/channels", {
-        preHandler: app.requireAuth,
+        preHandler: [app.requireAuth, serverHandler.validate, serverHandler.validateServerRole],
         schema: serverSchema.getServerChannels,
         handler: serverHandler.getServerChannels
     });
 
-    /// create server channel
     app.post("/api/servers/:serverId/channels", {
-        preHandler: app.requireAuth,
+        preHandler: [app.requireAuth, serverHandler.validate, serverHandler.validateServerRole],
         schema: serverSchema.createServerChannel,
         handler: serverHandler.createServerChannel
     });   

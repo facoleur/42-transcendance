@@ -84,16 +84,16 @@ export const userRepo = {
         userId: string;
         targetUserId: string
     }) {
-        return prisma.user.update({
-            where: { id: data.userId },
-            data: {
-                friends: {
-                    connect: {
-                        id: data.targetUserId
-                    }
-                }
-            }            
-        });
+        await prisma.$transaction([
+            prisma.user.update({
+                where: { id: data.userId },
+                data: { friends: { connect: { id: data.targetUserId }}}
+            }),
+            prisma.user.update({
+                where: { id: data.targetUserId },
+                data: { friends: { connect: { id: data.userId }}}
+            })
+        ]);        
     },
 
     async removeFriend(data: {
@@ -130,51 +130,21 @@ export const userRepo = {
             include: { server: true }
         });
         return roles.map(r => r.server);
+    },
+
+    async deleteUserFriend(data: {
+        userId: string;
+        targetUserId: string
+    }) {
+        return prisma.user.update({
+            where: { id: data.userId },
+            data: {
+                friends: {
+                    disconnect: { id: data.targetUserId }
+                }
+            }
+        })
     }
 
 
-  
-    
-    // async addFriend(data: UserAddFriendInput) {
-
-    //     try {
-    //         const [user, friend] = await prisma.$transaction([
-    //             prisma.user.update({
-    //                 where: { id: data.userId },
-    //                 data: {
-    //                     friends: {
-    //                         connect: { id: data.friendId }
-    //                     }
-    //                 }
-    //             }),
-    //             prisma.user.update({
-    //                 where: { id: data.friendId },
-    //                 data: {
-    //                     friends: {
-    //                         connect: { id: data.userId }
-    //                     }
-    //                 }
-    //             })
-    //         ]);
-    //         return { ok: true, data: {user, friend }};
-    //     } catch (err) {
-    //         return { ok: false, error: { message: "Error" }};
-    //     }
-        
-    // },
-
-    // async get(data: UsersGetInput) {
-    //     try {
-    //         const users = await prisma.user.findMany({
-    //             where: {
-    //                 ...(data.userId && { id: data.userId }),
-    //                 ...(data.email && { email: data.email }),
-    //                 ...(data.username && { username: data.username })
-    //             }
-    //         });
-    //         return { ok: true, data: users };
-    //     } catch (err) {
-    //         return { ok: false, error: { message: "Error" }};
-    //     }
-    // }
 }

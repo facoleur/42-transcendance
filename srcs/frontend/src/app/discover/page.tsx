@@ -3,13 +3,20 @@
 import { SearchInput } from "@/components/friend-list";
 import { ServerCard } from "@/components/server-card";
 import useDiscoverServers from "@/hooks/servers/use-discover-servers";
+import { useUserServers } from "@/hooks/servers/use-user-servers";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 
 export default function DiscoverPage() {
   const t = useTranslations("discover");
 
-  const { data: servers = [] } = useDiscoverServers();
+  const { data: servers = [], joinServer } = useDiscoverServers();
+  const { data: joinedServers = [] } = useUserServers();
+
+  const joinedIds = useMemo(
+    () => new Set(joinedServers.map((s) => s.id)),
+    [joinedServers],
+  );
 
   const [search, setSearch] = useState("");
 
@@ -31,7 +38,12 @@ export default function DiscoverPage() {
 
       <div className="m-1 grid grid-cols-4 gap-1">
         {filteredServers.map((server) => (
-          <ServerCard key={server.id} server={server} />
+          <ServerCard
+            key={server.id}
+            server={server}
+            isJoined={joinedIds.has(server.id)}
+            joinServer={joinServer}
+          />
         ))}
       </div>
     </div>

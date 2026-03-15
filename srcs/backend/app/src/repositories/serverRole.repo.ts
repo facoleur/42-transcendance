@@ -5,15 +5,27 @@ import  prisma  from "../prisma";
 export const serverRoleRepo = {
 
 
-    async getUser(data: {
+    async getRoleById(data: {
         userId: string;
         serverId: string
     }) {
-        return prisma.serverRole.findFirst({
+        return prisma.serverRole.findUnique({
             where: {
-                serverId: data.serverId,
-                userId: data.userId
+                userId_serverId: {
+                    serverId: data.serverId,
+                    userId: data.userId
+                }
             }
         });
+    },
+
+    async getRoles(data: {
+        serverId: string
+    }) {
+        return prisma.serverRole.findMany({
+            where: {
+                serverId: data.serverId
+            }
+        })
     }
 }

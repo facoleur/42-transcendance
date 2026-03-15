@@ -1,18 +1,19 @@
-
-const unauthorizedError = {
-    description: 'Unauthorized access',
-    type: 'object',
-    properties: {
-        statusCode: { type: 'number' },
-        message: { type: 'string' },
-    },
-    example: {
-        statusCode: 401,
-        message: 'Unauthorized'
-    }
-}
+import { responseSchema } from "./utils.schema"
 
 export const userSchema = {
+    
+    user: {
+        $id: "User",
+        type: 'object',
+        properties: {
+            id: { type: "string" },
+            username: { type: "string" },
+            bio: { type: ["string", "null"] },
+            avatar: { type: ["string", "null"] },
+            email: { type: "string" },
+            createdAt: { type: "string", format: "date-time" }
+        }
+    },
     
     getUsers: {
         summary: "Get users",
@@ -24,7 +25,8 @@ export const userSchema = {
                 items: { $ref: "User#"},
                 required: ["id", "username", "email", "createdAt"]
             },
-            401: unauthorizedError
+            ...responseSchema.unauthorized,
+            ...responseSchema.internalServerError
         }
     },
 
@@ -34,11 +36,11 @@ export const userSchema = {
         body: {
             type: 'object',
             properties: {
-                username: { type: 'string' },
-                email: { type: 'string' },
-                password: { type: 'string' },
-                firstName: { type: 'string' },
-                lastName: { type: 'string' },
+                username: { type: 'string', minLength: 3 },
+                email: { type: 'string', minLength: 3},
+                password: { type: 'string', minLength: 3 },
+                firstName: { type: 'string', minLength: 3 },
+                lastName: { type: 'string', minLength: 3 },
             },
             required: ['username', 'email', 'password', 'firstName', 'lastName']
         },
@@ -62,20 +64,9 @@ export const userSchema = {
                 }
         
             },
-            400: {
-                description: 'User creation conflict',
-                type: 'object',
-                properties: { 
-                    statusCode: {type: 'number'},
-                    message: { 
-                        type: 'string', 
-                        enum: ['User name is missing', 'error-invalid-email'] } },
-                example: {                    
-                    statusCode: 400,
-                    message: 'User name is missing'
-                
-                }
-            }
+            ...responseSchema.badRequest,
+            ...responseSchema.internalServerError
+            
         }
         
     },
@@ -88,7 +79,8 @@ export const userSchema = {
                 description: "User data",
                 $ref: "User#"
             },
-            401: unauthorizedError
+            ...responseSchema.unauthorized,
+            ...responseSchema.internalServerError
         }
     },
 
@@ -107,13 +99,23 @@ export const userSchema = {
                 description: "Updated user data",
                 $ref: "User#"
             },
-            401: unauthorizedError
+            ...responseSchema.unauthorized,
+            ...responseSchema.internalServerError
         }
     },
 
     deleteUser: {
         summary: "Delete a user",
         tags: ["Users"],
+        response: {
+            200: {
+                description: "deleted user data",
+                $ref: "User#"
+            },
+            ...responseSchema.unauthorized,
+            ...responseSchema.internalServerError
+        }
+        
     },
 
     getUserFriends: {
@@ -124,13 +126,24 @@ export const userSchema = {
                 type: 'array',
                 items: { $ref: "User#" }
             },
-            401: unauthorizedError
+            ...responseSchema.unauthorized,
+            ...responseSchema.internalServerError
         }
     },
 
     deleteUserFriend: {
         summary: "Delete a user friend",
         tags: ["Users"],
+        response: {
+            200: {
+                description: "User data",
+                $ref: "User#"
+            },
+            ...responseSchema.unauthorized,
+            ...responseSchema.internalServerError,
+            ...responseSchema.badRequest,
+            ...responseSchema.notFound
+        }
     },
 
     getUserServers: {
@@ -141,7 +154,8 @@ export const userSchema = {
                 type: 'array',
                 items: { $ref: "Server#" }
             },
-            401: unauthorizedError
+            ...responseSchema.unauthorized,
+            ...responseSchema.internalServerError
         }
     },
 

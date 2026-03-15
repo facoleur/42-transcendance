@@ -112,7 +112,8 @@ export const userService = {
         userId: string;
         targetUserId: string
     }) {
-        // return userRepo.(data);
+        
+        return userRepo.deleteUserFriend(data);
     },
 
     async getUserServers(data: {

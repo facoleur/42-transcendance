@@ -1,7 +1,7 @@
 import fp from 'fastify-plugin'
-import Fastify, { type FastifyError, type FastifyReply, type FastifyRequest, type FastifyInstance } from "fastify";
-import { app as serverApp } from "../server";
+import {type FastifyRequest, type FastifyInstance } from "fastify";
 import { authService } from '../services/auth.service';
+import { HttpError } from '../errors';
 
 export const authPlugin = fp(async (server: FastifyInstance) => {
 
@@ -17,7 +17,7 @@ export const authPlugin = fp(async (server: FastifyInstance) => {
 
             if (!res) {
                 req.user = null;
-                return res;
+                return;
             }
 
             const {
@@ -42,7 +42,7 @@ export const authPlugin = fp(async (server: FastifyInstance) => {
                     ...cookieOpts,
                     maxAge: refresh_expires_in,
                 });
-            console.log("refreshed:  ");
+            // console.log("refreshed:  ");
         }
 
         if (!accessToken) {
@@ -51,15 +51,19 @@ export const authPlugin = fp(async (server: FastifyInstance) => {
         }
       
         const user = await authService.isValidToken(accessToken);
-        req.user = user ?? null;
+        if (!user) {
+            reply.clearCookie("access_token");
+            reply.clearCookie("refresh_token");
+            req.user = null;
+            return;
+        }
+        req.user = user;       
 
     });
 
-    server.decorate("requireAuth", async (req: FastifyRequest, reply: FastifyReply) => {
+    server.decorate("requireAuth", async (req: FastifyRequest) => {
         if (!req.user) {
-            const err = new Error("Unauthorized") as FastifyError;  
-            err.statusCode = 401;
-            throw err;          
+            throw new HttpError(401, "Unauthorized");    
         }
     })
 })

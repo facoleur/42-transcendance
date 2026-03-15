@@ -8,6 +8,7 @@ export type BaseServer = {
 };
 
 export type ServerMember = {
+  id: string;
   username: string;
   avatarUrl: string;
   status: UserStatus;

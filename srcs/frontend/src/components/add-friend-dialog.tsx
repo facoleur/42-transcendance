@@ -11,7 +11,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import useAddFriend from "@/hooks/friends/use-add-friend";
+import { useSendFriendRequest } from "@/hooks/friends/use-add-friend";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -28,7 +28,7 @@ export const AddFriendDialog = ({ trigger }: AddFriendDialogProps) => {
     isSuccess,
     isError,
     error,
-  } = useAddFriend();
+  } = useSendFriendRequest();
 
   return (
     <Dialog>
@@ -50,7 +50,7 @@ export const AddFriendDialog = ({ trigger }: AddFriendDialogProps) => {
           )}
           {isError && (
             // <p className="text-sm text-red-500">{t("addFriendError")}</p>
-            <p className="text-sm text-red-500">{JSON.stringify(error)}</p>
+            <p className="text-sm text-red-500">{error?.message}</p>
           )}
         </div>
 

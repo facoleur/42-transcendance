@@ -28,14 +28,14 @@ export type ChannelMinAggregateOutputType = {
   id: string | null
   name: string | null
   serverId: string | null
-  type: string | null
+  type: $Enums.ChannelType | null
 }
 
 export type ChannelMaxAggregateOutputType = {
   id: string | null
   name: string | null
   serverId: string | null
-  type: string | null
+  type: $Enums.ChannelType | null
 }
 
 export type ChannelCountAggregateOutputType = {
@@ -145,7 +145,7 @@ export type ChannelGroupByOutputType = {
   id: string
   name: string | null
   serverId: string | null
-  type: string
+  type: $Enums.ChannelType
   _count: ChannelCountAggregateOutputType | null
   _min: ChannelMinAggregateOutputType | null
   _max: ChannelMaxAggregateOutputType | null
@@ -173,7 +173,7 @@ export type ChannelWhereInput = {
   id?: Prisma.StringFilter<"Channel"> | string
   name?: Prisma.StringNullableFilter<"Channel"> | string | null
   serverId?: Prisma.StringNullableFilter<"Channel"> | string | null
-  type?: Prisma.StringFilter<"Channel"> | string
+  type?: Prisma.EnumChannelTypeFilter<"Channel"> | $Enums.ChannelType
   server?: Prisma.XOR<Prisma.ServerNullableScalarRelationFilter, Prisma.ServerWhereInput> | null
   messages?: Prisma.MessageListRelationFilter
   users?: Prisma.UserListRelationFilter
@@ -191,16 +191,17 @@ export type ChannelOrderByWithRelationInput = {
 
 export type ChannelWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  name_serverId?: Prisma.ChannelNameServerIdCompoundUniqueInput
   AND?: Prisma.ChannelWhereInput | Prisma.ChannelWhereInput[]
   OR?: Prisma.ChannelWhereInput[]
   NOT?: Prisma.ChannelWhereInput | Prisma.ChannelWhereInput[]
   name?: Prisma.StringNullableFilter<"Channel"> | string | null
   serverId?: Prisma.StringNullableFilter<"Channel"> | string | null
-  type?: Prisma.StringFilter<"Channel"> | string
+  type?: Prisma.EnumChannelTypeFilter<"Channel"> | $Enums.ChannelType
   server?: Prisma.XOR<Prisma.ServerNullableScalarRelationFilter, Prisma.ServerWhereInput> | null
   messages?: Prisma.MessageListRelationFilter
   users?: Prisma.UserListRelationFilter
-}, "id">
+}, "id" | "name_serverId">
 
 export type ChannelOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -219,13 +220,13 @@ export type ChannelScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Channel"> | string
   name?: Prisma.StringNullableWithAggregatesFilter<"Channel"> | string | null
   serverId?: Prisma.StringNullableWithAggregatesFilter<"Channel"> | string | null
-  type?: Prisma.StringWithAggregatesFilter<"Channel"> | string
+  type?: Prisma.EnumChannelTypeWithAggregatesFilter<"Channel"> | $Enums.ChannelType
 }
 
 export type ChannelCreateInput = {
   id?: string
   name?: string | null
-  type: string
+  type?: $Enums.ChannelType
   server?: Prisma.ServerCreateNestedOneWithoutChannelsInput
   messages?: Prisma.MessageCreateNestedManyWithoutChannelInput
   users?: Prisma.UserCreateNestedManyWithoutChannelsInput
@@ -235,7 +236,7 @@ export type ChannelUncheckedCreateInput = {
   id?: string
   name?: string | null
   serverId?: string | null
-  type: string
+  type?: $Enums.ChannelType
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutChannelInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutChannelsInput
 }
@@ -243,7 +244,7 @@ export type ChannelUncheckedCreateInput = {
 export type ChannelUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  type?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumChannelTypeFieldUpdateOperationsInput | $Enums.ChannelType
   server?: Prisma.ServerUpdateOneWithoutChannelsNestedInput
   messages?: Prisma.MessageUpdateManyWithoutChannelNestedInput
   users?: Prisma.UserUpdateManyWithoutChannelsNestedInput
@@ -253,7 +254,7 @@ export type ChannelUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serverId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  type?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumChannelTypeFieldUpdateOperationsInput | $Enums.ChannelType
   messages?: Prisma.MessageUncheckedUpdateManyWithoutChannelNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutChannelsNestedInput
 }
@@ -262,20 +263,20 @@ export type ChannelCreateManyInput = {
   id?: string
   name?: string | null
   serverId?: string | null
-  type: string
+  type?: $Enums.ChannelType
 }
 
 export type ChannelUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  type?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumChannelTypeFieldUpdateOperationsInput | $Enums.ChannelType
 }
 
 export type ChannelUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serverId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  type?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumChannelTypeFieldUpdateOperationsInput | $Enums.ChannelType
 }
 
 export type ChannelListRelationFilter = {
@@ -291,6 +292,11 @@ export type ChannelOrderByRelationAggregateInput = {
 export type ChannelScalarRelationFilter = {
   is?: Prisma.ChannelWhereInput
   isNot?: Prisma.ChannelWhereInput
+}
+
+export type ChannelNameServerIdCompoundUniqueInput = {
+  name: string
+  serverId: string
 }
 
 export type ChannelCountOrderByAggregateInput = {
@@ -408,10 +414,14 @@ export type ChannelUpdateOneRequiredWithoutMessagesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ChannelUpdateToOneWithWhereWithoutMessagesInput, Prisma.ChannelUpdateWithoutMessagesInput>, Prisma.ChannelUncheckedUpdateWithoutMessagesInput>
 }
 
+export type EnumChannelTypeFieldUpdateOperationsInput = {
+  set?: $Enums.ChannelType
+}
+
 export type ChannelCreateWithoutServerInput = {
   id?: string
   name?: string | null
-  type: string
+  type?: $Enums.ChannelType
   messages?: Prisma.MessageCreateNestedManyWithoutChannelInput
   users?: Prisma.UserCreateNestedManyWithoutChannelsInput
 }
@@ -419,7 +429,7 @@ export type ChannelCreateWithoutServerInput = {
 export type ChannelUncheckedCreateWithoutServerInput = {
   id?: string
   name?: string | null
-  type: string
+  type?: $Enums.ChannelType
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutChannelInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutChannelsInput
 }
@@ -457,13 +467,13 @@ export type ChannelScalarWhereInput = {
   id?: Prisma.StringFilter<"Channel"> | string
   name?: Prisma.StringNullableFilter<"Channel"> | string | null
   serverId?: Prisma.StringNullableFilter<"Channel"> | string | null
-  type?: Prisma.StringFilter<"Channel"> | string
+  type?: Prisma.EnumChannelTypeFilter<"Channel"> | $Enums.ChannelType
 }
 
 export type ChannelCreateWithoutUsersInput = {
   id?: string
   name?: string | null
-  type: string
+  type?: $Enums.ChannelType
   server?: Prisma.ServerCreateNestedOneWithoutChannelsInput
   messages?: Prisma.MessageCreateNestedManyWithoutChannelInput
 }
@@ -472,7 +482,7 @@ export type ChannelUncheckedCreateWithoutUsersInput = {
   id?: string
   name?: string | null
   serverId?: string | null
-  type: string
+  type?: $Enums.ChannelType
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutChannelInput
 }
 
@@ -500,7 +510,7 @@ export type ChannelUpdateManyWithWhereWithoutUsersInput = {
 export type ChannelCreateWithoutMessagesInput = {
   id?: string
   name?: string | null
-  type: string
+  type?: $Enums.ChannelType
   server?: Prisma.ServerCreateNestedOneWithoutChannelsInput
   users?: Prisma.UserCreateNestedManyWithoutChannelsInput
 }
@@ -509,7 +519,7 @@ export type ChannelUncheckedCreateWithoutMessagesInput = {
   id?: string
   name?: string | null
   serverId?: string | null
-  type: string
+  type?: $Enums.ChannelType
   users?: Prisma.UserUncheckedCreateNestedManyWithoutChannelsInput
 }
 
@@ -532,7 +542,7 @@ export type ChannelUpdateToOneWithWhereWithoutMessagesInput = {
 export type ChannelUpdateWithoutMessagesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  type?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumChannelTypeFieldUpdateOperationsInput | $Enums.ChannelType
   server?: Prisma.ServerUpdateOneWithoutChannelsNestedInput
   users?: Prisma.UserUpdateManyWithoutChannelsNestedInput
 }
@@ -541,20 +551,20 @@ export type ChannelUncheckedUpdateWithoutMessagesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serverId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  type?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumChannelTypeFieldUpdateOperationsInput | $Enums.ChannelType
   users?: Prisma.UserUncheckedUpdateManyWithoutChannelsNestedInput
 }
 
 export type ChannelCreateManyServerInput = {
   id?: string
   name?: string | null
-  type: string
+  type?: $Enums.ChannelType
 }
 
 export type ChannelUpdateWithoutServerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  type?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumChannelTypeFieldUpdateOperationsInput | $Enums.ChannelType
   messages?: Prisma.MessageUpdateManyWithoutChannelNestedInput
   users?: Prisma.UserUpdateManyWithoutChannelsNestedInput
 }
@@ -562,7 +572,7 @@ export type ChannelUpdateWithoutServerInput = {
 export type ChannelUncheckedUpdateWithoutServerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  type?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumChannelTypeFieldUpdateOperationsInput | $Enums.ChannelType
   messages?: Prisma.MessageUncheckedUpdateManyWithoutChannelNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutChannelsNestedInput
 }
@@ -570,13 +580,13 @@ export type ChannelUncheckedUpdateWithoutServerInput = {
 export type ChannelUncheckedUpdateManyWithoutServerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  type?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumChannelTypeFieldUpdateOperationsInput | $Enums.ChannelType
 }
 
 export type ChannelUpdateWithoutUsersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  type?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumChannelTypeFieldUpdateOperationsInput | $Enums.ChannelType
   server?: Prisma.ServerUpdateOneWithoutChannelsNestedInput
   messages?: Prisma.MessageUpdateManyWithoutChannelNestedInput
 }
@@ -585,7 +595,7 @@ export type ChannelUncheckedUpdateWithoutUsersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serverId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  type?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumChannelTypeFieldUpdateOperationsInput | $Enums.ChannelType
   messages?: Prisma.MessageUncheckedUpdateManyWithoutChannelNestedInput
 }
 
@@ -593,7 +603,7 @@ export type ChannelUncheckedUpdateManyWithoutUsersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serverId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  type?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumChannelTypeFieldUpdateOperationsInput | $Enums.ChannelType
 }
 
 
@@ -695,7 +705,7 @@ export type $ChannelPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     id: string
     name: string | null
     serverId: string | null
-    type: string
+    type: $Enums.ChannelType
   }, ExtArgs["result"]["channel"]>
   composites: {}
 }
@@ -1125,7 +1135,7 @@ export interface ChannelFieldRefs {
   readonly id: Prisma.FieldRef<"Channel", 'String'>
   readonly name: Prisma.FieldRef<"Channel", 'String'>
   readonly serverId: Prisma.FieldRef<"Channel", 'String'>
-  readonly type: Prisma.FieldRef<"Channel", 'String'>
+  readonly type: Prisma.FieldRef<"Channel", 'ChannelType'>
 }
     
 
@@ -1344,7 +1354,7 @@ export type ChannelCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   /**
    * The data needed to create a Channel.
    */
-  data: Prisma.XOR<Prisma.ChannelCreateInput, Prisma.ChannelUncheckedCreateInput>
+  data?: Prisma.XOR<Prisma.ChannelCreateInput, Prisma.ChannelUncheckedCreateInput>
 }
 
 /**
