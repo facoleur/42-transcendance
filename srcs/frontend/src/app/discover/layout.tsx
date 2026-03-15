@@ -1,44 +1,39 @@
 "use client";
 
-import "@/app/globals.css";
-import { ServerRail } from "@/components/server-rail";
+import { AppShell } from "@/components/app-shell";
 import { UserControlPanel } from "@/components/user-control-panel";
 import { useUserServers } from "@/hooks/servers/use-user-servers";
 import useSetup from "@/hooks/setup/use-setup";
+import { useRequireAuth } from "@/hooks/use-require-auth";
 
 type Props = {
   children: React.ReactNode;
   sidebar: React.ReactNode;
 };
 
-export default function ChannelsLayout({ children, sidebar }: Props) {
+export default function DiscoverLayout({ children, sidebar }: Props) {
   const { data: servers } = useUserServers();
   const { data: setup, toggleMute, toggleDeafen } = useSetup();
+  const { user, isLoading } = useRequireAuth();
+
+  if (isLoading || !user) return null;
 
   return (
-    <div className="flex h-full w-full gap-1 p-1">
-      <div className="flex flex-col">
-        <div className="flex flex-1 gap-1 overflow-hidden">
-          <div className="overflow-y-auto">
-            <ServerRail servers={servers ?? []} />
-          </div>
-          <div className="bg-base-100 w-60 overflow-y-auto p-1">{sidebar}</div>
-        </div>
-
-        <div className="border- bg-base-100 shrink-0 p-1 outline-4 outline-white">
-          {setup && (
-            <UserControlPanel
-              setup={setup}
-              onToggleMute={toggleMute}
-              onToggleDeafen={toggleDeafen}
-            />
-          )}
-        </div>
-      </div>
-
-      <div className="bg-base-100 flex flex-1 overflow-hidden p-1">
-        {children}
-      </div>
-    </div>
+    <AppShell
+      servers={servers ?? []}
+      sidebar={sidebar}
+      userControl={
+        setup && (
+          <UserControlPanel
+            user={user}
+            setup={setup}
+            onToggleMute={toggleMute}
+            onToggleDeafen={toggleDeafen}
+          />
+        )
+      }
+    >
+      {children}
+    </AppShell>
   );
 }

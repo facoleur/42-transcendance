@@ -17,7 +17,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={rubik.variable} suppressHydrationWarning>
       <body
-        className={`${rubik.variable} bg-base-200 mx-auto w-full antialiased text-base-800`}
+        className={`${rubik.variable} bg-base-200 text-base-800 mx-auto w-full antialiased`}
       >
         <ClientProviders>
           <AuthProvider>

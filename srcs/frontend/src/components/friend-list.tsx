@@ -25,7 +25,7 @@ type TabBarProps = {
 
 export const TabBar = ({ tabs, activeTab, onTabChange }: TabBarProps) => {
   return (
-    <div className="flex flex-row items-center gap-1">
+    <div className="flex flex-1 flex-row items-center gap-1 md:flex-none">
       {tabs.map((tab) => (
         <Button
           key={tab.id}
@@ -33,6 +33,7 @@ export const TabBar = ({ tabs, activeTab, onTabChange }: TabBarProps) => {
           aria-selected={activeTab === tab.id}
           size={"xs"}
           variant={activeTab === tab.id ? "secondary" : "ghost"}
+          className="w-full flex-1 md:w-fit!"
         >
           {tab.label}
         </Button>

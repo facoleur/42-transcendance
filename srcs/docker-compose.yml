@@ -14,24 +14,24 @@ services:
       - 8080:8080
     env_file:
       - .env
+    command: keycloak-26.5.2/bin/kc.sh start-dev --import-realm
+    volumes:
+      - ./keycloak/themes:/keycloak-26.5.2/themes
 
   backend: #2
     <<: *defaults
     build: ./backend
     container_name: backend
-    # volumes:
-    #   - ./backend/app:/app
+    volumes:
+      - ./backend/app:/app
+      - ./socketdocs:/app/socketdocs
     env_file:
       - .env
-    ports:
-      - 4000:3000
-    # depends_on:
-    #   - redis
-    develop:
-      watch:
-        - action: sync
-          path: ./backend/app
-          target: /app
+    # develop:
+    #   watch:
+    #     - action: sync
+    #       path: ./backend
+    #       target: /app
 
   websocket: #3
     <<: *defaults
@@ -42,6 +42,10 @@ services:
         - action: sync
           path: ./websocket/app
           target: /app
+    volumes:
+      - ./websocket/app:/app
+    ports:
+      - 3001:3001
 
   frontend: #4
     <<: *defaults
@@ -71,12 +75,12 @@ services:
     ports:
       - 5432:5432
 
-  #  adminer:  #6
-  #   <<: *defaults
-  #   build: ./adminer
-  #   container_name: adminer
-  #   ports:
-  #    - 8081:8081
+  adminer: #6
+    <<: *defaults
+    build: ./adminer
+    container_name: adminer
+    ports:
+      - 8081:8081
 
   redis: #7
     <<: *defaults
@@ -102,6 +106,16 @@ services:
     <<: *defaults
     image: peerjs/peerjs-server
     container_name: peerjs
+
+  test:
+    build: ./test
+    container_name: test
+    volumes:
+      - ./test/app:/app
+    env_file:
+      - .env
+    networks:
+      - concord
 
 networks:
   concord:
