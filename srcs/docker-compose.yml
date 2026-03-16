@@ -12,7 +12,11 @@ services:
     container_name: keycloak
     env_file:
      - .env
-  
+   command: start-dev --import-realm
+   volumes:
+     - ./keycloak/themes:/keycloak-26.5.2/themes
+     - ./keycloak/realm-export.json:/opt/keycloak/data/import/realm-export.json
+
   backend: #2
     <<: *defaults
     build: ./backend
@@ -36,7 +40,7 @@ services:
       - ./websocket/app:/app
     ports:
      - 3001:3001
-    
+
     # develop:
     #   watch:
     #     - action: sync
@@ -56,8 +60,7 @@ services:
           target: /app
     environment:
       - WATCHPACK_POLLING=true
-      - NEXT_PUBLIC_BASE_URL=http://localhost
-
+      - NEXT_PUBLIC_BASE_URL=http://localhost/api
 
   postgres: #5
     <<: *defaults
@@ -103,7 +106,7 @@ services:
     networks:
     - concord
 
-    
+
 #  peerjs:    #9
 #   <<: *defaults
 #   image: peerjs/peerjs-server

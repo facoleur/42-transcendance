@@ -1,0 +1,591 @@
+/* ─── Concord Login Theme ─────────────────────────────────────────────────── */
+/* Matches the app's dark mode design: slate base, violet accent, Rubik font   */
+
+@import url("https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap");
+
+:root {
+  --base-0: #ffffff;
+  --base-50: #f8fafc;
+  --base-100: #f1f5f9;
+  --base-200: #e2e8f0;
+  --base-300: #cbd5e1;
+  --base-400: #94a3b8;
+  --base-500: #64748b;
+  --base-600: #475569;
+  --base-700: #334155;
+  --base-800: #1e293b;
+  --base-900: #0f172a;
+  --base-950: #020617;
+
+  --violet-400: #a78bfa;
+  --violet-500: #8b5cf6;
+  --violet-600: #7c3aed;
+  --violet-700: #6d28d9;
+
+  --red-400: #f87171;
+  --red-500: #ef4444;
+
+  --primary: #9b5de5; /* violet-600 — dark mode primary */
+  --primary-hover: #8948d9; /* violet-700 */
+  --primary-text: #ffffff;
+
+  --radius: 6px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body,
+.login-pf body {
+  font-family: "Rubik", ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--base-700);
+  background-color: var(--base-900);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Layout ──────────────────────────────────────────────────────────────── */
+#kc-header {
+  display: none;
+}
+
+.login-pf-page,
+#kc-container-nav-tabs {
+  background: var(--base-200);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 1.5rem;
+}
+
+/* override PatternFly container */
+.container-fluid,
+.pf-c-login,
+.pf-v5-c-login {
+  background: none !important;
+  box-shadow: none !important;
+  max-width: 420px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+
+/* ── Card ────────────────────────────────────────────────────────────────── */
+.card-pf,
+#kc-content,
+.pf-c-login__main,
+.pf-v5-c-login__main {
+  background-color: var(--base-100) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding: 2rem !important;
+  width: 100% !important;
+  max-width: 420px !important;
+  margin: 0 auto !important;
+  box-shadow: none !important;
+}
+
+/* ── Logo / title ────────────────────────────────────────────────────────── */
+#kc-page-title,
+.pf-c-login__main-header,
+.pf-v5-c-login__main-header,
+.pf-c-title,
+.pf-v5-c-title {
+  font-family: "Rubik", ui-sans-serif, system-ui, sans-serif !important;
+  font-size: 1.5rem !important;
+  font-weight: 600 !important;
+  color: var(--base-700) !important;
+  text-align: center !important;
+  margin-bottom: 1.5rem !important;
+  padding: 0 !important;
+  border: none !important;
+  background: none !important;
+}
+
+/* ── Labels ──────────────────────────────────────────────────────────────── */
+label,
+.pf-c-form__label,
+.pf-v5-c-form__label,
+.pf-c-form__label-text,
+.pf-v5-c-form__label-text,
+.control-label {
+  font-family: "Rubik", ui-sans-serif, system-ui, sans-serif !important;
+  font-size: 0.8125rem !important;
+  font-weight: 500 !important;
+  color: var(--base-500) !important;
+  display: block !important;
+  margin-bottom: 0.1rem !important;
+  display: inline-block !important;
+}
+
+/* ── Form groups ─────────────────────────────────────────────────────────── */
+.form-group,
+.pf-c-form__group,
+.pf-v5-c-form__group {
+  margin-bottom: 1rem !important;
+}
+
+/* ── Inputs ──────────────────────────────────────────────────────────────── */
+.form-control,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="number"],
+select,
+textarea,
+.pf-c-form-control,
+.pf-v5-c-form-control {
+  font-family: "Rubik" !important;
+  font-size: 0.875rem !important;
+  font-weight: 400 !important;
+  color: var(--base-500) !important;
+  background-color: var(--base-0) !important;
+  border: 1px solid var(--base-300) !important;
+  height: 2.25rem !important;
+  width: 100% !important;
+  padding: 0 0.625rem !important;
+  outline: none !important;
+  box-shadow: none !important;
+  transition: border-color 75ms ease, box-shadow 75ms ease !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+}
+
+.form-control::placeholder,
+input::placeholder {
+  color: var(--base-500) !important;
+}
+
+.form-control:focus,
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+select:focus,
+.pf-c-form-control:focus,
+.pf-v5-c-form-control:focus {
+  border-color: var(--base-400) !important;
+  box-shadow: none !important;
+}
+
+.form-control:disabled,
+input:disabled {
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+}
+
+/* password reveal toggle */
+.pf-c-button.pf-m-plain,
+.pf-v5-c-button.pf-m-plain {
+  background: none !important;
+  border: none !important;
+  color: var(--base-400) !important;
+  cursor: pointer !important;
+  padding: 0 0.5rem !important;
+}
+
+.pf-c-button.pf-m-plain:hover,
+.pf-v5-c-button.pf-m-plain:hover {
+  color: var(--base-200) !important;
+  border: none !important;
+}
+
+.pf-c-button {
+  background-color: var(--base-200) !important;
+}
+
+.pf-c-button:hover {
+  background-color: var(--base-300) !important;
+}
+
+.pf-c-button::after {
+  border: none !important;
+  border-bottom: none !important;
+  /* position: inherit !important; */
+  /* border: solid 1px var(--base-300) !important; */
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+.btn,
+button,
+input[type="submit"],
+input[type="button"] {
+  font-family: "Rubik", ui-sans-serif, system-ui, sans-serif !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  border: 1px solid transparent !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  white-space: nowrap !important;
+  outline: none !important;
+  text-decoration: none !important;
+}
+
+/* Primary button */
+.btn-primary,
+#kc-login,
+input[type="submit"].btn-primary,
+.pf-c-button.pf-m-primary,
+.pf-v5-c-button.pf-m-primary {
+  background-color: var(--primary) !important;
+  color: var(--primary-text) !important;
+  border-color: transparent !important;
+  width: 100% !important;
+  height: 2.25rem !important;
+  padding: 0 0.75rem !important;
+  margin-top: 0.5rem !important;
+}
+
+.btn-primary:hover,
+#kc-login:hover,
+.pf-c-button.pf-m-primary:hover,
+.pf-v5-c-button.pf-m-primary:hover {
+  background-color: var(--primary-hover) !important;
+}
+
+.btn-primary:focus-visible,
+#kc-login:focus-visible {
+  box-shadow: none !important;
+}
+
+.btn-primary:disabled,
+#kc-login:disabled {
+  opacity: 0.5 !important;
+  pointer-events: none !important;
+}
+
+/* Secondary button */
+.btn-default,
+.pf-c-button.pf-m-secondary,
+.pf-v5-c-button.pf-m-secondary {
+  background-color: var(--base-0) !important;
+  color: var(--base-200) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  height: 2.25rem !important;
+  padding: 0 0.75rem !important;
+}
+
+.btn-default:hover,
+.pf-c-button.pf-m-secondary:hover,
+.pf-v5-c-button.pf-m-secondary:hover {
+  background-color: var(--base-600) !important;
+  color: var(--base-50) !important;
+}
+
+/* ── Links ───────────────────────────────────────────────────────────────── */
+a,
+a:visited {
+  color: var(--violet-400) !important;
+  text-decoration: none !important;
+  transition: color 75ms ease !important;
+}
+
+a:hover {
+  color: var(--violet-500) !important;
+  text-decoration: underline !important;
+}
+
+/* ── Form options (remember me / forgot password) ────────────────────────── */
+#kc-form-options,
+.pf-c-login__main-footer-links,
+.pf-v5-c-login__main-footer-links {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-top: 0.75rem !important;
+  margin-bottom: 0 !important;
+  font-size: 0.8125rem !important;
+  color: var(--base-400) !important;
+}
+
+#kc-form-options .checkbox,
+#kc-form-options,
+label {
+  font-size: 0.8125rem !important;
+  color: var(--base-500) !important;
+  margin: 0 !important;
+}
+
+/* ── Checkbox ────────────────────────────────────────────────────────────── */
+input[type="checkbox"] {
+  width: 1rem !important;
+  height: 1rem !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  background-color: var(--base-0) !important;
+  accent-color: var(--primary) !important;
+  cursor: pointer !important;
+  margin-right: 0.375rem !important;
+  vertical-align: middle !important;
+}
+
+/* ── Alerts / errors ─────────────────────────────────────────────────────── */
+.alert,
+.pf-c-alert,
+.pf-v5-c-alert {
+  padding: 0.625rem 0.875rem !important;
+  margin-bottom: 1rem !important;
+  font-size: 0.8125rem !important;
+  display: flex !important;
+  gap: 0.5rem !important;
+  align-items: flex-start !important;
+}
+
+.alert-error,
+.alert-danger,
+.pf-m-danger,
+.pf-c-alert.pf-m-danger,
+.pf-v5-c-alert.pf-m-danger {
+  background-color: rgba(239, 68, 68, 0.12) !important;
+  border: 1px solid rgba(239, 68, 68, 0.3) !important;
+  color: #fca5a5 !important;
+}
+
+.alert-warning,
+.pf-m-warning {
+  background-color: rgba(245, 158, 11, 0.12) !important;
+  border: 1px solid rgba(245, 158, 11, 0.3) !important;
+  color: #fcd34d !important;
+}
+
+.alert-success,
+.pf-m-success {
+  background-color: rgba(16, 185, 129, 0.12) !important;
+  border: 1px solid rgba(16, 185, 129, 0.3) !important;
+  color: #6ee7b7 !important;
+}
+
+.alert-info,
+.pf-m-info {
+  background-color: rgba(124, 58, 237, 0.12) !important;
+  border: 1px solid rgba(124, 58, 237, 0.3) !important;
+  color: var(--violet-400) !important;
+}
+
+/* inline field error */
+.pf-c-form__helper-text.pf-m-error,
+.pf-v5-c-form__helper-text.pf-m-error,
+.help-block.error,
+.error {
+  font-size: 0.75rem !important;
+  color: #d67474 !important;
+  margin-top: 0.25rem !important;
+}
+
+/* ── Registration link ───────────────────────────────────────────────────── */
+#kc-registration,
+#kc-registration-container,
+.pf-c-login__main-footer,
+.pf-v5-c-login__main-footer {
+  text-align: center !important;
+  margin-top: 1.25rem !important;
+  font-size: 0.8125rem !important;
+  color: var(--base-400) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
+  padding-top: 1.25rem !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+#kc-registration span,
+#kc-registration-container span {
+  color: var(--base-400) !important;
+}
+
+/* ── Social / identity provider buttons ──────────────────────────────────── */
+.social-section,
+#kc-social-providers,
+.pf-c-login__main-footer-band {
+  margin-top: 1.25rem !important;
+}
+
+.social-section h4,
+#kc-social-providers h4 {
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+  color: var(--base-500) !important;
+  text-align: center !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  margin-bottom: 0.75rem !important;
+}
+
+.zocial,
+.social-section a,
+.kc-social-item {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.5rem !important;
+  width: 100% !important;
+  height: 2.25rem !important;
+  background-color: var(--base-0) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: var(--base-200) !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  margin-bottom: 0.5rem !important;
+  text-decoration: none !important;
+  transition: background-color 75ms ease !important;
+  padding: 0 0.75rem !important;
+}
+
+.zocial:hover,
+.social-section a:hover,
+.kc-social-item:hover {
+  background-color: var(--base-600) !important;
+  color: var(--base-50) !important;
+  text-decoration: none !important;
+}
+
+/* ── Locale selector ─────────────────────────────────────────────────────── */
+#kc-locale {
+  position: absolute !important;
+  top: 1rem !important;
+  right: 1rem !important;
+}
+
+#kc-locale select {
+  background-color: var(--base-800) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  color: var(--base-300) !important;
+  font-size: 0.8125rem !important;
+  height: 2rem !important;
+  padding: 0 0.5rem !important;
+}
+
+/* ── Tab nav (multi-step flows) ──────────────────────────────────────────── */
+.nav-tabs,
+#kc-container-nav-tabs .nav-tabs {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  margin-bottom: 1.5rem !important;
+  display: flex !important;
+  gap: 0.25rem !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+.nav-tabs > li > a,
+.nav-tabs > li > a:visited {
+  display: block !important;
+  padding: 0.5rem 0.75rem !important;
+  color: var(--base-400) !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  border: none !important;
+  text-decoration: none !important;
+  transition: color 75ms ease !important;
+}
+
+.nav-tabs > li.active > a,
+.nav-tabs > li > a:hover {
+  color: var(--base-50) !important;
+  background-color: var(--base-0) !important;
+}
+
+.nav-tabs > li.active > a {
+  border-bottom: 2px solid var(--primary) !important;
+}
+
+/* ── OTP input ───────────────────────────────────────────────────────────── */
+#otp,
+input#otp {
+  letter-spacing: 0.15em !important;
+  text-align: center !important;
+  font-size: 1.125rem !important;
+  font-weight: 500 !important;
+}
+
+/* ── PatternFly overrides ────────────────────────────────────────────────── */
+.pf-c-login,
+.pf-v5-c-login {
+  background-color: var(--base-900) !important;
+  min-height: 100vh !important;
+}
+
+.pf-c-login__header,
+.pf-v5-c-login__header,
+.pf-c-login__footer,
+.pf-v5-c-login__footer {
+  display: none !important;
+}
+
+.pf-c-login__main-body,
+.pf-v5-c-login__main-body {
+  padding: 0 !important;
+}
+
+.pf-c-alert__icon,
+.pf-v5-c-alert__icon {
+  flex-shrink: 0 !important;
+}
+
+.pf-c-alert__title,
+.pf-v5-c-alert__title {
+  font-weight: 500 !important;
+  font-size: 0.8125rem !important;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--base-900);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--base-0);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--base-600);
+}
+
+.kc-social-section > h2 {
+  font-weight: 500 !important;
+  font-size: 1.125rem !important;
+}
+
+.kc-social-links {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.5rem !important;
+  width: 100% !important;
+}
+
+.kc-social-links > li {
+  width: 100% !important;
+  border: none !important;
+  border-bottom: none !important;
+}
+
+.kc-social-links > li > a {
+  width: 100% !important;
+  border: none !important;
+  border-bottom: none !important;
+  color: var(--base-600) !important;
+  background-color: var(--base-200) !important;
+}
+.kc-social-links > li > a:hover {
+  background-color: var(--base-300) !important;
+  color: var(--base-600) !important;
+}
+
+.kc-social-links > li > a::after {
+  border-bottom: none !important;
+  border: none !important;
+}

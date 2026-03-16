@@ -2,7 +2,7 @@ FROM node:22
 WORKDIR /app
 
 COPY app/package*.json ./
-RUN npm ci
+RUN npm ci --include=dev
 
 COPY app/ ./
 

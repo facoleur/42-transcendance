@@ -2,12 +2,13 @@ import { UserStatus } from "@/types/user";
 
 export type BaseServer = {
   id: string;
-  serverName: string;
+  name: string;
   logoUrl?: string;
   description?: string;
 };
 
 export type ServerMember = {
+  id: string;
   username: string;
   avatarUrl: string;
   status: UserStatus;

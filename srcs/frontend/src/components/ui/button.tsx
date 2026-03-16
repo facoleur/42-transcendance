@@ -20,9 +20,9 @@ const buttonVariants = cva(
         secondary:
           "bg-base-300/50 text-base-800 hover:bg-base-300/80 aria-expanded:bg-secondary aria-expanded:text-base-800",
         ghost:
-          "hover:bg-base-300/50 hover:text-base-800 dark:hover:bg-base-200/50 aria-expanded:bg-base-200 aria-expanded:text-base-800 text-base-600",
+          "hover:bg-base-300/50 hover:text-base-800  aria-expanded:bg-base-200 aria-expanded:text-base-800 text-base-600",
         destructive:
-          "bg-destructive/10 hover:bg-destructive/20 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/20 text-destructive focus-visible:border-destructive/40 dark:hover:bg-destructive/30",
+          "bg-red-500/25 hover:bg-red-500/30 text-red-800 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/20  focus-visible:border-destructive/40 dark:hover:bg-destructive/30",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {

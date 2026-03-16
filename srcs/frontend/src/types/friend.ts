@@ -16,6 +16,13 @@ export type FriendProfile = {
   status: UserStatus;
 };
 
-export type FriendRequest = Friend & {
-  direction: "sent" | "received";
+export type FriendRequest = {
+  id: string;
+  senderId: string;
+  receiverId: string;
+  requestStatus: "pending" | "accepted" | "rejected";
+  username: string;
+  displayName: string;
+  avatarUrl: string;
+  status: UserStatus;
 };

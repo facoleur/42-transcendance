@@ -1,3 +1,5 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -9,37 +11,44 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import useLeaveServer from "@/hooks/servers/use-leave-server";
 import { useTranslations } from "next-intl";
 
 type LeaveServerDialogProps = {
+  serverId: string;
   serverName: string;
+  children: React.ReactNode;
 };
 
-export const LeaveServerDialog = (props: LeaveServerDialogProps) => {
+export const LeaveServerDialog = ({
+  serverId,
+  serverName,
+  children,
+}: LeaveServerDialogProps) => {
   const t = useTranslations("server");
+  const { mutate: leaveServer, isPending } = useLeaveServer(serverId);
 
   return (
     <Dialog>
-      <DialogTrigger asChild>
-        <Button variant="outline">{t("leaveServer")}</Button>
-      </DialogTrigger>
+      <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>
-            {t("title", { serverName: props.serverName })}
-          </DialogTitle>
+          <DialogTitle>{t("leaveServer")}</DialogTitle>
+          <DialogDescription>
+            {t("description", { serverName })}
+          </DialogDescription>
         </DialogHeader>
-
-        <DialogDescription>
-          {t("description", { serverName: props.serverName })}
-        </DialogDescription>
         <DialogFooter>
           <DialogClose asChild>
-            <Button variant="outline">{t("cancel")}</Button>
+            <Button variant="ghost">{t("cancel")}</Button>
           </DialogClose>
-          <DialogClose asChild>
-            <Button variant="destructive">{t("leaveServer")}</Button>
-          </DialogClose>
+          <Button
+            variant="destructive"
+            onClick={() => leaveServer()}
+            disabled={isPending}
+          >
+            {t("leaveServer")}
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

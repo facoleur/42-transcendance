@@ -5,13 +5,11 @@ import { queryKeys } from "@/services/query-keys";
 import { ServerMember } from "@/types/server";
 import { useQuery, UseQueryResult } from "@tanstack/react-query";
 
-function useServerMembers(): UseQueryResult<ServerMember[]> {
-  const query = useQuery({
-    queryKey: queryKeys.members.all(),
-    queryFn: () => memberQueries.list(),
+function useServerMembers(serverId: string): UseQueryResult<ServerMember[]> {
+  return useQuery({
+    queryKey: queryKeys.servers.members(serverId),
+    queryFn: () => memberQueries.list(serverId),
   });
-
-  return query;
 }
 
 export default useServerMembers;

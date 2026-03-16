@@ -18,16 +18,18 @@ export const io = new Server(httpServer, {
 io.use(async (socket, next) => {
 
     const token = authService.getToken(socket.handshake);
-    
+
     if (!token)
         return next(new Error("Unauthorized"));
     const user = await authService.isValidToken(token);
     if (!user)
         return next(new Error("Unauthorized"));
-    
+
+    console.log("io.use: ", user)
+
     // console.log("io.use: ", user)
     socket.user = user;
-    next(); 
+    next();
 });
 
 

@@ -3,7 +3,7 @@
 import "@/app/globals.css";
 import { ServerRail } from "@/components/server-rail";
 import { UserControlPanel } from "@/components/user-control-panel";
-import useServers from "@/hooks/servers/use-servers";
+import { useUserServers } from "@/hooks/servers/use-user-servers";
 import useSetup from "@/hooks/setup/use-setup";
 
 type Props = {
@@ -12,7 +12,7 @@ type Props = {
 };
 
 export default function ChannelsLayout({ children, sidebar }: Props) {
-  const { data: servers } = useServers();
+  const { data: servers } = useUserServers();
   const { data: setup, toggleMute, toggleDeafen } = useSetup();
 
   return (
