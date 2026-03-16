@@ -1,13 +1,9 @@
 import { Server } from "socket.io";
 import { createServer } from "http";
 import { authService } from "./services/auth.service";
-import { RedisService } from './services/redis.service'
-import { Room } from "./types/room.type";
+import { pub, sub } from "./services/redis.service";
 
-const redisService = new RedisService();
-redisService.register();
 
-export let rooms: Record<string, Room> = {};
 
 
 const httpServer = createServer();
@@ -39,13 +35,13 @@ io.use(async (socket, next) => {
 io.on("connection", async (socket) => {
 
     console.log("client connected: ", socket.user);
+    const userId = socket.user.id;
+    socket.join(`user:${userId}`);
+   
+    pub.publish("user:getChannels", JSON.stringify({ userId }));
+    // console.log("rooms: ", io.sockets.adapter.rooms)
 
-    for (const room of Object.values(rooms)) {
-        if (room.users.has(socket.user.id)) {
-            socket.join(room.id);
-            console.log(`User ${socket.user.name} joined room ${room.id}`);
-        }
-    }
+   
 });
 
 

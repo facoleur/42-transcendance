@@ -160,7 +160,7 @@ export type ServerWhereInput = {
   name?: Prisma.StringFilter<"Server"> | string
   channels?: Prisma.ChannelListRelationFilter
   roles?: Prisma.ServerRoleListRelationFilter
-  bans?: Prisma.BanListRelationFilter
+  serverBans?: Prisma.ServerBanListRelationFilter
 }
 
 export type ServerOrderByWithRelationInput = {
@@ -168,7 +168,7 @@ export type ServerOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   channels?: Prisma.ChannelOrderByRelationAggregateInput
   roles?: Prisma.ServerRoleOrderByRelationAggregateInput
-  bans?: Prisma.BanOrderByRelationAggregateInput
+  serverBans?: Prisma.ServerBanOrderByRelationAggregateInput
 }
 
 export type ServerWhereUniqueInput = Prisma.AtLeast<{
@@ -179,7 +179,7 @@ export type ServerWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ServerWhereInput | Prisma.ServerWhereInput[]
   channels?: Prisma.ChannelListRelationFilter
   roles?: Prisma.ServerRoleListRelationFilter
-  bans?: Prisma.BanListRelationFilter
+  serverBans?: Prisma.ServerBanListRelationFilter
 }, "id" | "name">
 
 export type ServerOrderByWithAggregationInput = {
@@ -203,7 +203,7 @@ export type ServerCreateInput = {
   name: string
   channels?: Prisma.ChannelCreateNestedManyWithoutServerInput
   roles?: Prisma.ServerRoleCreateNestedManyWithoutServerInput
-  bans?: Prisma.BanCreateNestedManyWithoutServerInput
+  serverBans?: Prisma.ServerBanCreateNestedManyWithoutServerInput
 }
 
 export type ServerUncheckedCreateInput = {
@@ -211,7 +211,7 @@ export type ServerUncheckedCreateInput = {
   name: string
   channels?: Prisma.ChannelUncheckedCreateNestedManyWithoutServerInput
   roles?: Prisma.ServerRoleUncheckedCreateNestedManyWithoutServerInput
-  bans?: Prisma.BanUncheckedCreateNestedManyWithoutServerInput
+  serverBans?: Prisma.ServerBanUncheckedCreateNestedManyWithoutServerInput
 }
 
 export type ServerUpdateInput = {
@@ -219,7 +219,7 @@ export type ServerUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   channels?: Prisma.ChannelUpdateManyWithoutServerNestedInput
   roles?: Prisma.ServerRoleUpdateManyWithoutServerNestedInput
-  bans?: Prisma.BanUpdateManyWithoutServerNestedInput
+  serverBans?: Prisma.ServerBanUpdateManyWithoutServerNestedInput
 }
 
 export type ServerUncheckedUpdateInput = {
@@ -227,7 +227,7 @@ export type ServerUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   channels?: Prisma.ChannelUncheckedUpdateManyWithoutServerNestedInput
   roles?: Prisma.ServerRoleUncheckedUpdateManyWithoutServerNestedInput
-  bans?: Prisma.BanUncheckedUpdateManyWithoutServerNestedInput
+  serverBans?: Prisma.ServerBanUncheckedUpdateManyWithoutServerNestedInput
 }
 
 export type ServerCreateManyInput = {
@@ -288,18 +288,18 @@ export type ServerUpdateOneRequiredWithoutRolesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ServerUpdateToOneWithWhereWithoutRolesInput, Prisma.ServerUpdateWithoutRolesInput>, Prisma.ServerUncheckedUpdateWithoutRolesInput>
 }
 
-export type ServerCreateNestedOneWithoutBansInput = {
-  create?: Prisma.XOR<Prisma.ServerCreateWithoutBansInput, Prisma.ServerUncheckedCreateWithoutBansInput>
-  connectOrCreate?: Prisma.ServerCreateOrConnectWithoutBansInput
+export type ServerCreateNestedOneWithoutServerBansInput = {
+  create?: Prisma.XOR<Prisma.ServerCreateWithoutServerBansInput, Prisma.ServerUncheckedCreateWithoutServerBansInput>
+  connectOrCreate?: Prisma.ServerCreateOrConnectWithoutServerBansInput
   connect?: Prisma.ServerWhereUniqueInput
 }
 
-export type ServerUpdateOneRequiredWithoutBansNestedInput = {
-  create?: Prisma.XOR<Prisma.ServerCreateWithoutBansInput, Prisma.ServerUncheckedCreateWithoutBansInput>
-  connectOrCreate?: Prisma.ServerCreateOrConnectWithoutBansInput
-  upsert?: Prisma.ServerUpsertWithoutBansInput
+export type ServerUpdateOneRequiredWithoutServerBansNestedInput = {
+  create?: Prisma.XOR<Prisma.ServerCreateWithoutServerBansInput, Prisma.ServerUncheckedCreateWithoutServerBansInput>
+  connectOrCreate?: Prisma.ServerCreateOrConnectWithoutServerBansInput
+  upsert?: Prisma.ServerUpsertWithoutServerBansInput
   connect?: Prisma.ServerWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ServerUpdateToOneWithWhereWithoutBansInput, Prisma.ServerUpdateWithoutBansInput>, Prisma.ServerUncheckedUpdateWithoutBansInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ServerUpdateToOneWithWhereWithoutServerBansInput, Prisma.ServerUpdateWithoutServerBansInput>, Prisma.ServerUncheckedUpdateWithoutServerBansInput>
 }
 
 export type ServerCreateNestedOneWithoutChannelsInput = {
@@ -322,14 +322,14 @@ export type ServerCreateWithoutRolesInput = {
   id?: string
   name: string
   channels?: Prisma.ChannelCreateNestedManyWithoutServerInput
-  bans?: Prisma.BanCreateNestedManyWithoutServerInput
+  serverBans?: Prisma.ServerBanCreateNestedManyWithoutServerInput
 }
 
 export type ServerUncheckedCreateWithoutRolesInput = {
   id?: string
   name: string
   channels?: Prisma.ChannelUncheckedCreateNestedManyWithoutServerInput
-  bans?: Prisma.BanUncheckedCreateNestedManyWithoutServerInput
+  serverBans?: Prisma.ServerBanUncheckedCreateNestedManyWithoutServerInput
 }
 
 export type ServerCreateOrConnectWithoutRolesInput = {
@@ -352,54 +352,54 @@ export type ServerUpdateWithoutRolesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   channels?: Prisma.ChannelUpdateManyWithoutServerNestedInput
-  bans?: Prisma.BanUpdateManyWithoutServerNestedInput
+  serverBans?: Prisma.ServerBanUpdateManyWithoutServerNestedInput
 }
 
 export type ServerUncheckedUpdateWithoutRolesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   channels?: Prisma.ChannelUncheckedUpdateManyWithoutServerNestedInput
-  bans?: Prisma.BanUncheckedUpdateManyWithoutServerNestedInput
+  serverBans?: Prisma.ServerBanUncheckedUpdateManyWithoutServerNestedInput
 }
 
-export type ServerCreateWithoutBansInput = {
+export type ServerCreateWithoutServerBansInput = {
   id?: string
   name: string
   channels?: Prisma.ChannelCreateNestedManyWithoutServerInput
   roles?: Prisma.ServerRoleCreateNestedManyWithoutServerInput
 }
 
-export type ServerUncheckedCreateWithoutBansInput = {
+export type ServerUncheckedCreateWithoutServerBansInput = {
   id?: string
   name: string
   channels?: Prisma.ChannelUncheckedCreateNestedManyWithoutServerInput
   roles?: Prisma.ServerRoleUncheckedCreateNestedManyWithoutServerInput
 }
 
-export type ServerCreateOrConnectWithoutBansInput = {
+export type ServerCreateOrConnectWithoutServerBansInput = {
   where: Prisma.ServerWhereUniqueInput
-  create: Prisma.XOR<Prisma.ServerCreateWithoutBansInput, Prisma.ServerUncheckedCreateWithoutBansInput>
+  create: Prisma.XOR<Prisma.ServerCreateWithoutServerBansInput, Prisma.ServerUncheckedCreateWithoutServerBansInput>
 }
 
-export type ServerUpsertWithoutBansInput = {
-  update: Prisma.XOR<Prisma.ServerUpdateWithoutBansInput, Prisma.ServerUncheckedUpdateWithoutBansInput>
-  create: Prisma.XOR<Prisma.ServerCreateWithoutBansInput, Prisma.ServerUncheckedCreateWithoutBansInput>
+export type ServerUpsertWithoutServerBansInput = {
+  update: Prisma.XOR<Prisma.ServerUpdateWithoutServerBansInput, Prisma.ServerUncheckedUpdateWithoutServerBansInput>
+  create: Prisma.XOR<Prisma.ServerCreateWithoutServerBansInput, Prisma.ServerUncheckedCreateWithoutServerBansInput>
   where?: Prisma.ServerWhereInput
 }
 
-export type ServerUpdateToOneWithWhereWithoutBansInput = {
+export type ServerUpdateToOneWithWhereWithoutServerBansInput = {
   where?: Prisma.ServerWhereInput
-  data: Prisma.XOR<Prisma.ServerUpdateWithoutBansInput, Prisma.ServerUncheckedUpdateWithoutBansInput>
+  data: Prisma.XOR<Prisma.ServerUpdateWithoutServerBansInput, Prisma.ServerUncheckedUpdateWithoutServerBansInput>
 }
 
-export type ServerUpdateWithoutBansInput = {
+export type ServerUpdateWithoutServerBansInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   channels?: Prisma.ChannelUpdateManyWithoutServerNestedInput
   roles?: Prisma.ServerRoleUpdateManyWithoutServerNestedInput
 }
 
-export type ServerUncheckedUpdateWithoutBansInput = {
+export type ServerUncheckedUpdateWithoutServerBansInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   channels?: Prisma.ChannelUncheckedUpdateManyWithoutServerNestedInput
@@ -410,14 +410,14 @@ export type ServerCreateWithoutChannelsInput = {
   id?: string
   name: string
   roles?: Prisma.ServerRoleCreateNestedManyWithoutServerInput
-  bans?: Prisma.BanCreateNestedManyWithoutServerInput
+  serverBans?: Prisma.ServerBanCreateNestedManyWithoutServerInput
 }
 
 export type ServerUncheckedCreateWithoutChannelsInput = {
   id?: string
   name: string
   roles?: Prisma.ServerRoleUncheckedCreateNestedManyWithoutServerInput
-  bans?: Prisma.BanUncheckedCreateNestedManyWithoutServerInput
+  serverBans?: Prisma.ServerBanUncheckedCreateNestedManyWithoutServerInput
 }
 
 export type ServerCreateOrConnectWithoutChannelsInput = {
@@ -440,14 +440,14 @@ export type ServerUpdateWithoutChannelsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   roles?: Prisma.ServerRoleUpdateManyWithoutServerNestedInput
-  bans?: Prisma.BanUpdateManyWithoutServerNestedInput
+  serverBans?: Prisma.ServerBanUpdateManyWithoutServerNestedInput
 }
 
 export type ServerUncheckedUpdateWithoutChannelsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   roles?: Prisma.ServerRoleUncheckedUpdateManyWithoutServerNestedInput
-  bans?: Prisma.BanUncheckedUpdateManyWithoutServerNestedInput
+  serverBans?: Prisma.ServerBanUncheckedUpdateManyWithoutServerNestedInput
 }
 
 
@@ -458,13 +458,13 @@ export type ServerUncheckedUpdateWithoutChannelsInput = {
 export type ServerCountOutputType = {
   channels: number
   roles: number
-  bans: number
+  serverBans: number
 }
 
 export type ServerCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   channels?: boolean | ServerCountOutputTypeCountChannelsArgs
   roles?: boolean | ServerCountOutputTypeCountRolesArgs
-  bans?: boolean | ServerCountOutputTypeCountBansArgs
+  serverBans?: boolean | ServerCountOutputTypeCountServerBansArgs
 }
 
 /**
@@ -494,8 +494,8 @@ export type ServerCountOutputTypeCountRolesArgs<ExtArgs extends runtime.Types.Ex
 /**
  * ServerCountOutputType without action
  */
-export type ServerCountOutputTypeCountBansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.BanWhereInput
+export type ServerCountOutputTypeCountServerBansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ServerBanWhereInput
 }
 
 
@@ -504,7 +504,7 @@ export type ServerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   name?: boolean
   channels?: boolean | Prisma.Server$channelsArgs<ExtArgs>
   roles?: boolean | Prisma.Server$rolesArgs<ExtArgs>
-  bans?: boolean | Prisma.Server$bansArgs<ExtArgs>
+  serverBans?: boolean | Prisma.Server$serverBansArgs<ExtArgs>
   _count?: boolean | Prisma.ServerCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["server"]>
 
@@ -527,7 +527,7 @@ export type ServerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 export type ServerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   channels?: boolean | Prisma.Server$channelsArgs<ExtArgs>
   roles?: boolean | Prisma.Server$rolesArgs<ExtArgs>
-  bans?: boolean | Prisma.Server$bansArgs<ExtArgs>
+  serverBans?: boolean | Prisma.Server$serverBansArgs<ExtArgs>
   _count?: boolean | Prisma.ServerCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ServerIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -538,7 +538,7 @@ export type $ServerPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   objects: {
     channels: Prisma.$ChannelPayload<ExtArgs>[]
     roles: Prisma.$ServerRolePayload<ExtArgs>[]
-    bans: Prisma.$BanPayload<ExtArgs>[]
+    serverBans: Prisma.$ServerBanPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -939,7 +939,7 @@ export interface Prisma__ServerClient<T, Null = never, ExtArgs extends runtime.T
   readonly [Symbol.toStringTag]: "PrismaPromise"
   channels<T extends Prisma.Server$channelsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Server$channelsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChannelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   roles<T extends Prisma.Server$rolesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Server$rolesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ServerRolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  bans<T extends Prisma.Server$bansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Server$bansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  serverBans<T extends Prisma.Server$serverBansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Server$serverBansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ServerBanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1407,27 +1407,27 @@ export type Server$rolesArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 }
 
 /**
- * Server.bans
+ * Server.serverBans
  */
-export type Server$bansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Server$serverBansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Ban
+   * Select specific fields to fetch from the ServerBan
    */
-  select?: Prisma.BanSelect<ExtArgs> | null
+  select?: Prisma.ServerBanSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Ban
+   * Omit specific fields from the ServerBan
    */
-  omit?: Prisma.BanOmit<ExtArgs> | null
+  omit?: Prisma.ServerBanOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.BanInclude<ExtArgs> | null
-  where?: Prisma.BanWhereInput
-  orderBy?: Prisma.BanOrderByWithRelationInput | Prisma.BanOrderByWithRelationInput[]
-  cursor?: Prisma.BanWhereUniqueInput
+  include?: Prisma.ServerBanInclude<ExtArgs> | null
+  where?: Prisma.ServerBanWhereInput
+  orderBy?: Prisma.ServerBanOrderByWithRelationInput | Prisma.ServerBanOrderByWithRelationInput[]
+  cursor?: Prisma.ServerBanWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.BanScalarFieldEnum | Prisma.BanScalarFieldEnum[]
+  distinct?: Prisma.ServerBanScalarFieldEnum | Prisma.ServerBanScalarFieldEnum[]
 }
 
 /**

@@ -61,13 +61,53 @@ export const userService = {
 
     async getUserServers(token: string) {
         const response = await fetch(`${BASE_URL}/api/users/me/servers`, {
-            headers: {
-                "Authorization": `Bearer ${token}`
-            }
+            headers: { "Authorization": `Bearer ${token}` }
         });
         const json = await response.json();
         return { status: response.status, body: json };
     },
+
+    async getUserChannels(data: {
+        token: string
+    }) {
+        const response = await fetch(`${BASE_URL}/api/users/me/channels`, {
+            headers: { "Authorization": `Bearer ${data.token}` }
+        });
+        const json = await response.json();
+        return { status: response.status, body: json };
+    },
+
+    async getUserRequestsSent(data: {
+        token: string
+    }) {
+        const response = await fetch(`${BASE_URL}/api/users/me/requestsSent`, {
+            headers: { "Authorization": `Bearer ${data.token}` }
+        });
+        const json = await response.json();
+        return { status: response.status, body: json };
+    },
+
+
+    async getUserRequestsReceived(data: {
+        token: string
+    }) {
+        const response = await fetch(`${BASE_URL}/api/users/me/requestsReceived`, {
+            headers: { "Authorization": `Bearer ${data.token}` }
+        });
+        const json = await response.json();
+        return { status: response.status, body: json };
+    },
+
+    async getUserServersBans(data: {
+        token: string
+    }) {
+        const response = await fetch(`${BASE_URL}/api/users/me/serversBans`, {
+            headers: { "Authorization": `Bearer ${data.token}` }
+        });
+        const json = await response.json();
+        return { status: response.status, body: json };
+    },
+
 
     async deleteUser(data: {
         token: string;
@@ -145,6 +185,59 @@ export const userService = {
             headers: { 
                 "Authorization": `Bearer ${data.token}`
             }
+        });
+        return { status: response.status, body: await response.json() }
+    },
+
+    async createUserFriend(data: {
+        token: string;
+        targetUsername: string;
+    }) {
+        const response = await fetch(`${BASE_URL}/api/users/me/friends`, {
+            method: "POST",
+            headers: { 
+                "Authorization": `Bearer ${data.token}`,
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                targetUsername: data.targetUsername
+            })
+        });
+        return { status: response.status, body: await response.json() }
+    },
+
+    async updateUserFriend(data: {
+        token: string;
+        targetUserId: string;
+        status: string
+    }) {
+        const response = await fetch(`${BASE_URL}/api/users/me/friends`, {
+            method: "PATCH",
+            headers: { 
+                "Authorization": `Bearer ${data.token}`,
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                targetUserId: data.targetUserId,
+                status: data.status
+            })
+        });
+        return { status: response.status, body: await response.json() }
+    },
+
+    async blockUser(data: {
+        token: string;
+        targetUserId: string
+    }) {
+        const response = await fetch(`${BASE_URL}/api/users/me/blocks`, {
+            method: "POST",
+            headers: { 
+                "Authorization": `Bearer ${data.token}`,
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                targetUserId: data.targetUserId,
+            })
         });
         return { status: response.status, body: await response.json() }
     },

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
-import { serverService, type Server } from "../../services/server.service.js";
-import { userService, type User } from "../../services/user.service.js";
+import { serverService, type Server } from "../../../services/server.service.js";
+import { userService, type User } from "../../../services/user.service.js";
 
 describe('POST /api/servers/:serverId/bans', () => {
     let createdUsers: User[] = [];
@@ -141,6 +141,73 @@ describe('POST /api/servers/:serverId/bans', () => {
                 serverId: server.id,
                 targetUserId: first_user.id
             }));
+            expect(status).toBe(403);
+            expect(body.message).toBe("Forbidden");
+            expect(body.statusCode).toEqual(403);
+        }
+    });
+
+    test('403 ( cannot get server if banned )', async () => {
+        const first_user = createdUsers[0];
+        const second_user = createdUsers[1];
+        const server = createdServers[0];
+        if (first_user && second_user && server) {
+            ({ status, body } = await serverService.getServer({
+                token: second_user.token,
+                serverId: server.id,
+            }));
+            expect(status).toBe(200);
+            expect(body).toHaveProperty('id');
+            expect(body).toHaveProperty('name');
+
+            ({ status, body } = await serverService.banServer({
+                token: first_user.token,
+                serverId: server.id,
+                targetUserId: second_user.id
+            }));
+            expect(status).toBe(200);
+            expect(body).toHaveProperty('id');
+            expect(body).toHaveProperty('name');
+
+            ({ status, body } = await serverService.getServer({
+                token: second_user.token,
+                serverId: server.id,
+            }));
+            expect(status).toBe(403);
+            expect(body.message).toBe("Forbidden");
+            expect(body.statusCode).toEqual(403);
+        }
+    });
+
+    test('403 ( cannot join server if banned )', async () => {
+        const first_user = createdUsers[0];
+        const second_user = createdUsers[1];
+        const server = createdServers[0];
+        if (first_user && second_user && server) {
+            ({ status, body } = await serverService.getServer({
+                token: second_user.token,
+                serverId: server.id,
+            }));
+            console.log("server before ban: ", body);
+            expect(status).toBe(200);
+            expect(body).toHaveProperty('id');
+            expect(body).toHaveProperty('name');
+
+            ({ status, body } = await serverService.banServer({
+                token: first_user.token,
+                serverId: server.id,
+                targetUserId: second_user.id
+            }));
+            console.log("server banned: ", body);
+            expect(status).toBe(200);
+            expect(body).toHaveProperty('id');
+            expect(body).toHaveProperty('name');
+
+            ({ status, body } = await serverService.joinServer({
+                token: second_user.token,
+                serverId: server.id,
+            }));
+            console.log("server after ban: ", body);
             expect(status).toBe(403);
             expect(body.message).toBe("Forbidden");
             expect(body.statusCode).toEqual(403);

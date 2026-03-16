@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
-import { channelService, type Channel } from "../../services/channel.service.js";
-import { serverService, type Server } from "../../services/server.service.js";
-import { userService, type User } from "../../services/user.service.js";
-import { messageService, type Message } from "../../services/message.service.js";
+import { channelService, type Channel } from "../../../services/channel.service.js";
+import { serverService, type Server } from "../../../services/server.service.js";
+import { userService, type User } from "../../../services/user.service.js";
+import { messageService, type Message } from "../../../services/message.service.js";
 
 describe('DELETE /api/messages/:messageId', () => {
     let createdUsers: User[] = [];

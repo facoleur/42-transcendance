@@ -28,14 +28,14 @@ export type ServerRoleMinAggregateOutputType = {
   id: string | null
   userId: string | null
   serverId: string | null
-  role: string | null
+  role: $Enums.RoleType | null
 }
 
 export type ServerRoleMaxAggregateOutputType = {
   id: string | null
   userId: string | null
   serverId: string | null
-  role: string | null
+  role: $Enums.RoleType | null
 }
 
 export type ServerRoleCountAggregateOutputType = {
@@ -145,7 +145,7 @@ export type ServerRoleGroupByOutputType = {
   id: string
   userId: string
   serverId: string
-  role: string
+  role: $Enums.RoleType
   _count: ServerRoleCountAggregateOutputType | null
   _min: ServerRoleMinAggregateOutputType | null
   _max: ServerRoleMaxAggregateOutputType | null
@@ -173,7 +173,7 @@ export type ServerRoleWhereInput = {
   id?: Prisma.StringFilter<"ServerRole"> | string
   userId?: Prisma.StringFilter<"ServerRole"> | string
   serverId?: Prisma.StringFilter<"ServerRole"> | string
-  role?: Prisma.StringFilter<"ServerRole"> | string
+  role?: Prisma.EnumRoleTypeFilter<"ServerRole"> | $Enums.RoleType
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   server?: Prisma.XOR<Prisma.ServerScalarRelationFilter, Prisma.ServerWhereInput>
 }
@@ -195,7 +195,7 @@ export type ServerRoleWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ServerRoleWhereInput | Prisma.ServerRoleWhereInput[]
   userId?: Prisma.StringFilter<"ServerRole"> | string
   serverId?: Prisma.StringFilter<"ServerRole"> | string
-  role?: Prisma.StringFilter<"ServerRole"> | string
+  role?: Prisma.EnumRoleTypeFilter<"ServerRole"> | $Enums.RoleType
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   server?: Prisma.XOR<Prisma.ServerScalarRelationFilter, Prisma.ServerWhereInput>
 }, "id" | "userId_serverId">
@@ -217,12 +217,12 @@ export type ServerRoleScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"ServerRole"> | string
   userId?: Prisma.StringWithAggregatesFilter<"ServerRole"> | string
   serverId?: Prisma.StringWithAggregatesFilter<"ServerRole"> | string
-  role?: Prisma.StringWithAggregatesFilter<"ServerRole"> | string
+  role?: Prisma.EnumRoleTypeWithAggregatesFilter<"ServerRole"> | $Enums.RoleType
 }
 
 export type ServerRoleCreateInput = {
   id?: string
-  role: string
+  role: $Enums.RoleType
   user: Prisma.UserCreateNestedOneWithoutRolesInput
   server: Prisma.ServerCreateNestedOneWithoutRolesInput
 }
@@ -231,12 +231,12 @@ export type ServerRoleUncheckedCreateInput = {
   id?: string
   userId: string
   serverId: string
-  role: string
+  role: $Enums.RoleType
 }
 
 export type ServerRoleUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleTypeFieldUpdateOperationsInput | $Enums.RoleType
   user?: Prisma.UserUpdateOneRequiredWithoutRolesNestedInput
   server?: Prisma.ServerUpdateOneRequiredWithoutRolesNestedInput
 }
@@ -245,26 +245,26 @@ export type ServerRoleUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   serverId?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleTypeFieldUpdateOperationsInput | $Enums.RoleType
 }
 
 export type ServerRoleCreateManyInput = {
   id?: string
   userId: string
   serverId: string
-  role: string
+  role: $Enums.RoleType
 }
 
 export type ServerRoleUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleTypeFieldUpdateOperationsInput | $Enums.RoleType
 }
 
 export type ServerRoleUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   serverId?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleTypeFieldUpdateOperationsInput | $Enums.RoleType
 }
 
 export type ServerRoleListRelationFilter = {
@@ -345,6 +345,10 @@ export type ServerRoleUncheckedUpdateManyWithoutServerNestedInput = {
   deleteMany?: Prisma.ServerRoleScalarWhereInput | Prisma.ServerRoleScalarWhereInput[]
 }
 
+export type EnumRoleTypeFieldUpdateOperationsInput = {
+  set?: $Enums.RoleType
+}
+
 export type ServerRoleCreateNestedManyWithoutUserInput = {
   create?: Prisma.XOR<Prisma.ServerRoleCreateWithoutUserInput, Prisma.ServerRoleUncheckedCreateWithoutUserInput> | Prisma.ServerRoleCreateWithoutUserInput[] | Prisma.ServerRoleUncheckedCreateWithoutUserInput[]
   connectOrCreate?: Prisma.ServerRoleCreateOrConnectWithoutUserInput | Prisma.ServerRoleCreateOrConnectWithoutUserInput[]
@@ -389,14 +393,14 @@ export type ServerRoleUncheckedUpdateManyWithoutUserNestedInput = {
 
 export type ServerRoleCreateWithoutServerInput = {
   id?: string
-  role: string
+  role: $Enums.RoleType
   user: Prisma.UserCreateNestedOneWithoutRolesInput
 }
 
 export type ServerRoleUncheckedCreateWithoutServerInput = {
   id?: string
   userId: string
-  role: string
+  role: $Enums.RoleType
 }
 
 export type ServerRoleCreateOrConnectWithoutServerInput = {
@@ -432,19 +436,19 @@ export type ServerRoleScalarWhereInput = {
   id?: Prisma.StringFilter<"ServerRole"> | string
   userId?: Prisma.StringFilter<"ServerRole"> | string
   serverId?: Prisma.StringFilter<"ServerRole"> | string
-  role?: Prisma.StringFilter<"ServerRole"> | string
+  role?: Prisma.EnumRoleTypeFilter<"ServerRole"> | $Enums.RoleType
 }
 
 export type ServerRoleCreateWithoutUserInput = {
   id?: string
-  role: string
+  role: $Enums.RoleType
   server: Prisma.ServerCreateNestedOneWithoutRolesInput
 }
 
 export type ServerRoleUncheckedCreateWithoutUserInput = {
   id?: string
   serverId: string
-  role: string
+  role: $Enums.RoleType
 }
 
 export type ServerRoleCreateOrConnectWithoutUserInput = {
@@ -476,49 +480,49 @@ export type ServerRoleUpdateManyWithWhereWithoutUserInput = {
 export type ServerRoleCreateManyServerInput = {
   id?: string
   userId: string
-  role: string
+  role: $Enums.RoleType
 }
 
 export type ServerRoleUpdateWithoutServerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleTypeFieldUpdateOperationsInput | $Enums.RoleType
   user?: Prisma.UserUpdateOneRequiredWithoutRolesNestedInput
 }
 
 export type ServerRoleUncheckedUpdateWithoutServerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleTypeFieldUpdateOperationsInput | $Enums.RoleType
 }
 
 export type ServerRoleUncheckedUpdateManyWithoutServerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleTypeFieldUpdateOperationsInput | $Enums.RoleType
 }
 
 export type ServerRoleCreateManyUserInput = {
   id?: string
   serverId: string
-  role: string
+  role: $Enums.RoleType
 }
 
 export type ServerRoleUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleTypeFieldUpdateOperationsInput | $Enums.RoleType
   server?: Prisma.ServerUpdateOneRequiredWithoutRolesNestedInput
 }
 
 export type ServerRoleUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   serverId?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleTypeFieldUpdateOperationsInput | $Enums.RoleType
 }
 
 export type ServerRoleUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   serverId?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleTypeFieldUpdateOperationsInput | $Enums.RoleType
 }
 
 
@@ -581,7 +585,7 @@ export type $ServerRolePayload<ExtArgs extends runtime.Types.Extensions.Internal
     id: string
     userId: string
     serverId: string
-    role: string
+    role: $Enums.RoleType
   }, ExtArgs["result"]["serverRole"]>
   composites: {}
 }
@@ -1010,7 +1014,7 @@ export interface ServerRoleFieldRefs {
   readonly id: Prisma.FieldRef<"ServerRole", 'String'>
   readonly userId: Prisma.FieldRef<"ServerRole", 'String'>
   readonly serverId: Prisma.FieldRef<"ServerRole", 'String'>
-  readonly role: Prisma.FieldRef<"ServerRole", 'String'>
+  readonly role: Prisma.FieldRef<"ServerRole", 'RoleType'>
 }
     
 

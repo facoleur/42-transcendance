@@ -18,11 +18,14 @@
       "address": "message:created",
       "messages": {
         "messageCreated": {
+          "name": "messageCreated",
+          "title": "Message Created Event",
+          "summary": "Sent when a message is created",
           "payload": {
             "type": "object",
             "properties": {
               "channelId": {
-                "type": "integer",
+                "type": "string",
                 "x-parser-schema-id": "<anonymous-schema-1>"
               },
               "userId": {
@@ -41,26 +44,78 @@
             },
             "x-parser-schema-id": "messageCreated"
           },
-          "x-parser-unique-object-id": "messageCreated",
-          "x-parser-message-name": "messageCreated"
+          "x-parser-unique-object-id": "messageCreated"
         }
       },
       "x-parser-unique-object-id": "messageCreated"
+    },
+    "serverJoined": {
+      "address": "server:joined",
+      "messages": {
+        "serverJoined": {
+          "name": "serverJoined",
+          "title": "User joins a server",
+          "summary": "Sent when a user joins a server",
+          "payload": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "x-parser-schema-id": "<anonymous-schema-5>"
+              },
+              "name": {
+                "type": "string",
+                "x-parser-schema-id": "<anonymous-schema-6>"
+              },
+              "userId": {
+                "type": "string",
+                "x-parser-schema-id": "<anonymous-schema-7>"
+              }
+            },
+            "x-parser-schema-id": "serverJoined"
+          },
+          "x-parser-unique-object-id": "serverJoined"
+        }
+      },
+      "x-parser-unique-object-id": "serverJoined"
     }
   },
   "operations": {
     "onMessageCreated": {
       "action": "receive",
+      "title": "Message created",
+      "summary": "Fired when a new message is posted in a channel",
+      "description": "Sent to all users subscribed to the channel room.\nThe event contains the message content and metadata.\n",
       "channel": "$ref:$.channels.messageCreated",
+      "tags": [
+        {
+          "name": "messages"
+        }
+      ],
       "x-parser-unique-object-id": "onMessageCreated"
+    },
+    "onServerJoined": {
+      "action": "receive",
+      "title": "User joined server",
+      "summary": "Fired when a user joins a server",
+      "description": "Broadcast to all users connected to the server room.\n",
+      "channel": "$ref:$.channels.serverJoined",
+      "tags": [
+        {
+          "name": "servers"
+        }
+      ],
+      "x-parser-unique-object-id": "onServerJoined"
     }
   },
   "components": {
     "messages": {
-      "messageCreated": "$ref:$.channels.messageCreated.messages.messageCreated"
+      "messageCreated": "$ref:$.channels.messageCreated.messages.messageCreated",
+      "serverJoined": "$ref:$.channels.serverJoined.messages.serverJoined"
     },
     "schemas": {
-      "messageCreated": "$ref:$.channels.messageCreated.messages.messageCreated.payload"
+      "messageCreated": "$ref:$.channels.messageCreated.messages.messageCreated.payload",
+      "serverJoined": "$ref:$.channels.serverJoined.messages.serverJoined.payload"
     }
   },
   "x-parser-spec-parsed": true,

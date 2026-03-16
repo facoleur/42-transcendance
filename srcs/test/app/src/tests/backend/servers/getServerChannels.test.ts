@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
-import { serverService, type Server } from "../../services/server.service.js";
-import { userService, type User } from "../../services/user.service.js";
+import { serverService, type Server } from "../../../services/server.service.js";
+import { userService, type User } from "../../../services/user.service.js";
 
 describe('GET /api/servers/:serverId/channels', () => {
     let createdUsers: User[] = [];

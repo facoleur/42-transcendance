@@ -15,7 +15,7 @@ describe('can connect', () => {
 
     beforeEach(async () => {
         for (let i = 0; i < 2; i++) {
-            ({ status, body, token } = await userService.createUser({ username: `chi${i}`}));
+            ({ status, body, token } = await userService.createUser({ username: `chi${i}${Date.now()}`}));
             createdUsers.push({...body, token});
         }
         const first_user = createdUsers[0];
@@ -23,7 +23,7 @@ describe('can connect', () => {
         if (first_user && second_user) {
             ({ status, body } = await serverService.createServer({
                 token: first_user.token,
-                name: "socketserver"
+                name: `socketserver${Date.now()}`
             }));
             createdServers.push({...body, token: first_user.token});
             expect(status).toBe(200);
@@ -117,8 +117,6 @@ describe('can connect', () => {
             expect(msg1).toEqual(body);
             expect(msg2).toEqual(body);
 
-            
-            
             console.log("body message: ", body);
 
             socket1.close();

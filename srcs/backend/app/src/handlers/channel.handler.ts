@@ -2,7 +2,9 @@ import { type FastifyRequest } from "fastify";
 import { channelService } from "../services/channel.service";
 import { HttpError } from "../errors";
 import type { ChannelType } from "../generated/prisma/enums";
-import { redis } from "../redis";
+import { serverService } from "../services/server.service";
+import { Prisma } from "../generated/prisma/client";
+import { serverRoleRepo } from "../repositories/serverRole.repo";
 
 
 export const channelHandler = {
@@ -14,10 +16,7 @@ export const channelHandler = {
         const userId = req.user!.id;
         if (!channelId)
             throw new HttpError(400, "Bad request");
-        const channel = await channelService.getChannel({
-            channelId,
-            userId,
-        });
+        const channel = await channelService.getChannel({ channelId });
         if (!channel) 
             throw new HttpError(404, "Not found");
 
@@ -29,12 +28,19 @@ export const channelHandler = {
         if (!(users?.some(u => u.id === userId)))
             throw new HttpError(403, "Forbidden");
         req.channel = channel;
+        if (!channel.serverId)
+            req.serverRole = null;
+        else {
+            req.serverRole = await serverRoleRepo.getServerRole({ 
+                userId, serverId: channel.serverId!
+            });
+        }
     },
 
     async getChannels(req: FastifyRequest) {
         
-        return channelService.getChannels({
-            userId: req.user!.id
+        return channelService.getUserChannels({
+            userId: req.user!.id,
         });        
     },
 
@@ -47,13 +53,28 @@ export const channelHandler = {
         }>
     ) {
         const { name, type, serverId } = req.body;
-        const channel = await channelService.createChannel({
-            name: name,
+       
+        const server = await serverService.getServer({ serverId });
+        if (!server)
+            throw new HttpError(400, "Bad request");
+        const role = await serverRoleRepo.getServerRole({
             userId: req.user!.id,
-            type,
-            serverId: serverId,
+            serverId,
         });
-        return channel;
+        if (!role || role.role !== 'admin')
+            throw new HttpError(403, "Forbidden");
+        try {
+            const channel = await channelService.createChannel({
+                name,
+                userId: req.user!.id,
+                type,
+                serverId
+            });
+            return channel;
+        } catch (err: any) {
+            if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002')
+                throw new HttpError(409, "Channel name already exists")
+        }
     },
 
     async getChannel(
@@ -67,22 +88,37 @@ export const channelHandler = {
             Params: { channelId: string },
             Body: { name: string }
         }>
-    ) {       
-        return channelService.updateChannel({
-            userId: req.user!.id,
-            channelId: req.channel!.id,
-            name: req.body.name,
-        });        
+    ) {      
+        if (!req.serverRole || req.serverRole.role !== 'owner')
+            throw new HttpError(403, "Forbidden"); 
+        try {
+            const channel = await channelService.updateChannel({
+                userId: req.user!.id,
+                channelId: req.channel!.id,
+                name: req.body.name,
+            });
+            return channel;
+        } catch (err: any) {
+            if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002')
+                throw new HttpError(409, "Channel name already exists");
+        }        
     },
 
     async deleteChannel(
         req: FastifyRequest<{ Params: { channelId: string } }>
     ) {
-       return channelService.deleteChannel({
-            userId: req.user!.id,
+        const channel = req.channel!;
+        if (channel.serverId) {
+            const role = await serverRoleRepo.getServerRole({ 
+                serverId: channel.serverId, 
+                userId: req.user!.id
+            });
+            if (!role || role.role !== 'admin')
+                throw new HttpError(403, "Forbidden");
+        }
+        return channelService.deleteChannel({
             channelId: req.params.channelId
         });
-
     },
 
     async getChannelMessages(

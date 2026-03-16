@@ -1,6 +1,12 @@
 import { userRepo } from "../repositories/user.repo";
 import { authService } from "./auth.service";
 import { HttpError } from "../errors";
+import { requestRepo } from "../repositories/request.repo";
+import { serverBanRepo } from "../repositories/serverBan.repo";
+import { userBlockRepo } from "../repositories/userBlock.repo";
+import { serverRoleRepo } from "../repositories/serverRole.repo";
+import { serverRepo } from "../repositories/server.repo";
+import { channelRepo } from "../repositories/channel.repo";
 
 export const userService = {
 
@@ -14,7 +20,6 @@ export const userService = {
     }) {
         const serviceToken = await authService.getServiceToken();
         if (serviceToken) {
-            // console.log("yayayaya");
             const payload = {
                 username: data.username,
                 email: data.email,
@@ -66,14 +71,11 @@ export const userService = {
         return userRepo.upsertUser(data);
     },
 
-    async getUsers() {
-        return await userRepo.getUsers();
-    },
 
     async getUser(data: {
         userId: string
     }) {
-        return userRepo.findById(data);
+        return userRepo.getUser(data);
     },
 
     async updateUser(data: {
@@ -98,7 +100,7 @@ export const userService = {
             if (res.ok)
                 return userRepo.deleteUser(data);
         }
-        throw new Error("Error deleting user");
+        throw new HttpError(500, "Internal server error");
         
     },
 
@@ -108,22 +110,126 @@ export const userService = {
         return userRepo.getUserFriends(data);
     },
 
+    async updateUserFriend(data: {
+        userId: string;
+        targetUserId: string;
+        status: string;
+        requestId: string;
+    }) {
+        const { userId, targetUserId, status, requestId } = data;
+
+        await requestRepo.deleteRequest({ requestId });
+
+        if (status === "accept") {
+            await userRepo.addUserFriend({ userId, targetUserId });
+            await channelRepo.createChannel({
+                userId: userId,
+                type: "dm",
+                friendId: targetUserId
+            });
+        }
+        return { statusCode: 200, message: "OK" };
+        
+    },
+
+
     async deleteUserFriend(data: {
         userId: string;
         targetUserId: string
     }) {
         
-        return userRepo.deleteUserFriend(data);
+        await userRepo.deleteUserFriend(data);
+        return {
+            statusCode: 200,
+            message: "OK"
+        };
     },
 
     async getUserServers(data: {
         userId: string;
     }) {
-        return userRepo.getUserServers(data);
-    }
+        return serverRepo.getUserServers(data);
+    },
 
-
-   
+    async getUserChannels(data: {
+        userId: string;
+    }) {
+        return channelRepo.getUserChannels(data);
+    },
 
     
+    async getUserRequestsSent(data: {
+        userId: string;
+    }) {
+        return requestRepo.getUserRequestsSent(data);
+    },
+
+    async getUserRequestsReceived(data: {
+        userId: string;
+    }) {
+        return requestRepo.getUserRequestsReceived(data);
+    },
+
+        
+    async getUserServersBans(data: {
+        userId: string;
+    }) {
+        return serverBanRepo.getUserServersBans(data);
+    },
+
+    async getUserBlocks(data: {
+        userId: string;
+    }) {
+        return userBlockRepo.getUserBlocks(data);
+    },
+
+
+    async blockUser(data: {
+        userId: string;
+        targetUserId: string;
+    }) {
+       
+        await userRepo.blockUser(data);
+        const [request, reverse_request] = await Promise.all([
+            requestRepo.getRequest({
+                senderId: data.userId,
+                receiverId: data.targetUserId
+            }),
+            requestRepo.getRequest({
+                senderId: data.targetUserId,
+                receiverId: data.userId
+            }),
+        ]);
+        if (request)
+            await requestRepo.deleteRequest({ requestId: request.id });
+        if (reverse_request)
+            await requestRepo.deleteRequest({ requestId: reverse_request.id });
+        
+        const friend = await userRepo.getUserFriend({
+            userId: data.userId,
+            targetUserId: data.targetUserId
+        });
+        if (friend) {
+           await userRepo.deleteUserFriend({
+                userId: data.userId,
+                targetUserId: data.targetUserId
+            });            
+        }
+
+        return { statusCode: 200, message: "User blocked" }
+
+    },
+
+    async unblockUser(data: {
+        userId: string;
+        targetUserId: string
+    }) {
+
+        await userBlockRepo.deleteBlock({
+            userId: data.userId,
+            blockedUserId: data.targetUserId
+        });
+        return { statusCode: 200, message: "User unblocked" }
+    }
+            
 }

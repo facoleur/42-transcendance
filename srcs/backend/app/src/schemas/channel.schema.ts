@@ -48,9 +48,10 @@ export const channelSchema = {
             serverId: { type: "string" },
             type: { 
                 type: "string",
-                enum: ["voice", "text"] 
+                enum: ["voice", "text", "dm"] 
             }
-        }
+        },
+        required: ['id', 'name', 'serverId', 'type']
     },
 
     getChannels: {
