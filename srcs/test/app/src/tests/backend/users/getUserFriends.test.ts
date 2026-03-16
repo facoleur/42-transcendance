@@ -1,7 +1,7 @@
 
 
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
-import { userService, type User } from "../../services/user.service.js";
+import { userService, type User } from "../../../services/user.service.js";
 
 describe('GET /api/users/me/friends', () => {
 
@@ -28,6 +28,19 @@ describe('GET /api/users/me/friends', () => {
 
         }
     });
+
+    test('200 1 friend', async () => {
+        
+        const user = createdUsers[0];
+        if (user) {
+            ({ status, body } = await userService.getUserFriends({ token: user.token }));
+            expect(status).toBe(200);
+            expect(body).toBeInstanceOf(Array);
+            expect(body.length).toBe(0);
+
+        }
+    });
+
 
     test('401', async () => {
         const { status, body } = await userService.getUserFriends({ token: 'tttt' });

@@ -10,9 +10,7 @@ import { userRoutes } from "./routes/users.routes";
 import { channelRoutes } from "./routes/channels.routes";
 import { serverRoutes } from "./routes/servers.routes";
 import { messageRoutes } from "./routes/messages.routes";
-import { requestRoutes } from "./routes/requests.routes";
-import { redis } from "./redis";
-import { channelRepo } from "./repositories/channel.repo";
+// import { requestRoutes } from "./routes/requests.routes";
 import { HttpError } from "./errors";
 import path from "node:path";
 import { userSchema } from "./schemas/user.schema";
@@ -20,6 +18,9 @@ import { serverSchema } from "./schemas/server.schema";
 import { channelSchema } from "./schemas/channel.schema";
 import { messageSchema } from "./schemas/message.schema";
 import { requestSchema } from "./schemas/request.schema";
+// import { serverBanSchema } from "./schemas/serverBan.schema";
+// import { userBlockSchema } from "./schemas/userBlock.schema";
+// import { serverRoleSchema } from "./schemas/serverRole.schema";
 
 const port = 3000;
 const host = "0.0.0.0";
@@ -59,7 +60,7 @@ class Server {
         this.server.register(channelRoutes);
         this.server.register(serverRoutes);
         this.server.register(messageRoutes);
-        this.server.register(requestRoutes);
+        // this.server.register(requestRoutes);
         this.server.get('/api/socket/docs', async (req, reply) => {
             reply.sendFile('../../socketdocs/index.html')
         });
@@ -68,6 +69,9 @@ class Server {
         this.server.addSchema(channelSchema.channel);
         this.server.addSchema(messageSchema.message);
         this.server.addSchema(requestSchema.request);
+        // this.server.addSchema(serverBanSchema.serverBan);
+        // this.server.addSchema(userBlockSchema.userBlock);
+        // this.server.addSchema(serverRoleSchema.serverRole);
     }
 
     async setUpServer(): Promise<void> {
@@ -90,6 +94,7 @@ class Server {
 
         this.server.setErrorHandler((error: FastifyError, request, reply) => {
             if (error.validation) {
+                console.log("error: ", error);
                 return reply.status(400).send({
                     statusCode: 400,
                     message: "Bad request",
@@ -101,6 +106,7 @@ class Server {
                     message: error.message,
                 });
             }
+            console.log("error: ", error);
             return reply.status(500).send({
                 statusCode: 500,
                 message: "Internal server error",
@@ -112,10 +118,6 @@ class Server {
         try {
             await this.init();
             await this.server.listen({ port: port, host: host });
-            const allChannels = await channelRepo.getChannels({
-                userId: "",
-            });
-            redis.publish("init", JSON.stringify(allChannels));
         } catch (err) {
             this.server.log.error(err);
             process.exit(1);

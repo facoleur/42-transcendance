@@ -17,25 +17,62 @@ channels:
     messages:
       messageCreated:
         $ref: "#/components/messages/messageCreated"
+  serverJoined:
+    address: server:joined
+    messages:
+      serverJoined:
+        $ref: "#/components/messages/serverJoined"
+
+
+  # serverJoined:
+  # channelCreated:
 
 operations:
   onMessageCreated:
     action: receive
+    title: Message created
+    summary: Fired when a new message is posted in a channel
+    description: |
+      Sent to all users subscribed to the channel room.
+      The event contains the message content and metadata.
     channel:
       $ref: '#/channels/messageCreated'
+    tags:
+      - name: messages
+
+  onServerJoined:
+    action: receive
+    title: User joined server
+    summary: Fired when a user joins a server
+    description: |
+      Broadcast to all users connected to the server room.
+    channel:
+      $ref: '#/channels/serverJoined'
+    tags:
+      - name: servers
+  
       
 components:
   messages:
     messageCreated:
+      name: messageCreated
+      title: Message Created Event
+      summary: Sent when a message is created
       payload:
         $ref: "#/components/schemas/messageCreated"
+    serverJoined:
+      name: serverJoined
+      title: User Joined Event
+      summary: Sent when a user joins a server
+      payload:
+        $ref: "#/components/schemas/serverJoined"
 
   schemas:
     messageCreated:
       type: object
       properties:
         channelId:
-          type: integer
+          type: string
         userId:
           type: string
         text:
@@ -43,3 +80,12 @@ components:
         createdAt:
           type: string
           format: date-time
+    serverJoined:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        userId:
+          type: string

@@ -4,7 +4,7 @@ NAME := concord
 DOCKER_COMPOSE := docker compose -f srcs/docker-compose.yml
 SERVICE ?= # USAGE for rules with $(SERVICE): "make logs SERVICE=nginx"
 
-.PHONY: all start stop clean fclean re build create up down restart rebuild logs ps
+.PHONY: all start stop clean fclean re build create up down restart rebuild logs ps prune
 
 all: $(NAME)
 
@@ -47,4 +47,7 @@ clean:
 fclean: clean
 	$(DOCKER_COMPOSE) down -v --rmi all --remove-orphans
 
-re: fclean all
+prune: clean
+	$(DOCKER_COMPOSE) down -v --rmi local --remove-orphans
+
+re: prune all

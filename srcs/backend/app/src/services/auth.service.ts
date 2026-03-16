@@ -2,7 +2,6 @@
 import { type FastifyRequest } from "fastify";
 import type { JWTVerifyResult } from "jose";
 import { createRemoteJWKSet, jwtVerify } from 'jose'
-import { app } from "../server";
 
 const keycloakIssuer = `${process.env.KC_PUBLIC_URL}/realms/concord`;
 const keycloakJWKS = createRemoteJWKSet(

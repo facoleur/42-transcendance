@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from "vitest";
-import { userService, type User } from "../../services/user.service.js";
+import { userService, type User } from "../../../services/user.service.js";
 
 describe('POST /api/users', () => {
     let createdUsers: User[] = [];

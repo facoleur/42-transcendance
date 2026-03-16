@@ -160,6 +160,18 @@ export const serverService = {
         return { status: response.status, body: await response.json() }
     },
 
+    async getServerBans(data: {
+        token: string;
+        serverId: string
+    }) {
+        const response = await fetch(`${BASE_URL}/api/servers/${data.serverId}/bans`, {
+            method: "GET",
+            headers: {  "Authorization": `Bearer ${data.token}` }
+        });
+        return { status: response.status, body: await response.json() }
+    },
+
+
     async getServerChannels(data: {
         token: string;
         serverId: string

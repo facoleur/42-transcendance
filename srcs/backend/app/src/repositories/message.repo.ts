@@ -1,10 +1,7 @@
-
-import { connect } from "node:http2";
 import prisma from "../prisma";
 
 
 export const messageRepo = {
-    
 
     async getMessages(data: {
         userId: string,
@@ -39,7 +36,6 @@ export const messageRepo = {
     async getMessage(data: {
         messageId: string;
     }) {
-
         return prisma.message.findUnique({
             where: { id: data.messageId }
         });

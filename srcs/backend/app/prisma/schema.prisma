@@ -9,39 +9,63 @@ datasource db {
   provider = "postgresql"
 }
 
+enum RoleType {
+    admin
+    user
+}
+
+
+enum ChannelType {
+    dm
+    voice
+    text
+}
+
 model Server {
-  id       String    @id @default(cuid())
-  name     String    @unique
-  channels Channel[]
-  roles    ServerRole[]
-  bans     Ban[]
+  id            String    @id @default(cuid())
+  name          String    @unique
+  channels      Channel[]
+  roles         ServerRole[]
+  serverBans     ServerBan[]
 }
 
-model ServerRole {  /// change name to Role?
+
+model ServerRole {
     id          String  @id @default(cuid())
     userId      String
     serverId    String
-    role        String    // e.g 'owner', 'admin', 'user'
+    role        RoleType  
     user        User    @relation(fields: [userId], references: [id], onDelete: Cascade)
     server      Server  @relation(fields: [serverId], references: [id], onDelete: Cascade)
 
     @@unique([userId, serverId])
 }
 
-model Ban {
-    id          String  @id @default(cuid())
-    serverId    String
-    server      Server  @relation(fields: [serverId], references: [id], onDelete: Cascade)
-    userId      String
-    user        User    @relation(fields: [userId], references: [id], onDelete: Cascade)
-    createdAt   DateTime    @default(now())
+
+model ServerBan {
+    id             String  @id @default(cuid())
+    serverId       String
+    server         Server  @relation(fields: [serverId], references: [id], onDelete: Cascade)
+    userId         String
+    user           User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+    createdAt      DateTime    @default(now())
 
     @@unique([userId, serverId])
+}
 
+model UserBlock {
+    id              String  @id @default(cuid())
+    userId          String
+    user            User    @relation("Blocking", fields: [userId], references: [id], onDelete: Cascade)
+    blockedUserId   String
+    blockedUser     User    @relation("BlockedBy", fields: [blockedUserId], references: [id], onDelete: Cascade)
+    createdAt       DateTime    @default(now())
+
+    @@unique([userId, blockedUserId])
 }
 
 model User {
-  id                String    @id
+  id                String      @id
   username          String
   bio               String?
   avatar            String?
@@ -53,8 +77,14 @@ model User {
   requestsSent      Request[]   @relation("Sender")
   requestsReceived  Request[]   @relation("Receiver")
   roles             ServerRole[]
-  bans              Ban[]
+
+  serverBans        ServerBan[]
+  blocks            UserBlock[] @relation("Blocking")
+  blockedBy         UserBlock[] @relation("BlockedBy")
+  
   createdAt         DateTime    @default(now())
+
+  @@unique([id, username])
 }
 
 model Request {
@@ -63,19 +93,12 @@ model Request {
   sender     User     @relation("Sender", fields: [senderId], references: [id], onDelete: Cascade)
   receiverId String
   receiver   User     @relation("Receiver", fields: [receiverId], references: [id], onDelete: Cascade)
-  status     RequestStatus  @default(pending)   // pending / accepted / cancelled 
+  status     String  @default("pending")
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 
   @@unique([senderId, receiverId])
 }
-
-enum RequestStatus {
-    pending
-    accepted
-    cancelled
-}
-
 
 model Message {
   id        String      @id @default(cuid())
@@ -91,16 +114,10 @@ model Channel {
   id       String       @id @default(cuid())
   name     String?
   serverId String?
-  type     ChannelType  @default(text)       // 'dm', 'voice', 'text'
+  type     ChannelType  @default(text)
   server   Server?    @relation(fields: [serverId], references: [id], onDelete: Cascade)
   messages Message[]
   users    User[]    @relation("ChannelUsers")
 
   @@unique([name, serverId])
-}
-
-enum ChannelType {
-    dm
-    voice
-    text
 }

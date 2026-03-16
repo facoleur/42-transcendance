@@ -1,5 +1,5 @@
 -- CreateEnum
-CREATE TYPE "RequestStatus" AS ENUM ('pending', 'accepted', 'cancelled');
+CREATE TYPE "RoleType" AS ENUM ('admin', 'user');
 
 -- CreateEnum
 CREATE TYPE "ChannelType" AS ENUM ('dm', 'voice', 'text');
@@ -17,19 +17,29 @@ CREATE TABLE "ServerRole" (
     "id" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
     "serverId" TEXT NOT NULL,
-    "role" TEXT NOT NULL,
+    "role" "RoleType" NOT NULL,
 
     CONSTRAINT "ServerRole_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
-CREATE TABLE "Ban" (
+CREATE TABLE "ServerBan" (
     "id" TEXT NOT NULL,
     "serverId" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
-    CONSTRAINT "Ban_pkey" PRIMARY KEY ("id")
+    CONSTRAINT "ServerBan_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "UserBlock" (
+    "id" TEXT NOT NULL,
+    "userId" TEXT NOT NULL,
+    "blockedUserId" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "UserBlock_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
@@ -49,7 +59,7 @@ CREATE TABLE "Request" (
     "id" TEXT NOT NULL,
     "senderId" TEXT NOT NULL,
     "receiverId" TEXT NOT NULL,
-    "status" "RequestStatus" NOT NULL DEFAULT 'pending',
+    "status" TEXT NOT NULL DEFAULT 'pending',
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
@@ -100,7 +110,13 @@ CREATE UNIQUE INDEX "Server_name_key" ON "Server"("name");
 CREATE UNIQUE INDEX "ServerRole_userId_serverId_key" ON "ServerRole"("userId", "serverId");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "Ban_userId_serverId_key" ON "Ban"("userId", "serverId");
+CREATE UNIQUE INDEX "ServerBan_userId_serverId_key" ON "ServerBan"("userId", "serverId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "UserBlock_userId_blockedUserId_key" ON "UserBlock"("userId", "blockedUserId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "User_id_username_key" ON "User"("id", "username");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "Request_senderId_receiverId_key" ON "Request"("senderId", "receiverId");
@@ -121,10 +137,16 @@ ALTER TABLE "ServerRole" ADD CONSTRAINT "ServerRole_userId_fkey" FOREIGN KEY ("u
 ALTER TABLE "ServerRole" ADD CONSTRAINT "ServerRole_serverId_fkey" FOREIGN KEY ("serverId") REFERENCES "Server"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Ban" ADD CONSTRAINT "Ban_serverId_fkey" FOREIGN KEY ("serverId") REFERENCES "Server"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "ServerBan" ADD CONSTRAINT "ServerBan_serverId_fkey" FOREIGN KEY ("serverId") REFERENCES "Server"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Ban" ADD CONSTRAINT "Ban_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "ServerBan" ADD CONSTRAINT "ServerBan_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "UserBlock" ADD CONSTRAINT "UserBlock_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "UserBlock" ADD CONSTRAINT "UserBlock_blockedUserId_fkey" FOREIGN KEY ("blockedUserId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Request" ADD CONSTRAINT "Request_senderId_fkey" FOREIGN KEY ("senderId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;

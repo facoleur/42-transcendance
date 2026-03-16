@@ -9,7 +9,6 @@
     "@asyncapi/cli": "^6.0.0",
     "@asyncapi/generator": "^3.2.0",
     "@asyncapi/html-template": "^3.5.5",
-    "nodemon": "^3.1.11",
     "ts-node-dev": "^2.0.0",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3"

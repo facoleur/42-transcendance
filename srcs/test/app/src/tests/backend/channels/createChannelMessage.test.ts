@@ -1,10 +1,8 @@
-import { afterEach, beforeEach, describe, expect, test } from "vitest";
-import { userService, type User } from "../../services/user.service.js";
-import { serverService, type Server } from "../../services/server.service.js";
-import { channelService, type Channel } from "../../services/channel.service.js";
-import type { Message } from "../../services/message.service.js";
-
-
+import { afterEach, beforeEach, describe, expect, test } from "vitest"
+import { userService, type User } from "../../../services/user.service.js";
+import { serverService, type Server } from "../../../services/server.service.js";
+import { channelService, type Channel } from "../../../services/channel.service.js";
+import type { Message } from "../../../services/message.service.js";
 describe('POST /api/channels/:channelId/messages', () => {
     let createdUsers: User[] = [];
     let createdServers: Server[] = [];
