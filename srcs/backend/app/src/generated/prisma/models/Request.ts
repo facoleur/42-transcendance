@@ -28,7 +28,7 @@ export type RequestMinAggregateOutputType = {
   id: string | null
   senderId: string | null
   receiverId: string | null
-  status: $Enums.RequestStatus | null
+  status: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -37,7 +37,7 @@ export type RequestMaxAggregateOutputType = {
   id: string | null
   senderId: string | null
   receiverId: string | null
-  status: $Enums.RequestStatus | null
+  status: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -157,7 +157,7 @@ export type RequestGroupByOutputType = {
   id: string
   senderId: string
   receiverId: string
-  status: $Enums.RequestStatus
+  status: string
   createdAt: Date
   updatedAt: Date
   _count: RequestCountAggregateOutputType | null
@@ -187,7 +187,7 @@ export type RequestWhereInput = {
   id?: Prisma.StringFilter<"Request"> | string
   senderId?: Prisma.StringFilter<"Request"> | string
   receiverId?: Prisma.StringFilter<"Request"> | string
-  status?: Prisma.EnumRequestStatusFilter<"Request"> | $Enums.RequestStatus
+  status?: Prisma.StringFilter<"Request"> | string
   createdAt?: Prisma.DateTimeFilter<"Request"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Request"> | Date | string
   sender?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -213,7 +213,7 @@ export type RequestWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.RequestWhereInput | Prisma.RequestWhereInput[]
   senderId?: Prisma.StringFilter<"Request"> | string
   receiverId?: Prisma.StringFilter<"Request"> | string
-  status?: Prisma.EnumRequestStatusFilter<"Request"> | $Enums.RequestStatus
+  status?: Prisma.StringFilter<"Request"> | string
   createdAt?: Prisma.DateTimeFilter<"Request"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Request"> | Date | string
   sender?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -239,14 +239,14 @@ export type RequestScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Request"> | string
   senderId?: Prisma.StringWithAggregatesFilter<"Request"> | string
   receiverId?: Prisma.StringWithAggregatesFilter<"Request"> | string
-  status?: Prisma.EnumRequestStatusWithAggregatesFilter<"Request"> | $Enums.RequestStatus
+  status?: Prisma.StringWithAggregatesFilter<"Request"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Request"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Request"> | Date | string
 }
 
 export type RequestCreateInput = {
   id?: string
-  status?: $Enums.RequestStatus
+  status?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   sender: Prisma.UserCreateNestedOneWithoutRequestsSentInput
@@ -257,14 +257,14 @@ export type RequestUncheckedCreateInput = {
   id?: string
   senderId: string
   receiverId: string
-  status?: $Enums.RequestStatus
+  status?: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type RequestUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumRequestStatusFieldUpdateOperationsInput | $Enums.RequestStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sender?: Prisma.UserUpdateOneRequiredWithoutRequestsSentNestedInput
@@ -275,7 +275,7 @@ export type RequestUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   senderId?: Prisma.StringFieldUpdateOperationsInput | string
   receiverId?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumRequestStatusFieldUpdateOperationsInput | $Enums.RequestStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -284,14 +284,14 @@ export type RequestCreateManyInput = {
   id?: string
   senderId: string
   receiverId: string
-  status?: $Enums.RequestStatus
+  status?: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type RequestUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumRequestStatusFieldUpdateOperationsInput | $Enums.RequestStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -300,7 +300,7 @@ export type RequestUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   senderId?: Prisma.StringFieldUpdateOperationsInput | string
   receiverId?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumRequestStatusFieldUpdateOperationsInput | $Enums.RequestStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -431,13 +431,9 @@ export type RequestUncheckedUpdateManyWithoutReceiverNestedInput = {
   deleteMany?: Prisma.RequestScalarWhereInput | Prisma.RequestScalarWhereInput[]
 }
 
-export type EnumRequestStatusFieldUpdateOperationsInput = {
-  set?: $Enums.RequestStatus
-}
-
 export type RequestCreateWithoutSenderInput = {
   id?: string
-  status?: $Enums.RequestStatus
+  status?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   receiver: Prisma.UserCreateNestedOneWithoutRequestsReceivedInput
@@ -446,7 +442,7 @@ export type RequestCreateWithoutSenderInput = {
 export type RequestUncheckedCreateWithoutSenderInput = {
   id?: string
   receiverId: string
-  status?: $Enums.RequestStatus
+  status?: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -463,7 +459,7 @@ export type RequestCreateManySenderInputEnvelope = {
 
 export type RequestCreateWithoutReceiverInput = {
   id?: string
-  status?: $Enums.RequestStatus
+  status?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   sender: Prisma.UserCreateNestedOneWithoutRequestsSentInput
@@ -472,7 +468,7 @@ export type RequestCreateWithoutReceiverInput = {
 export type RequestUncheckedCreateWithoutReceiverInput = {
   id?: string
   senderId: string
-  status?: $Enums.RequestStatus
+  status?: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -510,7 +506,7 @@ export type RequestScalarWhereInput = {
   id?: Prisma.StringFilter<"Request"> | string
   senderId?: Prisma.StringFilter<"Request"> | string
   receiverId?: Prisma.StringFilter<"Request"> | string
-  status?: Prisma.EnumRequestStatusFilter<"Request"> | $Enums.RequestStatus
+  status?: Prisma.StringFilter<"Request"> | string
   createdAt?: Prisma.DateTimeFilter<"Request"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Request"> | Date | string
 }
@@ -534,7 +530,7 @@ export type RequestUpdateManyWithWhereWithoutReceiverInput = {
 export type RequestCreateManySenderInput = {
   id?: string
   receiverId: string
-  status?: $Enums.RequestStatus
+  status?: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -542,14 +538,14 @@ export type RequestCreateManySenderInput = {
 export type RequestCreateManyReceiverInput = {
   id?: string
   senderId: string
-  status?: $Enums.RequestStatus
+  status?: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type RequestUpdateWithoutSenderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumRequestStatusFieldUpdateOperationsInput | $Enums.RequestStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   receiver?: Prisma.UserUpdateOneRequiredWithoutRequestsReceivedNestedInput
@@ -558,7 +554,7 @@ export type RequestUpdateWithoutSenderInput = {
 export type RequestUncheckedUpdateWithoutSenderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   receiverId?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumRequestStatusFieldUpdateOperationsInput | $Enums.RequestStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -566,14 +562,14 @@ export type RequestUncheckedUpdateWithoutSenderInput = {
 export type RequestUncheckedUpdateManyWithoutSenderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   receiverId?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumRequestStatusFieldUpdateOperationsInput | $Enums.RequestStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type RequestUpdateWithoutReceiverInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumRequestStatusFieldUpdateOperationsInput | $Enums.RequestStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sender?: Prisma.UserUpdateOneRequiredWithoutRequestsSentNestedInput
@@ -582,7 +578,7 @@ export type RequestUpdateWithoutReceiverInput = {
 export type RequestUncheckedUpdateWithoutReceiverInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   senderId?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumRequestStatusFieldUpdateOperationsInput | $Enums.RequestStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -590,7 +586,7 @@ export type RequestUncheckedUpdateWithoutReceiverInput = {
 export type RequestUncheckedUpdateManyWithoutReceiverInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   senderId?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumRequestStatusFieldUpdateOperationsInput | $Enums.RequestStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -663,7 +659,7 @@ export type $RequestPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     id: string
     senderId: string
     receiverId: string
-    status: $Enums.RequestStatus
+    status: string
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["request"]>
@@ -1094,7 +1090,7 @@ export interface RequestFieldRefs {
   readonly id: Prisma.FieldRef<"Request", 'String'>
   readonly senderId: Prisma.FieldRef<"Request", 'String'>
   readonly receiverId: Prisma.FieldRef<"Request", 'String'>
-  readonly status: Prisma.FieldRef<"Request", 'RequestStatus'>
+  readonly status: Prisma.FieldRef<"Request", 'String'>
   readonly createdAt: Prisma.FieldRef<"Request", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Request", 'DateTime'>
 }

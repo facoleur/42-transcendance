@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
-import { userService, type User } from "../../services/user.service.js";
+import { userService, type User } from "../../../services/user.service.js";
 
 
 

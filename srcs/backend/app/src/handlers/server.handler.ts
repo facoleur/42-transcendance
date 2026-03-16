@@ -2,11 +2,11 @@ import { type FastifyRequest } from "fastify";
 import { serverService } from "../services/server.service";
 import type { ChannelType } from "../generated/prisma/enums";
 import { HttpError } from "../errors";
-import { banService } from "../services/ban.service";
-import { serverRoleRepo } from "../repositories/serverRole.repo";
 import { userService } from "../services/user.service";
 import { channelService } from "../services/channel.service";
-import { redis } from "../redis";
+import { Prisma } from "../generated/prisma/client";
+import { serverBanRepo } from "../repositories/serverBan.repo";
+import { serverRoleRepo } from "../repositories/serverRole.repo";
 
 
 export const serverHandler = {
@@ -25,26 +25,14 @@ export const serverHandler = {
         });
         if (!server)
             throw new HttpError(404, "Not found");
-        const ban = await banService.findBan({
+        const ban = await serverBanRepo.getServerBan({
             serverId,
             userId,
         });
         if (ban)
             throw new HttpError(403, "Forbidden");
         req.serverEntity = server;
-    },
-
-    async validateServerRole(
-        req: FastifyRequest<{
-            Params: { serverId: string }
-        }>
-    ) {
-        const { serverId } = req.params;
-        const userId = req.user!.id;
-        const role = await serverRoleRepo.getRoleById({ serverId, userId });
-        // if (!role)
-        //     throw new HttpError(403, "Forbidden");
-        req.serverRole = role;
+        req.serverRole = await serverRoleRepo.getServerRole({ serverId, userId });
     },
 
     async getServers(
@@ -64,18 +52,16 @@ export const serverHandler = {
     async createServer(
         req: FastifyRequest<{ Body: { name: string }}>
     ) {
-
-        const server =  await serverService.createServer({
-            userId: req.user!.id, 
-            name: req.body.name
-        });
-
-        if (server) {
-            redis.publish(
-                "server:created", 
-                JSON.stringify({...server,  userId: req.user!.id }));
+        try {
+            const server =  await serverService.createServer({
+                userId: req.user!.id, 
+                name: req.body.name
+            });
+            return server;
+        } catch (err: any) {
+            if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002')
+                throw new HttpError(409, "Server name already exists")
         }
-        return server;
     },
 
     async getServer(
@@ -94,14 +80,20 @@ export const serverHandler = {
         }>, 
     ) {
         const role = req.serverRole;
-        if (!role || role.role !== 'owner')
+        if (!role || role.role !== 'admin')
             throw new HttpError(403, "Forbidden")
 
-        return serverService.updateServer({
-            userId: req.user!.id,
-            serverId: req.serverEntity!.id,
-            name: req.body.name,
-        });
+        try {
+            const server = serverService.updateServer({
+                userId: req.user!.id,
+                serverId: req.serverEntity!.id,
+                name: req.body.name,
+            });
+            return server;
+        } catch (err) {
+            if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002')
+                throw new HttpError(409, "Server name already exists")
+        }
         
     },
 
@@ -111,7 +103,7 @@ export const serverHandler = {
         }>
     ) {
         const role = req.serverRole;
-        if (!role || role.role !== 'owner')
+        if (!role || role.role !== 'admin')
             throw new HttpError(403, "Forbidden")
         return serverService.deleteServer({
             userId: req.user!.id,
@@ -136,17 +128,13 @@ export const serverHandler = {
     async joinServer(
         req: FastifyRequest<{ Params: { serverId: string } }>
     ) {
-        const server = await serverService.joinServer({
-            userId: req.user!.id,
-            serverId: req.params.serverId
-        });       
+        const serverId = req.serverEntity!.id;
+        const userId = req.user!.id;
+
+        if (req.serverRole)
+            throw new HttpError(400, "Bad request");
+        return serverService.joinServer({ userId, serverId });       
         
-        redis.publish(
-            "server:joined", 
-            JSON.stringify({...server, userId: req.user!.id})
-        );
-        
-        return server;
     },
 
     async leaveServer(
@@ -172,7 +160,7 @@ export const serverHandler = {
         const target = await userService.getUser({ userId: req.params.targetUserId });
         if (!target)
             throw new HttpError(404, "Not found");
-        if (!req.serverRole || req.serverRole.role !== 'owner')
+        if (!req.serverRole || req.serverRole.role !== 'admin')
             throw new HttpError(403, "Forbidden");
         if (req.user!.id === req.params.targetUserId)
             throw new HttpError(400, "Bad request");
@@ -192,25 +180,57 @@ export const serverHandler = {
         const target = await userService.getUser({ userId: req.body.targetUserId });
         if (!target)
             throw new HttpError(404, "Not found");
-        if (!req.serverRole || req.serverRole.role !== 'owner')
+        if (!req.serverRole || req.serverRole.role !== 'admin')
             throw new HttpError(403, "Forbidden");
         if (req.user!.id === req.body.targetUserId)
             throw new HttpError(400, "Bad request");
         return serverService.banServer({
-            userId: req.user!.id,
+            userId: req.body.targetUserId,
             serverId: req.params.serverId,
-            targetUserId: req.body.targetUserId,
         });     
     },
 
-    async getServerChannels(
+    async unbanServer(
+        req: FastifyRequest<{
+            Params: { serverId: string }, 
+            Body: { targetUserId: string }
+        }>
+    ) {
+        // const target = await userService.getUser({ userId: req.body.targetUserId });
+        // if (!target)
+        //     throw new HttpError(404, "Not found");
+        // if (!req.serverRole || req.serverRole.role !== 'owner')
+        //     throw new HttpError(403, "Forbidden");
+        // if (req.user!.id === req.body.targetUserId)
+        //     throw new HttpError(400, "Bad request");
+        // return serverService.banServer({
+        //     userId: req.user!.id,
+        //     serverId: req.params.serverId,
+        //     targetUserId: req.body.targetUserId,
+        // });     
+    },
+
+    async getServerBans(
         req: FastifyRequest<{
             Params: { serverId: string }
         }>
     ) {
         if (!req.serverRole)
             throw new HttpError(403, "Forbidden");
-        return serverService.getServerChannels({
+        return serverService.getServerBans({
+            userId: req.user!.id,
+            serverId: req.params.serverId
+        });
+    },
+
+    async getUserServerChannels(
+        req: FastifyRequest<{
+            Params: { serverId: string }
+        }>
+    ) {
+        if (!req.serverRole)
+            throw new HttpError(403, "Forbidden");
+        return serverService.getUserServerChannels({
             userId: req.user!.id,
             serverId: req.params.serverId
         });
@@ -223,7 +243,7 @@ export const serverHandler = {
             Body: { name: string; type: ChannelType }
         }>
     ) {
-        if (!req.serverRole || req.serverRole!.role !== 'owner')
+        if (!req.serverRole || req.serverRole!.role !== 'admin')
             throw new HttpError(403, "Forbidden");
 
         return channelService.createChannel({

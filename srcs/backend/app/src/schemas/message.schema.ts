@@ -17,18 +17,6 @@ const messageParams = {
     required: ['messageId']
 }
 
-// const requiredError = {
-//     description: 'Required',
-//     type: 'object',
-//     properties: {
-//         statusCode: { type: "number", const: 400 },
-//         message: {
-//             type: "string",
-//             enum: ["Message channelId required"]
-//         }
-//     }
-// }
-
 export const messageSchema = {
 
     message: {

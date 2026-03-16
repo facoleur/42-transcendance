@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
-import { userService, type User } from "../../services/user.service.js";
-import { serverService, type Server } from "../../services/server.service.js";
-import { channelService, type Channel } from "../../services/channel.service.js";
+import { userService, type User } from "../../../services/user.service.js";
+import { serverService, type Server } from "../../../services/server.service.js";
+import { channelService, type Channel } from "../../../services/channel.service.js";
 
 describe('GET /api/channels/:channelId/messages', () => {
 

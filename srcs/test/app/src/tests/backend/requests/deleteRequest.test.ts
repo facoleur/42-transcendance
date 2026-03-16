@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
-import { userService, type User } from "../../services/user.service.js";
-import { requestService, type Request } from "../../services/request.service.js";
+import { userService, type User } from "../../../services/user.service.js";
+import { requestService, type Request } from "../../../services/request.service.js";
 
 describe('DELETE /api/requests/:requestId', () => {
     let createdUsers: User[] = [];
@@ -81,7 +81,6 @@ describe('DELETE /api/requests/:requestId', () => {
                 token: third_user.token,
                 requestId: request.id,
             }));
-            console.log("403: ", body);
             expect(status).toBe(403);
             expect(body.message).toMatch("Forbidden");
             expect(body.statusCode).toEqual(403);
@@ -97,7 +96,6 @@ describe('DELETE /api/requests/:requestId', () => {
                 token: second_user.token,
                 requestId: 'not found',
             }));
-            console.log("404: ", body);
             expect(status).toBe(404);
             expect(body.message).toMatch("Not found");
             expect(body.statusCode).toEqual(404);

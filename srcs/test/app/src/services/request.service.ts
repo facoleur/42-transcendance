@@ -82,6 +82,28 @@ export const requestService = {
         return { status: response.status, body: await response.json() }
     },
 
+    async getRequestsReceived(data: {
+        token: string;
+    }) {
+        const response = await fetch(`${BASE_URL}/api/users/me/requestsReceived`, {
+            method: "GET",
+            headers: { "Authorization": `Bearer ${data.token}` },
+           
+        });        
+        return { status: response.status, body: await response.json() }
+    },
+
+    async getRequestsSent(data: {
+        token: string;
+    }) {
+        const response = await fetch(`${BASE_URL}/api/users/me/requestsSent`, {
+            method: "GET",
+            headers: { "Authorization": `Bearer ${data.token}` },
+           
+        });        
+        return { status: response.status, body: await response.json() }
+    },
+
     async cleanUp(data: {
             createdUsers: User[],
             createdRequests: Request[]
@@ -91,16 +113,6 @@ export const requestService = {
                     await this.deleteRequest({ token: request.token, requestId: request.id });
             }
     
-            // for (const channel of data.createdChannels) {
-            //     if (channel?.id)
-            //         await this.deleteChannel({ token: channel.token, channelId: channel.id });
-            // }
-    
-            // for (const message of data.createdMessages) {
-            //     if (message?.id)
-            //         await messageService.deleteMessage({ token: message.token, messageId: message.id });
-            // }
-            
             for (const user of data.createdUsers) {
                 if (user?.id)
                     await userService.deleteUser({ token: user.token });

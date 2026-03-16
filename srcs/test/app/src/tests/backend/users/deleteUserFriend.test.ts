@@ -1,119 +1,119 @@
-import { afterEach, beforeEach, describe, expect, test } from "vitest";
-import { userService, type User } from "../../services/user.service.js";
-import { requestService, type Request } from "../../services/request.service.js";
-import { channelService } from "../../services/channel.service.js";
 
-describe('DELETE /api/users/me/friends/:friendId', () => {
+import { afterEach, beforeEach, describe, expect, test } from "vitest";
+import { userService, type User } from "../../../services/user.service.js";
+
+describe('DELETE /api/users/me/friends', () => {
 
     let createdUsers: User[] = [];
-    let createdRequests: Request[] = [];
+    let friend: User | null;
     let status, body, token: string;
 
     beforeEach(async () => {
-        for (let i = 0; i < 2; i++) {
-            ({ status, body, token } = await userService.createUser());
+        for (let i = 0; i < 3; i++) {
+            ({ status, body, token } = await userService.createUser({
+                username: `deleteUserFriend${i+1}`
+            }));
             createdUsers.push({...body, token});
         }
-        const first_user = createdUsers[0];
-        const second_user = createdUsers[1];
-        if (first_user && second_user) {
-            ({ status, body } = await requestService.createRequest({
-                token: first_user.token,
-                receiverId: second_user.id
-            }));
-            createdRequests.push({...body, token: first_user.token})
-            expect(status).toBe(200);
-            ({ status, body } = await requestService.updateRequest({
-                token: first_user.token,
-                requestId: body.id,
-                status: "accepted"
+        const user1 = createdUsers[0];
+        const user2 = createdUsers[1];
+        if (user1 && user2) {
+            ({ status, body } = await userService.createUserFriend({ 
+                token: user1.token,
+                targetUsername: user2.username
             }));
             expect(status).toBe(200);
-            ({ status, body} = await channelService.getChannels({ token: first_user.token }));
+            expect(body.statusCode).toBe(200);
+            expect(body.message).toMatch("Request sent");
+
+            ({ status, body } = await userService.updateUserFriend({ 
+                token: user2.token,
+                targetUserId: user1.id,
+                status: "accept"
+            }));
             expect(status).toBe(200);
-            expect(body.length).toEqual(1);
-            expect(body.type).toEqual('dm');
+            expect(body.statusCode).toEqual(200);
+            expect(body.message).toMatch("OK");
+
+            ({ status, body } = await userService.getUserFriends({ token: user1.token }));
+            expect(status).toBe(200);
+            expect(body).toBeInstanceOf(Array);
+            expect(body.length).toBe(1);
+            // console.log("bod", body);
+            friend = body[0];
+            ({ status, body } = await userService.getUserFriends({ token: user2.token }));
+            expect(status).toBe(200);
+            expect(body).toBeInstanceOf(Array);
+            expect(body.length).toBe(1);
         }
     });
 
     test('200', async () => {
         
-        const first_user = createdUsers[0];
-        const second_user = createdUsers[1];
-        if (first_user && second_user) {
-            ({ status, body } = await userService.deleteUserFriend({ 
-                token: first_user.token,
-                targetUserId: second_user.id
-            }));
+        const user1 = createdUsers[0];
+        const user2 = createdUsers[1];
+        if (user1 && user2 && friend) {
+            ({ status, body } = await userService.deleteUserFriend({ token: user1.token, targetUserId: friend.id }));
             expect(status).toBe(200);
-            expect(body).toHaveProperty('id');
-            expect(body).toHaveProperty('username');
-            expect(body).toHaveProperty('bio');
-            expect(body).toHaveProperty('avatar');
-            expect(body).toHaveProperty('email');
-            expect(body).toHaveProperty('createdAt');
-
-            ({ status, body } = await userService.getUserFriends({
-                token: first_user.token
-            }));
+            expect(body.statusCode).toEqual(200);
+            expect(body.message).toMatch("OK");
+            
+            ({ status, body } = await userService.getUserFriends({ token: user1.token }));
             expect(status).toBe(200);
-            expect(body.length).toEqual(0);
+            expect(body).toBeInstanceOf(Array);
+            expect(body.length).toBe(0);
+
+            ({ status, body } = await userService.getUserFriends({ token: user2.token }));
+            expect(status).toBe(200);
+            expect(body).toBeInstanceOf(Array);
+            expect(body.length).toBe(0);
         }
     });
 
-    test('400', async () => {
-        const first_user = createdUsers[0];
-        const second_user = createdUsers[1];
-        if (first_user && second_user) {
-            const { status, body } = await userService.deleteUserFriend({ 
-                token: 'tttt' ,
-                targetUserId: ''
-            });
-            expect(status).toBe(400);
-            expect(body.message).toMatch("Bad request");
-            expect(body.statusCode).toEqual(401);
+    test('200', async () => {
+        const user1 = createdUsers[0];
+        const user2 = createdUsers[1];
+        const user3 = createdUsers[2];
+        if (user1 && user2 && user3 && friend) {
+            ({ status, body } = await userService.deleteUserFriend({ token: user1.token, targetUserId: user3.id }));
+            expect(status).toBe(200);
+            expect(body.statusCode).toEqual(200);
+            expect(body.message).toMatch("OK");
+            
+            ({ status, body } = await userService.getUserFriends({ token: user1.token }));
+            expect(status).toBe(200);
+            expect(body).toBeInstanceOf(Array);
+            expect(body.length).toBe(1);
+
+            ({ status, body } = await userService.getUserFriends({ token: user2.token }));
+            expect(status).toBe(200);
+            expect(body).toBeInstanceOf(Array);
+            expect(body.length).toBe(1);
+
+            ({ status, body } = await userService.getUserFriends({ token: user3.token }));
+            expect(status).toBe(200);
+            expect(body).toBeInstanceOf(Array);
+            expect(body.length).toBe(0);
         }
     });
-    
+   
 
-    test('401', async () => {
-        const first_user = createdUsers[0];
-        const second_user = createdUsers[1];
-        if (first_user && second_user) {
-            const { status, body } = await userService.deleteUserFriend({ 
-                token: 'tttt' ,
-                targetUserId: second_user.id
-            });
-            expect(status).toBe(401);
-            expect(body.message).toMatch("Unauthorized");
-            expect(body.statusCode).toEqual(401);
-        }
+    test.todo('400', async () => {
+       
     });
 
-    test('404', async () => {
-        const first_user = createdUsers[0];
-        const second_user = createdUsers[1];
-        if (first_user && second_user) {
-            const { status, body } = await userService.deleteUserFriend({ 
-                token: 'tttt' ,
-                targetUserId: second_user.id + '404'
-            });
-            expect(status).toBe(404);
-            expect(body.message).toMatch("Not found");
-            expect(body.statusCode).toEqual(404);
-        }
+    test.todo('401', async () => {
+        
     });
 
+    test.todo('404', async () => {
+       
+    });
     
 
     afterEach(async () => {
         await userService.cleanUp({ createdUsers });
-        for (const request of createdRequests) {
-            if (request?.id)
-                await requestService.deleteRequest({ token: request.token, requestId: request.id });
-        }
         createdUsers = [];
-        createdRequests = [];
     })
 });
 

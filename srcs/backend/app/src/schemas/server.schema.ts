@@ -50,7 +50,9 @@ export const serverSchema = {
         properties: {
             id: { type: "string" },
             name: { type: "string" },
-        }
+        },
+        required: ["id", "name"]
+
     },
 
     getServers: {
@@ -61,7 +63,6 @@ export const serverSchema = {
                 description: "list of servers",
                 type: 'array',
                 items: { $ref: "Server#"},
-                required: ["id", "name"]
             },
             ...responseSchema.unauthorized,
             ...responseSchema.internalServerError,
@@ -75,8 +76,17 @@ export const serverSchema = {
             200: {
                 description: "list of servers",
                 type: 'array',
-                items: { $ref: "Server#"},
-                required: ["id", "name"]
+                items: {
+                    allOf: [
+                        { $ref: "Server#" },
+                        {
+                            type: 'object',
+                            properties: {
+                                role: { type: 'string' }
+                            }
+                        }
+                    ]
+                }                
             },
             ...responseSchema.unauthorized,
             ...responseSchema.internalServerError,
@@ -90,7 +100,16 @@ export const serverSchema = {
         response: {
             200: {
                 description: "server",
-                $ref: 'Server#'
+                allOf: [
+                    { $ref: 'Server#' },
+                    {
+                        type: 'object',
+                        properties: {
+                            role: { type: 'string' }
+                        }
+                    }
+                ]
+               
             },
             ...responseSchema.unauthorized,
             ...responseSchema.notFound,
@@ -245,6 +264,39 @@ export const serverSchema = {
         response: {
             200: {
                 description: "ban from server",
+                type: 'object',
+                properties: {
+                    serverId: { type: 'string' },
+                    userId: { type: 'string' }
+                }
+            },
+            ...responseSchema.unauthorized,
+            ...responseSchema.forbidden,
+            ...responseSchema.notFound,
+            ...responseSchema.internalServerError,
+            ...responseSchema.badRequest
+            
+        }
+    },
+
+    unbanServer: {
+        summary: "Unban a user from a server",
+        tags: ["Servers"],
+        params: {
+            type: 'object',
+            properties: {
+                ...serverParams.properties,
+                targetUserId: { type: 'string', minLength: 1 }
+            },
+            required: [
+                ...(serverParams.required ?? []),
+                "targetUserId"
+            ]
+        },
+        
+        response: {
+            200: {
+                description: "unban from server",
                 $ref: "Server#"
             },
             ...responseSchema.unauthorized,
@@ -256,7 +308,7 @@ export const serverSchema = {
         }
     },
 
-    getServerChannels: {
+    getUserServerChannels: {
         summary: "get server channels",
         tags: ["Servers"],
         params: serverParams,
@@ -273,6 +325,34 @@ export const serverSchema = {
             ...responseSchema.badRequest
         }
     },
+
+    getServerBans: {
+        summary: "Get users banned by server ",
+        tags: ["Servers"],
+        params: serverParams,
+        response: {
+            200: {
+                description: "server bans",
+                type: 'array',
+                items: { 
+                    type: 'object',
+                    properties: { 
+                        id: { type: 'string' },
+                        username: { type: 'string' }
+                    },
+                    required: ['id', 'username']
+                }
+            },
+            ...responseSchema.unauthorized,
+            ...responseSchema.forbidden,
+            ...responseSchema.notFound,
+            ...responseSchema.internalServerError,
+            ...responseSchema.badRequest
+        }
+    },
+
+
+
 
     createServerChannel: {
         summary: "create a server channel",
