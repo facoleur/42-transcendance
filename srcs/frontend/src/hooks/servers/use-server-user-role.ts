@@ -16,7 +16,7 @@ function useServerUserRole(serverId: string) {
 
   const userServer = servers?.find((server) => server.id === serverId);
 
-  return userServer?.role || false;
+  return userServer?.role ?? null;
 }
 
 export default useServerUserRole;

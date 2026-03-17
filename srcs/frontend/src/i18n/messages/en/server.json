@@ -43,5 +43,7 @@
   "you": "You",
   "banned": "Banned",
   "unbanMember": "Unban",
-  "noBannedMembers": "No banned members"
+  "noBannedMembers": "No banned members",
+  "kickMemberDescription": "Are you sure you want to kick {username}? They will be removed from this server but can rejoin.",
+  "promoteMemberDescription": "Are you sure you want to promote {username} to Admin? They will gain full moderation permissions."
 }

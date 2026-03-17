@@ -1,18 +1,12 @@
 "use client";
 
+import { BanMemberDialog } from "@/components/ban-member-dialog";
+import { KickMemberDialog } from "@/components/kick-member-dialog";
 import { BannedMemberItem, MemberItem } from "@/components/member-item";
+import { PromoteMemberDialog } from "@/components/promote-member-dialog";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { Label } from "@/components/ui/typography";
 import { Sidebar } from "@/components/ui/sidebar";
+import { Label } from "@/components/ui/typography";
 import useBannedMembers from "@/hooks/servers/use-banned-members";
 import useBanMember from "@/hooks/servers/use-ban-member";
 import useKickMember from "@/hooks/servers/use-kick-member";
@@ -22,7 +16,7 @@ import useUnbanMember from "@/hooks/servers/use-unban-member";
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { useRequireAuth } from "@/hooks/use-require-auth";
 import { ServerMember } from "@/types/server";
-import { IconChevronRight, IconLoader2 } from "@tabler/icons-react";
+import { IconChevronRight } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -36,17 +30,23 @@ export function ServerMembersSidebar({ serverId }: ServerMembersSidebarProps) {
   const t = useTranslations("server");
   const [isOpen, setIsOpen] = useState(true);
   const [filter, setFilter] = useState<Filter>("all");
+  const [kickTarget, setKickTarget] = useState<ServerMember | null>(null);
   const [banTarget, setBanTarget] = useState<ServerMember | null>(null);
+  const [promoteTarget, setPromoteTarget] = useState<ServerMember | null>(null);
 
   const { user } = useRequireAuth();
   const isAdmin = useIsAdmin(serverId);
   const { data: members = [] } = useServerMembers(serverId);
   const { data: bannedMembers = [] } = useBannedMembers(serverId);
-  const { submit: kick, isPending: isKicking } = useKickMember(serverId);
+  const { submit: kick, isPending: isKicking } = useKickMember(serverId, {
+    onSuccess: () => setKickTarget(null),
+  });
   const { submit: ban, isPending: isBanning } = useBanMember(serverId, {
     onSuccess: () => setBanTarget(null),
   });
-  const { submit: promote, isPending: isPromoting } = usePromoteMember(serverId);
+  const { submit: promote, isPending: isPromoting } = usePromoteMember(serverId, {
+    onSuccess: () => setPromoteTarget(null),
+  });
   const { submit: unban, isPending: isUnbanning } = useUnbanMember(serverId);
 
   const isPending = isKicking || isBanning || isPromoting;
@@ -116,9 +116,9 @@ export function ServerMembersSidebar({ serverId }: ServerMembersSidebarProps) {
                     isAdmin && member.id !== user.id && member.role !== "admin" && member.role !== "owner"
                   }
                   isPending={isPending}
-                  onKick={() => kick(member.id)}
+                  onKick={() => setKickTarget(member)}
                   onBan={() => setBanTarget(member)}
-                  onPromote={() => promote(member.id)}
+                  onPromote={() => setPromoteTarget(member)}
                 />
               ))
             )}
@@ -137,43 +137,27 @@ export function ServerMembersSidebar({ serverId }: ServerMembersSidebarProps) {
         </Button>
       )}
 
-      <Dialog
+      <KickMemberDialog
+        member={kickTarget}
+        open={kickTarget !== null}
+        onOpenChange={(open) => { if (!open) setKickTarget(null); }}
+        onConfirm={() => kickTarget && kick(kickTarget.id)}
+        isPending={isKicking}
+      />
+      <BanMemberDialog
+        member={banTarget}
         open={banTarget !== null}
-        onOpenChange={(open) => {
-          if (!open && !isBanning) setBanTarget(null);
-        }}
-      >
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{t("banMember")}</DialogTitle>
-            <DialogDescription>
-              {t("banMemberDescription", {
-                username: banTarget?.username ?? "",
-              })}
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <DialogClose asChild>
-              <Button variant="ghost" disabled={isBanning}>
-                {t("cancel")}
-              </Button>
-            </DialogClose>
-            <Button
-              variant="destructive"
-              disabled={isBanning}
-              onClick={() => banTarget && ban(banTarget.id)}
-            >
-              {isBanning ? (
-                <div className="animate-spin">
-                  <IconLoader2 size={16} />
-                </div>
-              ) : (
-                t("banMember")
-              )}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+        onOpenChange={(open) => { if (!open) setBanTarget(null); }}
+        onConfirm={() => banTarget && ban(banTarget.id)}
+        isPending={isBanning}
+      />
+      <PromoteMemberDialog
+        member={promoteTarget}
+        open={promoteTarget !== null}
+        onOpenChange={(open) => { if (!open) setPromoteTarget(null); }}
+        onConfirm={() => promoteTarget && promote(promoteTarget.id)}
+        isPending={isPromoting}
+      />
     </div>
   );
 }
