@@ -1,28 +1,27 @@
 "use client";
 
 import { useSocketContext } from "@/lib/socket-context";
+import { channelQueries } from "@/services/queries/channels";
 import { messageQueries } from "@/services/queries/messages";
 import { queryKeys } from "@/services/query-keys";
-import { Message, UseMessagesHookReturn } from "@/types/messages";
+import { Message } from "@/types/messages";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 
-export function useDirectMessages(recipientId: string): UseMessagesHookReturn {
+export function useMessages(channelId: string) {
   const queryClient = useQueryClient();
   const socket = useSocketContext();
-  const queryKey = queryKeys.dms.detail(recipientId);
+  const queryKey = queryKeys.messages.all(channelId);
 
   const query = useQuery({
     queryKey,
-    queryFn: () => messageQueries.byDm(recipientId),
+    queryFn: () => messageQueries.byChannel(channelId),
   });
 
   useEffect(() => {
-    const room = `dm:${recipientId}`;
-    socket.send("join_room", { room });
-
-    const unsub = socket.on("message:new", (payload) => {
+    const unsub = socket.on("message:created", (payload) => {
       const message = payload as Message;
+      if (message.channelId !== channelId) return;
 
       queryClient.setQueryData<Message[]>(queryKey, (old) => {
         if (!old) return [message];
@@ -31,23 +30,13 @@ export function useDirectMessages(recipientId: string): UseMessagesHookReturn {
       });
     });
 
-    return () => {
-      socket.send("leave_room", { room });
-      unsub();
-    };
-  }, [socket, recipientId, queryClient, queryKey]);
-
-  const sendMessage = (content: string) => {
-    socket.send("message:send", {
-      recipientId,
-      content,
-    });
-  };
+    return () => unsub();
+  }, [socket, channelId, queryClient, queryKey]);
 
   return {
     messages: query.data ?? [],
     isLoading: query.isLoading,
-    sendMessage,
-    isConnected: socket.connected,
+    sendMessage: (content: string) =>
+      channelQueries.sendMessage(channelId, content),
   };
 }

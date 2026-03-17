@@ -1,10 +1,10 @@
 "use client";
 
 import { MeSidebar } from "@/components/me-sidebar";
-import useDms from "@/hooks/dms/use-dms";
+import useDmList from "@/hooks/dms/use-dms-list";
 
 export default function MeSidebarSlot() {
-  const { data: dms = [] } = useDms();
+  const { data: dms = [] } = useDmList();
 
   return <MeSidebar directMessages={dms} />;
 }

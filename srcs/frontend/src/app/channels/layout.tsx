@@ -45,7 +45,7 @@ function Layout({ children, sidebar, members }: Props) {
           )}
         </div>
       </div>
-      <div className="bg-base-100 flex-1 p-1">{children}</div>
+      <div className="bg-base-100 flex min-h-0 flex-1 flex-col p-1">{children}</div>
       <div className="bg-base-100 flex overflow-hidden p-1">{members}</div>
     </div>
   );

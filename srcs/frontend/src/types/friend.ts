@@ -20,9 +20,5 @@ export type FriendRequest = {
   id: string;
   senderId: string;
   receiverId: string;
-  requestStatus: "pending" | "accepted" | "rejected";
-  username: string;
-  displayName: string;
-  avatarUrl: string;
-  status: UserStatus;
+  status: "pending" | "accepted" | "rejected";
 };

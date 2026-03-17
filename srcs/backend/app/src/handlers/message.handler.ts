@@ -22,7 +22,8 @@ export const messageHandler = {
 
     async getMessages(req: FastifyRequest) {
         return messageService.getMessages({
-            userId: req.user!.id
+            userId: req.user!.id,
+            channelId: req.channel!.id
         });
     },
 

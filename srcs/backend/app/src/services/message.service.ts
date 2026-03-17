@@ -6,6 +6,7 @@ export const messageService = {
 
     async getMessages(data: {
         userId: string;
+        channelId: string;
     }) {
         return messageRepo.getMessages(data);
     },

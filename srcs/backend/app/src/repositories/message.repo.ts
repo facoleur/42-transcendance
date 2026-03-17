@@ -4,12 +4,13 @@ import prisma from "../prisma";
 export const messageRepo = {
 
     async getMessages(data: {
-        userId: string,
+        userId: string;
+        channelId: string;
     }) {
 
         return prisma.message.findMany({
             where: {
-                userId: data.userId
+                channelId: data.channelId
             }
         });
     },

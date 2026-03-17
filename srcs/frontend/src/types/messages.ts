@@ -1,11 +1,13 @@
 export interface Message {
   id: string;
-  content: string;
-  author: string;
-  authorAvatarUrl?: string;
+  text: string;
+  userId: string;
+  channelId: string;
   createdAt: string;
-  channelId?: string;
-  recipientId?: string;
+
+  // author: string;
+  // authorAvatarUrl?: string;
+  // recipientId?: string;
 }
 
 export type UseMessagesHookReturn = {
