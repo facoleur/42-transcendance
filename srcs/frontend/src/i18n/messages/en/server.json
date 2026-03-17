@@ -17,6 +17,8 @@
   "makeAdmin": "Make Admin",
   "makeOwner": "Make Owner",
   "banMember": "Ban Member",
+  "banMemberDescription": "Are you sure you want to ban {username}? They will no longer be able to access this server.",
+  "promoteMember": "Promote to Admin",
   "me": "Direct Messages",
   "serverSettings": "Server Settings",
   "renameServer": "Rename Server",
@@ -38,5 +40,10 @@
   "accessDenied": "Access Denied",
   "accessDeniedDescription": "You no longer have access to this server. You may have been kicked or banned.",
   "backToHome": "Back to Home",
-  "you": "You"
+  "you": "You",
+  "banned": "Banned",
+  "unbanMember": "Unban",
+  "noBannedMembers": "No banned members",
+  "kickMemberDescription": "Are you sure you want to kick {username}? They will be removed from this server but can rejoin.",
+  "promoteMemberDescription": "Are you sure you want to promote {username} to Admin? They will gain full moderation permissions."
 }

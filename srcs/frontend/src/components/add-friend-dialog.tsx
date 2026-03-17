@@ -22,13 +22,7 @@ type AddFriendDialogProps = {
 export const AddFriendDialog = ({ trigger }: AddFriendDialogProps) => {
   const t = useTranslations("friend");
   const [friendId, setFriendId] = useState("");
-  const {
-    mutate: addFriend,
-    isPending,
-    isSuccess,
-    isError,
-    error,
-  } = useSendFriendRequest();
+  const { submit: addFriend, isPending, isSuccess, error } = useSendFriendRequest();
 
   return (
     <Dialog>
@@ -44,14 +38,10 @@ export const AddFriendDialog = ({ trigger }: AddFriendDialogProps) => {
             onChange={(e) => setFriendId(e.target.value)}
             placeholder={t("searchFriends")}
           />
-
           {isSuccess && (
             <p className="text-sm text-green-500">{t("addFriendSuccess")}</p>
           )}
-          {isError && (
-            // <p className="text-sm text-red-500">{t("addFriendError")}</p>
-            <p className="text-sm text-red-500">{error?.message}</p>
-          )}
+          {error && <p className="text-sm text-destructive">{error}</p>}
         </div>
 
         <DialogFooter>

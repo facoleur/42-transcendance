@@ -1,18 +1,18 @@
 "use client";
 
+import useMutationForm from "@/hooks/use-mutation-form";
 import { serverQueries } from "@/services/queries/servers";
 import { queryKeys } from "@/services/query-keys";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { z } from "zod";
 
-function useCreateServer() {
-  const queryClient = useQueryClient();
+const schema = z.object({ name: z.string().min(1, "Server name is required") });
 
-  return useMutation({
-    mutationFn: (data: { name: string; icon?: File }) =>
-      serverQueries.create(data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.servers.all() });
-    },
+function useCreateServer({ onSuccess }: { onSuccess?: () => void } = {}) {
+  return useMutationForm({
+    schema,
+    mutationFn: ({ name }) => serverQueries.create({ name }),
+    onSuccess,
+    invalidate: [queryKeys.servers.all()],
   });
 }
 

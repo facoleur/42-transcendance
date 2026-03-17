@@ -11,6 +11,7 @@ export const queryKeys = {
     detail: (id: string) => ["servers", id] as const,
     channels: (id: string) => ["servers", id, "channels"] as const,
     members: (id: string) => ["servers", id, "members"] as const,
+    bans: (id: string) => ["servers", id, "bans"] as const,
   },
   dms: {
     all: () => ["dms"] as const,

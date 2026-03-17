@@ -26,7 +26,7 @@ export const RemoveFriendDialog = ({
   children,
 }: RemoveFriendDialogProps) => {
   const t = useTranslations("friend");
-  const { mutate: removeFriend, isPending } = useRemoveFriend();
+  const { submit: removeFriend, isPending, error } = useRemoveFriend(friendId);
 
   return (
     <Dialog>
@@ -38,13 +38,14 @@ export const RemoveFriendDialog = ({
             {t("removeFriendConfirmDescription", { username })}
           </DialogDescription>
         </DialogHeader>
+        {error && <p className="text-destructive text-sm">{error}</p>}
         <DialogFooter>
           <DialogClose asChild>
             <Button variant="ghost">{t("cancel")}</Button>
           </DialogClose>
           <Button
             variant="destructive"
-            onClick={() => removeFriend(friendId)}
+            onClick={() => removeFriend()}
             disabled={isPending}
           >
             {t("removeFriend")}

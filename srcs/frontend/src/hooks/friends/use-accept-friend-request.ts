@@ -1,18 +1,14 @@
 "use client";
 
+import useMutationForm from "@/hooks/use-mutation-form";
 import { friendQueries } from "@/services/queries/friends";
 import { queryKeys } from "@/services/query-keys";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-function useAcceptFriendRequest() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
+function useAcceptFriendRequest({ onSuccess }: { onSuccess?: () => void } = {}) {
+  return useMutationForm({
     mutationFn: (requestId: string) => friendQueries.acceptRequest(requestId),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.friends.pending() });
-      queryClient.invalidateQueries({ queryKey: queryKeys.friends.all() });
-    },
+    onSuccess,
+    invalidate: [queryKeys.friends.pending(), queryKeys.friends.all()],
   });
 }
 

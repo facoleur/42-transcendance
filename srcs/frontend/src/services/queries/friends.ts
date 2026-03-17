@@ -5,17 +5,9 @@ export const friendQueries = {
   list: () => api.get<Friend[]>(`/users/me/friends`),
   pendingRequests: () => api.get<FriendRequest[]>(`/requests`),
   sendRequest: (friendId: string) =>
-    api.post<void>(
-      `/requests`,
-      { receiverId: friendId },
-      { headers: { "Content-Type": "application/json" } },
-    ),
+    api.post<void>(`/requests`, { receiverId: friendId }),
   acceptRequest: (requestId: string) =>
-    api.patch<void>(
-      `/requests/${requestId}`,
-      { status: "accepted" },
-      { headers: { "Content-Type": "application/json" } },
-    ),
+    api.patch<void>(`/requests/${requestId}`, { status: "accepted" }),
   deleteRequest: (requestId: string) =>
     api.delete<void>(`/requests/${requestId}`),
   removeFriend: (friendId: string) =>
