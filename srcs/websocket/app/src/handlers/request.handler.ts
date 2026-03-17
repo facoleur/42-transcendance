@@ -1,15 +1,12 @@
 import { io, rooms } from "../server";
 
-
 export const requestHandler = {
+  onRequestCreate(message: string) {
+    const msg = JSON.parse(message);
 
-    onRequestCreate(message: string) {
-        const msg = JSON.parse(message);
+    // const channelId = msg.channelId;
 
-        // const channelId = msg.channelId;
-        
-        console.log("[onRequestCreate]: ", msg);
-        // io.to(channelId).emit("request-create", msg);
-        
-    }
-}
+    console.log("[onRequestCreate]: ", msg);
+    // io.to(channelId).emit("request-create", msg);
+  },
+};

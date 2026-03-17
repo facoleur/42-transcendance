@@ -6,13 +6,18 @@ import { redis } from "../redis";
 
 export const metricsPlugin = fp(async (server: FastifyInstance) => {
   const register = new client.Registry();
-  client.collectDefaultMetrics({ register });
-  const probeIntervalMs = Number(process.env.INTEGRATION_PROBE_INTERVAL_MS ?? 15000);
-  const probeTimeoutMs = Number(process.env.INTEGRATION_PROBE_TIMEOUT_MS ?? 5000);
-  const keycloakInternalUrl = (process.env.KC_INTERNAL_URL ?? "http://keycloak:8080").replace(/\/+$/, "");
+  client.collectDefaultMetrics({ register }); // collect default Node.js metrics for the process
+  const probeIntervalMs = Number(
+    process.env.INTEGRATION_PROBE_INTERVAL_MS ?? 15000,
+  );
+  const keycloakProbeTimeoutMs = Number(
+    process.env.INTEGRATION_PROBE_TIMEOUT_MS ?? 5000,
+  );
+  const keycloakInternalUrl = (
+    process.env.KC_INTERNAL_URL ?? "http://keycloak:8080"
+  ).replace(/\/+$/, "");
   const keycloakRealm = process.env.KEYCLOAK_REALM ?? "concord";
-  const keycloakDiscoveryUrl =
-    `${keycloakInternalUrl}/realms/${encodeURIComponent(keycloakRealm)}/.well-known/openid-configuration`;
+  const keycloakDiscoveryUrl = `${keycloakInternalUrl}/realms/${encodeURIComponent(keycloakRealm)}/.well-known/openid-configuration`;
   type IntegrationService = "postgres" | "redis" | "keycloak";
 
   const httpRequestsTotal = new client.Counter({
@@ -64,6 +69,7 @@ export const metricsPlugin = fp(async (server: FastifyInstance) => {
     keycloak: false,
   };
 
+  // Probe
   const runProbe = async (service: IntegrationService): Promise<void> => {
     if (probeInFlight[service]) {
       return;
@@ -79,7 +85,10 @@ export const metricsPlugin = fp(async (server: FastifyInstance) => {
         await redis.ping();
       } else {
         const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), probeTimeoutMs);
+        const timeout = setTimeout(
+          () => controller.abort(),
+          keycloakProbeTimeoutMs,
+        );
         let response: Response;
         try {
           response = await fetch(keycloakDiscoveryUrl, {
@@ -91,7 +100,9 @@ export const metricsPlugin = fp(async (server: FastifyInstance) => {
         }
 
         if (!response.ok) {
-          throw new Error(`Keycloak probe failed with status ${response.status}`);
+          throw new Error(
+            `Keycloak probe failed with status ${response.status}`,
+          );
         }
       }
 
@@ -111,6 +122,8 @@ export const metricsPlugin = fp(async (server: FastifyInstance) => {
   void runProbe("postgres");
   void runProbe("redis");
   void runProbe("keycloak");
+
+  // start probe loop
   const probeTimer = setInterval(() => {
     void runProbe("postgres");
     void runProbe("redis");
@@ -122,8 +135,8 @@ export const metricsPlugin = fp(async (server: FastifyInstance) => {
       return;
     }
 
-    httpRequestsInFlight.inc();
-    req.metricsStartTime = process.hrtime.bigint();
+    httpRequestsInFlight.inc(); // increment requests in flight
+    req.metricsStartTime = process.hrtime.bigint(); // latency
   });
 
   server.addHook("onResponse", async (req, reply) => {
@@ -131,8 +144,10 @@ export const metricsPlugin = fp(async (server: FastifyInstance) => {
       return;
     }
 
+    // decrement requests in flight
     httpRequestsInFlight.dec();
 
+    // latency
     const startTime = req.metricsStartTime;
     if (startTime === undefined) {
       return;
@@ -147,16 +162,24 @@ export const metricsPlugin = fp(async (server: FastifyInstance) => {
       status_code: String(reply.statusCode),
     };
 
-    httpRequestsTotal.inc(labels);
     httpRequestDurationSeconds.observe(labels, durationSeconds);
+
+    // increment total request count
+    httpRequestsTotal.inc(labels);
   });
 
   server.addHook("onClose", async () => {
-    clearInterval(probeTimer);
+    clearInterval(probeTimer); // stop probe loop
   });
 
   server.get("/metrics", async (_req, reply) => {
-    reply.header("Content-Type", register.contentType);
-    return register.metrics();
+    try {
+      reply.header("Content-Type", register.contentType);
+      return await register.metrics();
+    } catch (err) {
+      server.log.error(err);
+      reply.code(500).type("text/plain; charset=utf-8");
+      return "metrics collection failed";
+    }
   });
 });

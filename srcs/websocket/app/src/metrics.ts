@@ -1,7 +1,7 @@
 import * as client from "prom-client";
 
 export const register = new client.Registry();
-client.collectDefaultMetrics({ register });
+client.collectDefaultMetrics({ register }); // collect default Node.js metrics for the process
 
 export const websocketConnectionsActive = new client.Gauge({
   name: "websocket_connections_active",

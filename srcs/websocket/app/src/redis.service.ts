@@ -27,7 +27,7 @@ export class RedisService {
         else
           console.log(
             `[socket-redis-server]: subscribed to ${e} event: `,
-            count
+            count,
           );
       });
     });
