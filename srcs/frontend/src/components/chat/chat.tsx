@@ -16,12 +16,14 @@ type ChatProps = {
 const Chat = ({ channelName, roomId, useMessages }: ChatProps) => {
   const { messages, sendMessage } = useMessages(roomId);
 
+  console.log(`Messages: ${JSON.stringify(messages)}`);
+
   return (
-    <div className="flex w-full flex-col gap-1">
+    <div className="flex h-full w-full flex-col gap-1">
       <ChannelHeader>
         <ChatHeader channelName={channelName} />
       </ChannelHeader>
-      <div className="h-full overflow-y-auto">
+      <div className="min-h-0 flex-1 overflow-y-auto">
         <MessageList messages={messages} />
       </div>
       <MessageComposer channelName={channelName} onSend={sendMessage} />

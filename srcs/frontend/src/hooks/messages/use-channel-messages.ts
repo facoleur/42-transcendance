@@ -1,6 +1,8 @@
 "use client";
 
+import logger from "@/lib/logger";
 import { useSocketContext } from "@/lib/socket-context";
+import { channelQueries } from "@/services/queries/channels";
 import { messageQueries } from "@/services/queries/messages";
 import { queryKeys } from "@/services/query-keys";
 import { Message, UseMessagesHookReturn } from "@/types/messages";
@@ -18,10 +20,7 @@ export function useChannelMessages(channelId: string): UseMessagesHookReturn {
   });
 
   useEffect(() => {
-    const room = `channel:${channelId}`;
-    socket.send("join_room", { room });
-
-    const unsub = socket.on("message:new", (payload) => {
+    const unsub = socket.on("message:created", (payload) => {
       const message = payload as Message;
       if (message.channelId !== channelId) return;
 
@@ -33,13 +32,16 @@ export function useChannelMessages(channelId: string): UseMessagesHookReturn {
     });
 
     return () => {
-      socket.send("leave_room", { room });
       unsub();
     };
   }, [socket, channelId, queryClient, queryKey]);
 
   const sendMessage = (content: string) => {
-    socket.send("message:send", { channelId, content });
+    channelQueries.sendMessage(channelId, content);
+    // logger.debug(
+    //   `Sent message to channel: ${channelId} with content: ${content}`,
+    // );
+    // socket.send("message:send", { channelId, content });
   };
 
   console.log("isConnected", socket.connected);

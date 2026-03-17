@@ -6,9 +6,9 @@ import { queryKeys } from "@/services/query-keys";
 
 function useSendFriendRequest({ onSuccess }: { onSuccess?: () => void } = {}) {
   return useMutationForm({
-    mutationFn: (userId: string) => friendQueries.sendRequest(userId),
+    mutationFn: (username: string) => friendQueries.sendRequest(username),
     onSuccess,
-    invalidate: [queryKeys.friends.pending()],
+    invalidate: [queryKeys.friends.pendingSent()],
   });
 }
 

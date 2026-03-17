@@ -5,13 +5,16 @@ import { queryKeys } from "@/services/query-keys";
 import { DirectMessage } from "@/types/dm";
 import { useQuery, UseQueryResult } from "@tanstack/react-query";
 
-function useDms(): UseQueryResult<DirectMessage[]> {
+function useDmList(): UseQueryResult<DirectMessage[]> {
   const query = useQuery({
     queryKey: queryKeys.dms.all(),
-    queryFn: () => dmQueries.list(),
+    queryFn: async () => {
+      const channels = await dmQueries.list();
+      return channels.filter((c: any) => c.type === "dm") as DirectMessage[];
+    },
   });
 
   return query;
 }
 
-export default useDms;
+export default useDmList;

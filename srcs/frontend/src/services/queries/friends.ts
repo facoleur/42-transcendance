@@ -3,15 +3,26 @@ import { Friend, FriendRequest } from "@/types/friend";
 
 export const friendQueries = {
   list: () => api.get<Friend[]>(`/users/me/friends`),
+  // todo: add friend details
   pendingRequests: () => api.get<FriendRequest[]>(`/requests`),
-  sendRequest: (friendId: string) =>
-    api.post<void>(`/requests`, { receiverId: friendId }),
-  acceptRequest: (requestId: string) =>
-    api.patch<void>(`/requests/${requestId}`, { status: "accepted" }),
-  deleteRequest: (requestId: string) =>
-    api.delete<void>(`/requests/${requestId}`),
+  sendRequest: (targetUsername: string) =>
+    api.post<void>(`/users/me/friends`, { targetUsername }),
+
+  listSentRequests: () => api.get<FriendRequest[]>(`/users/me/requestsSent`),
+  listReceivedRequests: () =>
+    api.get<FriendRequest[]>(`/users/me/requestsReceived`),
+
+  updateRequest: (
+    targetUserId: string,
+    status: "reject" | "cancel" | "accept",
+  ) =>
+    api.patch<void>(`/users/me/friends`, {
+      targetUserId,
+      status,
+    }),
+
   removeFriend: (friendId: string) =>
     api.delete<void>(`/users/me/friends/${friendId}`),
   blockFriend: (friendId: string) =>
-    api.delete<void>(`/users/me/friends/block/${friendId}`),
+    api.delete<void>(`/users/me/blocks/${friendId}`),
 };

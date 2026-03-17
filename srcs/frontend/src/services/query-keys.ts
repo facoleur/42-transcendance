@@ -19,7 +19,9 @@ export const queryKeys = {
   },
   friends: {
     all: () => ["friends"] as const,
-    pending: () => ["friends", "pending"] as const,
+    detail: (id: string) => ["friends", id] as const,
+    pendingSent: () => ["friends", "pending", "sent"] as const,
+    pendingReceived: () => ["friends", "pending", "received"] as const,
   },
   channels: {
     byServer: (serverId: string) => ["channels", serverId] as const,

@@ -1,17 +1,17 @@
-"use client";
-
 import { friendQueries } from "@/services/queries/friends";
 import { queryKeys } from "@/services/query-keys";
 import { FriendRequest } from "@/types/friend";
 import { useQuery, UseQueryResult } from "@tanstack/react-query";
 
-function useFriendRequests(): UseQueryResult<FriendRequest[]> {
+function useReceivedFriendRequests(): UseQueryResult<FriendRequest[]> {
   const query = useQuery({
-    queryKey: queryKeys.friends.pending(),
-    queryFn: () => friendQueries.pendingRequests(),
+    queryKey: queryKeys.friends.pendingReceived(),
+    queryFn: () => friendQueries.listReceivedRequests(),
   });
+
+  console.log("Received friend requests:", query.data);
 
   return query;
 }
 
-export default useFriendRequests;
+export { useReceivedFriendRequests };

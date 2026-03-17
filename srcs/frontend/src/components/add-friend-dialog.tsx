@@ -21,8 +21,13 @@ type AddFriendDialogProps = {
 
 export const AddFriendDialog = ({ trigger }: AddFriendDialogProps) => {
   const t = useTranslations("friend");
-  const [friendId, setFriendId] = useState("");
-  const { submit: addFriend, isPending, isSuccess, error } = useSendFriendRequest();
+  const [targetUsername, setTargetUsername] = useState("");
+  const {
+    submit: addFriend,
+    isPending,
+    isSuccess,
+    error,
+  } = useSendFriendRequest();
 
   return (
     <Dialog>
@@ -34,21 +39,24 @@ export const AddFriendDialog = ({ trigger }: AddFriendDialogProps) => {
 
         <div className="space-y-1">
           <Input
-            value={friendId}
-            onChange={(e) => setFriendId(e.target.value)}
+            value={targetUsername}
+            onChange={(e) => setTargetUsername(e.target.value)}
             placeholder={t("searchFriends")}
           />
           {isSuccess && (
             <p className="text-sm text-green-500">{t("addFriendSuccess")}</p>
           )}
-          {error && <p className="text-sm text-destructive">{error}</p>}
+          {error && <p className="text-destructive text-sm">{error}</p>}
         </div>
 
         <DialogFooter>
           <DialogClose asChild>
             <Button variant="ghost">{t("cancel")}</Button>
           </DialogClose>
-          <Button onClick={() => addFriend(friendId)} disabled={isPending}>
+          <Button
+            onClick={() => addFriend(targetUsername)}
+            disabled={isPending}
+          >
             {t("addFriend")}
           </Button>
         </DialogFooter>
