@@ -1,12 +1,13 @@
 import { api } from "@/services/api-client";
 import {
-  BaseServer,
+  BannedMember,
   ServerWithChannels,
   ServerWithCount,
+  UserServer,
 } from "@/types/server";
 
 export const serverQueries = {
-  joined: () => api.get<BaseServer[]>(`/users/me/servers`),
+  joined: () => api.get<UserServer[]>(`/users/me/servers`),
   detail: (serverId: string) =>
     api.get<ServerWithChannels>(`/servers/${serverId}`),
   discover: () => api.get<ServerWithCount[]>(`/servers`),
@@ -29,4 +30,8 @@ export const serverQueries = {
     api.delete(`/servers/${serverId}/users/${targetUserId}`),
   ban: (serverId: string, targetUserId: string) =>
     api.post(`/servers/${serverId}/bans`, { targetUserId }),
+  listBans: (serverId: string) =>
+    api.get<BannedMember[]>(`/servers/${serverId}/bans`),
+  unban: (serverId: string, targetUserId: string) =>
+    api.delete(`/servers/${serverId}/bans/${targetUserId}`),
 };

@@ -11,6 +11,7 @@ export default function ChannelPage() {
   const textChannelId = params.textChannelId as string;
 
   const { textChannels, isLoading } = useServerChannels(serverId);
+
   const channel = textChannels.find((c) => c.id === textChannelId);
 
   if (isLoading || !channel) return null;

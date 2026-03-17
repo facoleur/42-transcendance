@@ -38,8 +38,8 @@ export default function FriendRequestsPage() {
   const { user, isLoading: isUserLoading } = useRequireAuth();
 
   const { data: friendRequests = [], isLoading } = useFriendRequests();
-  const { mutate: acceptRequest } = useAcceptFriendRequest();
-  const { mutate: rejectRequest } = useRejectFriendRequest();
+  const { submit: acceptRequest } = useAcceptFriendRequest();
+  const { submit: rejectRequest } = useRejectFriendRequest();
 
   logger.info({ friendRequests });
 

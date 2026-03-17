@@ -1,17 +1,15 @@
 "use client";
 
+import useMutationForm from "@/hooks/use-mutation-form";
 import { serverQueries } from "@/services/queries/servers";
 import { queryKeys } from "@/services/query-keys";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 function useKickMember(serverId: string) {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (targetUserId: string) => serverQueries.kick(serverId, targetUserId),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.servers.members(serverId) });
-    },
+  return useMutationForm({
+    mutationFn: (targetUserId: string) =>
+      serverQueries.kick(serverId, targetUserId),
+    invalidate: [queryKeys.servers.members(serverId)],
+    errorMessages: { 403: "You don't have permission to kick members." },
   });
 }
 

@@ -1,20 +1,24 @@
 "use client";
 
+import useMutationForm from "@/hooks/use-mutation-form";
 import { serverQueries } from "@/services/queries/servers";
 import { queryKeys } from "@/services/query-keys";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 
-function useDeleteServer(serverId: string) {
-  const queryClient = useQueryClient();
+function useDeleteServer(
+  serverId: string,
+  { onSuccess }: { onSuccess?: () => void } = {},
+) {
   const router = useRouter();
 
-  return useMutation({
+  return useMutationForm({
     mutationFn: () => serverQueries.delete(serverId),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.servers.all() });
       router.push("/channels/me");
+      onSuccess?.();
     },
+    invalidate: [queryKeys.servers.all()],
+    errorMessages: { 403: "You don't have permission to delete this server." },
   });
 }
 

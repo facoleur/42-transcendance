@@ -51,11 +51,7 @@ const DeleteServerDialog = ({
           <DialogClose>
             <Button variant="ghost">{t("cancel")}</Button>
           </DialogClose>
-          <Button
-            variant="destructive"
-            onClick={onConfirm}
-            disabled={isPending}
-          >
+          <Button variant="destructive" onClick={onConfirm} disabled={isPending}>
             {t("deleteServer")}
           </Button>
         </DialogFooter>
@@ -74,53 +70,36 @@ export const ServerSettingsDialog = ({
   children,
 }: ServerSettingsDialogProps) => {
   const t = useTranslations("server");
-
   const [open, setOpen] = useState(false);
   const [name, setName] = useState(server.name);
-  const [renameError, setRenameError] = useState<string | null>(null);
-  const [deleteError, setDeleteError] = useState<string | null>(null);
 
-  const { mutate: renameServer, isPending: isRenaming } = useRenameServer(
-    server.id,
-  );
-  const { mutate: deleteServer, isPending: isDeleting } = useDeleteServer(
-    server.id,
-  );
+  const {
+    submit: renameServer,
+    isPending: isRenaming,
+    error: renameError,
+    clearError: clearRenameError,
+  } = useRenameServer(server.id, { onSuccess: () => setOpen(false) });
+
+  const {
+    submit: deleteServer,
+    isPending: isDeleting,
+    error: deleteError,
+  } = useDeleteServer(server.id, { onSuccess: () => setOpen(false) });
 
   const isPending = isRenaming || isDeleting;
 
-  const reset = () => {
-    setName(server.name);
-    setRenameError(null);
-    setDeleteError(null);
-  };
-
-  const handleRename = () => {
-    setRenameError(null);
-    renameServer(name, {
-      onSuccess: () => setOpen(false),
-      onError: (error) => setRenameError(JSON.stringify(error)),
-    });
-  };
-
-  const handleDelete = () => {
-    setDeleteError(null);
-    deleteServer(undefined, {
-      onSuccess: () => setOpen(false),
-      onError: (error) => setDeleteError(JSON.stringify(error)),
-    });
+  const handleOpenChange = (next: boolean) => {
+    if (!isPending) {
+      setOpen(next);
+      if (!next) {
+        setName(server.name);
+        clearRenameError();
+      }
+    }
   };
 
   return (
-    <Dialog
-      open={open}
-      onOpenChange={(next) => {
-        if (!isPending) {
-          setOpen(next);
-          if (!next) reset();
-        }
-      }}
-    >
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent>
         <DialogHeader>
@@ -145,7 +124,7 @@ export const ServerSettingsDialog = ({
             <DeleteServerDialog
               serverName={server.name}
               isPending={isPending}
-              onConfirm={handleDelete}
+              onConfirm={() => deleteServer()}
             />
             {deleteError && (
               <p className="text-destructive text-sm">{deleteError}</p>
@@ -161,7 +140,7 @@ export const ServerSettingsDialog = ({
           >
             {t("cancel")}
           </Button>
-          <Button onClick={handleRename} disabled={isPending}>
+          <Button onClick={() => renameServer({ name })} disabled={isPending}>
             {isRenaming ? (
               <div className="animate-spin">
                 <IconLoader2 size={16} />

@@ -26,7 +26,7 @@ export const LeaveServerDialog = ({
   children,
 }: LeaveServerDialogProps) => {
   const t = useTranslations("server");
-  const { mutate: leaveServer, isPending } = useLeaveServer(serverId);
+  const { submit: leaveServer, isPending } = useLeaveServer(serverId);
 
   return (
     <Dialog>

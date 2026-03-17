@@ -22,10 +22,7 @@ type BlockUserDialogProps = {
 
 export const BlockUserDialog = ({ friend, children }: BlockUserDialogProps) => {
   const t = useTranslations("friend");
-
-  const { mutate: blockUser, isPending } = useBlockUser();
-
-  // todo: implement block user
+  const { submit: blockUser, isPending, error } = useBlockUser(friend.id);
 
   return (
     <Dialog>
@@ -37,15 +34,15 @@ export const BlockUserDialog = ({ friend, children }: BlockUserDialogProps) => {
             {t("blockUserConfirmDescription", { username: friend.username })}
           </DialogDescription>
         </DialogHeader>
+        {error && <p className="text-destructive text-sm">{error}</p>}
         <DialogFooter>
           <DialogClose asChild>
             <Button variant="ghost">{t("cancel")}</Button>
           </DialogClose>
           <Button
             variant="destructive"
-            onClick={() => {
-              blockUser(friend.id);
-            }}
+            onClick={() => blockUser()}
+            disabled={isPending}
           >
             {t("blockUser")}
           </Button>

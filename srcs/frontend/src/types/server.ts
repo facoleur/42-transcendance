@@ -7,6 +7,10 @@ export type BaseServer = {
   description?: string;
 };
 
+export type UserServer = BaseServer & {
+  role: "admin" | "member";
+};
+
 export type ServerMember = {
   id: string;
   username: string;
@@ -27,6 +31,12 @@ export type ServerWithCount = BaseServer & {
 
 export type ServerWithMembers = BaseServer & {
   members: ServerMember[];
+};
+
+export type BannedMember = {
+  id: string;
+  username: string;
+  avatarUrl: string;
 };
 
 export type BaseChannel = {

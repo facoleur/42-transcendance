@@ -23,44 +23,26 @@ export const CreateServerDialog = ({
   children?: React.ReactNode;
 }) => {
   const t = useTranslations("server");
-
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
-  const [icon, setIcon] = useState<File | null>(null);
-  const [error, setError] = useState<string | null>(null);
 
-  const { mutate: createServer, isPending } = useCreateServer();
+  const { submit, isPending, error, clearError } = useCreateServer({
+    onSuccess: () => {
+      setOpen(false);
+      setName("");
+    },
+  });
 
-  const reset = () => {
-    setName("");
-    setIcon(null);
-    setError(null);
-  };
-
-  const handleSubmit = () => {
-    setError(null);
-    createServer(
-      { name, icon: icon ?? undefined },
-      {
-        onSuccess: () => {
-          setOpen(false);
-          reset();
-        },
-        onError: (error) => setError(JSON.stringify(error)),
-      },
-    );
+  const handleOpenChange = (next: boolean) => {
+    setOpen(next);
+    if (!next) {
+      setName("");
+      clearError();
+    }
   };
 
   return (
-    <Dialog
-      open={open}
-      onOpenChange={(next) => {
-        if (!isPending) {
-          setOpen(next);
-          if (!next) reset();
-        }
-      }}
-    >
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger>{children ?? <IconPlus />}</DialogTrigger>
       <DialogContent>
         <DialogHeader>
@@ -78,20 +60,21 @@ export const CreateServerDialog = ({
             <ImageDropzone />
           </div>
 
-          {error != null ? (
-            <p className="text-destructive text-sm">{error}</p>
-          ) : null}
+          {error && <p className="text-destructive text-sm">{error}</p>}
         </div>
 
         <DialogFooter>
           <Button
             variant="ghost"
-            onClick={() => setOpen(false)}
+            onClick={() => handleOpenChange(false)}
             disabled={isPending}
           >
             {t("cancel")}
           </Button>
-          <Button variant="default" onClick={handleSubmit} disabled={isPending}>
+          <Button
+            onClick={() => submit({ name })}
+            disabled={isPending}
+          >
             {isPending ? (
               <div className="animate-spin">
                 <IconLoader2 size={16} />

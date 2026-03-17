@@ -1,20 +1,22 @@
 "use client";
 
+import useMutationForm from "@/hooks/use-mutation-form";
 import { serverQueries } from "@/services/queries/servers";
 import { queryKeys } from "@/services/query-keys";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { z } from "zod";
 
-function useRenameServer(serverId: string) {
-  const queryClient = useQueryClient();
+const schema = z.object({ name: z.string().min(1, "Server name is required") });
 
-  return useMutation({
-    mutationFn: (name: string) => serverQueries.rename(serverId, name),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.servers.all() });
-      queryClient.invalidateQueries({
-        queryKey: queryKeys.servers.detail(serverId),
-      });
-    },
+function useRenameServer(
+  serverId: string,
+  { onSuccess }: { onSuccess?: () => void } = {},
+) {
+  return useMutationForm({
+    schema,
+    mutationFn: ({ name }) => serverQueries.rename(serverId, name),
+    onSuccess,
+    invalidate: [queryKeys.servers.all(), queryKeys.servers.detail(serverId)],
+    errorMessages: { 403: "You don't have permission to rename this server." },
   });
 }
 
