@@ -60,7 +60,7 @@ services:
 
   postgres: #5
     <<: *defaults
-    image: postgres
+    image: postgres:18.3
     container_name: postgres
     shm_size: 128mb
     volumes:
@@ -125,7 +125,7 @@ services:
 
   postgres_exporter: #11
     <<: *defaults
-    image: quay.io/prometheuscommunity/postgres-exporter:latest
+    image: quay.io/prometheuscommunity/postgres-exporter:v0.18.1
     container_name: postgres_exporter
     env_file:
       - .env
@@ -134,14 +134,19 @@ services:
 
   redis_exporter: #12
     <<: *defaults
-    image: oliver006/redis_exporter:latest
+    image: oliver006/redis_exporter:v1.82.0
     container_name: redis_exporter
     environment:
       - REDIS_ADDR=redis://redis:6379
 
+  nginx_exporter:
+    <<: *defaults
+    image: nginx/nginx-prometheus-exporter:1.5.1
+    container_name: nginx_exporter
+
   cadvisor: #13
     <<: *defaults
-    image: gcr.io/cadvisor/cadvisor:latest
+    image: gcr.io/cadvisor/cadvisor:v0.55.1
     container_name: cadvisor
     privileged: true
     command:
