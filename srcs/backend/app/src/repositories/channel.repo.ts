@@ -51,6 +51,12 @@ export const channelRepo = {
                         }
                     }
                 ]
+            },
+            include: {
+                users: {
+                    where: { id: { not: data.userId } },
+                    select: { id: true, username: true }
+                }
             }
         })
     },

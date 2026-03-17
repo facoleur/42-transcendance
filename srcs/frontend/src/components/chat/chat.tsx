@@ -3,20 +3,17 @@
 import { ChannelHeader } from "@/components/channel-header";
 import { MessageComposer } from "@/components/chat/message-composer";
 import { MessageList } from "@/components/chat/message-list";
+import { useMessages } from "@/hooks/messages/use-messages";
 import { Label } from "@/components/ui/typography";
-import { UseMessagesHookReturn } from "@/types/messages";
 import { IconHash } from "@tabler/icons-react";
 
 type ChatProps = {
   channelName: string;
-  roomId: string;
-  useMessages: (roomId: string) => UseMessagesHookReturn;
+  channelId: string;
 };
 
-const Chat = ({ channelName, roomId, useMessages }: ChatProps) => {
-  const { messages, sendMessage } = useMessages(roomId);
-
-  console.log(`Messages: ${JSON.stringify(messages)}`);
+const Chat = ({ channelName, channelId }: ChatProps) => {
+  const { messages, sendMessage } = useMessages(channelId);
 
   return (
     <div className="flex h-full w-full flex-col gap-1">

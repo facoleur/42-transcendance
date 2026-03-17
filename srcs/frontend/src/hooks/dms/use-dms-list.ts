@@ -10,7 +10,18 @@ function useDmList(): UseQueryResult<DirectMessage[]> {
     queryKey: queryKeys.dms.all(),
     queryFn: async () => {
       const channels = await dmQueries.list();
-      return channels.filter((c: any) => c.type === "dm") as DirectMessage[];
+      return channels
+        .filter((c: any) => c.type === "dm")
+        .map((c: any) => {
+          const recipient = c.users?.[0];
+          return {
+            id: c.id,
+            recipientId: recipient?.id,
+            recipientUsername: recipient?.username,
+            // recipientAvatarUrl: recipient?.avatarUrl,
+            // recipientStatus: "offline",
+          } as DirectMessage;
+        });
     },
   });
 

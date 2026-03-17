@@ -9,6 +9,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/typography";
 import { useSendFriendRequest } from "@/hooks/friends/use-add-friend";
+import useFriends from "@/hooks/friends/use-friends";
 import { useRequireAuth } from "@/hooks/use-require-auth";
 import { cn } from "@/lib/utils";
 import { BannedMember, ServerMember } from "@/types/server";
@@ -50,12 +51,17 @@ export function MemberItem({
   const t = useTranslations("server");
   const { user } = useRequireAuth();
   const isUser = member.id === user?.id;
+  const { data: friends = [] } = useFriends();
+  const isFriend = friends.some((f) => f.id === member.id);
 
   const {
     submit: sendFriendRequest,
     isPending: isSendingFriendRequest,
     isSuccess,
+    error,
   } = useSendFriendRequest();
+
+  console.log("error", error);
 
   return (
     <div className="group/member hover:bg-base-200 flex items-center justify-between gap-2 px-1 py-1">
@@ -91,12 +97,12 @@ export function MemberItem({
       </div>
 
       <div className="flex items-center gap-0.5 opacity-0 group-hover/member:opacity-100">
-        {!isUser && (
+        {!isUser && !isFriend && (
           <Button
             variant="ghost"
             size="icon-xs"
             tooltip={t("addFriend")}
-            onClick={() => sendFriendRequest(member.id)}
+            onClick={() => sendFriendRequest(member.username)}
           >
             {isSendingFriendRequest ? (
               <IconLoader2 className="animate-spin" size={14} />
@@ -143,7 +149,11 @@ export function MemberItem({
   );
 }
 
-export function BannedMemberItem({ member, isPending, onUnban }: BannedMemberItemProps) {
+export function BannedMemberItem({
+  member,
+  isPending,
+  onUnban,
+}: BannedMemberItemProps) {
   const t = useTranslations("server");
 
   return (
@@ -153,7 +163,9 @@ export function BannedMemberItem({ member, isPending, onUnban }: BannedMemberIte
           <AvatarImage src={member.avatarUrl} alt={member.username} />
           <AvatarFallback>{member.username[0].toUpperCase()}</AvatarFallback>
         </Avatar>
-        <Label.Sm className="block truncate font-medium">{member.username}</Label.Sm>
+        <Label.Sm className="block truncate font-medium">
+          {member.username}
+        </Label.Sm>
       </div>
 
       <div className="flex items-center gap-0.5 opacity-0 group-hover/member:opacity-100">
