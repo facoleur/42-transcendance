@@ -14,7 +14,6 @@ async function fetchAPI<T>(
     credentials: "include",
     headers: {
       ...(rest.body !== undefined && { "Content-Type": "application/json" }),
-      // ...(auth && (await getAuthHeader())),
       ...headers,
     },
     ...rest,

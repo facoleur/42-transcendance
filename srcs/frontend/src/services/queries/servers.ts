@@ -11,16 +11,7 @@ export const serverQueries = {
   detail: (serverId: string) =>
     api.get<ServerWithChannels>(`/servers/${serverId}`),
   discover: () => api.get<ServerWithCount[]>(`/servers`),
-  create: ({ name }: { name: string }) =>
-    api.post(
-      `/servers`,
-      { name },
-      {
-        headers: {
-          "Content-Type": "application/json",
-        },
-      },
-    ),
+  create: ({ name }: { name: string }) => api.post(`/servers`, { name }),
   rename: (serverId: string, name: string) =>
     api.patch(`/servers/${serverId}`, { name }),
   delete: (serverId: string) => api.delete(`/servers/${serverId}`),
