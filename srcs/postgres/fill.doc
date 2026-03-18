@@ -1,0 +1,66 @@
+docker exec -i postgres psql -U $POSTGRES_USER -d concord_app <<'SQL'
+
+-- USERS
+INSERT INTO "User"(id, username, email)
+VALUES
+('u1','Alice','alice@test.com'),
+('u2','Bob','bob@test.com'),
+('u3','Charlie','charlie@test.com'),
+('u4','Diana','diana@test.com'),
+('u5','Eve','eve@test.com'),
+('u6','Frank','frank@test.com'),
+('u7','Grace','grace@test.com'),
+('u8','Henry','henry@test.com')
+ON CONFLICT DO NOTHING;
+
+-- SERVERS
+INSERT INTO "Server"(id,name,"ownerId")
+VALUES
+('s1','Music Lab','u1'),
+('s2','Game Dev','u2'),
+('s3','Design Hub','u3')
+ON CONFLICT DO NOTHING;
+
+-- SERVER ROLES
+INSERT INTO "ServerRole"(id,"userId","serverId",role)
+VALUES
+('r1','u1','s1','owner'),
+('r2','u2','s1','admin'),
+('r3','u3','s2','owner'),
+('r4','u4','s2','user'),
+('r5','u5','s3','owner'),
+('r6','u6','s3','user')
+ON CONFLICT DO NOTHING;
+
+-- CHANNELS
+INSERT INTO "Channel"(id,name,"serverId",type)
+VALUES
+('c1','general','s1','text'),
+('c2','music','s1','text'),
+('c3','general','s2','text'),
+('c4','dev','s2','text'),
+('c5','general','s3','text'),
+('c6','design','s3','text'),
+('c7',NULL,NULL,'dm')
+ON CONFLICT DO NOTHING;
+
+-- FRIEND REQUESTS
+INSERT INTO "Request"(id,"senderId","receiverId",status,"createdAt")
+VALUES
+('fr1','u1','u2','accepted',NOW()-interval '5 days'),
+('fr2','u3','u4','pending',NOW()-interval '2 days'),
+('fr3','u5','u6','cancelled',NOW()-interval '1 day')
+ON CONFLICT DO NOTHING;
+
+-- MESSAGES DISTRIBUÉS SUR 20 JOURS
+INSERT INTO "Message"(id,text,"userId","channelId","createdAt")
+SELECT
+'msg'||gs,
+'Message #'||gs,
+(ARRAY['u1','u2','u3','u4','u5','u6','u7','u8'])[floor(random()*8)+1],
+(ARRAY['c1','c2','c3','c4','c5','c6','c7'])[floor(random()*7)+1],
+NOW() - (floor(random()*20) || ' days')::interval
+FROM generate_series(1,250) gs
+ON CONFLICT DO NOTHING;
+
+SQL

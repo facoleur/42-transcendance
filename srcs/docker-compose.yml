@@ -21,10 +21,10 @@ services:
     build: ./backend
     container_name: backend
     volumes:
-     - ./backend/app:/app
-     - ./socketdocs:/app/socketdocs
+      - ./backend/app:/app
+      - ./socketdocs:/app/socketdocs
     env_file:
-     - .env
+      - .env
     # develop:
     #   watch:
     #     - action: sync
@@ -38,7 +38,7 @@ services:
     volumes:
       - ./websocket/app:/app
     ports:
-     - 3001:3001
+      - 3001:3001
 
     # develop:
     #   watch:
@@ -74,12 +74,12 @@ services:
     ports:
       - 5432:5432
 
-  adminer:  #6
+  adminer: #6
     <<: *defaults
     build: ./adminer
     container_name: adminer
     ports:
-     - 8081:8081
+      - 8081:8081
 
   redis: #7
     <<: *defaults
@@ -92,6 +92,7 @@ services:
     build: ./nginx
     ports:
       - 80:80
+      # - 8443:8443
     volumes:
       - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
 
@@ -99,19 +100,47 @@ services:
     build: ./test
     container_name: test
     volumes:
-    - ./test/app:/app
+      - ./test/app:/app
     env_file:
-    - .env
+      - .env
     networks:
-    - concord
+      - concord
 
+  #  peerjs:    #9
+  #   <<: *defaults
+  #   image: peerjs/peerjs-server
+  #   container_name: peerjs
+  #   ports:
+  #    - 9000:9000
 
-#  peerjs:    #9
-#   <<: *defaults
-#   image: peerjs/peerjs-server
-#   container_name: peerjs
-#   ports:
-#    - 9000:9000
+  analytics: #10
+    <<: *defaults
+    build: ./analytics
+    container_name: analytics
+    ports:
+      - "3010:3010"
+    environment:
+      - PORT=3010
+      - PGHOST=postgres
+      - PGPORT=5432
+      - PGUSER=${POSTGRES_USER}
+      - PGPASSWORD=${POSTGRES_PASSWORD}
+      - PGDATABASE=concord_app
+    env_file:
+      - .env
+
+  analytics-ui:
+    <<: *defaults
+    build: ./analytics-ui
+    container_name: analytics-ui
+    ports:
+      - "3011:3011"
+    volumes:
+      - ./analytics-ui/app:/app
+      - /app/node_modules
+    environment:
+      - VITE_ANALYTICS_BASE_URL=https://localhost:8443/api/analytics
+      - VITE_ANALYTICS_WS_URL=https://localhost:8443
 
 networks:
   concord:
