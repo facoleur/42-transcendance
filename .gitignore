@@ -11,6 +11,7 @@ wiki/
 **/.env
 **/.github
 **/.codex
+**/misc
 
 **/node_modules/
 **/.npm-cache/
