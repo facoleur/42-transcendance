@@ -167,8 +167,11 @@ services:
     container_name: cadvisor
     privileged: true
     command:
-      - --store_container_labels=true
+      - --store_container_labels=false
       - --whitelisted_container_labels=com.docker.compose.project,com.docker.compose.service,com.docker.compose.container-number
+      - --docker=unix:///var/run/docker.sock
+      - --containerd=/rootfs/run/containerd/containerd.sock
+
     volumes:
       - /:/rootfs:ro
       - /var/run:/var/run:ro
