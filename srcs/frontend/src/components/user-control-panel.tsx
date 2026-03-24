@@ -28,7 +28,7 @@ type UserControlPanelProps = {
 
 export const UserControlPanel = ({
   user,
-  presenceStatus = "online",
+  presenceStatus,
   setup,
   channel,
   onToggleMute,

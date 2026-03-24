@@ -1,17 +1,43 @@
-import { Socket } from "socket.io";
-import { Channel } from "./channel.service";
 import { io } from "../server";
 
 
 export const userService = {
 
-    handleUserChannels(message: string) {
-        console.log(message);
+    async onUserConnected(message: string) {
         const { userId, channels } = JSON.parse(message);
-       
-        io.in(`user:${userId}`).socketsJoin(
-            channels.map(ch => ch.id)
-        );
-        console.log(channels);
+
+        await joinChannelRooms(userId, channels.map((ch: { id: string }) => ch.id));
+        broadcastPresence(userId);
+    }
+}
+
+async function joinChannelRooms(userId: string, channelIds: string[]) {
+    await io.in(`user:${userId}`).socketsJoin(channelIds);
+}
+
+async function broadcastPresence(userId: string) {
+    const sockets = await io.in(`user:${userId}`).fetchSockets();
+
+    for (const socket of sockets) {
+        const rooms = [...socket.rooms].filter(r => r !== `user:${userId}` && r !== socket.id);
+        if (rooms.length === 0) continue;
+
+        // Tell everyone in shared rooms that this user is online
+        io.to(rooms).except(`user:${userId}`).emit("user:online", { userId });
+
+        // Tell this user which of their contacts are already online
+        const onlineUserIds = new Set<string>();
+        for (const room of rooms) {
+            const roomSocketIds = io.sockets.adapter.rooms.get(room);
+            if (!roomSocketIds) continue;
+            for (const socketId of roomSocketIds) {
+                const s = io.sockets.sockets.get(socketId);
+                if (s && s.user?.id && s.user.id !== userId)
+                    onlineUserIds.add(s.user.id);
+            }
+        }
+        onlineUserIds.forEach(onlineUserId => {
+            io.to(`user:${userId}`).emit("user:online", { userId: onlineUserId });
+        });
     }
 }

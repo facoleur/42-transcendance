@@ -54,7 +54,7 @@
       "messages": {
         "serverJoined": {
           "name": "serverJoined",
-          "title": "User joins a server",
+          "title": "User Joined Event",
           "summary": "Sent when a user joins a server",
           "payload": {
             "type": "object",

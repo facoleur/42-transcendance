@@ -1,6 +1,6 @@
 "use client";
 
-import { useSocketContext } from "@/lib/socket-context";
+import { useSocketStore } from "@/lib/socket-store";
 import { channelQueries } from "@/services/queries/channels";
 import { messageQueries } from "@/services/queries/messages";
 import { queryKeys } from "@/services/query-keys";
@@ -10,7 +10,8 @@ import { useEffect } from "react";
 
 export function useMessages(channelId: string) {
   const queryClient = useQueryClient();
-  const socket = useSocketContext();
+  const socket = useSocketStore.getState();
+
   const queryKey = queryKeys.messages.all(channelId);
 
   const query = useQuery({

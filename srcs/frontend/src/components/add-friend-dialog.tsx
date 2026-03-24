@@ -27,7 +27,11 @@ export const AddFriendDialog = ({ trigger }: AddFriendDialogProps) => {
     isPending,
     isSuccess,
     error,
-  } = useSendFriendRequest();
+  } = useSendFriendRequest({
+    onSuccess: () => {
+      setTargetUsername("");
+    },
+  });
 
   return (
     <Dialog>

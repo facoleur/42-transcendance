@@ -6,14 +6,10 @@ import { FriendRequest } from "@/types/friend";
 import { useQuery, UseQueryResult } from "@tanstack/react-query";
 
 function useSentFriendRequests(): UseQueryResult<FriendRequest[]> {
-  const query = useQuery({
+  return useQuery({
     queryKey: queryKeys.friends.pendingSent(),
     queryFn: () => friendQueries.listSentRequests(),
   });
-
-  console.log("Sent friend requests:", query.data);
-
-  return query;
 }
 
 export { useSentFriendRequests };

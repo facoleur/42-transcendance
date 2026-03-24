@@ -1,6 +1,6 @@
 import { api } from "@/services/api-client";
-import { DirectMessage } from "@/types/dm";
+import { ChannelMessage } from "@/types/dm";
 
 export const dmQueries = {
-  list: () => api.get<DirectMessage[]>(`/channels`),
+  list: () => api.get<ChannelMessage[]>(`/channels`),
 };

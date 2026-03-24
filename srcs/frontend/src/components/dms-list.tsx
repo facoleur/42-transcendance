@@ -7,11 +7,11 @@ import {
 import { Label } from "@/components/ui/typography";
 import { getStatusBadgeStyle } from "@/lib/styling";
 import { getInitials } from "@/lib/utils";
-import { DirectMessage } from "@/types/dm";
+import { ChannelMessage } from "@/types/dm";
 import Link from "next/link";
 
 type DmListItemProps = {
-  dm: DirectMessage;
+  dm: ChannelMessage;
 };
 
 const DmListItem = ({ dm }: DmListItemProps) => {
@@ -44,7 +44,7 @@ const DmListItem = ({ dm }: DmListItemProps) => {
 };
 
 type DmsListProps = {
-  dms: DirectMessage[];
+  dms: ChannelMessage[];
 };
 
 const DmsList = ({ dms }: DmsListProps) => (

@@ -4,6 +4,7 @@ import { HttpError } from "../errors";
 import { userRepo } from "../repositories/user.repo";
 import { requestRepo } from "../repositories/request.repo";
 import { userBlockRepo } from "../repositories/userBlock.repo";
+import { pub } from "../redis";
 
 
 export const userHandler = {
@@ -99,6 +100,7 @@ export const userHandler = {
                 userId,
                 receiverId: targetUser.id
             });
+            pub.publish("friend:requests", JSON.stringify({ userId: targetUser.id }));
             return { statusCode: 200, message: "Request sent" };
         }
     },

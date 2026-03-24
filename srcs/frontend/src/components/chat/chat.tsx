@@ -20,7 +20,7 @@ const Chat = ({ channelName, channelId }: ChatProps) => {
       <ChannelHeader>
         <ChatHeader channelName={channelName} />
       </ChannelHeader>
-      <div className="min-h-0 flex-1 overflow-y-auto">
+      <div className="min-h-0 flex-1">
         <MessageList messages={messages} />
       </div>
       <MessageComposer channelName={channelName} onSend={sendMessage} />

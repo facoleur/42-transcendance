@@ -18,19 +18,19 @@ import { IconBan, IconMessage, IconUserMinus } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 
-const TABS = ["online", "all", "blocked"] as const;
+const TABS = ["all", "online", "blocked"] as const;
 type TabId = (typeof TABS)[number];
 
 const tabFilters: Record<TabId, (friend: Friend) => boolean> = {
-  online: (friend) => friend.status === "online",
   all: () => true,
+  online: (friend) => friend.status === "online",
   blocked: () => false, // TODO: needs blocked users data
 };
 
 export default function FriendsPage() {
   const t = useTranslations("friend");
 
-  const [activeTab, setActiveTab] = useState<TabId>("online");
+  const [activeTab, setActiveTab] = useState<TabId>("all");
   const [search, setSearch] = useState("");
 
   const { data: friends } = useFriends();
@@ -83,14 +83,25 @@ export default function FriendsPage() {
                     <IconMessage size={16} />
                   </Button>
 
-                  <RemoveFriendDialog friendId={friend.id} username={friend.username}>
-                    <Button size="icon-sm" variant="ghost" tooltip={t("removeFriend")}>
+                  <RemoveFriendDialog
+                    friendId={friend.id}
+                    username={friend.username}
+                  >
+                    <Button
+                      size="icon-sm"
+                      variant="ghost"
+                      tooltip={t("removeFriend")}
+                    >
                       <IconUserMinus size={16} />
                     </Button>
                   </RemoveFriendDialog>
 
-                  <BlockUserDialog friend={friend} >
-                    <Button size="icon-sm" variant="ghost" tooltip={t("blockUser")}>
+                  <BlockUserDialog friend={friend}>
+                    <Button
+                      size="icon-sm"
+                      variant="ghost"
+                      tooltip={t("blockUser")}
+                    >
                       <IconBan size={16} />
                     </Button>
                   </BlockUserDialog>

@@ -1,6 +1,6 @@
 import { UserStatus } from "@/types/user";
 
-export type DirectMessage = {
+export type ChannelMessage = {
   id: string;
   recipientId: number;
   recipientDisplayName: string;
@@ -9,4 +9,5 @@ export type DirectMessage = {
   recipientStatus: UserStatus;
   lastMessageAt?: Date;
   unreadCount?: number;
+  type: "dm" | "group_dm";
 };
