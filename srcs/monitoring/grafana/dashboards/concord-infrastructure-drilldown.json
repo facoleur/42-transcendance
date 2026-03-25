@@ -1215,6 +1215,7 @@
         "type": "prometheus",
         "uid": "prometheus-main"
       },
+      "description": "Redis command throughput (operations per second). Tracks workload intensity and helps correlate Redis activity with app traffic spikes.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1419,6 +1420,7 @@
         "type": "prometheus",
         "uid": "prometheus-main"
       },
+      "description": "Container CPU usage grouped by container name. Values are CPU cores consumed over time (1.0 = one full core).",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1519,6 +1521,7 @@
         "type": "prometheus",
         "uid": "prometheus-main"
       },
+      "description": "Container memory working set grouped by container name. Approximate non-reclaimable memory currently in active use.",
       "fieldConfig": {
         "defaults": {
           "color": {
