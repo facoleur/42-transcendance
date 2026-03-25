@@ -9,11 +9,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
+  const fetchUser = () =>
     fetch("/api/auth/me", { credentials: "include" })
       .then((r) => r.json())
-      .then((data) => setUser(data.authenticated ? data.user : null))
-      .finally(() => setIsLoading(false));
+      .then((data) => setUser(data.authenticated ? data.user : null));
+
+  useEffect(() => {
+    fetchUser().finally(() => setIsLoading(false));
   }, []);
 
   const login = () => {
@@ -24,8 +26,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     window.location.href = "/api/auth/logout";
   };
 
+  const refetchUser = async () => {
+    await fetchUser();
+  };
+
   return (
-    <AuthContext.Provider value={{ user, isLoading, login, logout }}>
+    <AuthContext.Provider value={{ user, isLoading, login, logout, refetchUser }}>
       {children}
     </AuthContext.Provider>
   );

@@ -50,7 +50,8 @@ export const channelSchema = {
                 type: "string",
                 enum: ["voice", "text", "dm"]
             },
-            recipientId: { type: "string" }
+            recipientId: { type: "string" },
+            recipientAvatar: { type: "string" }
         },
         required: ['id', 'name', 'serverId', 'type']
     },

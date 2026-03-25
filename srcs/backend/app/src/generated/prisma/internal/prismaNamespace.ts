@@ -1044,7 +1044,8 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 
 export const ServerScalarFieldEnum = {
   id: 'id',
-  name: 'name'
+  name: 'name',
+  logo: 'logo'
 } as const
 
 export type ServerScalarFieldEnum = (typeof ServerScalarFieldEnum)[keyof typeof ServerScalarFieldEnum]

@@ -14,6 +14,7 @@ export const channelService = {
             ...ch,
             name: ch.type === 'dm' ? (ch.users[0]?.username ?? ch.name) : ch.name,
             recipientId: ch.type === 'dm' ? ch.users[0]?.id : undefined,
+            recipientAvatar: ch.type === 'dm' ? (ch.users[0]?.avatar ?? undefined) : undefined,
         }));
     },
 

@@ -24,6 +24,7 @@ enum ChannelType {
 model Server {
   id            String    @id @default(cuid())
   name          String    @unique
+  logo          String?
   channels      Channel[]
   roles         ServerRole[]
   serverBans     ServerBan[]

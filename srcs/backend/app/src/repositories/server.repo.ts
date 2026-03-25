@@ -36,6 +36,7 @@ export const serverRepo = {
             select: {
                 id: true,
                 name: true,
+                logo: true,
                 roles: {
                     where: {
                         userId: data.userId
@@ -49,6 +50,7 @@ export const serverRepo = {
         return servers.map(server => ({
             id: server.id,
             name: server.name,
+            logo: server.logo,
             role: server.roles[0]?.role
         }));
     },
@@ -63,17 +65,18 @@ export const serverRepo = {
         });
     },
 
-    async updateServer(data: { 
-        serverId: string; 
-        userId: string;
-        name: string
+    async updateServer(data: {
+        serverId: string;
+        name?: string;
+        logo?: string;
     }) {
         return prisma.server.update({
-            where: {
-                id: data.serverId,
-            },
-            data: { name: data.name }
-        }); 
+            where: { id: data.serverId },
+            data: {
+                ...(data.name !== undefined && { name: data.name }),
+                ...(data.logo !== undefined && { logo: data.logo }),
+            }
+        });
     },
 
     async deleteServer(data: {

@@ -27,6 +27,12 @@ export async function userRoutes(app: FastifyInstance) {
         handler: userHandler.updateUser
     });
 
+    app.put("/api/users/me/avatar", {
+        preHandler: app.requireAuth,
+        schema: userSchema.uploadAvatar,
+        handler: userHandler.uploadAvatar
+    });
+
     app.delete("/api/users/me", {
         preHandler: app.requireAuth,
         schema: userSchema.deleteUser,

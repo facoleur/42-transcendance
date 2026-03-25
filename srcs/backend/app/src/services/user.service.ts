@@ -80,8 +80,8 @@ export const userService = {
 
     async updateUser(data: {
         userId: string;
-        bio: string;
-        avatar: string;
+        bio?: string;
+        avatar?: string;
     }) {
         return userRepo.updateUser(data);
     },

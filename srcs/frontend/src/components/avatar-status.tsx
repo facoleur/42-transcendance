@@ -14,7 +14,7 @@ export type AvatarStatusProps = {
   status: UserStatus;
   avatar?: string;
   size?: "default" | "xs" | "sm" | "lg" | "xl";
-  showUsername: boolean;
+  showUsername?: boolean;
 };
 
 export const AvatarStatus = ({

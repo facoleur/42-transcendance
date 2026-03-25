@@ -1,6 +1,7 @@
 import Fastify, { type FastifyError, type FastifyInstance } from "fastify";
 import cors from '@fastify/cors'
 import cookie from "@fastify/cookie";
+import multipart from "@fastify/multipart";
 import swagger from '@fastify/swagger';
 import swaggerUI from '@fastify/swagger-ui';
 import fastifyStatic from '@fastify/static';
@@ -90,6 +91,7 @@ class Server {
         })
 
         await this.server.register(cookie);
+        await this.server.register(multipart, { limits: { fileSize: 4 * 1024 * 1024 } });
         await this.server.register(authPlugin);
 
         this.server.setErrorHandler((error: FastifyError, request, reply) => {

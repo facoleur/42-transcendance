@@ -8,10 +8,11 @@ export const authHandler = {
 
     async authMe(req: FastifyRequest, reply: FastifyReply) {
         if (req.user) {
-            return reply.code(200).send({ 
-                statusCode: 200, 
+            const dbUser = await userService.getUser({ userId: req.user.id });
+            return reply.code(200).send({
+                statusCode: 200,
                 authenticated: true,
-                user: req.user
+                user: dbUser ?? req.user
             });
         }
         return reply.code(200).send({ statusCode: 200, authenticated: false });

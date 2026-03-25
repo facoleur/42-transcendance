@@ -85,8 +85,8 @@ function Layout({ children, sidebar, members }: Props) {
 
 export default function ChannelsLayout(props: Props) {
   return (
-    <VoiceProvider>
+    // <VoiceProvider>
       <Layout {...props} />
-    </VoiceProvider>
+    // </VoiceProvider>
   );
 }

@@ -33,12 +33,18 @@ export const serverService = {
         return serverRepo.getServer(data);
     },
 
-    async updateServer(data: { 
-        serverId: string; 
-        userId: string;
-        name: string
-    }) {           
+    async updateServer(data: {
+        serverId: string;
+        name?: string;
+    }) {
         return serverRepo.updateServer(data);
+    },
+
+    async updateServerLogo(data: {
+        serverId: string;
+        logo: string;
+    }) {
+        return serverRepo.updateServer({ serverId: data.serverId, logo: data.logo });
     },
 
     async deleteServer(data: {
