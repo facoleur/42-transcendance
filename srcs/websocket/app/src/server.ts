@@ -90,13 +90,3 @@ io.on("connection", async (socket) => {
 httpServer.listen(3001, () => {
   console.log("server running at http://localhost:3001");
 });
-
-const timeoutPromise = new Promise<never>((_resolve, reject) => {
-  setTimeout(
-    () => reject(new Error("metrics collection timeout")),
-    METRICS_TIMEOUT_MS,
-  );
-});
-
-Promise.resolve(42).then(value => console.log(value)); // 42
-
