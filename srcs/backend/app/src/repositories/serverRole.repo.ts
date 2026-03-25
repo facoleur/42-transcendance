@@ -1,11 +1,8 @@
 import  prisma  from "../prisma";
 
-
-
 export const serverRoleRepo = {
 
-
-    async getRoleById(data: {
+    async getServerRole(data: {
         userId: string;
         serverId: string
     }) {
@@ -19,13 +16,42 @@ export const serverRoleRepo = {
         });
     },
 
-    async getRoles(data: {
-        serverId: string
+    async getUserServersRoles(data: {
+        userId: string;
     }) {
         return prisma.serverRole.findMany({
-            where: {
-                serverId: data.serverId
-            }
+            where: { userId: data.userId }
         })
+    },
+
+    async updateServerRole(data: {
+        userId: string;
+        serverId: string;
+        role: 'admin' | 'user';
+    }) {
+        return prisma.serverRole.update({
+            where: {
+                userId_serverId: { userId: data.userId, serverId: data.serverId }
+            },
+            data: { role: data.role }
+        });
+    },
+
+    async countAdmins(data: { serverId: string }) {
+        return prisma.serverRole.count({
+            where: { serverId: data.serverId, role: 'admin' }
+        });
     }
+
+
+
+    // async getRoles(data: {
+    //     serverId: string
+    // }) {
+    //     return prisma.serverRole.findMany({
+    //         where: {
+    //             serverId: data.serverId
+    //         }
+    //     })
+    // }
 }

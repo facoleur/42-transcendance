@@ -1,18 +1,17 @@
-
-import { connect } from "node:http2";
 import prisma from "../prisma";
 
 
 export const messageRepo = {
-    
 
     async getMessages(data: {
-        userId: string,
+        userId: string;
+        channelId: string;
     }) {
 
         return prisma.message.findMany({
-            where: {
-                userId: data.userId
+            where: { channelId: data.channelId },
+            include: {
+                user: { select: { id: true, username: true, avatar: true } }
             }
         });
     },
@@ -32,6 +31,9 @@ export const messageRepo = {
                 user: {
                     connect: { id: data.userId }
                 }
+            },
+            include: {
+                user: { select: { id: true, username: true, avatar: true } }
             }
         });
     },
@@ -39,12 +41,14 @@ export const messageRepo = {
     async getMessage(data: {
         messageId: string;
     }) {
-
         return prisma.message.findUnique({
-            where: { id: data.messageId }
+            where: { id: data.messageId },
+            include: {
+                user: { select: { id: true, username: true, avatar: true } }
+            }
         });
-    },    
-    
+    },
+
     async deleteMessage(data: {
         messageId: string
     }) {

@@ -13,8 +13,10 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { UploadImage } from "@/components/ui/upload-image";
 import useDeleteServer from "@/hooks/servers/use-delete-server";
 import useRenameServer from "@/hooks/servers/use-rename-server";
+import { useUploadServerLogo } from "@/hooks/servers/use-upload-server-logo";
 import { BaseServer } from "@/types/server";
 import { IconLoader2 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
@@ -51,11 +53,7 @@ const DeleteServerDialog = ({
           <DialogClose>
             <Button variant="ghost">{t("cancel")}</Button>
           </DialogClose>
-          <Button
-            variant="destructive"
-            onClick={onConfirm}
-            disabled={isPending}
-          >
+          <Button variant="destructive" onClick={onConfirm} disabled={isPending}>
             {t("deleteServer")}
           </Button>
         </DialogFooter>
@@ -74,53 +72,38 @@ export const ServerSettingsDialog = ({
   children,
 }: ServerSettingsDialogProps) => {
   const t = useTranslations("server");
-
   const [open, setOpen] = useState(false);
   const [name, setName] = useState(server.name);
-  const [renameError, setRenameError] = useState<string | null>(null);
-  const [deleteError, setDeleteError] = useState<string | null>(null);
 
-  const { mutate: renameServer, isPending: isRenaming } = useRenameServer(
-    server.id,
-  );
-  const { mutate: deleteServer, isPending: isDeleting } = useDeleteServer(
-    server.id,
-  );
+  const {
+    submit: renameServer,
+    isPending: isRenaming,
+    error: renameError,
+    clearError: clearRenameError,
+  } = useRenameServer(server.id, { onSuccess: () => setOpen(false) });
+
+  const {
+    submit: deleteServer,
+    isPending: isDeleting,
+    error: deleteError,
+  } = useDeleteServer(server.id, { onSuccess: () => setOpen(false) });
+
+  const { mutate: uploadLogo } = useUploadServerLogo(server.id);
 
   const isPending = isRenaming || isDeleting;
 
-  const reset = () => {
-    setName(server.name);
-    setRenameError(null);
-    setDeleteError(null);
-  };
-
-  const handleRename = () => {
-    setRenameError(null);
-    renameServer(name, {
-      onSuccess: () => setOpen(false),
-      onError: (error) => setRenameError(JSON.stringify(error)),
-    });
-  };
-
-  const handleDelete = () => {
-    setDeleteError(null);
-    deleteServer(undefined, {
-      onSuccess: () => setOpen(false),
-      onError: (error) => setDeleteError(JSON.stringify(error)),
-    });
+  const handleOpenChange = (next: boolean) => {
+    if (!isPending) {
+      setOpen(next);
+      if (!next) {
+        setName(server.name);
+        clearRenameError();
+      }
+    }
   };
 
   return (
-    <Dialog
-      open={open}
-      onOpenChange={(next) => {
-        if (!isPending) {
-          setOpen(next);
-          if (!next) reset();
-        }
-      }}
-    >
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent>
         <DialogHeader>
@@ -128,6 +111,20 @@ export const ServerSettingsDialog = ({
         </DialogHeader>
 
         <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-2">
+            <Label>{t("serverLogo")}</Label>
+            <div className="flex items-center gap-4">
+              <UploadImage
+                src={server.logo}
+                shape="square"
+                onUpload={uploadLogo}
+              />
+              <span className="text-muted-foreground text-sm">
+                {t("clickToChangeLogo")}
+              </span>
+            </div>
+          </div>
+
           <div className="flex flex-col gap-2">
             <Label>{t("serverName")}</Label>
             <Input
@@ -145,7 +142,7 @@ export const ServerSettingsDialog = ({
             <DeleteServerDialog
               serverName={server.name}
               isPending={isPending}
-              onConfirm={handleDelete}
+              onConfirm={() => deleteServer()}
             />
             {deleteError && (
               <p className="text-destructive text-sm">{deleteError}</p>
@@ -161,7 +158,7 @@ export const ServerSettingsDialog = ({
           >
             {t("cancel")}
           </Button>
-          <Button onClick={handleRename} disabled={isPending}>
+          <Button onClick={() => renameServer({ name })} disabled={isPending}>
             {isRenaming ? (
               <div className="animate-spin">
                 <IconLoader2 size={16} />

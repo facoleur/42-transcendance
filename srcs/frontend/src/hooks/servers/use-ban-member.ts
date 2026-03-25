@@ -1,17 +1,19 @@
 "use client";
 
+import useMutationForm from "@/hooks/use-mutation-form";
 import { serverQueries } from "@/services/queries/servers";
 import { queryKeys } from "@/services/query-keys";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-function useBanMember(serverId: string) {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (targetUserId: string) => serverQueries.ban(serverId, targetUserId),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.servers.members(serverId) });
-    },
+function useBanMember(
+  serverId: string,
+  { onSuccess }: { onSuccess?: () => void } = {},
+) {
+  return useMutationForm({
+    mutationFn: (targetUserId: string) =>
+      serverQueries.ban(serverId, targetUserId),
+    onSuccess,
+    invalidate: [queryKeys.servers.members(serverId)],
+    errorMessages: { 403: "You don't have permission to ban members." },
   });
 }
 

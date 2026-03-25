@@ -2,8 +2,10 @@ asyncapi: 3.1.0
 
 info:
   title: Concord Socket.IO API
-  version: 1.0.0
-  description: WebSocket API for chat communication.
+  version: 1.1.0
+  description: |
+    WebSocket API for real-time chat communication, presence tracking, and server events.
+    Authentication is done via JWT (Keycloak) passed as a cookie or in handshake auth.
 
 servers:
   development:
@@ -12,30 +14,209 @@ servers:
     description: NGINX WebSocket endpoint
 
 channels:
+  # --- Client → Server ---
+  presenceGet:
+    address: presence:get
+    messages:
+      presenceGet:
+        $ref: "#/components/messages/presenceGet"
+
+  # --- Server → Client ---
   messageCreated:
     address: message:created
     messages:
       messageCreated:
         $ref: "#/components/messages/messageCreated"
 
+  userOnline:
+    address: user:online
+    messages:
+      userOnline:
+        $ref: "#/components/messages/userOnline"
+
+  userOffline:
+    address: user:offline
+    messages:
+      userOffline:
+        $ref: "#/components/messages/userOffline"
+
+  # --- Redis pub/sub driven (server-side internal) ---
+  serverJoined:
+    address: server:joined
+    messages:
+      serverJoined:
+        $ref: "#/components/messages/serverJoined"
+
+  serverCreated:
+    address: server:created
+    messages:
+      serverCreated:
+        $ref: "#/components/messages/serverCreated"
+
+  channelCreated:
+    address: channel:created
+    messages:
+      channelCreated:
+        $ref: "#/components/messages/channelCreated"
+
 operations:
-  onMessageCreated:
+  # --- Client → Server ---
+  onPresenceGet:
     action: receive
+    title: Get presence status
+    summary: Client requests online/offline status for a list of users
+    description: |
+      Client sends an array of userIds. The server checks the Redis
+      `presence:online` set and returns a map of userId → "online" | "offline"
+      via the Socket.IO acknowledgement callback.
     channel:
-      $ref: '#/channels/messageCreated'
-      
+      $ref: "#/channels/presenceGet"
+    tags:
+      - name: presence
+
+  # --- Server → Client ---
+  onMessageCreated:
+    action: send
+    title: Message created
+    summary: Fired when a new message is posted in a channel
+    description: |
+      Sent to all users subscribed to the channel room.
+      Triggered via Redis pub/sub when the API creates a message.
+    channel:
+      $ref: "#/channels/messageCreated"
+    tags:
+      - name: messages
+
+  onUserOnline:
+    action: send
+    title: User came online
+    summary: Broadcast when a user connects
+    description: |
+      Emitted to all rooms the connecting user belongs to.
+      Also sent back to the connecting user for each contact already online.
+    channel:
+      $ref: "#/channels/userOnline"
+    tags:
+      - name: presence
+
+  onUserOffline:
+    action: send
+    title: User went offline
+    summary: Broadcast when a user's last socket disconnects
+    description: |
+      Only fires when the user has no remaining sockets in their
+      `user:{userId}` room (i.e. all tabs/devices closed).
+    channel:
+      $ref: "#/channels/userOffline"
+    tags:
+      - name: presence
+
+  onServerJoined:
+    action: receive
+    title: User joined server
+    summary: Received via Redis when a user joins a server
+    description: |
+      Internal event from the API via Redis pub/sub.
+    channel:
+      $ref: "#/channels/serverJoined"
+    tags:
+      - name: servers
+
+  onServerCreated:
+    action: receive
+    title: Server created
+    summary: Received via Redis when a new server is created
+    description: |
+      Internal event from the API via Redis pub/sub.
+    channel:
+      $ref: "#/channels/serverCreated"
+    tags:
+      - name: servers
+
+  onChannelCreated:
+    action: receive
+    title: Channel created
+    summary: Received via Redis when a new channel is created
+    description: |
+      Internal event from the API via Redis pub/sub. For DM channels,
+      the relevant users are joined to the channel room.
+    channel:
+      $ref: "#/channels/channelCreated"
+    tags:
+      - name: channels
+
 components:
   messages:
+    presenceGet:
+      name: presenceGet
+      title: Presence Request
+      summary: Client sends userIds, receives online/offline map via callback
+      payload:
+        $ref: "#/components/schemas/presenceGetRequest"
+
     messageCreated:
+      name: messageCreated
+      title: Message Created Event
+      summary: Sent when a message is created
       payload:
         $ref: "#/components/schemas/messageCreated"
 
+    userOnline:
+      name: userOnline
+      title: User Online Event
+      summary: Sent when a user comes online
+      payload:
+        $ref: "#/components/schemas/presenceChange"
+
+    userOffline:
+      name: userOffline
+      title: User Offline Event
+      summary: Sent when a user goes offline
+      payload:
+        $ref: "#/components/schemas/presenceChange"
+
+    serverJoined:
+      name: serverJoined
+      title: User Joined Server Event
+      summary: Sent when a user joins a server
+      payload:
+        $ref: "#/components/schemas/serverJoined"
+
+    serverCreated:
+      name: serverCreated
+      title: Server Created Event
+      summary: Sent when a new server is created
+      payload:
+        $ref: "#/components/schemas/serverCreated"
+
+    channelCreated:
+      name: channelCreated
+      title: Channel Created Event
+      summary: Sent when a new channel is created
+      payload:
+        $ref: "#/components/schemas/channelCreated"
+
   schemas:
+    presenceGetRequest:
+      type: array
+      items:
+        type: string
+      description: Array of userIds to check presence for
+
+    presenceGetResponse:
+      type: object
+      additionalProperties:
+        type: string
+        enum:
+          - online
+          - offline
+      description: Map of userId → "online" | "offline"
+
     messageCreated:
       type: object
       properties:
         channelId:
-          type: integer
+          type: string
         userId:
           type: string
         text:
@@ -43,3 +224,46 @@ components:
         createdAt:
           type: string
           format: date-time
+
+    presenceChange:
+      type: object
+      properties:
+        userId:
+          type: string
+
+    serverJoined:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        userId:
+          type: string
+
+    serverCreated:
+      type: object
+      properties:
+        id:
+          type: string
+        userId:
+          type: string
+
+    channelCreated:
+      type: object
+      properties:
+        id:
+          type: string
+        type:
+          type: string
+          enum:
+            - dm
+            - text
+        users:
+          type: array
+          items:
+            type: string
+          description: User IDs (for DM channels)
+        serverId:
+          type: string
+          description: Server ID (for text channels)

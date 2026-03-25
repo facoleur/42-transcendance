@@ -9,11 +9,14 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { ImageDropzone } from "@/components/ui/dropzone";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { UploadImage } from "@/components/ui/upload-image";
 import useCreateServer from "@/hooks/servers/use-create-servers";
+import { serverQueries } from "@/services/queries/servers";
+import { queryKeys } from "@/services/query-keys";
 import { IconLoader2, IconPlus } from "@tabler/icons-react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -23,44 +26,34 @@ export const CreateServerDialog = ({
   children?: React.ReactNode;
 }) => {
   const t = useTranslations("server");
-
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
-  const [icon, setIcon] = useState<File | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [logoFile, setLogoFile] = useState<File | null>(null);
+  const queryClient = useQueryClient();
 
-  const { mutate: createServer, isPending } = useCreateServer();
+  const { submit, isPending, error, clearError } = useCreateServer({
+    onSuccess: async (server) => {
+      if (logoFile) {
+        await serverQueries.uploadLogo(server.id, logoFile);
+        queryClient.invalidateQueries({ queryKey: queryKeys.servers.joined() });
+      }
+      setOpen(false);
+      setName("");
+      setLogoFile(null);
+    },
+  });
 
-  const reset = () => {
-    setName("");
-    setIcon(null);
-    setError(null);
-  };
-
-  const handleSubmit = () => {
-    setError(null);
-    createServer(
-      { name, icon: icon ?? undefined },
-      {
-        onSuccess: () => {
-          setOpen(false);
-          reset();
-        },
-        onError: (error) => setError(JSON.stringify(error)),
-      },
-    );
+  const handleOpenChange = (next: boolean) => {
+    setOpen(next);
+    if (!next) {
+      setName("");
+      setLogoFile(null);
+      clearError();
+    }
   };
 
   return (
-    <Dialog
-      open={open}
-      onOpenChange={(next) => {
-        if (!isPending) {
-          setOpen(next);
-          if (!next) reset();
-        }
-      }}
-    >
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger>{children ?? <IconPlus />}</DialogTrigger>
       <DialogContent>
         <DialogHeader>
@@ -75,23 +68,26 @@ export const CreateServerDialog = ({
 
           <div className="flex flex-col gap-1">
             <Label>{t("serverIcon")}</Label>
-            <ImageDropzone />
+            <UploadImage
+              shape="square"
+              placeholder={t("uploadLogo")}
+              onUpload={(file) => setLogoFile(file)}
+              onRemove={() => setLogoFile(null)}
+            />
           </div>
 
-          {error != null ? (
-            <p className="text-destructive text-sm">{error}</p>
-          ) : null}
+          {error && <p className="text-destructive text-sm">{error}</p>}
         </div>
 
         <DialogFooter>
           <Button
             variant="ghost"
-            onClick={() => setOpen(false)}
+            onClick={() => handleOpenChange(false)}
             disabled={isPending}
           >
             {t("cancel")}
           </Button>
-          <Button variant="default" onClick={handleSubmit} disabled={isPending}>
+          <Button onClick={() => submit({ name })} disabled={isPending}>
             {isPending ? (
               <div className="animate-spin">
                 <IconLoader2 size={16} />

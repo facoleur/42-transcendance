@@ -1,5 +1,5 @@
-import type { Message } from "@/types/messages";
 import type { MessageGroup } from "@/types/chat";
+import type { Message } from "@/types/messages";
 
 const MERGE_WINDOW_MS = 5 * 60 * 1000;
 
@@ -16,7 +16,7 @@ export function groupMessages(messages: Message[]): MessageGroup[] {
 
     const shouldMerge =
       last &&
-      last.authorName === msg.author &&
+      last.authorId === msg.userId &&
       msgTime - lastMsgTime < MERGE_WINDOW_MS;
 
     if (shouldMerge) {
@@ -24,8 +24,9 @@ export function groupMessages(messages: Message[]): MessageGroup[] {
     } else {
       groups.push({
         id: msg.id,
-        authorName: msg.author,
-        authorAvatar: msg.authorAvatarUrl,
+        authorId: msg.userId,
+        authorAvatar: msg.user?.avatar,
+        author: msg.user?.username ?? "user",
         messages: [msg],
       });
     }
@@ -33,3 +34,5 @@ export function groupMessages(messages: Message[]): MessageGroup[] {
 
   return groups;
 }
+
+

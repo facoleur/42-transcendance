@@ -3,7 +3,6 @@
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
-  DialogClose,
   DialogContent,
   DialogFooter,
   DialogHeader,
@@ -41,42 +40,24 @@ export const CreateChannelDialog = ({
   defaultType,
 }: CreateChannelDialogProps) => {
   const t = useTranslations("channel");
+  const [open, setOpen] = useState(false);
   const [type, setType] = useState<"text" | "voice">(defaultType);
   const [name, setName] = useState("");
 
-  const [open, setOpen] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const { mutate } = useCreateChannel(serverId);
-
-  const handleSubmit = () => {
-    if (!name.trim()) return;
-    setError(null);
-    mutate(
-      { name: name.trim(), type, serverId },
-      {
-        onSuccess: () => {
-          setOpen(false);
-          setName("");
-          setType(defaultType);
-        },
-        onError: async (err) => {
-          try {
-            const data = await (err as Response).json();
-            setError(data.message ?? "Failed to create channel");
-          } catch {
-            setError("Failed to create channel");
-          }
-        },
-      },
-    );
-  };
+  const { submit, isPending, error, clearError } = useCreateChannel(serverId, {
+    onSuccess: () => {
+      setOpen(false);
+      setName("");
+      setType(defaultType);
+    },
+  });
 
   const handleOpenChange = (next: boolean) => {
     setOpen(next);
     if (!next) {
       setName("");
       setType(defaultType);
-      setError(null);
+      clearError();
     }
   };
 
@@ -116,16 +97,27 @@ export const CreateChannelDialog = ({
             placeholder="new-channel"
             autoFocus
             onChange={(e) => setName(e.target.value.replace(/\s/g, "-"))}
-            onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
+            onKeyDown={(e) =>
+              e.key === "Enter" && submit({ name: name.trim(), type })
+            }
           />
           {error && <p className="text-destructive text-sm">{error}</p>}
         </div>
 
         <DialogFooter>
-          <DialogClose asChild>
-            <Button variant="ghost">{t("cancel")}</Button>
-          </DialogClose>
-          <Button onClick={handleSubmit}>{t("createChannelButton")}</Button>
+          <Button
+            variant="ghost"
+            onClick={() => handleOpenChange(false)}
+            disabled={isPending}
+          >
+            {t("cancel")}
+          </Button>
+          <Button
+            onClick={() => submit({ name: name.trim(), type })}
+            disabled={isPending}
+          >
+            {t("createChannelButton")}
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

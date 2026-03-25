@@ -1,20 +1,64 @@
-
-import { connect } from "node:http2";
 import prisma  from "../prisma";
 import type { ChannelType } from "../generated/prisma/enums";
 
 export const channelRepo = {
 
-    async getChannels(data: { 
-        userId: string 
+    // async getChannels(data: { 
+    //     userId: string,
+    // }) {
+    //     return prisma.channel.findMany({
+    //         where: {
+    //             OR: [
+    //                 {
+    //                     server: {
+    //                         roles: {
+    //                             some: {
+    //                                 user: { id: data.userId }
+    //                             }
+    //                         }
+    //                     }
+    //                 },
+    //                 {
+    //                     serverId: null,
+    //                     users: {
+    //                         some: { id: data.userId }
+    //                     }
+    //                 }
+    //             ]
+    //         }
+    //     }); 
+    // },
+
+
+    async getUserChannels(data: {
+        userId: string
     }) {
         return prisma.channel.findMany({
             where: {
+                OR: [
+                    {
+                        type: "dm",
+                        users: {
+                            some: { id: data.userId },
+                        }
+                    },
+                    {
+                        type: { in: ["text", "voice"] },
+                        server: {
+                            roles: {
+                                some: { userId: data.userId }
+                            }
+                        }
+                    }
+                ]
+            },
+            include: {
                 users: {
-                    some: { id: data.userId }
+                    where: { id: { not: data.userId } },
+                    select: { id: true, username: true, avatar: true }
                 }
             }
-        }); 
+        })
     },
 
     async createChannel(data: {
@@ -40,13 +84,20 @@ export const channelRepo = {
 
    
 
-    async getChannel(data: { 
-        channelId: string; 
-        userId: string 
+    async getServerChannels(data: {
+        serverId: string;
+    }) {
+        return prisma.channel.findMany({
+            where: { serverId: data.serverId }
+        });
+    },
+
+    async getChannel(data: {
+        channelId: string;
     }) {
         return prisma.channel.findUnique({
             where: {
-                id: data.channelId          
+                id: data.channelId     
             }
         }); 
     },
@@ -65,43 +116,12 @@ export const channelRepo = {
 
     async deleteChannel(data: {
         channelId: string;
-        userId: string;
     }) {
         return prisma.channel.delete({
             where: { id: data.channelId },
         })
     },
 
-    async getChannelMessages(data: {
-        channelId: string
-    }) {
-        return prisma.message.findMany({
-            where: {
-                channelId: data.channelId
-            }
-        });
-    },
-
-    async createChannelMessage(data: {
-        text: string;
-        channelId: string;
-        userId: string
-    }) {
-        return prisma.message.create({
-            data: {
-                text: data.text,
-                channel: { connect: { id: data.channelId } },
-                user: { connect: { id: data.userId } }
-            },
-            select: {
-                id: true,
-                text: true,
-                channelId: true,
-                userId: true,
-                createdAt: true
-            }
-        })
-    },
 
     async getChannelUsers(data: {
         channelId: string
@@ -113,18 +133,6 @@ export const channelRepo = {
         return channel?.users;
     },
 
-    async createDmChannel(data: {
-        userId: string;
-        friendId: string
-    }) {
-        return prisma.channel.create({
-            data: {
-                type: "dm",
-                users: {
-                    connect: [ {id: data.userId}, { id: data.friendId }]
-                }
-            }
-        })
-    }
+
 }
 

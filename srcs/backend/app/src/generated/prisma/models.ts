@@ -10,7 +10,8 @@
  */
 export type * from './models/Server'
 export type * from './models/ServerRole'
-export type * from './models/Ban'
+export type * from './models/ServerBan'
+export type * from './models/UserBlock'
 export type * from './models/User'
 export type * from './models/Request'
 export type * from './models/Message'

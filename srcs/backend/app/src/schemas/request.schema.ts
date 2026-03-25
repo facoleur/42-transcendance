@@ -40,7 +40,7 @@ export const requestSchema = {
             receiverId: { type: "string" },
             status: { 
                 type: "string",
-                enum: ["pending", "accepted", "cancelled"]
+                enum: ["pending"], // "accepted", "cancelled"]
             }
         }
     },
@@ -88,6 +88,7 @@ export const requestSchema = {
             ...responseSchema.unauthorized,
             ...responseSchema.internalServerError,
             ...responseSchema.badRequest,
+            ...responseSchema.notFound
 
         }
     },
@@ -100,7 +101,15 @@ export const requestSchema = {
         response: {
             200: {
                 description: "updated request",
-                $ref: "Request#"
+                type: "object",
+                properties: {
+                    statusCode: { type: "number" },
+                    message: { type: "string" }
+                },
+                example: {
+                    statusCode: 200,
+                    message: "OK"
+                }
             },
             ...responseSchema.unauthorized,
             ...responseSchema.forbidden,
@@ -110,21 +119,21 @@ export const requestSchema = {
         }
     },
 
-    deleteRequest: {
-        summary: "Delete a request",
-        tags: ["Requests"],
-        params: requestParams,
-        response: {
-            200: {
-                description: "deleted request",
-                $ref: "Request"
-            },
-            ...responseSchema.unauthorized,
-            ...responseSchema.internalServerError,
-            ...responseSchema.forbidden,
-            ...responseSchema.notFound,
-            ...responseSchema.badRequest,
-        }
-    },
+    // deleteRequest: {
+    //     summary: "Delete a request",
+    //     tags: ["Requests"],
+    //     params: requestParams,
+    //     response: {
+    //         200: {
+    //             description: "deleted request",
+    //             $ref: "Request"
+    //         },
+    //         ...responseSchema.unauthorized,
+    //         ...responseSchema.internalServerError,
+    //         ...responseSchema.forbidden,
+    //         ...responseSchema.notFound,
+    //         ...responseSchema.badRequest,
+    //     }
+    // },
     
 }

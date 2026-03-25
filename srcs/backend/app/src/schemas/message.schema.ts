@@ -17,31 +17,26 @@ const messageParams = {
     required: ['messageId']
 }
 
-// const requiredError = {
-//     description: 'Required',
-//     type: 'object',
-//     properties: {
-//         statusCode: { type: "number", const: 400 },
-//         message: {
-//             type: "string",
-//             enum: ["Message channelId required"]
-//         }
-//     }
-// }
-
 export const messageSchema = {
 
     message: {
         $id: "Message",
         type: "object",
-        // additionalProperties: false,
         required: ["id", "text", "userId", "channelId", "createdAt"],
         properties: {
             id: { type: "string" },
             text: { type: "string" },
             userId: { type: "string" },
             channelId: { type: "string" },
-            createdAt: { type: "string", format: "date-time" }
+            createdAt: { type: "string", format: "date-time" },
+            user: {
+                type: "object",
+                properties: {
+                    id: { type: "string" },
+                    username: { type: "string" },
+                    avatar: { type: "string", nullable: true }
+                }
+            }
         }
     },
 

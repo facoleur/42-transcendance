@@ -1,46 +1,50 @@
-import { HttpError } from "../errors";
 import { ChannelType, Prisma } from "../generated/prisma/client";
-import { redis } from "../redis";
+import { pub } from "../redis";
 import { channelRepo } from "../repositories/channel.repo";
 import { serverRepo } from "../repositories/server.repo";
-import { serverRoleRepo } from "../repositories/serverRole.repo";
+import { messageService } from "./message.service";
 
 export const channelService = {
 
-    async getChannels(data: { 
-        userId: string 
+    async getUserChannels(data: {
+        userId: string,
     }) {
-        return channelRepo.getChannels(data);
+        const channels = await channelRepo.getUserChannels(data);
+        return channels.map(ch => ({
+            ...ch,
+            name: ch.type === 'dm' ? (ch.users[0]?.username ?? ch.name) : ch.name,
+            recipientId: ch.type === 'dm' ? ch.users[0]?.id : undefined,
+            recipientAvatar: ch.type === 'dm' ? (ch.users[0]?.avatar ?? undefined) : undefined,
+        }));
     },
 
     async createChannel(data: {
-        name: string;
+        name?: string | null;
         userId: string;
         type: ChannelType;
-        serverId: string;
-    }) {        
-       
-        const role = await serverRoleRepo.getRoleById({
-            userId: data.userId,
-            serverId: data.serverId
-        });
-        console.log("role in channelservice: ", role);
-        if (!role || role.role !== 'owner')
-            throw new HttpError(403, "Forbidden");
-        
-        try {
-            const channel = await channelRepo.createChannel(data);
-            redis.publish("channel:created", JSON.stringify(channel));
-            return channel;
-        } catch(err: any) {
-            if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002')
-                throw new HttpError(409, "Channel name already exists")
+        serverId?: string | null;
+        friendId?: string | null;
+    }) {
+        const channel = await channelRepo.createChannel(data);
+        if (channel.type === 'dm') {
+            pub.publish(
+                "channel:created",
+                JSON.stringify({...channel, users: [data.userId, data.friendId]})
+            );
+        } else {
+            const serverUsers = data.serverId
+                ? await serverRepo.getServerUsers({ serverId: data.serverId })
+                : [];
+            pub.publish(
+                "channel:created",
+                JSON.stringify({...channel, users: serverUsers.map(u => u.id)})
+            );
         }
+        return channel;
     },
 
     async getChannel(data: { 
         channelId: string; 
-        userId: string 
     }) {
         return channelRepo.getChannel(data);
     },
@@ -50,18 +54,11 @@ export const channelService = {
         userId: string;
         name: string
     }) {
-        try {
-            const channel = await channelRepo.updateChannel(data);
-            return channel;
-        } catch (err) {
-            if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002')
-                throw new HttpError(409, "Channel name already exists");
-        }
+        return channelRepo.updateChannel(data);
     },
 
     async deleteChannel(data: {
         channelId: string;
-        userId: string;
     }) {
         return channelRepo.deleteChannel(data);
     },    
@@ -70,7 +67,7 @@ export const channelService = {
         channelId: string;
         userId: string;
     }) {
-        return channelRepo.getChannelMessages(data);
+        return messageService.getMessages(data);
     },
 
 
@@ -79,7 +76,7 @@ export const channelService = {
         userId: string;
         text: string
     }) {
-        return channelRepo.createChannelMessage(data);
+        return messageService.createMessage(data);
     },
 
 
@@ -101,15 +98,6 @@ export const channelService = {
         }
         return users;
     },
-
-    async createDmChannel(data: {
-        userId: string;
-        friendId: string
-    }) {
-        return channelRepo.createDmChannel(data);
-    }
-
-
 
 }
 

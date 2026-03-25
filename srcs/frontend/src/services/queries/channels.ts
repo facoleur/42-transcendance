@@ -12,4 +12,7 @@ export const channelQueries = {
   rename: (channelId: string, data: { name: string }) =>
     api.patch<TextChannel>(`/channels/${channelId}`, data),
   delete: (channelId: string) => api.delete<void>(`/channels/${channelId}`),
+
+  sendMessage: (recipientId: string, content: string) =>
+    api.post(`/channels/${recipientId}/messages`, { text: content }),
 };

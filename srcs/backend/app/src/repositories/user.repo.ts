@@ -1,5 +1,7 @@
 
+import { connect } from "node:http2";
 import  prisma from "../prisma";
+import { requestRepo } from "./request.repo";
 
 export const userRepo = {
 
@@ -26,20 +28,18 @@ export const userRepo = {
             where: { id: data.id },
             update: {},
             create: { id: data.id, username: data.username, email: data.email },
-            include: {
-                friends: true,
-                friendof: true,
-                requestsSent: true,
-                requestsReceived: true,
-            }
         });
     },
 
-    async getUsers() {
-        return await prisma.user.findMany();
+    async findUserbyUsername(data: {
+        username: string
+    }) {
+        return prisma.user.findFirst({
+            where: { username: data.username }
+        });
     },
 
-    async findById(data: {
+    async getUser(data: {
         userId: string
     }) {
         return prisma.user.findUnique({
@@ -80,11 +80,11 @@ export const userRepo = {
     },
 
 
-    async addFriend(data: {
+    async addUserFriend(data: {
         userId: string;
         targetUserId: string
     }) {
-        await prisma.$transaction([
+        return prisma.$transaction([
             prisma.user.update({
                 where: { id: data.userId },
                 data: { friends: { connect: { id: data.targetUserId }}}
@@ -94,22 +94,6 @@ export const userRepo = {
                 data: { friends: { connect: { id: data.userId }}}
             })
         ]);        
-    },
-
-    async removeFriend(data: {
-        userId: string;
-        targetUserId: string
-    }) {
-        return prisma.user.update({
-            where: { id: data.userId },
-            data: {
-                friends: {
-                    disconnect: {
-                        id: data.targetUserId
-                    }
-                }
-            }
-        })
     },
 
     async getUserFriends(data: {
@@ -122,29 +106,56 @@ export const userRepo = {
         return user?.friends ?? [];
     },
 
-    async getUserServers(data: {
-        userId: string
+    async getUserFriend(data: {
+        userId: string;
+        targetUserId: string
     }) {
-        const roles =  await prisma.serverRole.findMany({
-            where: { userId: data.userId },
-            include: { server: true }
+        return prisma.user.findUnique({
+            where: { 
+                id: data.userId,
+                friends: { some: { id: data.targetUserId } }
+            },
         });
-        return roles.map(r => r.server);
     },
 
+
+
     async deleteUserFriend(data: {
+        userId: string;
+        targetUserId: string
+    }) {
+        const { userId, targetUserId } = data;
+
+        return prisma.$transaction([
+            prisma.user.update({
+                where: { id: userId },
+                data: { friends: { disconnect: { id: targetUserId } } }
+            }),
+            prisma.user.update({
+                where: { id: targetUserId },
+                data: { friends: { disconnect: { id: userId } } }
+            })
+        ]);
+    },
+
+ 
+    async blockUser(data: {
         userId: string;
         targetUserId: string
     }) {
         return prisma.user.update({
             where: { id: data.userId },
             data: {
-                friends: {
-                    disconnect: { id: data.targetUserId }
+                blocks: {
+                    create: {
+                        blockedUser: { 
+                            connect: { id: data.targetUserId } 
+                        }
+                    }
                 }
             }
         })
-    }
+    },
 
 
 }

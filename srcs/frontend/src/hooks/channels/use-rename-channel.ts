@@ -1,23 +1,24 @@
 "use client";
 
+import useMutationForm from "@/hooks/use-mutation-form";
 import { channelQueries } from "@/services/queries/channels";
 import { queryKeys } from "@/services/query-keys";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { z } from "zod";
 
-function useRenameChannel(serverId: string) {
-  const queryClient = useQueryClient();
+const schema = z.object({ name: z.string().min(1, "Channel name is required") });
 
-  const { mutate, isPending } = useMutation({
-    mutationFn: ({ channelId, name }: { channelId: string; name: string }) =>
-      channelQueries.rename(channelId, { name }),
-    onSettled: () => {
-      queryClient.invalidateQueries({
-        queryKey: queryKeys.channels.byServer(serverId),
-      });
-    },
+function useRenameChannel(
+  channelId: string,
+  serverId: string,
+  { onSuccess }: { onSuccess?: () => void } = {},
+) {
+  return useMutationForm({
+    schema,
+    mutationFn: ({ name }) => channelQueries.rename(channelId, { name }),
+    onSuccess,
+    invalidate: [queryKeys.channels.byServer(serverId)],
+    errorMessages: { 403: "You don't have permission to rename this channel." },
   });
-
-  return { mutate, isPending };
 }
 
 export default useRenameChannel;

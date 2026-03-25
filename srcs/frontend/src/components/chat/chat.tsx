@@ -4,24 +4,24 @@ import { ChannelHeader } from "@/components/channel-header";
 import { MessageComposer } from "@/components/chat/message-composer";
 import { MessageList } from "@/components/chat/message-list";
 import { Label } from "@/components/ui/typography";
-import { UseMessagesHookReturn } from "@/types/messages";
-import { IconHash } from "@tabler/icons-react";
+import { useMessages } from "@/hooks/messages/use-messages";
+import { IconAt, IconHash } from "@tabler/icons-react";
 
 type ChatProps = {
   channelName: string;
-  roomId: string;
-  useMessages: (roomId: string) => UseMessagesHookReturn;
+  channelId: string;
+  channelType?: "dm" | "text";
 };
 
-const Chat = ({ channelName, roomId, useMessages }: ChatProps) => {
-  const { messages, sendMessage } = useMessages(roomId);
+const Chat = ({ channelName, channelId, channelType }: ChatProps) => {
+  const { messages, sendMessage } = useMessages(channelId);
 
   return (
-    <div className="flex w-full flex-col gap-1">
+    <div className="flex h-full w-full flex-col gap-1">
       <ChannelHeader>
-        <ChatHeader channelName={channelName} />
+        <ChatHeader channelName={channelName} channelType={channelType} />
       </ChannelHeader>
-      <div className="h-full overflow-y-auto">
+      <div className="min-h-0 flex-1">
         <MessageList messages={messages} />
       </div>
       <MessageComposer channelName={channelName} onSend={sendMessage} />
@@ -31,12 +31,15 @@ const Chat = ({ channelName, roomId, useMessages }: ChatProps) => {
 
 type ChatHeaderProps = {
   channelName: string;
+  channelType?: "dm" | "text";
 };
 
-const ChatHeader = ({ channelName }: ChatHeaderProps) => {
+const ChatHeader = ({ channelName, channelType }: ChatHeaderProps) => {
+  console.log("channelName: ", channelName);
+
   return (
     <div className="text-base-900 flex items-center gap-1 font-medium">
-      <IconHash size={16} />
+      {channelType === "dm" ? <IconAt size={16} /> : <IconHash size={16} />}
       <Label.Sm>{channelName}</Label.Sm>
     </div>
   );

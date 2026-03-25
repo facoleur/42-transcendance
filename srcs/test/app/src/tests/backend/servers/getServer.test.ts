@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
-import { serverService, type Server } from "../../services/server.service.js";
-import { userService, type User } from "../../services/user.service.js";
+import { serverService, type Server } from "../../../services/server.service.js";
+import { userService, type User } from "../../../services/user.service.js";
 
 describe('GET /api/servers/:serverId', () => {
 
@@ -80,6 +80,23 @@ describe('GET /api/servers/:serverId', () => {
             expect(body.statusCode).toEqual(403);
         }
     });
+
+    test.todo('403 (cannot get server if banned)', async () => {
+        const first_user = createdUsers[0];
+        const second_user = createdUsers[1];
+        const server = createdServers[0];
+
+        if (first_user && second_user && server) {
+            ({ status, body } = await serverService.getServer({
+                token: second_user.token, 
+                serverId: server.id 
+            }));
+            expect(status).toBe(403);
+            expect(body.message).toMatch("Forbidden");
+            expect(body.statusCode).toEqual(403);
+        }
+    });
+
 
     test('404', async () => {
         const first_user = createdUsers[0];

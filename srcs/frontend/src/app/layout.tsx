@@ -1,7 +1,8 @@
 import "@/app/globals.css";
 import ClientProviders from "@/components/client-providers";
 import { AuthProvider } from "@/lib/auth-context";
-import { SocketProvider } from "@/lib/socket-context";
+import { SocketInit } from "@/lib/socket-init";
+import { VoiceProvider } from "@/lib/voice-context";
 import { NextIntlClientProvider } from "next-intl";
 import { Inter, Rubik } from "next/font/google";
 
@@ -22,9 +23,10 @@ export default function RootLayout({
         <ClientProviders>
           <AuthProvider>
             <NextIntlClientProvider>
-              <SocketProvider>
+              <SocketInit />
+              <VoiceProvider>
                 <div className="flex h-screen overflow-hidden">{children}</div>
-              </SocketProvider>
+              </VoiceProvider>
             </NextIntlClientProvider>
           </AuthProvider>
         </ClientProviders>

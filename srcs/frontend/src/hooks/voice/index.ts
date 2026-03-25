@@ -1,7 +1,7 @@
 "use client";
 
 import { useAuth } from "@/lib/auth-context";
-import { useSocketContext } from "@/lib/socket-context";
+import { useSocketStore } from "@/lib/socket-store";
 import Peer, { MediaConnection } from "peerjs";
 import { useEffect, useRef, useState } from "react";
 import { useAudioElements } from "./use-audio-elements";
@@ -29,7 +29,7 @@ type LeavePayload = { channelId: string; serverId: string; peerId: string };
 
 export function useVoiceChannel() {
   const { user } = useAuth();
-  const { send, on } = useSocketContext();
+  const { send, on } = useSocketStore.getState();
   const audio = useAudioElements();
   const speaking = useSpeakingDetection();
 

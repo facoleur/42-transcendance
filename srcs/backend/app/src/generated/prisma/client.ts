@@ -50,10 +50,15 @@ export type Server = Prisma.ServerModel
  */
 export type ServerRole = Prisma.ServerRoleModel
 /**
- * Model Ban
+ * Model ServerBan
  * 
  */
-export type Ban = Prisma.BanModel
+export type ServerBan = Prisma.ServerBanModel
+/**
+ * Model UserBlock
+ * 
+ */
+export type UserBlock = Prisma.UserBlockModel
 /**
  * Model User
  * 

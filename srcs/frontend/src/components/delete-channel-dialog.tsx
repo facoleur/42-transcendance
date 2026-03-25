@@ -27,14 +27,14 @@ export const DeleteChannelDialog = ({
 }: DeleteChannelDialogProps) => {
   const t = useTranslations("channel");
 
-  const { mutate } = useDeleteChannel(channel.serverId);
-
-  const handleConfirm = () => {
-    mutate(channel.id, { onSuccess: () => onOpenChange(false) });
-  };
+  const { submit, isPending, error } = useDeleteChannel(
+    channel.id,
+    channel.serverId,
+    { onSuccess: () => onOpenChange(false) },
+  );
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={(next) => { if (!isPending) onOpenChange(next); }}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>
@@ -45,11 +45,13 @@ export const DeleteChannelDialog = ({
           </DialogDescription>
         </DialogHeader>
 
+        {error != null && <p className="text-destructive text-sm">{error}</p>}
+
         <DialogFooter>
           <DialogClose asChild>
-            <Button variant="ghost">{t("cancel")}</Button>
+            <Button variant="ghost" disabled={isPending}>{t("cancel")}</Button>
           </DialogClose>
-          <Button variant="destructive" onClick={handleConfirm}>
+          <Button variant="destructive" onClick={() => submit()} disabled={isPending}>
             {t("deleteChannelConfirm")}
           </Button>
         </DialogFooter>

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
-import { userService, type User } from "../../services/user.service.js";
-import { requestService, type Request } from "../../services/request.service.js";
-import { channelService } from "../../services/channel.service.js";
+import { userService, type User } from "../../../services/user.service.js";
+import { requestService, type Request } from "../../../services/request.service.js";
+import { channelService } from "../../../services/channel.service.js";
 
 describe('PATCH /api/requests/:requestId', () => {
     let createdUsers: User[] = [];
@@ -20,7 +20,7 @@ describe('PATCH /api/requests/:requestId', () => {
                 token: first_user.token,
                 receiverId: second_user.id
             }));
-            createdRequests.push({...body, token: first_user.token});
+            // createdRequests.push({...body, token: first_user.token});
         }  
     });
 
@@ -29,11 +29,18 @@ describe('PATCH /api/requests/:requestId', () => {
         const second_user = createdUsers[1];
         const request = createdRequests[0];
         if (first_user && second_user && request) {
+
+            ({ status, body} = await userService.getUserFriends({ token: first_user.token }));
+            expect(status).toBe(200);
+            expect(body).toBeInstanceOf(Array);
+            expect(body.length).toEqual(0);
+
             ({ status, body } = await requestService.updateRequest({
                 token: second_user.token,
                 requestId: request.id,
                 status: "accepted"
             }));
+            
             expect(status).toBe(200);
             expect(body).toHaveProperty("id");
             expect(body).toHaveProperty("senderId");
@@ -42,22 +49,24 @@ describe('PATCH /api/requests/:requestId', () => {
             expect(body.status).toMatch("pending");
             expect(body.senderId).toEqual(first_user.id);
             expect(body.receiverId).toEqual(second_user.id);
-
-            ({ status, body} = await userService.getUserFriends(first_user.token));
+            // createdRequests.pop();
+            
+            ({ status, body} = await userService.getUserFriends({ token: first_user.token }));
             expect(status).toBe(200);
             expect(body).toBeInstanceOf(Array);
-            expect(body.length).toBeGreaterThan(0);
+            expect(body.length).toEqual(1);
             expect(body[0].id).toEqual(second_user.id);
 
-            ({ status, body} = await channelService.getChannels(second_user.token));
+             /// check if dm channel
+            ({ status, body} = await channelService.getChannels({ token: second_user.token }));
             expect(status).toBe(200);
             expect(body).toBeInstanceOf(Array);
-            expect(body.length).toBeGreaterThan(0);
+            expect(body.length).toEqual(1);
             for (let i = 0; i < body.length; i++) {
-                await channelService.deleteChannel({
+                ({ status, body } = await channelService.deleteChannel({
                     token: second_user.token,
-                    channelId: body.id
-                });
+                    channelId: body[i].id
+                }));
             }            
         }
     });
@@ -80,8 +89,8 @@ describe('PATCH /api/requests/:requestId', () => {
             expect(body.status).toMatch("pending");
             expect(body.senderId).toEqual(first_user.id);
             expect(body.receiverId).toEqual(second_user.id);
-
-            ({ status, body} = await userService.getUserFriends(first_user.token));
+            // createdRequests.pop();
+            ({ status, body} = await userService.getUserFriends({ token: first_user.token }));
             expect(body).toBeInstanceOf(Array);
             expect(body.length).toEqual(0);
         }
@@ -186,6 +195,7 @@ describe('PATCH /api/requests/:requestId', () => {
         await requestService.cleanUp({ createdRequests, createdUsers });
         createdUsers = [];
         createdRequests = [];
+        // createdChannels = [];
     });
 
 });

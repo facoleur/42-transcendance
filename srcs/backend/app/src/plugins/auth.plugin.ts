@@ -49,7 +49,7 @@ export const authPlugin = fp(async (server: FastifyInstance) => {
             req.user = null;
             return ;
         }
-      
+
         const user = await authService.isValidToken(accessToken);
         if (!user) {
             reply.clearCookie("access_token");
@@ -57,13 +57,13 @@ export const authPlugin = fp(async (server: FastifyInstance) => {
             req.user = null;
             return;
         }
-        req.user = user;       
+        req.user = user;
 
     });
 
     server.decorate("requireAuth", async (req: FastifyRequest) => {
         if (!req.user) {
-            throw new HttpError(401, "Unauthorized");    
+            throw new HttpError(401, "Unauthorized");
         }
     })
 })

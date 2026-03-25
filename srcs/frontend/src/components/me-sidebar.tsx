@@ -3,20 +3,30 @@
 import { DmsList } from "@/components/dms-list";
 import { Sidebar } from "@/components/ui/sidebar";
 import { Label } from "@/components/ui/typography";
-import { DirectMessage } from "@/types/dm";
-import { IconHandLoveYou, IconMessage, IconUsers } from "@tabler/icons-react";
+import useDmList from "@/hooks/dms/use-dms-list";
+import {
+  IconHandLoveYou,
+  IconMessage,
+  IconUsers,
+  IconUserScan,
+} from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { NewDmDialog } from "./new-dm-dialog";
 
-type MeSidebarProps = {
-  directMessages: DirectMessage[];
-};
+export const MeSidebar = () => {
+  const { data: directMessages = [] } = useDmList();
 
-export const MeSidebar = ({ directMessages }: MeSidebarProps) => {
+  console.log({ directMessages });
+
   const t = useTranslations("me");
 
   const linkItems = [
+    {
+      label: t("profile"),
+      icon: <IconUserScan size={16} />,
+      href: "/channels/me/profile",
+    },
     {
       label: t("friends"),
       icon: <IconUsers size={16} />,

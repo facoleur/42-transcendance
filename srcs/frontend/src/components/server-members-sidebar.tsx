@@ -1,137 +1,30 @@
 "use client";
 
-import {
-  Avatar,
-  AvatarBadge,
-  AvatarFallback,
-  AvatarImage,
-} from "@/components/ui/avatar";
+import { BanMemberDialog } from "@/components/ban-member-dialog";
+import { KickMemberDialog } from "@/components/kick-member-dialog";
+import { BannedMemberItem, MemberItem } from "@/components/member-item";
+import { PromoteMemberDialog } from "@/components/promote-member-dialog";
 import { Button } from "@/components/ui/button";
 import { Sidebar } from "@/components/ui/sidebar";
 import { Label } from "@/components/ui/typography";
-import { useSendFriendRequest } from "@/hooks/friends/use-add-friend";
 import useBanMember from "@/hooks/servers/use-ban-member";
+import useBannedMembers from "@/hooks/servers/use-banned-members";
 import useKickMember from "@/hooks/servers/use-kick-member";
+import usePromoteMember from "@/hooks/servers/use-promote-member";
 import useServerMembers from "@/hooks/servers/use-server-members";
+import { useServerMembersRealtime } from "@/hooks/servers/use-server-members-realtime";
+import useUnbanMember from "@/hooks/servers/use-unban-member";
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { useRequireAuth } from "@/hooks/use-require-auth";
-import { cn } from "@/lib/utils";
+import { useServerRemoved } from "@/hooks/servers/use-server-removed";
+import { ServerAccessDenied } from "@/components/server-access-denied";
+import { useSocketStore } from "@/lib/socket-store";
 import { ServerMember } from "@/types/server";
-import {
-  IconCheck,
-  IconChevronRight,
-  IconLoader2,
-  IconShieldX,
-  IconUserMinus,
-  IconUserPlus,
-} from "@tabler/icons-react";
+import { IconChevronRight } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
-type Filter = "all" | "online" | "offline";
-
-type MemberRowProps = {
-  member: ServerMember;
-  canModerate: boolean;
-  isPending: boolean;
-  onKick: () => void;
-  onBan: () => void;
-  // onSendFriendRequest: () => void;
-};
-
-function MemberRow({
-  member,
-  canModerate,
-  isPending,
-  onKick,
-  onBan,
-  // onSendFriendRequest,
-}: MemberRowProps) {
-  const t = useTranslations("server");
-
-  const { user } = useRequireAuth();
-  const isUser = member.id === user?.id;
-
-  // const { mutate: sendFriendRequest, isPending: isSendingFriendRequest } =
-  //   useSendFriendRequest();
-
-  const {
-    mutate: sendFriendRequest,
-    isPending: isSendingFriendRequest,
-    isSuccess,
-  } = useSendFriendRequest();
-
-  return (
-    <div className="group/member hover:bg-base-200 flex items-center justify-between gap-2 px-1 py-1">
-      <div className="flex min-w-0 items-center gap-2">
-        <Avatar size={"sm"}>
-          <AvatarImage src={member.avatarUrl} alt={member.username} />
-          <AvatarFallback>{member.username[0].toUpperCase()}</AvatarFallback>
-          <AvatarBadge
-            className={cn(
-              member.status === "online" ? "bg-emerald-500" : "bg-base-400",
-            )}
-          />
-        </Avatar>
-        <div className="min-w-0">
-          <Label.Sm className="block truncate font-medium">
-            {member.username}
-          </Label.Sm>
-          {member.role === "owner" && (
-            <Label.Xs className="text-base-500 block">Owner</Label.Xs>
-          )}
-          {member.role === "admin" && (
-            <Label.Xs className="text-base-500 block">Admin</Label.Xs>
-          )}
-        </div>
-        {isUser && (
-          <Label.Xs className="text-base-500 block italic">{t("you")}</Label.Xs>
-        )}
-      </div>
-
-      <div className="flex items-center gap-0.5 opacity-0 group-hover/member:opacity-100">
-        {!isUser && (
-          <Button
-            variant="ghost"
-            size="icon-xs"
-            tooltip={t("addFriend")}
-            onClick={() => sendFriendRequest(member.id)}
-          >
-            {isPending ? (
-              <IconLoader2 className="animate-spin" size={14} />
-            ) : isSuccess ? (
-              <IconCheck size={14} />
-            ) : (
-              <IconUserPlus size={14} />
-            )}
-          </Button>
-        )}
-        {canModerate && (
-          <>
-            <Button
-              variant="ghost"
-              size="icon-xs"
-              tooltip={t("kickMember")}
-              disabled={isPending}
-              onClick={onKick}
-            >
-              <IconUserMinus size={14} />
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon-xs"
-              tooltip={t("banMember")}
-              disabled={isPending}
-              onClick={onBan}
-            >
-              <IconShieldX size={14} />
-            </Button>
-          </>
-        )}
-      </div>
-    </div>
-  );
-}
+type Filter = "all" | "online" | "offline" | "banned";
 
 type ServerMembersSidebarProps = {
   serverId: string;
@@ -141,22 +34,48 @@ export function ServerMembersSidebar({ serverId }: ServerMembersSidebarProps) {
   const t = useTranslations("server");
   const [isOpen, setIsOpen] = useState(true);
   const [filter, setFilter] = useState<Filter>("all");
+  const [kickTarget, setKickTarget] = useState<ServerMember | null>(null);
+  const [banTarget, setBanTarget] = useState<ServerMember | null>(null);
+  const [promoteTarget, setPromoteTarget] = useState<ServerMember | null>(null);
 
   const { user } = useRequireAuth();
   const isAdmin = useIsAdmin(serverId);
+  const isRemoved = useServerRemoved(serverId);
+  const presences = useSocketStore((s) => s.presences);
   const { data: members = [] } = useServerMembers(serverId);
-  const { mutate: kick, isPending: isKicking } = useKickMember(serverId);
-  const { mutate: ban, isPending: isBanning } = useBanMember(serverId);
+  useServerMembersRealtime(serverId);
 
-  const isPending = isKicking || isBanning;
+  console.log("members: ", members);
+
+  const { data: bannedMembers = [] } = useBannedMembers(serverId);
+  const { submit: kick, isPending: isKicking } = useKickMember(serverId, {
+    onSuccess: () => setKickTarget(null),
+  });
+  const { submit: ban, isPending: isBanning } = useBanMember(serverId, {
+    onSuccess: () => setBanTarget(null),
+  });
+  const { submit: promote, isPending: isPromoting } = usePromoteMember(
+    serverId,
+    {
+      onSuccess: () => setPromoteTarget(null),
+    },
+  );
+  const { submit: unban, isPending: isUnbanning } = useUnbanMember(serverId);
+
+  const isPending = isKicking || isBanning || isPromoting;
 
   const filtered = members.filter((m) => {
-    if (filter === "online") return m.status === "online";
-    if (filter === "offline") return m.status === "offline";
+    if (filter === "online") return presences.get(m.id) === "online";
+    if (filter === "offline") return presences.get(m.id) !== "online";
     return true;
   });
 
+  const memberFilters: Filter[] = ["all", "online", "offline"];
+  if (isAdmin) memberFilters.push("banned");
+
   if (!user) return null;
+
+  if (isRemoved) return <ServerAccessDenied />;
 
   return (
     <div className="flex">
@@ -176,7 +95,7 @@ export function ServerMembersSidebar({ serverId }: ServerMembersSidebarProps) {
           />
 
           <div className="flex w-full gap-1">
-            {(["all", "online", "offline"] as Filter[]).map((f) => (
+            {memberFilters.map((f) => (
               <Button
                 key={f}
                 onClick={() => setFilter(f)}
@@ -190,19 +109,39 @@ export function ServerMembersSidebar({ serverId }: ServerMembersSidebarProps) {
           </div>
 
           <div className="flex flex-col">
-            {filtered.map((member) => (
-              <MemberRow
-                key={member.id}
-                member={member}
-                canModerate={
-                  isAdmin && member.id !== user.id && member.role !== "owner"
-                }
-                isPending={isPending}
-                onKick={() => kick(member.id)}
-                onBan={() => ban(member.id)}
-                // onSendFriendRequest={() => sendFriendRequest(member.id)}
-              />
-            ))}
+            {filter === "banned" ? (
+              bannedMembers.length === 0 ? (
+                <Label.Sm className="text-base-500 px-2 py-1">
+                  {t("noBannedMembers")}
+                </Label.Sm>
+              ) : (
+                bannedMembers.map((member) => (
+                  <BannedMemberItem
+                    key={member.id}
+                    member={member}
+                    isPending={isUnbanning}
+                    onUnban={() => unban(member.id)}
+                  />
+                ))
+              )
+            ) : (
+              filtered.map((member) => (
+                <MemberItem
+                  key={member.id}
+                  member={member}
+                  canModerate={
+                    isAdmin &&
+                    member.id !== user.id &&
+                    member.role !== "admin" &&
+                    member.role !== "owner"
+                  }
+                  isPending={isPending}
+                  onKick={() => setKickTarget(member)}
+                  onBan={() => setBanTarget(member)}
+                  onPromote={() => setPromoteTarget(member)}
+                />
+              ))
+            )}
           </div>
         </div>
       )}
@@ -217,6 +156,34 @@ export function ServerMembersSidebar({ serverId }: ServerMembersSidebarProps) {
           <IconChevronRight size={14} className="rotate-180" />
         </Button>
       )}
+
+      <KickMemberDialog
+        member={kickTarget}
+        open={kickTarget !== null}
+        onOpenChange={(open) => {
+          if (!open) setKickTarget(null);
+        }}
+        onConfirm={() => kickTarget && kick(kickTarget.id)}
+        isPending={isKicking}
+      />
+      <BanMemberDialog
+        member={banTarget}
+        open={banTarget !== null}
+        onOpenChange={(open) => {
+          if (!open) setBanTarget(null);
+        }}
+        onConfirm={() => banTarget && ban(banTarget.id)}
+        isPending={isBanning}
+      />
+      <PromoteMemberDialog
+        member={promoteTarget}
+        open={promoteTarget !== null}
+        onOpenChange={(open) => {
+          if (!open) setPromoteTarget(null);
+        }}
+        onConfirm={() => promoteTarget && promote(promoteTarget.id)}
+        isPending={isPromoting}
+      />
     </div>
   );
 }
