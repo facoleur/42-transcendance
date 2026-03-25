@@ -160,7 +160,9 @@ textarea,
   padding: 0 0.625rem !important;
   outline: none !important;
   box-shadow: none !important;
-  transition: border-color 75ms ease, box-shadow 75ms ease !important;
+  transition:
+    border-color 75ms ease,
+    box-shadow 75ms ease !important;
   -webkit-appearance: none !important;
   appearance: none !important;
 }

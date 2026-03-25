@@ -13,14 +13,18 @@ export function useServerMembersRealtime(serverId: string) {
     const invalidateMembers = (payload: unknown) => {
       const { serverId: eventServerId } = payload as { serverId: string };
       if (eventServerId === serverId) {
-        queryClient.invalidateQueries({ queryKey: queryKeys.servers.members(serverId) });
+        queryClient.invalidateQueries({
+          queryKey: queryKeys.servers.members(serverId),
+        });
       }
     };
 
     const invalidateBans = (payload: unknown) => {
       const { serverId: eventServerId } = payload as { serverId: string };
       if (eventServerId === serverId) {
-        queryClient.invalidateQueries({ queryKey: queryKeys.servers.bans(serverId) });
+        queryClient.invalidateQueries({
+          queryKey: queryKeys.servers.bans(serverId),
+        });
       }
     };
 

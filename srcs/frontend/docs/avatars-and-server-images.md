@@ -2,10 +2,10 @@
 
 ## Current state
 
-| | DB field | Upload endpoint | Served from |
-|---|---|---|---|
-| User avatar | `User.avatar String?` ✓ | ✗ | — |
-| Server logo | ✗ | ✗ | — |
+|             | DB field                | Upload endpoint | Served from |
+| ----------- | ----------------------- | --------------- | ----------- |
+| User avatar | `User.avatar String?` ✓ | ✗               | —           |
+| Server logo | ✗                       | ✗               | —           |
 
 Known inconsistency: backend returns `avatar`, but `Friend` and `ServerMember` frontend types
 use `avatarUrl`. This rename is part of this plan.
@@ -25,16 +25,16 @@ Filesystem volume shared between `backend` and `nginx`. No extra container.
 backend:
   volumes:
     - ./backend/app:/app
-    - uploads_data:/uploads       # add
+    - uploads_data:/uploads # add
 
 nginx:
   volumes:
     - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
-    - uploads_data:/uploads       # add
+    - uploads_data:/uploads # add
 
 volumes:
   pgdata:
-  uploads_data:                   # add
+  uploads_data: # add
 ```
 
 **`srcs/nginx/default.conf`** — add one location block:
@@ -84,6 +84,7 @@ Install in `srcs/backend/app`:
 Create `srcs/backend/app/src/services/upload.service.ts`.
 
 Responsibilities:
+
 - `saveFile(dest: string, buffer: Buffer, mimeType: string): Promise<string>`
   - `dest` is a relative key like `avatars/<userId>.webp`
   - writes to `/uploads/<dest>`

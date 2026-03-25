@@ -24,9 +24,9 @@ The socket connection is **authenticated** — the server reads the `access_toke
 ```ts
 const socket = useSocketContext();
 
-socket.send(event, payload)   // emit an event to the socket server
-socket.on(event, handler)     // listen for an event, returns an unsubscribe fn
-socket.connected              // boolean
+socket.send(event, payload); // emit an event to the socket server
+socket.on(event, handler); // listen for an event, returns an unsubscribe fn
+socket.connected; // boolean
 ```
 
 The connection is created once in `SocketProvider` and shared globally. You're not creating a new connection per hook.
@@ -185,9 +185,9 @@ Keep it in hooks. Components just call `sendMessage(content)` and read `messages
 
 ## Events Glossary
 
-| Event | Direction | Payload | Description |
-|---|---|---|---|
-| `join_room` | browser → server | `{ room: string }` | Subscribe to a room |
-| `leave_room` | browser → server | `{ room: string }` | Unsubscribe from a room |
-| `message:send` | browser → server | `{ channelId, content }` | Send a message |
-| `message:new` | server → browser | `Message` | A message was persisted and broadcast |
+| Event          | Direction        | Payload                  | Description                           |
+| -------------- | ---------------- | ------------------------ | ------------------------------------- |
+| `join_room`    | browser → server | `{ room: string }`       | Subscribe to a room                   |
+| `leave_room`   | browser → server | `{ room: string }`       | Unsubscribe from a room               |
+| `message:send` | browser → server | `{ channelId, content }` | Send a message                        |
+| `message:new`  | server → browser | `Message`                | A message was persisted and broadcast |

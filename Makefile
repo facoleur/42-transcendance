@@ -1,7 +1,7 @@
 RM := rm -rf
 
 NAME := concord
-DOCKER_COMPOSE := docker compose -f srcs/docker-compose.yml
+DOCKER_COMPOSE := docker compose -f srcs/docker-compose.yml -f srcs/docker-compose.override.yml
 DOCKER_COMPOSE_PROD := docker compose -f srcs/docker-compose.yml -f srcs/docker-compose.prod.yml --env-file srcs/.env.prod
 SERVICE ?= # USAGE for rules with $(SERVICE): "make logs SERVICE=nginx"
 

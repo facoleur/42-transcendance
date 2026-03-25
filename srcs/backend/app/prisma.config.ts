@@ -5,7 +5,7 @@ import { defineConfig, env } from "prisma/config";
 
 const DATABASE_URL = `postgresql://${env("BACKEND_DB_USER")}:${env("BACKEND_DB_PASSWORD")}@${env("DB_HOST")}:${env("DB_PORT")}/${env("BACKEND_DB_DATABASE")}`;
 
-console.log("DATABASE_URL: ", DATABASE_URL)
+console.log("DATABASE_URL: ", DATABASE_URL);
 // postgresql://concord:concord@postgres:5432/backenddb
 
 export default defineConfig({

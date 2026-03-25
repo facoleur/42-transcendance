@@ -53,7 +53,11 @@ const DeleteServerDialog = ({
           <DialogClose>
             <Button variant="ghost">{t("cancel")}</Button>
           </DialogClose>
-          <Button variant="destructive" onClick={onConfirm} disabled={isPending}>
+          <Button
+            variant="destructive"
+            onClick={onConfirm}
+            disabled={isPending}
+          >
             {t("deleteServer")}
           </Button>
         </DialogFooter>

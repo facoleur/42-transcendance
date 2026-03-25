@@ -1,4 +1,3 @@
-
 // import { type FastifyInstance } from "fastify";
 // import { requestSchema } from "../schemas/request.schema";
 // import { requestHandler } from "../handlers/request.handler";
@@ -27,11 +26,11 @@
 //         preHandler: [app.requireAuth, requestHandler.validate],
 //         schema: requestSchema.updateRequest,
 //         handler: requestHandler.updateRequest
-//     });  
-    
+//     });
+
 //     // app.delete("/api/requests/:requestId", {
 //     //     preHandler: [app.requireAuth, requestHandler.validate],
 //     //     schema: requestSchema.deleteRequest,
 //     //     handler: requestHandler.deleteRequest
-//     // }); 
+//     // });
 // }

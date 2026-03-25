@@ -11,8 +11,12 @@ export function useFriendsRealtime() {
 
   useEffect(() => {
     const unsubRequests = socket.on("friend:requests", () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.friends.pendingSent() });
-      queryClient.invalidateQueries({ queryKey: queryKeys.friends.pendingReceived() });
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.friends.pendingSent(),
+      });
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.friends.pendingReceived(),
+      });
     });
 
     const unsubUpdated = socket.on("friend:updated", () => {

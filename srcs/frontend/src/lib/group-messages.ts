@@ -34,5 +34,3 @@ export function groupMessages(messages: Message[]): MessageGroup[] {
 
   return groups;
 }
-
-

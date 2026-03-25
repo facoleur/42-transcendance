@@ -45,7 +45,9 @@ export const useSocketStore = create<SocketStore>((set, get) => ({
     socket.on("connect", () => set({ connected: true }));
     socket.on("disconnect", () => set({ connected: false }));
     socket.onAny((event, payload) => {
-      get().listeners.get(event)?.forEach((h) => h(payload));
+      get()
+        .listeners.get(event)
+        ?.forEach((h) => h(payload));
     });
     set({ socket });
   },
@@ -63,7 +65,9 @@ export const useSocketStore = create<SocketStore>((set, get) => ({
     const { listeners } = get();
     if (!listeners.has(event)) listeners.set(event, new Set());
     listeners.get(event)!.add(handler);
-    return () => { listeners.get(event)?.delete(handler); };
+    return () => {
+      listeners.get(event)?.delete(handler);
+    };
   },
 }));
 ```
@@ -94,11 +98,11 @@ Render `<SocketInit />` inside the layout (no wrapping needed).
 
 Every file that imports `useSocketContext` switches to `useSocketStore`:
 
-| File | Before | After |
-|---|---|---|
-| `hooks/messages/use-messages.ts` | `const socket = useSocketContext()` | `const { on } = useSocketStore()` |
-| `hooks/voice/index.ts` | `const { send, on } = useSocketContext()` | `const { send, on } = useSocketStore()` |
-| `hooks/use-presence.ts` | `const socket = useSocketContext()` | `const { on, emit } = useSocketStore()` |
+| File                             | Before                                    | After                                   |
+| -------------------------------- | ----------------------------------------- | --------------------------------------- |
+| `hooks/messages/use-messages.ts` | `const socket = useSocketContext()`       | `const { on } = useSocketStore()`       |
+| `hooks/voice/index.ts`           | `const { send, on } = useSocketContext()` | `const { send, on } = useSocketStore()` |
+| `hooks/use-presence.ts`          | `const socket = useSocketContext()`       | `const { on, emit } = useSocketStore()` |
 
 The API (`send`, `on`, `emit`, `connected`) stays the same — only the import changes.
 

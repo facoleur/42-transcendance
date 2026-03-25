@@ -31,7 +31,10 @@ type ChannelDropdownActionsProps = {
   isAdmin: boolean;
 };
 
-function ChannelDropdownActions({ channel, isAdmin }: ChannelDropdownActionsProps) {
+function ChannelDropdownActions({
+  channel,
+  isAdmin,
+}: ChannelDropdownActionsProps) {
   const t = useTranslations("channel");
   const [renameOpen, setRenameOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
@@ -87,12 +90,15 @@ type ChannelItemProps<T> = {
   isAdmin: boolean;
 };
 
-export function TextChannelItem({ channel, isAdmin }: ChannelItemProps<TextChannel>) {
+export function TextChannelItem({
+  channel,
+  isAdmin,
+}: ChannelItemProps<TextChannel>) {
   return (
     <div className="group/item hover:bg-base-200 text-base-600 hover:text-base-900 relative flex items-center duration-75 hover:duration-0">
       <Link
         href={`/channels/${channel.serverId}/${channel.id}`}
-        className="flex flex-1 min-w-0 items-center gap-2 p-1"
+        className="flex min-w-0 flex-1 items-center gap-2 p-1"
       >
         <IconHash size={16} className="shrink-0" />
         <Label.Md className="truncate">{channel.name}</Label.Md>
@@ -104,15 +110,20 @@ export function TextChannelItem({ channel, isAdmin }: ChannelItemProps<TextChann
 
 // ── Voice channel ─────────────────────────────────────────────────────────────
 
-export function VoiceChannelItem({ channel, isAdmin }: ChannelItemProps<VoiceChannel>) {
+export function VoiceChannelItem({
+  channel,
+  isAdmin,
+}: ChannelItemProps<VoiceChannel>) {
   const { activeChannelId, join, leave } = useVoice();
   const isActive = activeChannelId === channel.id;
 
   return (
     <div className="group/item hover:bg-base-200 text-base-600 hover:text-base-900 relative flex items-center duration-75 hover:duration-0">
       <div
-        onClick={() => (isActive ? leave() : join(channel.id, channel.name, channel.serverId))}
-        className={`flex flex-1 min-w-0 cursor-pointer items-center gap-2 p-1 duration-75 hover:duration-0 ${isActive ? "bg-base-200 text-base-900" : ""}`}
+        onClick={() =>
+          isActive ? leave() : join(channel.id, channel.name, channel.serverId)
+        }
+        className={`flex min-w-0 flex-1 cursor-pointer items-center gap-2 p-1 duration-75 hover:duration-0 ${isActive ? "bg-base-200 text-base-900" : ""}`}
       >
         <IconVolume
           size={16}

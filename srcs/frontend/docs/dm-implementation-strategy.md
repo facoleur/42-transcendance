@@ -164,16 +164,16 @@ export default function useDms() {
 
 ## Summary of Changes
 
-| Layer | File | Change |
-|---|---|---|
-| Backend | `channel.handler.ts` | Add `listDms`, `createDm` handlers |
-| Backend | `channel.service.ts` | Add `getDmChannels`, `findOrCreateDmChannel` |
-| Backend | `channels.routes.ts` | Add `GET /dms`, `POST /dms` routes |
-| Frontend | `services/queries/dms.ts` | Add `create` query |
-| Frontend | `hooks/dms/use-create-dm.ts` | New mutation hook |
-| Frontend | `hooks/dms/use-dms.ts` | Point to real `/dms` endpoint |
-| Frontend | `hooks/messages/use-direct-messages.ts` | Use `channelId` instead of `recipientId` |
-| Frontend | `app/channels/me/[dmId]/page.tsx` | Pass `dmId` as `channelId` to `useDirectMessages` |
-| Frontend | `components/new-dm-dialog.tsx` | Call `useCreateDm` instead of navigating directly |
+| Layer    | File                                    | Change                                            |
+| -------- | --------------------------------------- | ------------------------------------------------- |
+| Backend  | `channel.handler.ts`                    | Add `listDms`, `createDm` handlers                |
+| Backend  | `channel.service.ts`                    | Add `getDmChannels`, `findOrCreateDmChannel`      |
+| Backend  | `channels.routes.ts`                    | Add `GET /dms`, `POST /dms` routes                |
+| Frontend | `services/queries/dms.ts`               | Add `create` query                                |
+| Frontend | `hooks/dms/use-create-dm.ts`            | New mutation hook                                 |
+| Frontend | `hooks/dms/use-dms.ts`                  | Point to real `/dms` endpoint                     |
+| Frontend | `hooks/messages/use-direct-messages.ts` | Use `channelId` instead of `recipientId`          |
+| Frontend | `app/channels/me/[dmId]/page.tsx`       | Pass `dmId` as `channelId` to `useDirectMessages` |
+| Frontend | `components/new-dm-dialog.tsx`          | Call `useCreateDm` instead of navigating directly |
 
 No changes needed in: socket server, websocket server, message handler, Redis pub/sub. The channel-based message flow already handles DMs once the channel exists.
