@@ -66,9 +66,7 @@ export default function FriendRequestsPage() {
 
   const socket = useSocketStore();
   useEffect(() => {
-    socket.on("friend:requests", (payload) => {
-      console.log("payload: ", payload);
-    });
+    socket.on("friend:requests", () => {});
   }, []);
 
   return (
@@ -113,6 +111,7 @@ export default function FriendRequestsPage() {
           {friendRequests.map((pendingRequest) => (
             <FriendListItem
               key={pendingRequest.id}
+              // @ts-ignore
               friend={pendingRequest}
               actions={
                 activeTab === "received" ? (
@@ -147,8 +146,6 @@ export default function FriendRequestsPage() {
                     size="xs"
                     variant="ghost"
                     onClick={() => {
-                      console.log("clicked!");
-
                       return updateRequest({
                         targetUserId: pendingRequest.receiverId,
                         status: "cancel",

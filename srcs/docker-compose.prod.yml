@@ -1,0 +1,16 @@
+# Production overrides — use with: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+services:
+  keycloak:
+    command: keycloak-26.5.2/bin/kc.sh start --import-realm --hostname-strict=false
+
+  backend:
+    environment:
+      - NODE_ENV=production
+
+  websocket:
+    environment:
+      - NODE_ENV=production
+
+  frontend:
+    environment:
+      - NEXT_PUBLIC_BASE_URL=http://72.62.20.8/api

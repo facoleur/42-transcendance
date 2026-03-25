@@ -31,12 +31,11 @@ export default function FriendsPage() {
   const { data: friends } = useFriends();
   const presences = useSocketStore((s) => s.presences);
 
-  console.log("friends: ", friends);
-
   const filteredFriends = useMemo(() => {
     return (
       friends?.filter((friend) => {
-        if (activeTab === "online" && presences.get(friend.id) !== "online") return false;
+        if (activeTab === "online" && presences.get(friend.id) !== "online")
+          return false;
         if (activeTab === "blocked") return false; // TODO: needs blocked users data
         return matchesSearch<Friend>(friend, search);
       }) ?? []

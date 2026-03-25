@@ -2,7 +2,6 @@ import { UserStatus } from "@/types/user";
 
 export type Friend = {
   id: string;
-  displayName: string;
   username: string;
   avatar: string;
   status?: UserStatus;
@@ -10,7 +9,6 @@ export type Friend = {
 
 export type FriendProfile = {
   username: string;
-  displayName: string;
   avatar: string;
   bio: string;
   status?: UserStatus;

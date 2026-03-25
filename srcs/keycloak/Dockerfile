@@ -18,7 +18,6 @@ COPY ./conf/realm.json keycloak-26.5.2/data/import/
 EXPOSE 8080
 
 
-# start in prod not 'start-dev'
-CMD ["keycloak-26.5.2/bin/kc.sh", "start-dev", "--import-realm"] 
+CMD ["keycloak-26.5.2/bin/kc.sh", "start", "--import-realm", "--hostname-strict=false"]
 
 

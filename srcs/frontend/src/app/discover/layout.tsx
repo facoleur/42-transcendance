@@ -1,7 +1,6 @@
 "use client";
 
-import "@/app/globals.css";
-import { ServerRail } from "@/components/server-rail";
+import { AppShell } from "@/components/app-shell";
 import { UserControlPanel } from "@/components/user-control-panel";
 import { useUserServers } from "@/hooks/servers/use-user-servers";
 import useSetup from "@/hooks/setup/use-setup";
@@ -14,7 +13,7 @@ type Props = {
   sidebar: React.ReactNode;
 };
 
-export default function ChannelsLayout({ children, sidebar }: Props) {
+export default function DiscoverLayout({ children, sidebar }: Props) {
   const { data: servers } = useUserServers();
   const { data: setup } = useSetup();
   const { user, isLoading } = useRequireAuth();

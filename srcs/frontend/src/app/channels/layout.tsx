@@ -1,7 +1,6 @@
 "use client";
 
-import "@/app/globals.css";
-import { ServerRail } from "@/components/server-rail";
+import { AppShell } from "@/components/app-shell";
 import { UserControlPanel } from "@/components/user-control-panel";
 import { useUserServers } from "@/hooks/servers/use-user-servers";
 import useSetup from "@/hooks/setup/use-setup";
@@ -11,6 +10,7 @@ import { usePresence } from "@/hooks/use-presence";
 import { useRequireAuth } from "@/hooks/use-require-auth";
 import { VoiceProvider, useVoice } from "@/lib/voice-context";
 import { VoiceChannel } from "@/types/server";
+import { ServerRail } from "@/components/server-rail";
 
 type Props = {
   children: React.ReactNode;
