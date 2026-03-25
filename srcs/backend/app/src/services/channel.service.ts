@@ -6,10 +6,16 @@ import { messageService } from "./message.service";
 
 export const channelService = {
 
-    async getUserChannels(data: { 
+    async getUserChannels(data: {
         userId: string,
     }) {
-        return channelRepo.getUserChannels(data);
+        const channels = await channelRepo.getUserChannels(data);
+        return channels.map(ch => ({
+            ...ch,
+            name: ch.type === 'dm' ? (ch.users[0]?.username ?? ch.name) : ch.name,
+            recipientId: ch.type === 'dm' ? ch.users[0]?.id : undefined,
+            recipientAvatar: ch.type === 'dm' ? (ch.users[0]?.avatar ?? undefined) : undefined,
+        }));
     },
 
     async createChannel(data: {
@@ -18,19 +24,22 @@ export const channelService = {
         type: ChannelType;
         serverId?: string | null;
         friendId?: string | null;
-    }) {        
+    }) {
         const channel = await channelRepo.createChannel(data);
         if (channel.type === 'dm') {
             pub.publish(
-                "channel:created", 
+                "channel:created",
                 JSON.stringify({...channel, users: [data.userId, data.friendId]})
             );
         } else {
+            const serverUsers = data.serverId
+                ? await serverRepo.getServerUsers({ serverId: data.serverId })
+                : [];
             pub.publish(
-                "channel:created", 
-                JSON.stringify(channel)
+                "channel:created",
+                JSON.stringify({...channel, users: serverUsers.map(u => u.id)})
             );
-        } 
+        }
         return channel;
     },
 

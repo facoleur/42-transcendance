@@ -50,9 +50,27 @@ export const serverSchema = {
         properties: {
             id: { type: "string" },
             name: { type: "string" },
+            logo: { type: ["string", "null"] },
         },
         required: ["id", "name"]
+    },
 
+    uploadLogo: {
+        summary: "Upload server logo",
+        tags: ["Servers"],
+        params: serverParams,
+        response: {
+            200: {
+                type: 'object',
+                properties: {
+                    logo: { type: 'string' }
+                }
+            },
+            ...responseSchema.unauthorized,
+            ...responseSchema.forbidden,
+            ...responseSchema.badRequest,
+            ...responseSchema.internalServerError
+        }
     },
 
     getServers: {

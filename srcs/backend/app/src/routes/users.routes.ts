@@ -27,6 +27,12 @@ export async function userRoutes(app: FastifyInstance) {
         handler: userHandler.updateUser
     });
 
+    app.put("/api/users/me/avatar", {
+        preHandler: app.requireAuth,
+        schema: userSchema.uploadAvatar,
+        handler: userHandler.uploadAvatar
+    });
+
     app.delete("/api/users/me", {
         preHandler: app.requireAuth,
         schema: userSchema.deleteUser,
@@ -37,6 +43,11 @@ export async function userRoutes(app: FastifyInstance) {
         preHandler: app.requireAuth,
         schema: userSchema.getUserFriends,
         handler: userHandler.getUserFriends
+    });
+
+    app.get("/api/users/me/friends/:friendId", {
+        preHandler: app.requireAuth,
+        handler: userHandler.getUserFriendById
     });
 
     app.post("/api/users/me/friends", {

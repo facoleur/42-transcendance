@@ -21,7 +21,7 @@ const MessageGroup = ({ group }: MessageGroupProps) => {
             {i === 0 && (
               <Avatar size="sm">
                 <AvatarImage src={group.authorAvatar} />
-                <AvatarFallback>{getInitials(group.authorId)}</AvatarFallback>
+                <AvatarFallback>{getInitials(group.author)}</AvatarFallback>
               </Avatar>
             )}
           </div>
@@ -30,7 +30,7 @@ const MessageGroup = ({ group }: MessageGroupProps) => {
             {i === 0 && (
               <div className="flex flex-row items-center gap-2">
                 <Label.Sm className="text-base-900 font-medium">
-                  {group.authorId}
+                  {group.author}
                 </Label.Sm>
                 <Label.Sm className="text-base-600">
                   {formatMessageTime(

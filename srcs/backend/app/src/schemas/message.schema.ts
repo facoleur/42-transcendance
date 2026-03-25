@@ -22,14 +22,21 @@ export const messageSchema = {
     message: {
         $id: "Message",
         type: "object",
-        // additionalProperties: false,
         required: ["id", "text", "userId", "channelId", "createdAt"],
         properties: {
             id: { type: "string" },
             text: { type: "string" },
             userId: { type: "string" },
             channelId: { type: "string" },
-            createdAt: { type: "string", format: "date-time" }
+            createdAt: { type: "string", format: "date-time" },
+            user: {
+                type: "object",
+                properties: {
+                    id: { type: "string" },
+                    username: { type: "string" },
+                    avatar: { type: "string", nullable: true }
+                }
+            }
         }
     },
 

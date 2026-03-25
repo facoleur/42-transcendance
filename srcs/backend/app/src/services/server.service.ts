@@ -1,7 +1,8 @@
 import { pub } from "../redis";
 import { serverRepo } from "../repositories/server.repo";
 import { serverBanRepo } from "../repositories/serverBan.repo";
-import { channelService } from "./channel.service";
+import { serverRoleRepo } from "../repositories/serverRole.repo";
+import { channelRepo } from "../repositories/channel.repo";
 
 export const serverService = {
 
@@ -32,12 +33,18 @@ export const serverService = {
         return serverRepo.getServer(data);
     },
 
-    async updateServer(data: { 
-        serverId: string; 
-        userId: string;
-        name: string
-    }) {           
+    async updateServer(data: {
+        serverId: string;
+        name?: string;
+    }) {
         return serverRepo.updateServer(data);
+    },
+
+    async updateServerLogo(data: {
+        serverId: string;
+        logo: string;
+    }) {
+        return serverRepo.updateServer({ serverId: data.serverId, logo: data.logo });
     },
 
     async deleteServer(data: {
@@ -70,7 +77,9 @@ export const serverService = {
         userId: string;
         serverId: string
     }) {
-        return serverRepo.leaveServer(data);
+        const result = await serverRepo.leaveServer(data);
+        pub.publish("server:left", JSON.stringify({ serverId: data.serverId, userId: data.userId }));
+        return result;
     },
 
     async kickServer(data: {
@@ -78,14 +87,18 @@ export const serverService = {
         serverId: string;
         targetUserId: string
     }) {
-        return serverRepo.kickServer(data);
+        const result = await serverRepo.kickServer(data);
+        pub.publish("server:left", JSON.stringify({ serverId: data.serverId, userId: data.targetUserId }));
+        return result;
     },
 
     async banServer(data: {
         userId: string;
         serverId: string;
     }) {
-        
+        await serverRepo.kickServer({ serverId: data.serverId, targetUserId: data.userId });
+        pub.publish("server:left", JSON.stringify({ serverId: data.serverId, userId: data.userId }));
+        pub.publish("server:banned", JSON.stringify({ serverId: data.serverId, userId: data.userId }));
         return serverBanRepo.createServerBan({
             userId: data.userId,
             serverId: data.serverId
@@ -101,11 +114,32 @@ export const serverService = {
         });
     },
 
+    async unbanServer(data: {
+        userId: string;
+        serverId: string;
+    }) {
+        const result = await serverBanRepo.deleteServerBan(data);
+        pub.publish("server:banned", JSON.stringify({ serverId: data.serverId, userId: data.userId }));
+        return result;
+    },
+
+    async promoteUser(data: {
+        serverId: string;
+        targetUserId: string;
+        role: 'admin' | 'user';
+    }) {
+        return serverRoleRepo.updateServerRole({
+            userId: data.targetUserId,
+            serverId: data.serverId,
+            role: data.role
+        });
+    },
+
     async getUserServerChannels(data: {
         userId: string;
         serverId: string;
     }) {
-        return channelService.getUserChannels(data);
+        return channelRepo.getServerChannels({ serverId: data.serverId });
     },
 
 }

@@ -71,5 +71,19 @@ export const serverBanRepo = {
                 }
             }
         })
+    },
+
+    async deleteServerBan(data: {
+        userId: string;
+        serverId: string;
+    }) {
+        return prisma.serverBan.delete({
+            where: {
+                userId_serverId: {
+                    userId: data.userId,
+                    serverId: data.serverId
+                }
+            }
+        });
     }
 }

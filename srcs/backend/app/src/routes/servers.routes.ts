@@ -22,7 +22,17 @@ export async function serverRoutes(app: FastifyInstance) {
         handler: serverHandler.createServer
     });
 
-    app.get("/api/servers/:serverId", { 
+    app.get("/api/servers/:serverId/me", {
+        preHandler: [app.requireAuth, serverHandler.validate],
+        handler: serverHandler.getServerMe
+    });
+
+    app.patch("/api/servers/:serverId/users/:targetUserId", {
+        preHandler: [app.requireAuth, serverHandler.validate],
+        handler: serverHandler.updateServerUser
+    });
+
+    app.get("/api/servers/:serverId", {
         preHandler: [app.requireAuth, serverHandler.validate],
         schema: serverSchema.getServer,
         handler: serverHandler.getServer
@@ -30,8 +40,14 @@ export async function serverRoutes(app: FastifyInstance) {
 
     app.patch('/api/servers/:serverId', {
         preHandler: [app.requireAuth, serverHandler.validate],
-        schema: serverSchema.updateServer, 
+        schema: serverSchema.updateServer,
         handler: serverHandler.updateServer
+    });
+
+    app.put('/api/servers/:serverId/logo', {
+        preHandler: [app.requireAuth, serverHandler.validate],
+        schema: serverSchema.uploadLogo,
+        handler: serverHandler.uploadLogo
     });
 
     app.delete('/api/servers/:serverId', {

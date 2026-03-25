@@ -55,7 +55,7 @@ export const channelRepo = {
             include: {
                 users: {
                     where: { id: { not: data.userId } },
-                    select: { id: true, username: true }
+                    select: { id: true, username: true, avatar: true }
                 }
             }
         })
@@ -84,8 +84,16 @@ export const channelRepo = {
 
    
 
-    async getChannel(data: { 
-        channelId: string; 
+    async getServerChannels(data: {
+        serverId: string;
+    }) {
+        return prisma.channel.findMany({
+            where: { serverId: data.serverId }
+        });
+    },
+
+    async getChannel(data: {
+        channelId: string;
     }) {
         return prisma.channel.findUnique({
             where: {

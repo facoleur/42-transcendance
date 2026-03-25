@@ -118,18 +118,35 @@ export const userSchema = {
         
     },
 
+    uploadAvatar: {
+        summary: "Upload user avatar",
+        tags: ["Users"],
+        response: {
+            200: {
+                type: 'object',
+                properties: {
+                    avatar: { type: 'string' }
+                }
+            },
+            ...responseSchema.unauthorized,
+            ...responseSchema.badRequest,
+            ...responseSchema.internalServerError
+        }
+    },
+
     getUserFriends: {
         summary: "Get user friends",
         tags: ["Users"],
         response: {
             200: {
                 type: 'array',
-                items: { 
+                items: {
                     type: 'object',
                     properties: {
                         id: { type: 'string' },
-                        username: { type: 'string' }
-                    } 
+                        username: { type: 'string' },
+                        avatar: { type: ['string', 'null'] }
+                    }
                 },
                 required: ['id', 'name']
             },

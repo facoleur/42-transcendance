@@ -9,8 +9,9 @@ export const messageRepo = {
     }) {
 
         return prisma.message.findMany({
-            where: {
-                channelId: data.channelId
+            where: { channelId: data.channelId },
+            include: {
+                user: { select: { id: true, username: true, avatar: true } }
             }
         });
     },
@@ -30,6 +31,9 @@ export const messageRepo = {
                 user: {
                     connect: { id: data.userId }
                 }
+            },
+            include: {
+                user: { select: { id: true, username: true, avatar: true } }
             }
         });
     },
@@ -38,10 +42,13 @@ export const messageRepo = {
         messageId: string;
     }) {
         return prisma.message.findUnique({
-            where: { id: data.messageId }
+            where: { id: data.messageId },
+            include: {
+                user: { select: { id: true, username: true, avatar: true } }
+            }
         });
-    },    
-    
+    },
+
     async deleteMessage(data: {
         messageId: string
     }) {

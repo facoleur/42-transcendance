@@ -17,7 +17,7 @@ const ServerCard = ({ server, isJoined, joinServer }: ServerCardProps) => {
     <div className="bg-base-200 space-y-1 p-2">
       <div className="items-top flex justify-between">
         <Image
-          src={server.logoUrl || ""}
+          src={server.logo || ""}
           alt={server.name}
           width={32}
           height={32}

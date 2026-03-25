@@ -2,26 +2,23 @@
 
 import { dmQueries } from "@/services/queries/dms";
 import { queryKeys } from "@/services/query-keys";
-import { DirectMessage } from "@/types/dm";
+import { ChannelMessage } from "@/types/dm";
 import { useQuery, UseQueryResult } from "@tanstack/react-query";
 
-function useDmList(): UseQueryResult<DirectMessage[]> {
+function useDmList(): UseQueryResult<ChannelMessage[]> {
   const query = useQuery({
     queryKey: queryKeys.dms.all(),
     queryFn: async () => {
       const channels = await dmQueries.list();
       return channels
-        .filter((c: any) => c.type === "dm")
-        .map((c: any) => {
-          const recipient = c.users?.[0];
-          return {
-            id: c.id,
-            recipientId: recipient?.id,
-            recipientUsername: recipient?.username,
-            // recipientAvatarUrl: recipient?.avatarUrl,
-            // recipientStatus: "offline",
-          } as DirectMessage;
-        });
+        .filter((c) => c.type === "dm")
+        .map((c) => ({
+          id: c.id,
+          name: c.name,
+          recipientId: c.recipientId,
+          recipientAvatar: c.recipientAvatar,
+          type: c.type,
+        }));
     },
   });
 

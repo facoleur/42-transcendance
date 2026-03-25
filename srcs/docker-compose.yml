@@ -23,6 +23,7 @@ services:
     volumes:
      - ./backend/app:/app
      - ./socketdocs:/app/socketdocs
+     - uploads_data:/uploads
     env_file:
      - .env
     # develop:
@@ -94,6 +95,7 @@ services:
       - 80:80
     volumes:
       - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+      - uploads_data:/uploads
 
   test:
     build: ./test
@@ -119,3 +121,4 @@ networks:
 
 volumes:
   pgdata:
+  uploads_data:
