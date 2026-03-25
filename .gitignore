@@ -8,7 +8,7 @@ wiki/
 **/meeting-*
 **/.vscode
 **/.claude
-**/.env
+**/.env.*
 **/.github
 **/.codex
 
@@ -20,3 +20,4 @@ wiki/
 **/build/
 *.log
 **/.next/
+
