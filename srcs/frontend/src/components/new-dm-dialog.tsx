@@ -94,7 +94,7 @@ const FriendRow = ({ friend, onSelect }: FriendRowProps) => (
     className="hover:bg-base-200 flex w-full flex-row items-center gap-2 rounded-md p-1 text-left transition-colors"
   >
     <Avatar>
-      <AvatarImage src={friend.avatarUrl} alt={friend.displayName} />
+      <AvatarImage src={friend.avatar} alt={friend.displayName} />
       <AvatarFallback>{getInitials(friend.username)}</AvatarFallback>
     </Avatar>
     <div className="flex w-full flex-col leading-none">

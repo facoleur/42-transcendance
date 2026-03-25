@@ -26,7 +26,7 @@ const DmListItem = ({ dm }: DmListItemProps) => {
       className="hover:bg-base-200 text-base-600 hover:text-base-900 flex items-center gap-2 px-1 py-1 duration-75 hover:duration-0"
     >
       <Avatar size="sm">
-        <AvatarImage src={dm.recipientAvatarUrl} alt={dm.name} />
+        <AvatarImage src={dm.recipientAvatar} alt={dm.name} />
         <AvatarFallback>{getInitials(dm.name)}</AvatarFallback>
         <AvatarBadge className={getStatusBadgeStyle(recipientStatus)} />
       </Avatar>

@@ -68,7 +68,7 @@ export function MemberItem({
           showUsername={false}
           username={member.username}
           status={status}
-          avatar={member.avatarUrl}
+          avatar={member.avatar}
         />
         <div className="min-w-0">
           <Label.Sm className="block truncate font-medium">
@@ -155,7 +155,7 @@ export function BannedMemberItem({
     <div className="group/member hover:bg-base-200 flex items-center justify-between gap-2 px-1 py-1">
       <div className="flex min-w-0 items-center gap-2">
         <Avatar size={"sm"}>
-          <AvatarImage src={member.avatarUrl} alt={member.username} />
+          <AvatarImage src={member.avatar} alt={member.username} />
           <AvatarFallback>{member.username[0].toUpperCase()}</AvatarFallback>
         </Avatar>
         <Label.Sm className="block truncate font-medium">

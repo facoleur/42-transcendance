@@ -4,7 +4,7 @@ export type ChannelMessage = {
   id: string;
   name: string;
   recipientId: number;
-  recipientAvatarUrl?: string;
+  recipientAvatar?: string;
   recipientStatus?: UserStatus;
   lastMessageAt?: Date;
   unreadCount?: number;

@@ -193,7 +193,7 @@ type FriendRowProps = {
 const FriendRow = ({ friend, onInvite, inviteLabel }: FriendRowProps) => (
   <div className="flex flex-row items-center gap-2">
     <Avatar>
-      <AvatarImage src={friend.avatarUrl} alt={friend.displayName} />
+      <AvatarImage src={friend.avatar} alt={friend.displayName} />
       <AvatarFallback>{getInitials(friend.username)}</AvatarFallback>
     </Avatar>
     <div className="flex w-full flex-col gap-[-10px] leading-none">

@@ -94,7 +94,7 @@ export const FriendListItem = ({ friend, actions }: FriendListItemProps) => {
       <AvatarStatus
         username={friend.username}
         status={status}
-        avatar={friend.avatarUrl}
+        avatar={friend.avatar}
         size="sm"
       />
 
