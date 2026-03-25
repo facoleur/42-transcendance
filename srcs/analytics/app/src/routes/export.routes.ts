@@ -1,7 +1,12 @@
 import type { FastifyInstance } from "fastify";
 import PDFDocument from "pdfkit";
 
-import { getSummaryFromDb, getTimeseriesFromDb, getTopChannelsFromDb, getTopUsersFromDb } from "../services/analytics.db.service"; 
+import {
+  getSummaryFromDb,
+  getTimeseriesFromDb,
+  getTopChannelsFromDb,
+  getTopUsersFromDb,
+} from "../services/analytics.db.service";
 
 function formatDateHuman(d: Date) {
   return d.toLocaleDateString("en-GB", {
@@ -37,7 +42,6 @@ function csvEscape(v: unknown) {
 }
 
 export async function exportRoutes(app: FastifyInstance) {
-
   // CSV EXPORT
   app.get("/api/analytics/export/csv", async (req, reply) => {
     const q = req.query as any;
@@ -79,7 +83,9 @@ export async function exportRoutes(app: FastifyInstance) {
     lines.push("SECTION,KEY,VALUE");
     lines.push(`totals,messages,${csvEscape(summary.totals.messages)}`);
     lines.push(`totals,activeUsers,${csvEscape(summary.totals.activeUsers)}`);
-    lines.push(`totals,friendRequests,${csvEscape(summary.totals.friendRequests)}`);
+    lines.push(
+      `totals,friendRequests,${csvEscape(summary.totals.friendRequests)}`,
+    );
     lines.push("");
 
     // DM vs Server
@@ -94,7 +100,7 @@ export async function exportRoutes(app: FastifyInstance) {
     lines.push("SECTION,CHANNEL_ID,CHANNEL_NAME,MESSAGES");
     for (const row of topChannels.items) {
       lines.push(
-        `topChannels,${csvEscape(row.channelId)},${csvEscape(row.channelName)},${csvEscape(row.messages)}`
+        `topChannels,${csvEscape(row.channelId)},${csvEscape(row.channelName)},${csvEscape(row.messages)}`,
       );
     }
 
@@ -104,7 +110,7 @@ export async function exportRoutes(app: FastifyInstance) {
     lines.push("SECTION,USER_ID,USERNAME,MESSAGES");
     for (const row of topUsers.items) {
       lines.push(
-        `topUsers,${csvEscape(row.userId)},${csvEscape(row.username)},${csvEscape(row.messages)}`
+        `topUsers,${csvEscape(row.userId)},${csvEscape(row.username)},${csvEscape(row.messages)}`,
       );
     }
 
@@ -113,16 +119,17 @@ export async function exportRoutes(app: FastifyInstance) {
     // Timeseries
     lines.push("SECTION,DATE,MESSAGES");
     for (const p of timeseries.points) {
-      lines.push(
-        `timeseries,${csvEscape(p.ts)},${csvEscape(p.messages)}`
-      );
+      lines.push(`timeseries,${csvEscape(p.ts)},${csvEscape(p.messages)}`);
     }
 
     const csv = lines.join("\n");
 
     reply
       .header("Content-Type", "text/csv")
-      .header("Content-Disposition", `attachment; filename="analytics-report.csv"`)
+      .header(
+        "Content-Disposition",
+        `attachment; filename="analytics-report.csv"`,
+      )
       .send(csv);
   });
 
@@ -165,10 +172,7 @@ export async function exportRoutes(app: FastifyInstance) {
       };
 
       const sectionTitle = (title: string) => {
-        doc
-          .fontSize(14)
-          .fillColor("#111827")
-          .text(title, { underline: false });
+        doc.fontSize(14).fillColor("#111827").text(title, { underline: false });
         doc.moveDown(0.4);
       };
 
@@ -182,17 +186,14 @@ export async function exportRoutes(app: FastifyInstance) {
       };
 
       // Header
-      doc
-        .fontSize(22)
-        .fillColor("#111827")
-        .text("Concord Analytics Report");
+      doc.fontSize(22).fillColor("#111827").text("Concord Analytics Report");
 
       doc.moveDown(0.3);
 
       doc
         .fontSize(10)
         .fillColor("#6B7280")
-        .text(`Exported at: ${formatDateHuman(new Date)}`);
+        .text(`Exported at: ${formatDateHuman(new Date())}`);
 
       doc.moveDown(0.6);
       line();
@@ -219,8 +220,12 @@ export async function exportRoutes(app: FastifyInstance) {
 
       doc.moveDown(0.6);
 
-      const dm = summary.breakdown.dmVsServer?.find((x: any) => x.label === "DM")?.value ?? 0;
-      const server = summary.breakdown.dmVsServer?.find((x: any) => x.label === "Server")?.value ?? 0;
+      const dm =
+        summary.breakdown.dmVsServer?.find((x: any) => x.label === "DM")
+          ?.value ?? 0;
+      const server =
+        summary.breakdown.dmVsServer?.find((x: any) => x.label === "Server")
+          ?.value ?? 0;
 
       doc.fontSize(11).fillColor("#374151");
       doc.text(`DM messages: ${dm}`);
@@ -233,7 +238,10 @@ export async function exportRoutes(app: FastifyInstance) {
       sectionTitle("Top Channels");
 
       if (!topChannels.items?.length) {
-        doc.fontSize(10).fillColor("#6B7280").text("No channel data for this period.");
+        doc
+          .fontSize(10)
+          .fillColor("#6B7280")
+          .text("No channel data for this period.");
       } else {
         topChannels.items.slice(0, 10).forEach((row: any, idx: number) => {
           doc
@@ -250,7 +258,10 @@ export async function exportRoutes(app: FastifyInstance) {
       sectionTitle("Daily Activity");
 
       if (!timeseries.points?.length) {
-        doc.fontSize(10).fillColor("#6B7280").text("No timeseries data for this period.");
+        doc
+          .fontSize(10)
+          .fillColor("#6B7280")
+          .text("No timeseries data for this period.");
       } else {
         timeseries.points.slice(0, 15).forEach((p: any) => {
           doc
@@ -279,7 +290,7 @@ export async function exportRoutes(app: FastifyInstance) {
           "This report was generated by the Concord analytics module. Values depend on the selected date range and active filters.",
           {
             align: "left",
-          }
+          },
         );
 
       doc.end();
@@ -287,7 +298,10 @@ export async function exportRoutes(app: FastifyInstance) {
 
     reply
       .header("Content-Type", "application/pdf")
-      .header("Content-Disposition", `attachment; filename="analytics-report.pdf"`)
+      .header(
+        "Content-Disposition",
+        `attachment; filename="analytics-report.pdf"`,
+      )
       .send(pdfBuffer);
   });
 
@@ -321,10 +335,9 @@ export async function exportRoutes(app: FastifyInstance) {
     reply.header("Content-Type", "application/json");
     reply.header(
       "Content-Disposition",
-      `attachment; filename="analytics-export.json"`
+      `attachment; filename="analytics-export.json"`,
     );
 
     return payload;
   });
-
 }

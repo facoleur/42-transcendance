@@ -7,7 +7,7 @@ import {
   getTopUsersFromDb,
   getServersFromDb,
   getChannelShareFromDb,
-  getActiveUsersTimeseriesFromDb
+  getActiveUsersTimeseriesFromDb,
 } from "../services/analytics.db.service";
 
 function parseDate(s: any, fallback: Date) {
