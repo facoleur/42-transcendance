@@ -12,6 +12,7 @@ services:
       - uploads_data:/uploads
 
   websocket:
+    command: npm run dev
     volumes:
       - ./websocket/app:/app
     ports:

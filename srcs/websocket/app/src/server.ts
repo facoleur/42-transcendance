@@ -49,13 +49,10 @@ io.on("connection", async (socket) => {
 
   socket.on("presence:get", async (userIds: string[], callback) => {
     const online = await redis.smismember("presence:online", userIds);
-    const result = userIds.reduce(
-      (acc, id, i) => {
-        acc[id] = online[i] ? "online" : "offline";
-        return acc;
-      },
-      {} as Record<string, string>,
-    );
+    const result = userIds.reduce((acc, id, i) => {
+      acc[id] = online[i] ? "online" : "offline";
+      return acc;
+    }, {} as Record<string, string>);
     callback(result);
   });
 
@@ -69,15 +66,27 @@ io.on("connection", async (socket) => {
   });
 
   // ── Voice signaling ──────────────────────────────────────
-  socket.on("voice:join", (data: { channelId: string; serverId: string; peerId: string; username: string; avatarUrl: string }) => {
-    socket.join(`voice:${data.channelId}`);
-    socket.to(`voice:${data.channelId}`).emit("voice:join", data);
-  });
+  socket.on(
+    "voice:join",
+    (data: {
+      channelId: string;
+      serverId: string;
+      peerId: string;
+      username: string;
+      avatarUrl: string;
+    }) => {
+      socket.join(`voice:${data.channelId}`);
+      socket.to(`voice:${data.channelId}`).emit("voice:join", data);
+    }
+  );
 
-  socket.on("voice:leave", (data: { channelId: string; serverId: string; peerId: string }) => {
-    socket.to(`voice:${data.channelId}`).emit("voice:leave", data);
-    socket.leave(`voice:${data.channelId}`);
-  });
+  socket.on(
+    "voice:leave",
+    (data: { channelId: string; serverId: string; peerId: string }) => {
+      socket.to(`voice:${data.channelId}`).emit("voice:leave", data);
+      socket.leave(`voice:${data.channelId}`);
+    }
+  );
 });
 
 httpServer.listen(3001, () => {});
