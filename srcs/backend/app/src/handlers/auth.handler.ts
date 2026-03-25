@@ -18,11 +18,27 @@ export const authHandler = {
     },
 
     async logout(req: FastifyRequest, reply: FastifyReply) {
-        reply
-            .clearCookie("access_token", { path: "/" })
-            .clearCookie("refresh_token", { path: "/" });
+        const refreshToken = authService.getToken("refresh", req);
 
-        return reply.code(200).send({ statusCode: 200, message: true });
+        if (refreshToken) {
+            const params = new URLSearchParams({
+                client_id: "backend",
+                refresh_token: refreshToken,
+            });
+            if (process.env.CLIENT_SECRET)
+                params.set("client_secret", process.env.CLIENT_SECRET);
+
+            await fetch(`${process.env.KC_INTERNAL_URL}/realms/concord/protocol/openid-connect/logout`, {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: params.toString(),
+            });
+        }
+
+        return reply
+            .clearCookie("access_token", { path: "/" })
+            .clearCookie("refresh_token", { path: "/" })
+            .redirect("/api/auth/login");
     },
 
     async login(req: FastifyRequest, reply: FastifyReply) {
