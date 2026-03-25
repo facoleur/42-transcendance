@@ -11,11 +11,15 @@ export function useUserStatus(userId: string): UserStatus {
   return useSocketStore((s) => s.presences.get(userId) ?? "offline");
 }
 
-export function usePresence() {
+export function usePresence(currentUserId?: string) {
   const socket = useSocketStore.getState();
   const queryClient = useQueryClient();
 
   useEffect(() => {
+    if (currentUserId) {
+      useSocketStore.getState().setPresence(currentUserId, "online");
+    }
+
     const updateStatus = (userId: string, status: UserStatus) => {
       useSocketStore.getState().setPresence(userId, status);
     };
@@ -57,5 +61,5 @@ export function usePresence() {
       unsubOffline();
       unsubCache();
     };
-  }, [socket, queryClient]);
+  }, [socket, queryClient, currentUserId]);
 }

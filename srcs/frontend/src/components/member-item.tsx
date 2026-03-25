@@ -51,8 +51,6 @@ export function MemberItem({
   const { data: friends = [] } = useFriends();
   const isFriend = friends.some((f) => f.id === member.id);
 
-  console.log("from member list: ", member.username, member.id, status);
-
   const {
     submit: sendFriendRequest,
     isPending: isSendingFriendRequest,
@@ -69,7 +67,8 @@ export function MemberItem({
           size="sm"
           showUsername={false}
           username={member.username}
-          status={isUser ? "online" : (status ?? "offline")}
+          // status={isUser ? "online" : (status ?? "offline")}
+          status={status}
           avatar={member.avatarUrl}
         />
         <div className="min-w-0">

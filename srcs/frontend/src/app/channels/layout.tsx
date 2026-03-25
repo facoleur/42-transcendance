@@ -18,12 +18,12 @@ type Props = {
 };
 
 function Layout({ children, sidebar, members }: Props) {
-  usePresence();
+  const { user, isLoading } = useRequireAuth();
+  usePresence(user?.id);
   useFriendsRealtime();
 
   const { data: servers } = useUserServers();
   const { data: setup } = useSetup();
-  const { user, isLoading } = useRequireAuth();
   const {
     activeChannelId,
     activeChannelName,
