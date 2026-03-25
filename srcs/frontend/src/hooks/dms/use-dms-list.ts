@@ -1,6 +1,5 @@
 "use client";
 
-import { getPresenceStatus } from "@/hooks/use-presence";
 import { dmQueries } from "@/services/queries/dms";
 import { queryKeys } from "@/services/query-keys";
 import { ChannelMessage } from "@/types/dm";
@@ -12,16 +11,13 @@ function useDmList(): UseQueryResult<ChannelMessage[]> {
     queryFn: async () => {
       const channels = await dmQueries.list();
       return channels
-        .filter((c: ChannelMessage) => c.type === "dm")
-        .map((c: ChannelMessage) => {
-          const recipient = c.users?.[0];
-          return {
-            id: c.id,
-            name: c.name,
-            recipientId: recipient?.id,
-            recipientStatus: getPresenceStatus(String(recipient?.id)),
-          } as ChannelMessage;
-        });
+        .filter((c) => c.type === "dm")
+        .map((c) => ({
+          id: c.id,
+          name: c.name,
+          recipientId: c.recipientId,
+          type: c.type,
+        }));
     },
   });
 

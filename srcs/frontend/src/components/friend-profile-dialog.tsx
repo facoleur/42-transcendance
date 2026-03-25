@@ -36,7 +36,7 @@ export const FriendProfileDialog = (props: FriendProfileDialogProps) => {
                 {getInitials(props.friend.displayName)}
               </AvatarFallback>
               <AvatarBadge
-                className={getStatusBadgeStyle(props.friend.status)}
+                className={getStatusBadgeStyle(props.friend.status ?? "offline")}
               />
             </Avatar>
           </div>

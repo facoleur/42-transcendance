@@ -8,6 +8,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/typography";
+import { useUserStatus } from "@/hooks/use-presence";
 import { Friend } from "@/types/friend";
 import { useTranslations } from "next-intl";
 import { ReactNode } from "react";
@@ -86,11 +87,13 @@ type FriendListItemProps = {
 };
 
 export const FriendListItem = ({ friend, actions }: FriendListItemProps) => {
+  const status = useUserStatus(friend.id);
+
   return (
     <div className="hover:bg-base-200 flex flex-row items-center justify-between gap-2 p-1 duration-75 hover:duration-0">
       <AvatarStatus
         username={friend.username}
-        status={friend.status}
+        status={status}
         avatar={friend.avatarUrl}
         size="sm"
       />

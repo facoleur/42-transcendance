@@ -5,7 +5,7 @@ export type ChannelMessage = {
   name: string;
   recipientId: number;
   recipientAvatarUrl?: string;
-  recipientStatus: UserStatus;
+  recipientStatus?: UserStatus;
   lastMessageAt?: Date;
   unreadCount?: number;
   type: "dm" | "group_dm";

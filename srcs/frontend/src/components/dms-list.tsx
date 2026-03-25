@@ -5,6 +5,7 @@ import {
   AvatarImage,
 } from "@/components/ui/avatar";
 import { Label } from "@/components/ui/typography";
+import { useUserStatus } from "@/hooks/use-presence";
 import { getStatusBadgeStyle } from "@/lib/styling";
 import { getInitials } from "@/lib/utils";
 import { ChannelMessage } from "@/types/dm";
@@ -15,18 +16,19 @@ type DmListItemProps = {
 };
 
 const DmListItem = ({ dm }: DmListItemProps) => {
+  const recipientStatus = useUserStatus(String(dm.recipientId));
+
+  console.log("from dm list: ", dm.name, dm.recipientId, recipientStatus);
+
   return (
     <Link
       href={`/channels/me/${dm.id}`}
       className="hover:bg-base-200 text-base-600 hover:text-base-900 flex items-center gap-2 px-1 py-1 duration-75 hover:duration-0"
     >
       <Avatar size="sm">
-        <AvatarImage
-          src={dm.recipientAvatarUrl}
-          alt={dm.name}
-        />
+        <AvatarImage src={dm.recipientAvatarUrl} alt={dm.name} />
         <AvatarFallback>{getInitials(dm.name)}</AvatarFallback>
-        <AvatarBadge className={getStatusBadgeStyle(dm.recipientStatus)} />
+        <AvatarBadge className={getStatusBadgeStyle(recipientStatus)} />
       </Avatar>
 
       <div className="flex w-full flex-col">

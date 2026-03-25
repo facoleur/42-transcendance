@@ -15,7 +15,7 @@ export type ServerMember = {
   id: string;
   username: string;
   avatarUrl: string;
-  status: UserStatus;
+  status?: UserStatus;
   role: "owner" | "admin" | "member";
 };
 

@@ -5,7 +5,7 @@ export type Friend = {
   displayName: string;
   username: string;
   avatarUrl: string;
-  status: UserStatus;
+  status?: UserStatus;
 };
 
 export type FriendProfile = {
@@ -13,7 +13,7 @@ export type FriendProfile = {
   displayName: string;
   avatarUrl: string;
   bio: string;
-  status: UserStatus;
+  status?: UserStatus;
 };
 
 export type FriendRequest = {

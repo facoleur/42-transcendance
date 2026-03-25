@@ -14,13 +14,15 @@ export type AvatarStatusProps = {
   status: UserStatus;
   avatar?: string;
   size?: "default" | "xs" | "sm" | "lg" | "xl";
+  showUsername: boolean;
 };
 
 export const AvatarStatus = ({
-  size = "default",
   username,
   status,
   avatar,
+  size = "default",
+  showUsername = true,
 }: AvatarStatusProps) => {
   return (
     <div className="flex flex-row items-center gap-2">
@@ -29,10 +31,12 @@ export const AvatarStatus = ({
         <AvatarFallback>{getInitials(username)}</AvatarFallback>
         <AvatarBadge className={getStatusBadgeStyle(status)} />
       </Avatar>
-      <div className="flex flex-col gap-1 leading-none">
-        <Label.Sm className="text-base-900">{username}</Label.Sm>
-        <Label.Xs className="text-base-600">{status}</Label.Xs>
-      </div>
+      {showUsername && (
+        <div className="flex flex-col gap-1 leading-none">
+          <Label.Sm className="text-base-900">{username}</Label.Sm>
+          <Label.Xs className="text-base-600">{status}</Label.Xs>
+        </div>
+      )}
     </div>
   );
 };

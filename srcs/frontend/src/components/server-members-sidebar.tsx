@@ -15,6 +15,7 @@ import useServerMembers from "@/hooks/servers/use-server-members";
 import useUnbanMember from "@/hooks/servers/use-unban-member";
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { useRequireAuth } from "@/hooks/use-require-auth";
+import { useSocketStore } from "@/lib/socket-store";
 import { ServerMember } from "@/types/server";
 import { IconChevronRight } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
@@ -36,6 +37,7 @@ export function ServerMembersSidebar({ serverId }: ServerMembersSidebarProps) {
 
   const { user } = useRequireAuth();
   const isAdmin = useIsAdmin(serverId);
+  const presences = useSocketStore((s) => s.presences);
   const { data: members = [] } = useServerMembers(serverId);
   const { data: bannedMembers = [] } = useBannedMembers(serverId);
   const { submit: kick, isPending: isKicking } = useKickMember(serverId, {
@@ -55,8 +57,8 @@ export function ServerMembersSidebar({ serverId }: ServerMembersSidebarProps) {
   const isPending = isKicking || isBanning || isPromoting;
 
   const filtered = members.filter((m) => {
-    if (filter === "online") return m.status === "online";
-    if (filter === "offline") return m.status === "offline";
+    if (filter === "online") return presences.get(m.id) === "online";
+    if (filter === "offline") return presences.get(m.id) !== "online";
     return true;
   });
 

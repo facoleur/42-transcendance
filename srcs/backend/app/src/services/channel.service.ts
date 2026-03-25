@@ -13,6 +13,7 @@ export const channelService = {
         return channels.map(ch => ({
             ...ch,
             name: ch.type === 'dm' ? (ch.users[0]?.username ?? ch.name) : ch.name,
+            recipientId: ch.type === 'dm' ? ch.users[0]?.id : undefined,
         }));
     },
 
