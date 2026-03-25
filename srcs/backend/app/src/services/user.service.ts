@@ -110,6 +110,13 @@ export const userService = {
         return userRepo.getUserFriends(data);
     },
 
+    async getUserFriend(data: {
+        userId: string;
+        targetUserId: string;
+    }) {
+        return userRepo.getUserFriend(data);
+    },
+
     async updateUserFriend(data: {
         userId: string;
         targetUserId: string;

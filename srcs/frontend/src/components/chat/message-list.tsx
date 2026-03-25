@@ -13,6 +13,8 @@ type MessageListProps = {
 const MessageList = ({ messages }: MessageListProps) => {
   const groupedMessages = groupMessages(messages);
 
+  console.log("messages: ", messages[0]);
+
   const parentRef = useRef(null);
 
   // eslint-disable-next-line react-hooks/incompatible-library

@@ -6,11 +6,15 @@ export const userBlockRepo = {
     async getUserBlocks(data: {
         userId: string
     }) {
-        return prisma.userBlock.findMany({
-            where: {
-                userId: data.userId
+        const blocks = await prisma.userBlock.findMany({
+            where: { userId: data.userId },
+            include: {
+                blockedUser: {
+                    select: { id: true, username: true, avatar: true, bio: true }
+                }
             }
         });
+        return blocks.map(b => b.blockedUser);
     },
 
     async getBlock(data: {

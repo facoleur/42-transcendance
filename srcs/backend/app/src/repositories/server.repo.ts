@@ -94,10 +94,11 @@ export const serverRepo = {
                 serverId: data.serverId
             },
             select: {
+                role: true,
                 user: true
             }
         });
-        return roles.map(r => r.user);
+        return roles.map(r => ({ ...r.user, role: r.role }));
     },
 
     async joinServer(data: {

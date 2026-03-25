@@ -57,37 +57,48 @@ export function usePresence() {
       );
     };
 
+    const fetchFriendPresence = (friends: Friend[]) => {
+      if (!friends.length) return;
+      socket.emit(
+        "presence:get",
+        friends.map((f) => f.id),
+        (statuses: Record<string, UserStatus>) => {
+          Object.entries(statuses).forEach(([id, status]) => updateStatus(id, status));
+        },
+      );
+    };
+
     const unsubOnline = socket.on("user:online", (payload) => {
       const { userId } = payload as { userId: string };
       updateStatus(userId, "online");
-      // if (userId === currentUserId) setOwnStatus("online");
     });
 
     const unsubOffline = socket.on("user:offline", (payload) => {
       const { userId } = payload as { userId: string };
       updateStatus(userId, "offline");
-      // if (userId === currentUserId) setOwnStatus("offline");
     });
 
-    const friends = queryClient.getQueryData<Friend[]>(queryKeys.friends.all());
-    if (friends?.length) {
-      const friendIds = friends.map((f) => f.id);
-      socket.emit(
-        "presence:get",
-        friendIds,
-        (statuses: Record<string, UserStatus>) => {
-          Object.entries(statuses).forEach(([id, status]) => {
-            updateStatus(id, status);
-          });
-        },
-      );
-    }
+    // Immediate sync if friends are already cached (e.g. soft navigation)
+    const cached = queryClient.getQueryData<Friend[]>(queryKeys.friends.all());
+    if (cached?.length) fetchFriendPresence(cached);
+
+    // Subscribe to query cache: emit presence:get whenever friends data loads/refreshes.
+    // On page refresh the React Query cache is empty, so the immediate sync above is a
+    // no-op. This subscription fires once the friends query resolves and gives us the
+    // correct online status from Redis for all friends.
+    const unsubCache = queryClient.getQueryCache().subscribe((event) => {
+      if (event.type !== "updated") return;
+      const key = event.query.queryKey;
+      if (key[0] !== "friends" || key.length !== 1) return;
+      const friends = queryClient.getQueryData<Friend[]>(queryKeys.friends.all());
+      if (friends?.length) fetchFriendPresence(friends);
+    });
 
     return () => {
       unsubOnline();
       unsubOffline();
+      unsubCache();
     };
-    // }, [socket, queryClient, currentUserId]);
   }, [socket, queryClient]);
 
   // return { ownStatus };

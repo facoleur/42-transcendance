@@ -5,7 +5,7 @@ type UserControlPanelSetup = {
   isHeadphonesMuted: boolean;
 };
 
-type User = { id: string; username: string; email: string };
+type User = { id: string; username: string; email: string; avatar: string | null };
 
 type AuthCtx = {
   user: User | null;

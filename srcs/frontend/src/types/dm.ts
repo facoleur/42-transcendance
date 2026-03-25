@@ -2,10 +2,9 @@ import { UserStatus } from "@/types/user";
 
 export type ChannelMessage = {
   id: string;
+  name: string;
   recipientId: number;
-  recipientDisplayName: string;
-  recipientUsername: string;
-  recipientAvatarUrl: string;
+  recipientAvatarUrl?: string;
   recipientStatus: UserStatus;
   lastMessageAt?: Date;
   unreadCount?: number;

@@ -1,7 +1,8 @@
 import { pub } from "../redis";
 import { serverRepo } from "../repositories/server.repo";
 import { serverBanRepo } from "../repositories/serverBan.repo";
-import { channelService } from "./channel.service";
+import { serverRoleRepo } from "../repositories/serverRole.repo";
+import { channelRepo } from "../repositories/channel.repo";
 
 export const serverService = {
 
@@ -101,11 +102,30 @@ export const serverService = {
         });
     },
 
+    async unbanServer(data: {
+        userId: string;
+        serverId: string;
+    }) {
+        return serverBanRepo.deleteServerBan(data);
+    },
+
+    async promoteUser(data: {
+        serverId: string;
+        targetUserId: string;
+        role: 'admin' | 'user';
+    }) {
+        return serverRoleRepo.updateServerRole({
+            userId: data.targetUserId,
+            serverId: data.serverId,
+            role: data.role
+        });
+    },
+
     async getUserServerChannels(data: {
         userId: string;
         serverId: string;
     }) {
-        return channelService.getUserChannels(data);
+        return channelRepo.getServerChannels({ serverId: data.serverId });
     },
 
 }

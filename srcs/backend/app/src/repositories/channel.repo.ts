@@ -84,8 +84,16 @@ export const channelRepo = {
 
    
 
-    async getChannel(data: { 
-        channelId: string; 
+    async getServerChannels(data: {
+        serverId: string;
+    }) {
+        return prisma.channel.findMany({
+            where: { serverId: data.serverId }
+        });
+    },
+
+    async getChannel(data: {
+        channelId: string;
     }) {
         return prisma.channel.findUnique({
             where: {

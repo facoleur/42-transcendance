@@ -44,7 +44,10 @@ export const requestRepo = {
         userId: string;
     }) {
         return prisma.request.findMany({
-            where: { senderId: data.userId }
+            where: { senderId: data.userId },
+            include: {
+                receiver: { select: { id: true, username: true, avatar: true } }
+            }
         });
     },
 
@@ -53,6 +56,9 @@ export const requestRepo = {
     }) {
         return prisma.request.findMany({
             where: { receiverId: data.userId },
+            include: {
+                sender: { select: { id: true, username: true, avatar: true } }
+            }
         });
     },
 

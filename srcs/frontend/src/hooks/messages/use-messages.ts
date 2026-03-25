@@ -11,7 +11,6 @@ import { useEffect } from "react";
 export function useMessages(channelId: string) {
   const queryClient = useQueryClient();
   const socket = useSocketStore.getState();
-
   const queryKey = queryKeys.messages.all(channelId);
 
   const query = useQuery({

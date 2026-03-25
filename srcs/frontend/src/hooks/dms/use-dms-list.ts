@@ -17,9 +17,8 @@ function useDmList(): UseQueryResult<ChannelMessage[]> {
           const recipient = c.users?.[0];
           return {
             id: c.id,
+            name: c.name,
             recipientId: recipient?.id,
-            recipientUsername: recipient?.username,
-            // recipientAvatarUrl: recipient?.avatarUrl,
             recipientStatus: getPresenceStatus(String(recipient?.id)),
           } as ChannelMessage;
         });

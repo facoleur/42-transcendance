@@ -23,15 +23,15 @@ const DmListItem = ({ dm }: DmListItemProps) => {
       <Avatar size="sm">
         <AvatarImage
           src={dm.recipientAvatarUrl}
-          alt={dm.recipientDisplayName}
+          alt={dm.name}
         />
-        <AvatarFallback>{getInitials(dm.recipientDisplayName)}</AvatarFallback>
+        <AvatarFallback>{getInitials(dm.name)}</AvatarFallback>
         <AvatarBadge className={getStatusBadgeStyle(dm.recipientStatus)} />
       </Avatar>
 
       <div className="flex w-full flex-col">
         <div className="flex w-full items-center justify-between gap-2">
-          <Label.Sm className="truncate">{dm.recipientDisplayName}</Label.Sm>
+          <Label.Sm className="truncate">{dm.name}</Label.Sm>
           {dm.unreadCount && dm.unreadCount > 0 && (
             <Label.Xs className="bg-base-300 px-1 py-px font-medium">
               {dm.unreadCount}

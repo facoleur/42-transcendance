@@ -1,3 +1,5 @@
+import { User } from "@/types/user";
+
 export interface Message {
   id: string;
   text: string;
@@ -5,7 +7,8 @@ export interface Message {
   channelId: string;
   createdAt: string;
 
-  // author: string;
+  user: User;
+
   // authorAvatarUrl?: string;
   // recipientId?: string;
 }

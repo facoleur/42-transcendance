@@ -141,12 +141,17 @@ export const serverHandler = {
         req: FastifyRequest<{ Params: { serverId: string } }>
     ) {
         const role = req.serverRole;
-        if(!role)
+        if (!role)
             throw new HttpError(403, "Forbidden");
+        if (role.role === 'admin') {
+            const adminCount = await serverRoleRepo.countAdmins({ serverId: req.params.serverId });
+            if (adminCount <= 1)
+                throw new HttpError(403, "You must promote another member to admin before leaving");
+        }
         return serverService.leaveServer({
             userId: req.user!.id,
             serverId: req.params.serverId
-        });          
+        });
     },
 
     async kickServer(
@@ -192,22 +197,19 @@ export const serverHandler = {
 
     async unbanServer(
         req: FastifyRequest<{
-            Params: { serverId: string }, 
-            Body: { targetUserId: string }
+            Params: { serverId: string; targetUserId: string }
         }>
     ) {
-        // const target = await userService.getUser({ userId: req.body.targetUserId });
-        // if (!target)
-        //     throw new HttpError(404, "Not found");
-        // if (!req.serverRole || req.serverRole.role !== 'owner')
-        //     throw new HttpError(403, "Forbidden");
-        // if (req.user!.id === req.body.targetUserId)
-        //     throw new HttpError(400, "Bad request");
-        // return serverService.banServer({
-        //     userId: req.user!.id,
-        //     serverId: req.params.serverId,
-        //     targetUserId: req.body.targetUserId,
-        // });     
+        const { targetUserId } = req.params;
+        const target = await userService.getUser({ userId: targetUserId });
+        if (!target)
+            throw new HttpError(404, "Not found");
+        if (!req.serverRole || req.serverRole.role !== 'admin')
+            throw new HttpError(403, "Forbidden");
+        const ban = await serverBanRepo.getServerBan({ userId: targetUserId, serverId: req.params.serverId });
+        if (!ban)
+            throw new HttpError(404, "Not found");
+        return serverService.unbanServer({ userId: targetUserId, serverId: req.params.serverId });
     },
 
     async getServerBans(
@@ -246,11 +248,48 @@ export const serverHandler = {
         if (!req.serverRole || req.serverRole!.role !== 'admin')
             throw new HttpError(403, "Forbidden");
 
-        return channelService.createChannel({
-            userId: req.user!.id,
+        try {
+            return await channelService.createChannel({
+                userId: req.user!.id,
+                serverId: req.params.serverId,
+                name: req.body.name,
+                type: req.body.type
+            });
+        } catch (err) {
+            if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002')
+                throw new HttpError(409, "Channel name already exists");
+            throw err;
+        }
+    },
+
+    async getServerMe(
+        req: FastifyRequest<{ Params: { serverId: string } }>
+    ) {
+        if (!req.serverRole)
+            throw new HttpError(403, "Forbidden");
+        return { role: req.serverRole.role };
+    },
+
+    async updateServerUser(
+        req: FastifyRequest<{
+            Params: { serverId: string; targetUserId: string };
+            Body: { role: 'admin' | 'user' }
+        }>
+    ) {
+        if (!req.serverRole || req.serverRole.role !== 'admin')
+            throw new HttpError(403, "Forbidden");
+        if (req.user!.id === req.params.targetUserId)
+            throw new HttpError(400, "Bad request");
+        const targetRole = await serverRoleRepo.getServerRole({
+            userId: req.params.targetUserId,
+            serverId: req.params.serverId
+        });
+        if (!targetRole)
+            throw new HttpError(404, "Not found");
+        return serverService.promoteUser({
             serverId: req.params.serverId,
-            name: req.body.name,
-            type: req.body.type
+            targetUserId: req.params.targetUserId,
+            role: req.body.role
         });
     }
 }

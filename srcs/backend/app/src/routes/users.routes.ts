@@ -39,6 +39,11 @@ export async function userRoutes(app: FastifyInstance) {
         handler: userHandler.getUserFriends
     });
 
+    app.get("/api/users/me/friends/:friendId", {
+        preHandler: app.requireAuth,
+        handler: userHandler.getUserFriendById
+    });
+
     app.post("/api/users/me/friends", {
         preHandler: app.requireAuth,
         schema: userSchema.createUserFriend,

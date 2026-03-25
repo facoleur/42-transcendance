@@ -37,8 +37,8 @@ export const NewDmDialog = ({ children }: NewDmDialogProps) => {
     const q = debouncedQuery.toLowerCase();
     return friends.filter(
       (f) =>
-        f.displayName.toLowerCase().includes(q) ||
-        f.username.toLowerCase().includes(q),
+        f.displayName?.toLowerCase().includes(q) ||
+        f.username?.toLowerCase().includes(q),
     );
   }, [debouncedQuery, friends]);
 

@@ -13,6 +13,6 @@ export default function Page() {
   const dm = dms?.find((d) => d.id === channelId);
 
   return (
-    dm && <Chat channelName={dm.recipientUsername} channelId={channelId} />
+    dm && <Chat channelName={dm.name} channelId={channelId} channelType="dm" />
   );
 }

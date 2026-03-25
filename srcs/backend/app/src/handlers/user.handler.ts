@@ -64,6 +64,18 @@ export const userHandler = {
         return userService.getUserFriends({ userId: req.user!.id });
     },
 
+    async getUserFriendById(
+        req: FastifyRequest<{ Params: { friendId: string } }>
+    ) {
+        const friendship = await userService.getUserFriend({
+            userId: req.user!.id,
+            targetUserId: req.params.friendId
+        });
+        if (!friendship)
+            throw new HttpError(404, "Not found");
+        return userService.getUser({ userId: req.params.friendId });
+    },
+
     async createUserFriend(
         req: FastifyRequest<{ Body: { targetUsername: string } }>
     ) {        
