@@ -104,7 +104,7 @@
           "refId": "nginx_up"
         }
       ],
-      "title": "Postgres exporter up",
+      "title": "Postgres Exporter Up",
       "type": "gauge"
     },
     {
@@ -191,7 +191,7 @@
           "refId": "postgres_up"
         }
       ],
-      "title": "Postgres up",
+      "title": "Postgres Up",
       "type": "gauge"
     },
     {
@@ -288,7 +288,7 @@
           "refId": "Backenddb panel"
         }
       ],
-      "title": "Database size",
+      "title": "Database Size",
       "type": "bargauge"
     },
     {
@@ -426,7 +426,7 @@
           "refId": "Keycloakdb transactions"
         }
       ],
-      "title": "Pg transactions/sec",
+      "title": "Pg Transactions/sec",
       "type": "timeseries"
     },
     {
@@ -600,7 +600,7 @@
           "refId": "Backenddb"
         }
       ],
-      "title": "Pg cache hit ratio",
+      "title": "Pg Cache Hit Ratio",
       "type": "timeseries"
     },
     {
@@ -687,7 +687,7 @@
           "refId": "nginx_up"
         }
       ],
-      "title": "Nginx exporter up",
+      "title": "Nginx Exporter Up",
       "type": "gauge"
     },
     {
@@ -774,7 +774,7 @@
           "refId": "nginx_up"
         }
       ],
-      "title": "Nginx up",
+      "title": "Nginx Up",
       "type": "gauge"
     },
     {
@@ -869,7 +869,7 @@
           "refId": "Nginx http requests total"
         }
       ],
-      "title": "Nginx total HTTP requests",
+      "title": "Nginx Total HTTP Requests",
       "type": "timeseries"
     },
     {
@@ -937,7 +937,7 @@
           "refId": "nginx_connections_active"
         }
       ],
-      "title": "Nginx active connections",
+      "title": "Nginx Active Connections",
       "type": "bargauge"
     },
     {
@@ -1033,7 +1033,7 @@
           "refId": "Nginx connections waiting"
         }
       ],
-      "title": "Nginx connections – waiting",
+      "title": "Nginx Connections – Waiting",
       "type": "timeseries"
     },
     {
@@ -1120,7 +1120,7 @@
           "refId": "nginx_up"
         }
       ],
-      "title": "Redis exporter up",
+      "title": "Redis Exporter Up",
       "type": "gauge"
     },
     {
@@ -1207,7 +1207,7 @@
           "refId": "nginx_up"
         }
       ],
-      "title": "Redis up",
+      "title": "Redis Up",
       "type": "gauge"
     },
     {
@@ -1315,7 +1315,7 @@
           "refId": "B"
         }
       ],
-      "title": "Redis ops/sec",
+      "title": "Redis Ops/sec",
       "type": "timeseries"
     },
     {
@@ -1412,7 +1412,7 @@
           "refId": "redis memory"
         }
       ],
-      "title": "Redis memory usage",
+      "title": "Redis Memory Usage",
       "type": "timeseries"
     },
     {
@@ -1420,209 +1420,7 @@
         "type": "prometheus",
         "uid": "prometheus-main"
       },
-      "description": "Container CPU usage grouped by container name. Values are CPU cores consumed over time (1.0 = one full core).",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": false,
-            "axisColorMode": "text",
-            "axisLabel": "",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "barWidthFactor": 0.6,
-            "drawStyle": "line",
-            "fillOpacity": 0,
-            "gradientMode": "none",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "insertNulls": false,
-            "lineInterpolation": "linear",
-            "lineWidth": 1,
-            "pointSize": 5,
-            "scaleDistribution": {
-              "type": "linear"
-            },
-            "showPoints": "auto",
-            "showValues": false,
-            "spanNulls": false,
-            "stacking": {
-              "group": "A",
-              "mode": "none"
-            },
-            "thresholdsStyle": {
-              "mode": "off"
-            }
-          },
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": 0
-              },
-              {
-                "color": "red",
-                "value": 80
-              }
-            ]
-          },
-          "unit": "cores"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 7,
-        "w": 8,
-        "x": 0,
-        "y": 18
-      },
-      "id": 8,
-      "options": {
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": {
-          "hideZeros": false,
-          "mode": "multi",
-          "sort": "none"
-        }
-      },
-      "pluginVersion": "12.4.0",
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus-main"
-          },
-          "editorMode": "code",
-          "expr": "sum by (name) (\n  rate(container_cpu_usage_seconds_total{job=\"cadvisor\",id=~\"/docker/.+\",name!=\"\"}[5m])\n)",
-          "instant": false,
-          "legendFormat": "__auto",
-          "range": true,
-          "refId": "Container CPU usage by name"
-        }
-      ],
-      "title": "Container CPU usage",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus-main"
-      },
-      "description": "Container memory working set grouped by container name. Approximate non-reclaimable memory currently in active use.",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": false,
-            "axisColorMode": "text",
-            "axisLabel": "",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "barWidthFactor": 0.6,
-            "drawStyle": "line",
-            "fillOpacity": 0,
-            "gradientMode": "none",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "insertNulls": false,
-            "lineInterpolation": "linear",
-            "lineWidth": 1,
-            "pointSize": 5,
-            "scaleDistribution": {
-              "type": "linear"
-            },
-            "showPoints": "auto",
-            "showValues": false,
-            "spanNulls": false,
-            "stacking": {
-              "group": "A",
-              "mode": "none"
-            },
-            "thresholdsStyle": {
-              "mode": "off"
-            }
-          },
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": 0
-              },
-              {
-                "color": "red",
-                "value": 80
-              }
-            ]
-          },
-          "unit": "bytes"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 7,
-        "w": 8,
-        "x": 8,
-        "y": 18
-      },
-      "id": 9,
-      "options": {
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": {
-          "hideZeros": false,
-          "mode": "multi",
-          "sort": "none"
-        }
-      },
-      "pluginVersion": "12.4.0",
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus-main"
-          },
-          "editorMode": "code",
-          "expr": "sum by (name) (\n  rate(container_memory_working_set_bytes{job=\"cadvisor\",id=~\"/docker/.+\",name!=\"\"}[5m])\n)",
-          "instant": false,
-          "legendFormat": "__auto",
-          "range": true,
-          "refId": "Container memory"
-        }
-      ],
-      "title": "Container memory usage",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus-main"
-      },
-      "description": "Counts container restarts over the last 1 hour per Compose service, using changes in container start time",
+      "description": "Websocket runtime activity from the websocket service: current active connections and new connections over 5 minutes",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1681,12 +1479,12 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 7,
-        "w": 8,
-        "x": 16,
+        "h": 8,
+        "w": 6,
+        "x": 0,
         "y": 18
       },
-      "id": 11,
+      "id": 25,
       "options": {
         "legend": {
           "calcs": [],
@@ -1703,18 +1501,117 @@
       "pluginVersion": "12.4.0",
       "targets": [
         {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus-main"
-          },
           "editorMode": "code",
-          "expr": "sum by (container_label_com_docker_compose_service) (\n  changes(container_start_time_seconds{\n    job=\"cadvisor\",\n    id=~\"/docker/[0-9a-f]{64}\",\n    container_label_com_docker_compose_service!=\"\"\n  }[1h])\n)\n",
-          "legendFormat": "{{short_id}}",
+          "expr": "sum(websocket_connections_active{job=\"websocket\"}) or vector(0)",
+          "legendFormat": "active",
+          "range": true,
+          "refId": "A"
+        },
+        {
+          "editorMode": "code",
+          "expr": "sum(increase(websocket_connections_total{job=\"websocket\"}[5m])) or vector(0)",
+          "legendFormat": "new connections/5m",
+          "range": true,
+          "refId": "B"
+        }
+      ],
+      "title": "Websocket Connections",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-main"
+      },
+      "description": "Websocket runtime activity from the websocket service: authentication failures over 5 minutes.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "showValues": false,
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 6,
+        "y": 18
+      },
+      "id": 26,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "12.4.0",
+      "targets": [
+        {
+          "editorMode": "code",
+          "expr": "sum(increase(websocket_auth_failures_total{job=\"websocket\"}[5m])) or vector(0)",
+          "legendFormat": "auth failures/5m",
           "range": true,
           "refId": "C"
         }
       ],
-      "title": "Container Restart Trend (1h)",
+      "title": "Websocket Auth Failures",
       "type": "timeseries"
     },
     {
@@ -1798,8 +1695,8 @@
       "gridPos": {
         "h": 8,
         "w": 12,
-        "x": 0,
-        "y": 25
+        "x": 12,
+        "y": 18
       },
       "id": 24,
       "options": {
@@ -1838,6 +1735,308 @@
         }
       ],
       "title": "Container Network I/O by Service",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-main"
+      },
+      "description": "Container CPU usage grouped by container name. Values are CPU cores consumed over time (1.0 = one full core).",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "showValues": false,
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "cores"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 0,
+        "y": 26
+      },
+      "id": 8,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "12.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus-main"
+          },
+          "editorMode": "code",
+          "expr": "sum by (name) (\n  rate(container_cpu_usage_seconds_total{job=\"cadvisor\",id=~\"/docker/.+\",name!=\"\"}[5m])\n)",
+          "instant": false,
+          "legendFormat": "__auto",
+          "range": true,
+          "refId": "Container CPU usage by name"
+        }
+      ],
+      "title": "Container CPU Usage",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-main"
+      },
+      "description": "Container memory working set grouped by container name. Approximate non-reclaimable memory currently in active use.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "showValues": false,
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "bytes"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 8,
+        "y": 26
+      },
+      "id": 9,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "12.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus-main"
+          },
+          "editorMode": "code",
+          "expr": "sum by (name) (\n  rate(container_memory_working_set_bytes{job=\"cadvisor\",id=~\"/docker/.+\",name!=\"\"}[5m])\n)",
+          "instant": false,
+          "legendFormat": "__auto",
+          "range": true,
+          "refId": "Container memory"
+        }
+      ],
+      "title": "Container Memory Usage",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-main"
+      },
+      "description": "Counts container restarts over the last 1 hour per Compose service, using changes in container start time",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "showValues": false,
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 16,
+        "y": 26
+      },
+      "id": 11,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "12.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus-main"
+          },
+          "editorMode": "code",
+          "expr": "sum by (container_label_com_docker_compose_service) (\n  changes(container_start_time_seconds{\n    job=\"cadvisor\",\n    id=~\"/docker/[0-9a-f]{64}\",\n    container_label_com_docker_compose_service!=\"\"\n  }[1h])\n)\n",
+          "legendFormat": "{{short_id}}",
+          "range": true,
+          "refId": "C"
+        }
+      ],
+      "title": "Container Restart Trend (1h)",
       "type": "timeseries"
     }
   ],
@@ -1909,6 +2108,6 @@
   "timezone": "browser",
   "title": "Concord - Infrastructure Drilldown",
   "uid": "concord-infrastructure-drilldown",
-  "version": 1,
+  "version": 13,
   "weekStart": ""
 }
