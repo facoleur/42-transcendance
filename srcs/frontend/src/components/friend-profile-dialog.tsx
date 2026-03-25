@@ -30,10 +30,10 @@ export const FriendProfileDialog = (props: FriendProfileDialogProps) => {
             <Avatar size="xl">
               <AvatarImage
                 src={props.friend.avatar}
-                alt={props.friend.displayName}
+                alt={props.friend.username}
               />
               <AvatarFallback>
-                {getInitials(props.friend.displayName)}
+                {getInitials(props.friend.username)}
               </AvatarFallback>
               <AvatarBadge
                 className={getStatusBadgeStyle(
@@ -43,7 +43,7 @@ export const FriendProfileDialog = (props: FriendProfileDialogProps) => {
             </Avatar>
           </div>
           <div className="flex flex-col gap-1">
-            <Label.Lg>{props.friend.displayName}</Label.Lg>
+            <Label.Lg>{props.friend.username}</Label.Lg>
             <Label.Sm>@{props.friend.username}</Label.Sm>
           </div>
           {props.friend.bio && <Body.Sm>{props.friend.bio}</Body.Sm>}

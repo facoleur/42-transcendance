@@ -32,7 +32,7 @@ export const InviteFriendDialog = () => {
     const q = debouncedQuery.toLowerCase();
     return friends.filter(
       (f) =>
-        f.displayName.toLowerCase().includes(q) ||
+        f.username.toLowerCase().includes(q) ||
         f.username.toLowerCase().includes(q),
     );
   }, [debouncedQuery, friends]);
@@ -90,7 +90,7 @@ export const InviteFriendDialog = () => {
 //     const q = debouncedQuery.toLowerCase();
 //     return mockFriends.filter(
 //       (f) =>
-//         f.displayName.toLowerCase().includes(q) ||
+//         f.username.toLowerCase().includes(q) ||
 //         f.username.toLowerCase().includes(q),
 //     );
 //   }, [debouncedQuery]);
@@ -158,14 +158,14 @@ export const InviteFriendDialog = () => {
 //                       <Avatar>
 //                         <AvatarImage
 //                           src={friend.avatarUrl}
-//                           alt={friend.displayName}
+//                           alt={friend.username}
 //                         />
 //                         <AvatarFallback>
 //                           {getusernameInitials(friend.username)}
 //                         </AvatarFallback>
 //                       </Avatar>
 //                       <div className="flex w-full flex-col gap-[-10px] leading-none">
-//                         <span className="text-sm">{friend.displayName}</span>
+//                         <span className="text-sm">{friend.username}</span>
 //                         <span className="text-xs">{friend.username}</span>
 //                       </div>
 //                       <Button variant="ghost" size={"sm"}>
@@ -192,11 +192,11 @@ type FriendRowProps = {
 const FriendRow = ({ friend, onInvite, inviteLabel }: FriendRowProps) => (
   <div className="flex flex-row items-center gap-2">
     <Avatar>
-      <AvatarImage src={friend.avatar} alt={friend.displayName} />
+      <AvatarImage src={friend.avatar} alt={friend.username} />
       <AvatarFallback>{getInitials(friend.username)}</AvatarFallback>
     </Avatar>
     <div className="flex w-full flex-col gap-[-10px] leading-none">
-      <span className="text-sm">{friend.displayName}</span>
+      <span className="text-sm">{friend.username}</span>
       <span className="text-base-600 text-xs">{friend.username}</span>
     </div>
     <Button variant="ghost" size="sm" onClick={() => onInvite(friend)}>
