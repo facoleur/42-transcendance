@@ -17,8 +17,6 @@ import { NewDmDialog } from "./new-dm-dialog";
 export const MeSidebar = () => {
   const { data: directMessages = [] } = useDmList();
 
-  console.log({ directMessages });
-
   const t = useTranslations("me");
 
   const linkItems = [

@@ -35,8 +35,6 @@ type ChatHeaderProps = {
 };
 
 const ChatHeader = ({ channelName, channelType }: ChatHeaderProps) => {
-  console.log("channelName: ", channelName);
-
   return (
     <div className="text-base-900 flex items-center gap-1 font-medium">
       {channelType === "dm" ? <IconAt size={16} /> : <IconHash size={16} />}

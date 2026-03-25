@@ -5,7 +5,6 @@ import { ServerSettingsDialog } from "@/components/server-settings-dialog";
 import { Button } from "@/components/ui/button";
 import { Sidebar } from "@/components/ui/sidebar";
 import { useIsAdmin } from "@/hooks/use-is-admin";
-import logger from "@/lib/logger";
 import { ServerWithChannels } from "@/types/server";
 import { IconDoorExit, IconPlus, IconSettings } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
@@ -17,8 +16,6 @@ type ServerSidebarProps = {
 export const ServerSidebar = ({ server }: ServerSidebarProps) => {
   const t = useTranslations("server");
   const isAdmin = useIsAdmin(server.id);
-
-  logger.info(`is admin: ${isAdmin}`);
 
   return (
     <div className="flex flex-col gap-4">

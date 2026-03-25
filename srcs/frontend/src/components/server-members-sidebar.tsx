@@ -4,6 +4,7 @@ import { BanMemberDialog } from "@/components/ban-member-dialog";
 import { KickMemberDialog } from "@/components/kick-member-dialog";
 import { BannedMemberItem, MemberItem } from "@/components/member-item";
 import { PromoteMemberDialog } from "@/components/promote-member-dialog";
+import { ServerAccessDenied } from "@/components/server-access-denied";
 import { Button } from "@/components/ui/button";
 import { Sidebar } from "@/components/ui/sidebar";
 import { Label } from "@/components/ui/typography";
@@ -13,11 +14,10 @@ import useKickMember from "@/hooks/servers/use-kick-member";
 import usePromoteMember from "@/hooks/servers/use-promote-member";
 import useServerMembers from "@/hooks/servers/use-server-members";
 import { useServerMembersRealtime } from "@/hooks/servers/use-server-members-realtime";
+import { useServerRemoved } from "@/hooks/servers/use-server-removed";
 import useUnbanMember from "@/hooks/servers/use-unban-member";
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { useRequireAuth } from "@/hooks/use-require-auth";
-import { useServerRemoved } from "@/hooks/servers/use-server-removed";
-import { ServerAccessDenied } from "@/components/server-access-denied";
 import { useSocketStore } from "@/lib/socket-store";
 import { ServerMember } from "@/types/server";
 import { IconChevronRight } from "@tabler/icons-react";
@@ -44,8 +44,6 @@ export function ServerMembersSidebar({ serverId }: ServerMembersSidebarProps) {
   const presences = useSocketStore((s) => s.presences);
   const { data: members = [] } = useServerMembers(serverId);
   useServerMembersRealtime(serverId);
-
-  console.log("members: ", members);
 
   const { data: bannedMembers = [] } = useBannedMembers(serverId);
   const { submit: kick, isPending: isKicking } = useKickMember(serverId, {

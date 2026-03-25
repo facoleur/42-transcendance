@@ -39,7 +39,6 @@ export const InviteFriendDialog = () => {
 
   const handleInvite = useCallback((friend: Friend) => {
     // Handle invite logic here
-    console.log("Inviting:", friend.username);
   }, []);
 
   return (
