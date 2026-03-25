@@ -71,7 +71,9 @@ export const serverService = {
         userId: string;
         serverId: string
     }) {
-        return serverRepo.leaveServer(data);
+        const result = await serverRepo.leaveServer(data);
+        pub.publish("server:left", JSON.stringify({ serverId: data.serverId, userId: data.userId }));
+        return result;
     },
 
     async kickServer(data: {
@@ -79,14 +81,18 @@ export const serverService = {
         serverId: string;
         targetUserId: string
     }) {
-        return serverRepo.kickServer(data);
+        const result = await serverRepo.kickServer(data);
+        pub.publish("server:left", JSON.stringify({ serverId: data.serverId, userId: data.targetUserId }));
+        return result;
     },
 
     async banServer(data: {
         userId: string;
         serverId: string;
     }) {
-        
+        await serverRepo.kickServer({ serverId: data.serverId, targetUserId: data.userId });
+        pub.publish("server:left", JSON.stringify({ serverId: data.serverId, userId: data.userId }));
+        pub.publish("server:banned", JSON.stringify({ serverId: data.serverId, userId: data.userId }));
         return serverBanRepo.createServerBan({
             userId: data.userId,
             serverId: data.serverId
@@ -106,7 +112,9 @@ export const serverService = {
         userId: string;
         serverId: string;
     }) {
-        return serverBanRepo.deleteServerBan(data);
+        const result = await serverBanRepo.deleteServerBan(data);
+        pub.publish("server:banned", JSON.stringify({ serverId: data.serverId, userId: data.userId }));
+        return result;
     },
 
     async promoteUser(data: {

@@ -24,7 +24,11 @@ sub.on("error", (err) => console.log("redis error:", err.message));
 
 sub.on("message", async (_, message) => {
     const { userId } = JSON.parse(message);
-    const channels = await userService.getUserChannels({ userId });
+    const [channels, servers] = await Promise.all([
+        userService.getUserChannels({ userId }),
+        userService.getUserServers({ userId }),
+    ]);
+    const serverIds = servers.map((s: { id: string }) => s.id);
 
-    await pub.publish("user:channels", JSON.stringify({ userId, channels}));
+    await pub.publish("user:channels", JSON.stringify({ userId, channels, serverIds }));
 })

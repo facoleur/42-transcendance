@@ -1,28 +1,25 @@
-// import { rooms } from "../server";
-
-
+import { io } from "../server";
 
 export const serverService = {
 
-    serverCreated(message: string) {
-        const server = JSON.parse(message);
-        console.log(server);
-        // if (!rooms[server.id]) {
-        //     rooms[server.id] = {
-        //         id: server.id,
-        //         users: new Set([server.userId]),
-        //         channels: new Set()
-        //     }
-        // }
-        // console.log("room: ", rooms);  
+    serverCreated(_message: string) {},
+
+    async serverJoined(message: string) {
+        const { id: serverId, userId } = JSON.parse(message);
+        await io.in(`user:${userId}`).socketsJoin(`server:${serverId}`);
+        io.to(`server:${serverId}`).emit("member:joined", { serverId });
+        io.to(`user:${userId}`).emit("server:added", { serverId });
     },
 
-    serverJoined(message: string) {
-        const server = JSON.parse(message);
-        console.log(server);
-        // if (rooms[server.id]) {
-        //     rooms[server.id].users.add(server.userId);
-        // }
-        // console.log("room: ", rooms);
+    async serverLeft(message: string) {
+        const { serverId, userId } = JSON.parse(message);
+        io.to(`server:${serverId}`).emit("member:left", { serverId });
+        io.to(`user:${userId}`).emit("server:removed", { serverId });
+        await io.in(`user:${userId}`).socketsLeave(`server:${serverId}`);
+    },
+
+    async serverBanned(message: string) {
+        const { serverId } = JSON.parse(message);
+        io.to(`server:${serverId}`).emit("member:banned", { serverId });
     }
 }

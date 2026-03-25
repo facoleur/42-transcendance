@@ -51,6 +51,8 @@ import { userService } from "./user.service";
 const handlers = {
   "server:created": serverService.serverCreated,
   "server:joined": serverService.serverJoined,
+  "server:left": serverService.serverLeft,
+  "server:banned": serverService.serverBanned,
   "message:created": messageService.messageCreated,
   "channel:created": channelService.channelCreated,
   "user:channels": userService.onUserConnected,

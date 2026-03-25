@@ -6,6 +6,7 @@ import { UserControlPanel } from "@/components/user-control-panel";
 import { useUserServers } from "@/hooks/servers/use-user-servers";
 import useSetup from "@/hooks/setup/use-setup";
 import { useFriendsRealtime } from "@/hooks/friends/use-friends-realtime";
+import { useServersRealtime } from "@/hooks/servers/use-servers-realtime";
 import { usePresence } from "@/hooks/use-presence";
 import { useRequireAuth } from "@/hooks/use-require-auth";
 import { VoiceProvider, useVoice } from "@/lib/voice-context";
@@ -21,6 +22,7 @@ function Layout({ children, sidebar, members }: Props) {
   const { user, isLoading } = useRequireAuth();
   usePresence(user?.id);
   useFriendsRealtime();
+  useServersRealtime();
 
   const { data: servers } = useUserServers();
   const { data: setup } = useSetup();

@@ -67,7 +67,6 @@ export function MemberItem({
           size="sm"
           showUsername={false}
           username={member.username}
-          // status={isUser ? "online" : (status ?? "offline")}
           status={status}
           avatar={member.avatarUrl}
         />

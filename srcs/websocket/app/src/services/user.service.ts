@@ -4,15 +4,20 @@ import { io } from "../server";
 export const userService = {
 
     async onUserConnected(message: string) {
-        const { userId, channels } = JSON.parse(message);
+        const { userId, channels, serverIds } = JSON.parse(message);
 
         await joinChannelRooms(userId, channels.map((ch: { id: string }) => ch.id));
+        await joinServerRooms(userId, serverIds ?? []);
         broadcastPresence(userId);
     }
 }
 
 async function joinChannelRooms(userId: string, channelIds: string[]) {
     await io.in(`user:${userId}`).socketsJoin(channelIds);
+}
+
+async function joinServerRooms(userId: string, serverIds: string[]) {
+    await io.in(`user:${userId}`).socketsJoin(serverIds.map(id => `server:${id}`));
 }
 
 async function broadcastPresence(userId: string) {
