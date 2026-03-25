@@ -108,8 +108,8 @@ make prod-logs SERVICE=backend
    ```
 2. Add the **public key** to the VPS:
    ```bash
-   ssh-copy-id -i ~/.ssh/concord_deploy.pub root@72.62.20.8
-   ```
+****   ssh-copy-id -i ~/.ssh/concord_deploy.pub root@72.62.20.8
+**  ** ```
 3. In GitLab → **Settings → CI/CD → Variables**, add:
    - `SSH_PRIVATE_KEY` — contents of `~/.ssh/concord_deploy` (type: File, masked)
    - `PROD_HOST` — `72.62.20.8`
