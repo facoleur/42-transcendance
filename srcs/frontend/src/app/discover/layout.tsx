@@ -1,6 +1,6 @@
 "use client";
 
-import { AppShell } from "@/components/app-shell";
+import { ServerRail } from "@/components/server-rail";
 import { UserControlPanel } from "@/components/user-control-panel";
 import { useUserServers } from "@/hooks/servers/use-user-servers";
 import useSetup from "@/hooks/setup/use-setup";
