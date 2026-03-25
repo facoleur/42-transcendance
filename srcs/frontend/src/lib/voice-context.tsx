@@ -8,7 +8,11 @@ type VoiceContext = ReturnType<typeof useVoiceChannel>;
 const VoiceContext = createContext<VoiceContext | null>(null);
 
 export function VoiceProvider({ children }: { children: React.ReactNode }) {
-  return <VoiceContext.Provider value={useVoiceChannel()}>{children}</VoiceContext.Provider>;
+  return (
+    <VoiceContext.Provider value={useVoiceChannel()}>
+      {children}
+    </VoiceContext.Provider>
+  );
 }
 
 export function useVoice() {

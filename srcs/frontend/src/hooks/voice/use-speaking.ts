@@ -10,7 +10,9 @@ export function useSpeakingDetection() {
   const ctx = useRef<AudioContext | null>(null);
   const analysers = useRef<Map<string, AnalyserNode>>(new Map());
   const poll = useRef<ReturnType<typeof setInterval> | null>(null);
-  const onUpdateRef = useRef<((speaking: Record<string, boolean>) => void) | null>(null);
+  const onUpdateRef = useRef<
+    ((speaking: Record<string, boolean>) => void) | null
+  >(null);
 
   function track(peerId: string, stream: MediaStream) {
     if (!ctx.current) ctx.current = new AudioContext();
@@ -38,7 +40,10 @@ export function useSpeakingDetection() {
   }
 
   function stop() {
-    if (poll.current) { clearInterval(poll.current); poll.current = null; }
+    if (poll.current) {
+      clearInterval(poll.current);
+      poll.current = null;
+    }
     ctx.current?.close();
     ctx.current = null;
     analysers.current.clear();

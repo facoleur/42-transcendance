@@ -11,6 +11,7 @@ This document covers all required backend fixes and additions derived from the f
 **Root cause:** `serverHandler.createServerChannel` calls `channelService.createChannel` without wrapping it in a try/catch for Prisma unique-constraint violations (`P2002`). The 409 guard exists in `channelHandler.createChannel` (the standalone channel route) but was never added to the server-scoped handler.
 
 **Fix — `server.handler.ts` (`createServerChannel`)**
+
 ```ts
 async createServerChannel(req) {
     if (!req.serverRole || req.serverRole.role !== 'admin')
@@ -39,6 +40,7 @@ async createServerChannel(req) {
 **Fix — three layers:**
 
 **`serverBan.repo.ts`** — add `deleteServerBan`:
+
 ```ts
 async deleteServerBan(data: { userId: string; serverId: string }) {
     return prisma.serverBan.delete({
@@ -53,6 +55,7 @@ async deleteServerBan(data: { userId: string; serverId: string }) {
 ```
 
 **`server.service.ts`** — add `unbanServer`:
+
 ```ts
 async unbanServer(data: { userId: string; serverId: string }) {
     return serverBanRepo.deleteServerBan(data);
@@ -60,6 +63,7 @@ async unbanServer(data: { userId: string; serverId: string }) {
 ```
 
 **`server.handler.ts`** — implement `unbanServer`:
+
 ```ts
 async unbanServer(req: FastifyRequest<{
     Params: { serverId: string; targetUserId: string }
@@ -84,6 +88,7 @@ async unbanServer(req: FastifyRequest<{
 **Root cause:** `userBlockRepo.getUserBlocks` returns raw `UserBlock` records (`{ id, userId, blockedUserId, createdAt }`) with no include. The response serializer or consumer fails because `blockedUser` is not populated.
 
 **Fix — `userBlock.repo.ts`** — include `blockedUser`, map to user objects:
+
 ```ts
 async getUserBlocks(data: { userId: string }) {
     const blocks = await prisma.userBlock.findMany({
@@ -107,6 +112,7 @@ async getUserBlocks(data: { userId: string }) {
 **Root cause:** `serverRepo.getServerUsers` queries `serverRole` with `select: { user: true }` and maps to bare user objects, discarding the role.
 
 **Fix — `server.repo.ts`** (`getServerUsers`):
+
 ```ts
 async getServerUsers(data: { serverId: string }) {
     const roles = await prisma.serverRole.findMany({
@@ -121,6 +127,7 @@ async getServerUsers(data: { serverId: string }) {
 ```
 
 New response shape per item:
+
 ```json
 { "id": "...", "username": "...", "avatar": null, "bio": null, "role": "admin" }
 ```
@@ -132,6 +139,7 @@ New response shape per item:
 **Root cause:** `requestRepo.getUserRequestsSent/Received` use bare `findMany` without including the related user.
 
 **Fix — `request.repo.ts`**:
+
 ```ts
 async getUserRequestsSent(data: { userId: string }) {
     return prisma.request.findMany({
@@ -153,6 +161,7 @@ async getUserRequestsReceived(data: { userId: string }) {
 ```
 
 New response shape per item:
+
 ```json
 {
   "id": "...",
@@ -171,6 +180,7 @@ New response shape per item:
 **Root cause:** `messageRepo.getMessages` uses bare `findMany` without including the author.
 
 **Fix — `message.repo.ts`** (`getMessages`):
+
 ```ts
 async getMessages(data: { userId: string; channelId: string }) {
     return prisma.message.findMany({
@@ -184,6 +194,7 @@ async getMessages(data: { userId: string; channelId: string }) {
 ```
 
 New response shape per item:
+
 ```json
 {
   "id": "...",
@@ -204,6 +215,7 @@ New response shape per item:
 Returns the calling user's role in the given server (useful to determine UI permissions without fetching all users).
 
 **`server.handler.ts`** — add `getServerMe`:
+
 ```ts
 async getServerMe(req: FastifyRequest<{ Params: { serverId: string } }>) {
     if (!req.serverRole)
@@ -213,17 +225,20 @@ async getServerMe(req: FastifyRequest<{ Params: { serverId: string } }>) {
 ```
 
 **`servers.routes.ts`** — register before `/:serverId`:
+
 ```ts
 app.get("/api/servers/:serverId/me", {
-    preHandler: [app.requireAuth, serverHandler.validate],
-    handler: serverHandler.getServerMe
+  preHandler: [app.requireAuth, serverHandler.validate],
+  handler: serverHandler.getServerMe,
 });
 ```
 
 Response:
+
 ```json
 { "role": "admin" }
 ```
+
 or 403 if not a member.
 
 ---
@@ -233,6 +248,7 @@ or 403 if not a member.
 Admin-only. Promotes a server member to `admin`.
 
 **`serverRole.repo.ts`** — add `updateServerRole`:
+
 ```ts
 async updateServerRole(data: { userId: string; serverId: string; role: 'admin' | 'user' }) {
     return prisma.serverRole.update({
@@ -245,6 +261,7 @@ async updateServerRole(data: { userId: string; serverId: string; role: 'admin' |
 ```
 
 **`server.service.ts`** — add `promoteUser`:
+
 ```ts
 async promoteUser(data: { serverId: string; targetUserId: string; role: 'admin' | 'user' }) {
     return serverRoleRepo.updateServerRole({
@@ -256,6 +273,7 @@ async promoteUser(data: { serverId: string; targetUserId: string; role: 'admin' 
 ```
 
 **`server.handler.ts`** — add `updateServerUser`:
+
 ```ts
 async updateServerUser(req: FastifyRequest<{
     Params: { serverId: string; targetUserId: string };
@@ -280,14 +298,16 @@ async updateServerUser(req: FastifyRequest<{
 ```
 
 **`servers.routes.ts`** — register (must come before `DELETE /users/:targetUserId`):
+
 ```ts
 app.patch("/api/servers/:serverId/users/:targetUserId", {
-    preHandler: [app.requireAuth, serverHandler.validate],
-    handler: serverHandler.updateServerUser
+  preHandler: [app.requireAuth, serverHandler.validate],
+  handler: serverHandler.updateServerUser,
 });
 ```
 
 Request body:
+
 ```json
 { "role": "admin" }
 ```
@@ -297,12 +317,14 @@ Request body:
 ### 3.3 `GET /api/users/me/friends/:friendId` — get a specific friend by ID
 
 **`user.repo.ts`** — `getUserFriend` already exists, just expose it:
+
 ```ts
 // Already in user.repo.ts:
 async getUserFriend(data: { userId: string; targetUserId: string }) { ... }
 ```
 
 **`user.service.ts`** — add `getUserFriend`:
+
 ```ts
 async getUserFriend(data: { userId: string; targetUserId: string }) {
     return userRepo.getUserFriend(data);
@@ -310,6 +332,7 @@ async getUserFriend(data: { userId: string; targetUserId: string }) {
 ```
 
 **`user.handler.ts`** — add `getUserFriendById`:
+
 ```ts
 async getUserFriendById(req: FastifyRequest<{ Params: { friendId: string } }>) {
     const friend = await userService.getUserFriend({
@@ -323,10 +346,11 @@ async getUserFriendById(req: FastifyRequest<{ Params: { friendId: string } }>) {
 ```
 
 **`users.routes.ts`** — register:
+
 ```ts
 app.get("/api/users/me/friends/:friendId", {
-    preHandler: app.requireAuth,
-    handler: userHandler.getUserFriendById
+  preHandler: app.requireAuth,
+  handler: userHandler.getUserFriendById,
 });
 ```
 
@@ -339,6 +363,7 @@ app.get("/api/users/me/friends/:friendId", {
 **Root cause:** `serverHandler.leaveServer` has no guard preventing the last admin from leaving.
 
 **Fix — `server.handler.ts`** (`leaveServer`):
+
 ```ts
 async leaveServer(req) {
     const role = req.serverRole;
@@ -362,6 +387,7 @@ async leaveServer(req) {
 ```
 
 To avoid importing Prisma directly in the handler, expose a helper in `serverRoleRepo`:
+
 ```ts
 // serverRole.repo.ts
 async countAdmins(data: { serverId: string }) {
@@ -370,6 +396,7 @@ async countAdmins(data: { serverId: string }) {
     });
 }
 ```
+
 Then call `serverRoleRepo.countAdmins(...)` in the handler.
 
 ---
@@ -380,11 +407,11 @@ Then call `serverRoleRepo.countAdmins(...)` in the handler.
 
 The `PATCH /api/users/me/friends` endpoint accepts a `status` field in the body. Available values:
 
-| Value | Who can use it | Effect |
-|---|---|---|
+| Value      | Who can use it              | Effect                                                       |
+| ---------- | --------------------------- | ------------------------------------------------------------ |
 | `"accept"` | The receiver of the request | Accepts the pending request, creates friendship + DM channel |
-| `"reject"` | The receiver of the request | Rejects the pending request, deletes it |
-| `"cancel"` | The sender of the request | Cancels the outgoing pending request, deletes it |
+| `"reject"` | The receiver of the request | Rejects the pending request, deletes it                      |
+| `"cancel"` | The sender of the request   | Cancels the outgoing pending request, deletes it             |
 
 The `GET /api/users/me/friends` endpoint returns confirmed friends (no `status` field — these are accepted relationships).
 
@@ -394,16 +421,16 @@ The `GET /api/users/me/requestsSent` and `requestsReceived` endpoints return pen
 
 ## 6. Change Summary Table
 
-| # | Endpoint | Type | Layer(s) touched |
-|---|---|---|---|
-| 1.1 | `POST /api/servers/:id/channels` | Bug fix (500 → 409) | `server.handler.ts` |
-| 1.2 | `DELETE /api/servers/:id/bans/:uid` | Bug fix (noop → implemented) | `serverBan.repo.ts`, `server.service.ts`, `server.handler.ts` |
-| 1.3 | `GET /api/users/me/blocks` | Bug fix (500 → 200) | `userBlock.repo.ts` |
-| 2.1 | `GET /api/servers/:id/users` | Enhancement (add `role` field) | `server.repo.ts` |
-| 2.2 | `GET /api/users/me/requests*` | Enhancement (add user object) | `request.repo.ts` |
-| 2.3 | `GET /api/channels/:id/messages` | Enhancement (add `user` object) | `message.repo.ts` |
-| 3.1 | `GET /api/servers/:id/me` *(new)* | New endpoint | route + `server.handler.ts` |
-| 3.2 | `PATCH /api/servers/:id/users/:uid` *(new)* | New endpoint | route + handler + service + `serverRole.repo.ts` |
-| 3.3 | `GET /api/users/me/friends/:id` *(new)* | New endpoint | route + `user.handler.ts` + `user.service.ts` |
-| 4.1 | `DELETE /api/servers/:id/users/me` | Logic fix (last admin guard) | `server.handler.ts`, `serverRole.repo.ts` |
-| 5.1 | `PATCH /api/users/me/friends` | Docs only | — |
+| #   | Endpoint                                    | Type                            | Layer(s) touched                                              |
+| --- | ------------------------------------------- | ------------------------------- | ------------------------------------------------------------- |
+| 1.1 | `POST /api/servers/:id/channels`            | Bug fix (500 → 409)             | `server.handler.ts`                                           |
+| 1.2 | `DELETE /api/servers/:id/bans/:uid`         | Bug fix (noop → implemented)    | `serverBan.repo.ts`, `server.service.ts`, `server.handler.ts` |
+| 1.3 | `GET /api/users/me/blocks`                  | Bug fix (500 → 200)             | `userBlock.repo.ts`                                           |
+| 2.1 | `GET /api/servers/:id/users`                | Enhancement (add `role` field)  | `server.repo.ts`                                              |
+| 2.2 | `GET /api/users/me/requests*`               | Enhancement (add user object)   | `request.repo.ts`                                             |
+| 2.3 | `GET /api/channels/:id/messages`            | Enhancement (add `user` object) | `message.repo.ts`                                             |
+| 3.1 | `GET /api/servers/:id/me` _(new)_           | New endpoint                    | route + `server.handler.ts`                                   |
+| 3.2 | `PATCH /api/servers/:id/users/:uid` _(new)_ | New endpoint                    | route + handler + service + `serverRole.repo.ts`              |
+| 3.3 | `GET /api/users/me/friends/:id` _(new)_     | New endpoint                    | route + `user.handler.ts` + `user.service.ts`                 |
+| 4.1 | `DELETE /api/servers/:id/users/me`          | Logic fix (last admin guard)    | `server.handler.ts`, `serverRole.repo.ts`                     |
+| 5.1 | `PATCH /api/users/me/friends`               | Docs only                       | —                                                             |

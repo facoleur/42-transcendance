@@ -158,11 +158,7 @@ function ProfileSection() {
       <h2>Profile</h2>
 
       <div className="flex items-center gap-4">
-        <UploadImage
-          src={user.avatar}
-          shape="circle"
-          onUpload={uploadAvatar}
-        />
+        <UploadImage src={user.avatar} shape="circle" onUpload={uploadAvatar} />
         <span className="text-muted-foreground text-sm">
           Click to change avatar
         </span>

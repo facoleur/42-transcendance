@@ -30,7 +30,9 @@ export function usePresence(currentUserId?: string) {
         "presence:get",
         friends.map((f) => f.id),
         (statuses: Record<string, UserStatus>) => {
-          Object.entries(statuses).forEach(([id, status]) => updateStatus(id, status));
+          Object.entries(statuses).forEach(([id, status]) =>
+            updateStatus(id, status),
+          );
         },
       );
     };
@@ -52,7 +54,9 @@ export function usePresence(currentUserId?: string) {
       if (event.type !== "updated") return;
       const key = event.query.queryKey;
       if (key[0] !== "friends" || key.length !== 1) return;
-      const friends = queryClient.getQueryData<Friend[]>(queryKeys.friends.all());
+      const friends = queryClient.getQueryData<Friend[]>(
+        queryKeys.friends.all(),
+      );
       if (friends?.length) fetchFriendPresence(friends);
     });
 

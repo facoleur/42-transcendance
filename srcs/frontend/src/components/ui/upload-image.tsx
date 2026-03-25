@@ -53,7 +53,9 @@ export function UploadImage({
       />
 
       {displayed ? (
-        <div className={cn("group hover:bg-base-200 relative h-20 w-20", rounded)}>
+        <div
+          className={cn("group hover:bg-base-200 relative h-20 w-20", rounded)}
+        >
           <Image
             src={displayed}
             alt="Preview"

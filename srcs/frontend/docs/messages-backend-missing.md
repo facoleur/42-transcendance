@@ -43,6 +43,7 @@ The frontend emits `join_room` and `leave_room` on mount/unmount of any chat vie
 **File:** `srcs/websocket/app/src/server.ts`
 
 **Fix:**
+
 ```ts
 socket.on("join_room", ({ room }: { room: string }) => socket.join(room));
 socket.on("leave_room", ({ room }: { room: string }) => socket.leave(room));
@@ -57,6 +58,7 @@ socket.on("leave_room", ({ room }: { room: string }) => socket.leave(room));
 **File:** `srcs/websocket/app/src/services/message.service.ts`
 
 **Fix:** Emit directly to the channel room:
+
 ```ts
 io.to(`channel:${msg.channelId}`).emit("message:created", msg);
 ```
@@ -65,20 +67,21 @@ io.to(`channel:${msg.channelId}`).emit("message:created", msg);
 
 ## Summary
 
-| File | Change |
-|---|---|
-| `backend/message.handler.ts` | Read `channelId` from querystring |
-| `backend/message.service.ts` | Pass `channelId` through |
-| `backend/message.repo.ts` | Filter by `channelId`, add `include: { user: true }` on get & create |
-| `backend/message.schema.ts` | Add querystring schema for `getMessages` |
-| `websocket/server.ts` | Add `join_room` / `leave_room` handlers |
-| `websocket/message.service.ts` | Emit to `channel:${msg.channelId}` instead of `room.id` |
+| File                           | Change                                                               |
+| ------------------------------ | -------------------------------------------------------------------- |
+| `backend/message.handler.ts`   | Read `channelId` from querystring                                    |
+| `backend/message.service.ts`   | Pass `channelId` through                                             |
+| `backend/message.repo.ts`      | Filter by `channelId`, add `include: { user: true }` on get & create |
+| `backend/message.schema.ts`    | Add querystring schema for `getMessages`                             |
+| `websocket/server.ts`          | Add `join_room` / `leave_room` handlers                              |
+| `websocket/message.service.ts` | Emit to `channel:${msg.channelId}` instead of `room.id`              |
 
 ---
 
 ## Frontend (also needs fixing, blocked by the above)
 
 Once the backend is fixed:
+
 - `use-channel-messages.ts`: `sendMessage` must use `api.post('/messages', { text, channelId })` instead of `socket.send("message:send", ...)`
 - `use-channel-messages.ts`: listen for `message:created` not `message:new`
 - `services/queries/messages.ts`: map API response fields (`text` → `content`, `user.username` → `author`)

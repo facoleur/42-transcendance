@@ -56,10 +56,12 @@ docker logs websocket
 ### 3. Add each other as friends
 
 In **Window A** (`user_a`):
+
 - Go to **Friends** → **Add Friend** → enter `user_b`'s username
 - Send the request
 
 In **Window B** (`user_b`):
+
 - Go to **Pending Requests** → accept the request from `user_a`
 
 Both should now appear in each other's friend list.
@@ -83,11 +85,13 @@ In **Window A**, type a message and send.
 **What to observe in DevTools → Network → WS frames:**
 
 Window A (sender) — outgoing frame:
+
 ```json
-["message:send", {"recipientId": "<user_b_id>", "content": "hello"}]
+["message:send", { "recipientId": "<user_b_id>", "content": "hello" }]
 ```
 
 Window B (receiver) — incoming frame:
+
 ```json
 ["message:new", {"id": "...", "content": "hello", "senderId": "...", ...}]
 ```
@@ -99,11 +103,13 @@ Window B (receiver) — incoming frame:
 ### Bug 1 — Event name mismatch (messages never appear in real time)
 
 `message.handler.ts` emits using the Redis channel name as the event:
+
 ```ts
-io.to(channelId).emit(channel, msg);  // channel = "/api/messages/create"
+io.to(channelId).emit(channel, msg); // channel = "/api/messages/create"
 ```
 
 But the frontend (`use-direct-messages.ts`, `use-channel-messages.ts`) listens for:
+
 ```ts
 socket.on("message:new", ...)
 ```
@@ -111,6 +117,7 @@ socket.on("message:new", ...)
 These don't match → messages are broadcast by the server but the client never catches them.
 
 **Fix:** change the emit in `message.handler.ts`:
+
 ```ts
 io.to(channelId).emit("message:new", msg);
 ```
@@ -120,6 +127,7 @@ io.to(channelId).emit("message:new", msg);
 ### Bug 2 — `join_room` / `leave_room` not handled server-side
 
 The frontend sends these events when entering/leaving a DM:
+
 ```ts
 socket.send("join_room", { room: `dm:${recipientId}` });
 socket.send("leave_room", { room: `dm:${recipientId}` });
@@ -143,12 +151,14 @@ docker logs -f websocket
 ```
 
 When **Window A** connects, you should see:
+
 ```
 io.use: { id: 'uuid-a', name: 'user_a' }
 socket uuid-a joined room <dmChannelId>
 ```
 
 When a message is sent from the backend, Redis publishes to `/api/messages/create`, and you should see:
+
 ```
 Got message from channel:  /api/messages/create
 [onMessageNew]: { id: '...', content: 'hello', channelId: '...' }

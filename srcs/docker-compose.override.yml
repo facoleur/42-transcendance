@@ -1,4 +1,4 @@
-# Dev overrides — auto-loaded by `docker compose up`
+  # Dev overrides — auto-loaded by `docker compose up`
 # Adds volume mounts, dev ports, watch mode, and dev commands
 
 services:
@@ -23,6 +23,7 @@ services:
           target: /app
 
   frontend:
+    command: npm run dev
     ports:
       - 3000:3000
     develop:
@@ -30,6 +31,9 @@ services:
         - action: sync
           path: ./frontend
           target: /app
+          ignore:
+            - node_modules/
+            - .next/
     environment:
       - WATCHPACK_POLLING=true
       - NEXT_PUBLIC_BASE_URL=http://localhost/api

@@ -11,7 +11,9 @@ export function useUploadServerLogo(serverId: string) {
     mutationFn: (file: File) => serverQueries.uploadLogo(serverId, file),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.servers.joined() });
-      queryClient.invalidateQueries({ queryKey: queryKeys.servers.detail(serverId) });
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.servers.detail(serverId),
+      });
     },
   });
 }

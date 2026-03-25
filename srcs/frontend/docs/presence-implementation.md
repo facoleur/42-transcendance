@@ -75,14 +75,14 @@ User closes tab / navigates away
 
 ## Key Files
 
-| File | Role |
-|---|---|
-| `srcs/websocket/app/src/server.ts` | Connect/disconnect handlers, Redis presence, `presence:get` RPC |
-| `srcs/websocket/app/src/services/user.service.ts` | Room management, broadcast on connect |
-| `srcs/frontend/src/hooks/use-presence.ts` | Socket listeners + React Query cache patching |
-| `srcs/frontend/src/app/channels/layout.tsx` | Mounts `usePresence()` and `useFriendsRealtime()` |
-| `srcs/frontend/src/lib/socket-store.ts` | Zustand-based socket singleton |
-| `srcs/frontend/src/lib/socket-init.tsx` | Connects socket on mount, disconnects on unmount |
+| File                                              | Role                                                            |
+| ------------------------------------------------- | --------------------------------------------------------------- |
+| `srcs/websocket/app/src/server.ts`                | Connect/disconnect handlers, Redis presence, `presence:get` RPC |
+| `srcs/websocket/app/src/services/user.service.ts` | Room management, broadcast on connect                           |
+| `srcs/frontend/src/hooks/use-presence.ts`         | Socket listeners + React Query cache patching                   |
+| `srcs/frontend/src/app/channels/layout.tsx`       | Mounts `usePresence()` and `useFriendsRealtime()`               |
+| `srcs/frontend/src/lib/socket-store.ts`           | Zustand-based socket singleton                                  |
+| `srcs/frontend/src/lib/socket-init.tsx`           | Connects socket on mount, disconnects on unmount                |
 
 ---
 
@@ -103,6 +103,7 @@ if (friends?.length) {
 ```
 
 On a hard reload:
+
 1. The layout mounts → `usePresence` effect runs immediately
 2. The friends query (`/api/users/me/friends`) hasn't resolved yet
 3. `queryClient.getQueryData(...)` returns `undefined`
@@ -162,7 +163,9 @@ useEffect(() => {
   if (!friends?.length) return;
   const friendIds = friends.map((f) => f.id);
   socket.emit("presence:get", friendIds, (statuses) => {
-    Object.entries(statuses).forEach(([id, status]) => updateStatus(id, status));
+    Object.entries(statuses).forEach(([id, status]) =>
+      updateStatus(id, status),
+    );
   });
 }, [friends]); // re-runs when friends data arrives
 ```
@@ -178,9 +181,15 @@ Or more robustly, listen to cache changes via a query observer so this fires eve
 socket.on("connect", () => {
   const friends = queryClient.getQueryData<Friend[]>(queryKeys.friends.all());
   if (friends?.length) {
-    socket.emit("presence:get", friends.map(f => f.id), (statuses) => {
-      Object.entries(statuses).forEach(([id, status]) => updateStatus(id, status));
-    });
+    socket.emit(
+      "presence:get",
+      friends.map((f) => f.id),
+      (statuses) => {
+        Object.entries(statuses).forEach(([id, status]) =>
+          updateStatus(id, status),
+        );
+      },
+    );
   }
 });
 ```
@@ -216,9 +225,12 @@ Currently `presenceCache` exists to prevent React Query timing races. With prope
 If `getPresenceStatus(userId)` is needed outside of React context, read from the query client directly:
 
 ```ts
-export function getPresenceStatus(userId: string, queryClient: QueryClient): UserStatus {
+export function getPresenceStatus(
+  userId: string,
+  queryClient: QueryClient,
+): UserStatus {
   const friends = queryClient.getQueryData<Friend[]>(queryKeys.friends.all());
-  return friends?.find(f => f.id === userId)?.status ?? "offline";
+  return friends?.find((f) => f.id === userId)?.status ?? "offline";
 }
 ```
 
@@ -258,8 +270,8 @@ friends query resolves
 
 ## Events Reference
 
-| Event | Direction | Payload | When |
-|---|---|---|---|
-| `user:online` | server → client | `{ userId: string }` | A user connects |
-| `user:offline` | server → client | `{ userId: string }` | A user disconnects (last socket) |
+| Event          | Direction             | Payload              | When                                  |
+| -------------- | --------------------- | -------------------- | ------------------------------------- |
+| `user:online`  | server → client       | `{ userId: string }` | A user connects                       |
+| `user:offline` | server → client       | `{ userId: string }` | A user disconnects (last socket)      |
 | `presence:get` | client → server (RPC) | `string[]` (userIds) | Client requests batch status snapshot |

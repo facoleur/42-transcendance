@@ -48,6 +48,7 @@ function useAddFriend() {
 > **Call the mutation hook inside the component that owns the interaction, not in a parent.**
 
 A dialog is the interaction owner when it:
+
 - holds the form state
 - triggers the submit action
 - displays loading / success / error feedback
@@ -62,7 +63,13 @@ The parent that renders it (`MeSidebar`, etc.) knows nothing about the mutation.
 ```tsx
 // components/add-friend-dialog.tsx
 export const AddFriendDialog = ({ trigger }: AddFriendDialogProps) => {
-  const { mutate: addFriend, isPending, isSuccess, isError, error } = useAddFriend();
+  const {
+    mutate: addFriend,
+    isPending,
+    isSuccess,
+    isError,
+    error,
+  } = useAddFriend();
 
   return (
     <Dialog>
@@ -95,7 +102,8 @@ function useCreateServer() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (data: { name: string; icon?: File }) => serverQueries.create(data),
+    mutationFn: (data: { name: string; icon?: File }) =>
+      serverQueries.create(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.servers.all() });
     },
@@ -109,7 +117,11 @@ export default useCreateServer;
 
 ```tsx
 // components/create-server-dialog.tsx
-export const CreateServerDialog = ({ children }: { children?: React.ReactNode }) => {
+export const CreateServerDialog = ({
+  children,
+}: {
+  children?: React.ReactNode;
+}) => {
   const [name, setName] = useState("");
   const [icon, setIcon] = useState<File | undefined>();
   const { mutate: createServer, isPending } = useCreateServer();
@@ -119,7 +131,10 @@ export const CreateServerDialog = ({ children }: { children?: React.ReactNode })
       <DialogTrigger>{children ?? <IconPlus />}</DialogTrigger>
       <DialogContent>
         ...
-        <Button onClick={() => createServer({ name, icon })} disabled={isPending}>
+        <Button
+          onClick={() => createServer({ name, icon })}
+          disabled={isPending}
+        >
           Create Server
         </Button>
       </DialogContent>
@@ -153,9 +168,9 @@ useMutation({
 
 ## Summary
 
-| Scenario | Where to call the hook |
-|---|---|
-| Displaying a list (query) | Component that renders the list |
-| Dialog with a form (mutation) | Inside the dialog |
-| Multiple components need the same query | Each calls the hook — TanStack deduplicates automatically |
+| Scenario                                 | Where to call the hook                                    |
+| ---------------------------------------- | --------------------------------------------------------- |
+| Displaying a list (query)                | Component that renders the list                           |
+| Dialog with a form (mutation)            | Inside the dialog                                         |
+| Multiple components need the same query  | Each calls the hook — TanStack deduplicates automatically |
 | Parent needs to react to mutation result | Handle in `onSuccess` with `useRouter` or a callback prop |

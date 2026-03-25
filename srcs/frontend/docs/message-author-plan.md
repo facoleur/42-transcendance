@@ -5,6 +5,7 @@
 There are two code paths that deliver messages to the frontend:
 
 ### Path A — Initial load (works correctly)
+
 ```
 GET /api/channels/:channelId/messages
   → messageRepo.getMessages  (findMany WITH include user)
@@ -13,6 +14,7 @@ GET /api/channels/:channelId/messages
 ```
 
 ### Path B — Real-time (broken)
+
 ```
 POST /api/messages
   → messageRepo.createMessage  (create WITHOUT include user)
@@ -70,7 +72,12 @@ then carries `user` automatically, so the websocket server needs zero changes.
 type User = { id: string; username: string; email: string };
 
 // after
-type User = { id: string; username: string; email: string; avatar: string | null };
+type User = {
+  id: string;
+  username: string;
+  email: string;
+  avatar: string | null;
+};
 ```
 
 ---
@@ -83,7 +90,7 @@ Uncomment `authorAvatar` so it can be passed through the group:
 export type MessageGroup = {
   id: string;
   authorId: string;
-  authorAvatar?: string | null;   // was commented out
+  authorAvatar?: string | null; // was commented out
   author: string;
   messages: Message[];
 };
@@ -99,7 +106,7 @@ Populate `authorAvatar` from `msg.user.avatar`:
 groups.push({
   id: msg.id,
   authorId: msg.userId,
-  authorAvatar: msg.user?.avatar,   // add this
+  authorAvatar: msg.user?.avatar, // add this
   author: msg.user?.username ?? msg.userId,
   messages: [msg],
 });
@@ -137,13 +144,13 @@ The final `setQueryData` callback becomes the original 3 lines again.
 
 ## Why this is the best approach
 
-| Concern | This approach |
-|---|---|
-| **Correctness** | Both load and real-time paths return identical message shapes |
-| **Performance** | One extra JOIN on write — negligible; avoids any extra HTTP round-trips |
-| **Simplicity** | Single source of truth: the repo layer, same as `getMessages` |
-| **No duplication** | Frontend does not need to re-fetch, enrich, or patch messages |
-| **No schema change** | `prisma/schema.prisma` is untouched |
+| Concern              | This approach                                                           |
+| -------------------- | ----------------------------------------------------------------------- |
+| **Correctness**      | Both load and real-time paths return identical message shapes           |
+| **Performance**      | One extra JOIN on write — negligible; avoids any extra HTTP round-trips |
+| **Simplicity**       | Single source of truth: the repo layer, same as `getMessages`           |
+| **No duplication**   | Frontend does not need to re-fetch, enrich, or patch messages           |
+| **No schema change** | `prisma/schema.prisma` is untouched                                     |
 
 The alternative (enriching in the frontend from cache) breaks on empty channels and
 requires keeping workaround logic in sync with the data shape indefinitely.
