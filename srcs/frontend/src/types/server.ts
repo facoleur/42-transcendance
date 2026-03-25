@@ -8,7 +8,7 @@ export type BaseServer = {
 };
 
 export type UserServer = BaseServer & {
-  role: "admin" | "member";
+  role: "admin" | "member" | "owner";
 };
 
 export type ServerMember = {

@@ -20,7 +20,7 @@ const MessageGroup = ({ group }: MessageGroupProps) => {
           <div className="w-8 shrink-0 pt-1.5 pl-1.5">
             {i === 0 && (
               <Avatar size="sm">
-                <AvatarImage src={group.authorAvatar} />
+                <AvatarImage src={group.authorAvatar ?? ""} />
                 <AvatarFallback>{getInitials(group.author)}</AvatarFallback>
               </Avatar>
             )}

@@ -15,7 +15,7 @@ function statusMessage(status: number): string {
 type Options<TInput, TData> = {
   schema?: ZodSchema<TInput>;
   mutationFn: (data: TInput) => Promise<TData>;
-  onSuccess?: (data: TData) => void;
+  onSuccess?: (data: TData) => void | Promise<void>;
   invalidate?: QueryKey[];
   /** Override error messages per HTTP status code, or "default" for everything else. */
   errorMessages?: Partial<Record<number | "default", string>>;
