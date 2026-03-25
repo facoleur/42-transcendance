@@ -4,22 +4,29 @@ import { DmsList } from "@/components/dms-list";
 import { Sidebar } from "@/components/ui/sidebar";
 import { Label } from "@/components/ui/typography";
 import useDmList from "@/hooks/dms/use-dms-list";
-import { ChannelMessage } from "@/types/dm";
-import { IconHandLoveYou, IconMessage, IconUsers } from "@tabler/icons-react";
+import {
+  IconHandLoveYou,
+  IconMessage,
+  IconUsers,
+  IconUserScan,
+} from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { NewDmDialog } from "./new-dm-dialog";
 
-type MeSidebarProps = {
-  directMessages: ChannelMessage[];
-};
-
 export const MeSidebar = () => {
   const { data: directMessages = [] } = useDmList();
+
+  console.log({ directMessages });
 
   const t = useTranslations("me");
 
   const linkItems = [
+    {
+      label: t("profile"),
+      icon: <IconUserScan size={16} />,
+      href: "/channels/me/profile",
+    },
     {
       label: t("friends"),
       icon: <IconUsers size={16} />,

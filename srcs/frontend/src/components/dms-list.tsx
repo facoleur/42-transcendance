@@ -18,8 +18,6 @@ type DmListItemProps = {
 const DmListItem = ({ dm }: DmListItemProps) => {
   const recipientStatus = useUserStatus(String(dm.recipientId));
 
-  console.log("from dm list: ", dm.name, dm.recipientId, recipientStatus);
-
   return (
     <Link
       href={`/channels/me/${dm.id}`}

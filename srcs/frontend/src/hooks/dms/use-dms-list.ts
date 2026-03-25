@@ -16,6 +16,7 @@ function useDmList(): UseQueryResult<ChannelMessage[]> {
           id: c.id,
           name: c.name,
           recipientId: c.recipientId,
+          recipientAvatar: c.recipientAvatar,
           type: c.type,
         }));
     },

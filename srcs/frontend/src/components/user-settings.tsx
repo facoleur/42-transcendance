@@ -2,6 +2,7 @@ import { SelectMode } from "@/components/select-mode";
 import { SelectTheme } from "@/components/select-theme";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { UploadImage } from "@/components/ui/upload-image";
 import {
   Select,
   SelectContent,
@@ -9,7 +10,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
 import useSettings from "@/hooks/settings/use-settings";
+import { useRequireAuth } from "@/hooks/use-require-auth";
+import { useUpdateProfile } from "@/hooks/users/use-update-profile";
+import { useUploadAvatar } from "@/hooks/users/use-upload-avatar";
 import { useAuth } from "@/lib/auth-context";
 import { SettingRow, SettingSection } from "@/types/settings";
 import { useState } from "react";
@@ -133,6 +138,67 @@ function SettingSectionView({
   );
 }
 
+function ProfileSection() {
+  const { user } = useRequireAuth();
+  const { mutate: uploadAvatar } = useUploadAvatar();
+  const { mutate: updateProfile } = useUpdateProfile();
+
+  const [bio, setBio] = useState(user?.bio ?? "");
+
+  function handleBioCommit() {
+    if (bio !== (user?.bio ?? "")) {
+      updateProfile({ bio });
+    }
+  }
+
+  if (!user) return null;
+
+  return (
+    <section className="flex flex-col gap-4">
+      <h2>Profile</h2>
+
+      <div className="flex items-center gap-4">
+        <UploadImage
+          src={user.avatar}
+          shape="circle"
+          onUpload={uploadAvatar}
+        />
+        <span className="text-muted-foreground text-sm">
+          Click to change avatar
+        </span>
+      </div>
+
+      <div className="flex flex-col gap-1">
+        <label className="text-sm font-medium">Bio</label>
+        <Textarea
+          value={bio}
+          onChange={(e) => setBio(e.target.value)}
+          onBlur={handleBioCommit}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+              e.preventDefault();
+              handleBioCommit();
+            }
+          }}
+          placeholder="Tell us about yourself"
+          rows={3}
+        />
+      </div>
+
+      <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-1">
+          <label className="text-sm font-medium">Username</label>
+          <Input value={user?.username ?? ""} disabled />
+        </div>
+        <div className="flex flex-col gap-1">
+          <label className="text-sm font-medium">Email</label>
+          <Input value={user?.email ?? ""} disabled />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function UserSettings() {
   const { data: settings } = useSettings();
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -156,6 +222,8 @@ function UserSettings() {
 
   return (
     <>
+      <ProfileSection />
+
       {settings && (
         <SettingSectionView
           section={settings}
