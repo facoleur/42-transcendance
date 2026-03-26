@@ -4,7 +4,7 @@ NAME := concord
 DOCKER_COMPOSE := docker compose -f srcs/docker-compose.yml
 SERVICE ?= # USAGE for rules with $(SERVICE): "make logs SERVICE=nginx"
 
-.PHONY: all start stop clean fclean re build create up down restart rebuild logs ps check
+.PHONY: all start stop clean fclean re build create up down restart recreate rebuild logs ps check
 
 all: $(NAME)
 
@@ -25,6 +25,9 @@ down:
 
 restart:
 	$(DOCKER_COMPOSE) restart $(SERVICE)
+
+recreate:
+	$(DOCKER_COMPOSE) up -d --force-recreate $(SERVICE)
 
 rebuild:
 	$(DOCKER_COMPOSE) up --watch --build $(SERVICE)
