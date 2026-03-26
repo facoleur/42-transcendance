@@ -218,6 +218,14 @@ export function useVoiceChannel() {
     setIsDeafened(false);
   }
 
+  // ─── Cleanup on tab / window close ────────────────────────────────────────
+
+  useEffect(() => {
+    const handleUnload = () => leave();
+    window.addEventListener("beforeunload", handleUnload);
+    return () => window.removeEventListener("beforeunload", handleUnload);
+  }, []);
+
   // ─── Mute / Deafen ────────────────────────────────────────────────────────
 
   function toggleMute() {

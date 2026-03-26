@@ -1,10 +1,10 @@
 import { api } from "@/services/api-client";
-import { Friend, FriendRequest } from "@/types/friend";
+import { Friend, FriendProfile, FriendRequest } from "@/types/friend";
 
 export const friendQueries = {
   list: () => api.get<Friend[]>(`/users/me/friends`),
-  // todo: add friend details
-  detail: (friendId: string) => api.get<Friend>(`users/me/friends/${friendId}`),
+  detail: (friendId: string) =>
+    api.get<FriendProfile>(`/users/me/friends/${friendId}`),
 
   pendingRequests: () => api.get<FriendRequest[]>(`/requests`),
   sendRequest: (targetUsername: string) =>
