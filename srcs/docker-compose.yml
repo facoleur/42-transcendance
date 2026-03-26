@@ -31,7 +31,7 @@ services:
     build: ./websocket
     container_name: websocket
     environment:
-      - KC_PUBLIC_URL=https://${DOMAIN}
+      - KC_PUBLIC_URL=https://${PUBLIC_URL}
       - KC_INTERNAL_URL=http://keycloak:8080
 
   frontend:
@@ -39,7 +39,7 @@ services:
     build:
       context: ./frontend
       args:
-        - NEXT_PUBLIC_BASE_URL=https://${DOMAIN}/api
+        - NEXT_PUBLIC_BASE_URL=https://${PUBLIC_URL}/api
     container_name: frontend
 
   postgres:
