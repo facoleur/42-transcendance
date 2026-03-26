@@ -12,7 +12,7 @@ services:
   websocket:
     environment:
       - NODE_ENV=production
-      - KC_PUBLIC_URL=https://${PUBLIC_URL}
+      - KC_PUBLIC_URL=${KC_PUBLIC_URL}
       - KC_INTERNAL_URL=http://keycloak:8080
 
   frontend:

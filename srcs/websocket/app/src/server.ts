@@ -1,8 +1,6 @@
 import { createServer } from "http";
 import Redis from "ioredis";
 import { Server } from "socket.io";
-import { authService } from "./services/auth.service";
-import { pub } from "./services/redis.service";
 import {
   register,
   websocketAuthFailuresTotal,
@@ -10,6 +8,8 @@ import {
   websocketConnectionsTotal,
   websocketEventsEmittedTotal,
 } from "./metrics";
+import { authService } from "./services/auth.service";
+import { pub } from "./services/redis.service";
 
 const METRICS_TIMEOUT_MS = 5000;
 
@@ -24,7 +24,7 @@ const httpServer = createServer((req, res) => {
   const timeoutPromise = new Promise<never>((_, reject) => {
     setTimeout(
       () => reject(new Error("metrics collection timeout")),
-      METRICS_TIMEOUT_MS,
+      METRICS_TIMEOUT_MS
     );
   });
 
@@ -79,7 +79,7 @@ io.on("connection", async (socket) => {
   await redis.sadd("presence:online", userId);
 
   websocketEventsEmittedTotal.inc({ event: "user:online" });
-  
+
   socket.broadcast.to([...socket.rooms]).emit("user:online", { userId });
   pub.publish("user:getChannels", JSON.stringify({ userId }));
 
@@ -125,7 +125,7 @@ io.on("connection", async (socket) => {
       socket.join(`voice:${data.channelId}`);
       websocketEventsEmittedTotal.inc({ event: "voice:join" });
       socket.to(`voice:${data.channelId}`).emit("voice:join", data);
-    },
+    }
   );
 
   socket.on(
@@ -134,7 +134,7 @@ io.on("connection", async (socket) => {
       websocketEventsEmittedTotal.inc({ event: "voice:leave" });
       socket.to(`voice:${data.channelId}`).emit("voice:leave", data);
       socket.leave(`voice:${data.channelId}`);
-    },
+    }
   );
 });
 

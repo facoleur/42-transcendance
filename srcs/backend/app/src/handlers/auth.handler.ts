@@ -1,7 +1,6 @@
 import type { FastifyReply, FastifyRequest } from "fastify";
 import { authService } from "../services/auth.service";
 import { userService } from "../services/user.service";
-import { app as serverApp } from "../server";
 
 export const authHandler = {
   async authMe(req: FastifyRequest, reply: FastifyReply) {
@@ -27,20 +26,28 @@ export const authHandler = {
       if (process.env.CLIENT_SECRET)
         params.set("client_secret", process.env.CLIENT_SECRET);
 
-      await fetch(
-        `${process.env.KC_INTERNAL_URL}/realms/concord/protocol/openid-connect/logout`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: params.toString(),
-        },
-      );
+      const url = `${process.env.KC_INTERNAL_URL}/realms/concord/protocol/openid-connect/logout`;
+      console.log("url:", url);
+      await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: params.toString(),
+      });
     }
+
+    const logoutParams = new URLSearchParams({
+      client_id: "backend",
+      post_logout_redirect_uri: `${process.env.KC_PUBLIC_URL}/`,
+      // post_logout_redirect_uri: `https://youtube.com`,
+    });
+    const keycloakEndSessionUrl = `${
+      process.env.KC_PUBLIC_URL
+    }/realms/concord/protocol/openid-connect/logout?${logoutParams.toString()}`;
 
     return reply
       .clearCookie("access_token", { path: "/" })
       .clearCookie("refresh_token", { path: "/" })
-      .redirect("/api/auth/login");
+      .redirect(keycloakEndSessionUrl);
   },
 
   async login(req: FastifyRequest, reply: FastifyReply) {
@@ -64,7 +71,7 @@ export const authHandler = {
     req: FastifyRequest<{
       Querystring: { code: string };
     }>,
-    reply: FastifyReply,
+    reply: FastifyReply
   ) {
     const { code } = req.query;
     const res = await authService.exchangeCode("code", code);
@@ -104,7 +111,7 @@ export const authHandler = {
 
   async authToken(
     req: FastifyRequest<{ Body: { username: string; password: string } }>,
-    reply: FastifyReply,
+    reply: FastifyReply
   ) {
     const payload = new URLSearchParams({
       grant_type: "password",
@@ -121,7 +128,7 @@ export const authHandler = {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: payload,
-      },
+      }
     );
     if (!token.ok) {
       return reply.code(token.status).send({

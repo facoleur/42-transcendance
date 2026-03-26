@@ -60,7 +60,10 @@
       "publicClient": true,
       "standardFlowEnabled": true,
       "redirectUris": ["${PUBLIC_URL}/api/auth/exchange"],
-      "webOrigins": ["${PUBLIC_URL}"]
+      "webOrigins": ["${PUBLIC_URL}"],
+      "attributes": {
+        "post.logout.redirect.uris": "${PUBLIC_URL}/*"
+      }
     },
     {
       "clientId": "backend",
