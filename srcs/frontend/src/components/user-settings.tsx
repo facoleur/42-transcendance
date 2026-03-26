@@ -1,3 +1,4 @@
+import { AvatarStatus } from "@/components/avatar-status";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { SelectMode } from "@/components/select-mode";
 import { SelectTheme } from "@/components/select-theme";
@@ -11,14 +12,14 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { UploadImage } from "@/components/ui/upload-image";
 import useSettings from "@/hooks/settings/use-settings";
 import { useRequireAuth } from "@/hooks/use-require-auth";
 import { useUpdateProfile } from "@/hooks/users/use-update-profile";
 import { useUploadAvatar } from "@/hooks/users/use-upload-avatar";
 import { useAuth } from "@/lib/auth-context";
 import { SettingRow, SettingSection } from "@/types/settings";
-import { useState } from "react";
+import { useTranslations } from "next-intl";
+import { useRef, useState } from "react";
 
 type SettingRowViewProps = {
   row: SettingRow;
@@ -39,6 +40,7 @@ function SettingRowView({
   onCommit,
   onCancel,
 }: SettingRowViewProps) {
+  const t = useTranslations("user");
   const displayed = row.display ?? row.value;
   const modalType = row.modal.type;
 
@@ -47,7 +49,7 @@ function SettingRowView({
       <div className="flex w-full items-center justify-between py-2">
         <div className="font-medium">{row.label}</div>
 
-        <div>
+        <div className="flex items-center gap-2">
           {modalType === "select" && row.modal.type === "select" ? (
             <Select value={editValue} onValueChange={(v) => onChange?.(v)}>
               <SelectTrigger>
@@ -67,13 +69,17 @@ function SettingRowView({
               type={modalType}
               value={editValue ?? ""}
               onChange={(e) => onChange?.(e.target.value)}
-              onBlur={() => onCommit?.()}
               onKeyDown={(e) => {
-                if (e.key === "Enter") onCommit?.();
                 if (e.key === "Escape") onCancel?.();
               }}
             />
           )}
+          <Button size="sm" onClick={() => onCommit?.()}>
+            {t("save")}
+          </Button>
+          <Button size="sm" variant="ghost" onClick={() => onCancel?.()}>
+            {t("cancel")}
+          </Button>
         </div>
       </div>
     );
@@ -140,57 +146,78 @@ function SettingSectionView({
   );
 }
 
-function ProfileSection() {
+type ProfileSectionProps = {
+  bio: string;
+  onBioChange: (value: string) => void;
+  onAvatarUpload: (file: File) => void;
+};
+
+function ProfileSection({
+  bio,
+  onBioChange,
+  onAvatarUpload,
+}: ProfileSectionProps) {
+  const t = useTranslations("user");
   const { user } = useRequireAuth();
-  const { mutate: uploadAvatar } = useUploadAvatar();
-  const { mutate: updateProfile } = useUpdateProfile();
+  const [localAvatar, setLocalAvatar] = useState<string | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  const [bio, setBio] = useState(user?.bio ?? "");
-
-  function handleBioCommit() {
-    if (bio !== (user?.bio ?? "")) {
-      updateProfile({ bio });
-    }
-  }
+  const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onloadend = () => setLocalAvatar(reader.result as string);
+    reader.readAsDataURL(file);
+    onAvatarUpload(file);
+    e.target.value = "";
+  };
 
   if (!user) return null;
 
   return (
     <section className="flex flex-col gap-4">
-      <h2>Profile</h2>
-
-      <div className="flex items-center gap-4">
-        <UploadImage src={user.avatar} shape="circle" onUpload={uploadAvatar} />
-        <span className="text-muted-foreground text-sm">
-          Click to change avatar
-        </span>
+      <div className="flex flex-col gap-1">
+        <span className="font-medium">{t("profile")}</span>
+        <input
+          ref={inputRef}
+          type="file"
+          accept="image/*"
+          onChange={handleAvatarChange}
+          className="sr-only"
+        />
+        <button
+          type="button"
+          onClick={() => inputRef.current?.click()}
+          className="hover:border-base-400 w-fit cursor-pointer border border-dashed border-transparent p-0.5"
+        >
+          <AvatarStatus
+            username={user.username}
+            status="online"
+            avatar={localAvatar ?? user.avatar ?? undefined}
+            size="xl"
+            showUsername={false}
+          />
+        </button>
       </div>
 
       <div className="flex flex-col gap-1">
-        <label className="text-sm font-medium">Bio</label>
+        <label className="text-sm font-medium">{t("bio")}</label>
         <Textarea
           value={bio}
-          onChange={(e) => setBio(e.target.value)}
-          onBlur={handleBioCommit}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && !e.shiftKey) {
-              e.preventDefault();
-              handleBioCommit();
-            }
-          }}
-          placeholder="Tell us about yourself"
+          onChange={(e) => onBioChange(e.target.value)}
+          placeholder={t("bioPlaceholder")}
           rows={3}
         />
       </div>
 
       <div className="flex flex-col gap-3">
         <div className="flex flex-col gap-1">
-          <label className="text-sm font-medium">Username</label>
-          <Input value={user?.username ?? ""} disabled />
+          <label className="text-sm font-medium">{t("username")}</label>
+          <Input value={user.username} disabled />
         </div>
         <div className="flex flex-col gap-1">
-          <label className="text-sm font-medium">Email</label>
-          <Input value={user?.email ?? ""} disabled />
+          <label className="text-sm font-medium">{t("email")}</label>
+          <Input value={user.email} disabled />
         </div>
       </div>
     </section>
@@ -198,11 +225,18 @@ function ProfileSection() {
 }
 
 function UserSettings() {
+  const { user } = useRequireAuth();
+  const { mutate: uploadAvatar } = useUploadAvatar();
+  const { mutate: updateProfile } = useUpdateProfile();
   const { data: settings } = useSettings();
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editValue, setEditValue] = useState("");
+  const [bio, setBio] = useState(user?.bio ?? "");
 
+  const t = useTranslations("user");
   const { logout } = useAuth();
+
+  const bioChanged = bio !== (user?.bio ?? "");
 
   function handleEdit(row: SettingRow) {
     setEditingId(row.id);
@@ -220,7 +254,11 @@ function UserSettings() {
 
   return (
     <>
-      <ProfileSection />
+      <ProfileSection
+        bio={bio}
+        onBioChange={setBio}
+        onAvatarUpload={uploadAvatar}
+      />
 
       {settings && (
         <SettingSectionView
@@ -233,7 +271,15 @@ function UserSettings() {
           onCancel={handleCancel}
         />
       )}
-      <Button onClick={logout}>Logout</Button>
+
+      <div className="flex items-center justify-between">
+        <Button variant="destructive" className="w-fit" onClick={logout}>
+          {t("logout")}
+        </Button>
+        {bioChanged && (
+          <Button onClick={() => updateProfile({ bio })}>{t("save")}</Button>
+        )}
+      </div>
     </>
   );
 }

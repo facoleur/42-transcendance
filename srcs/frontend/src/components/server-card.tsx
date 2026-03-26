@@ -25,9 +25,7 @@ const ServerCard = ({ server, isJoined, joinServer }: ServerCardProps) => {
             src={server.logo}
             alt={server.name}
           />
-          <AvatarFallback className="border-none bg-transparent">
-            {getInitials(server.name)}
-          </AvatarFallback>
+          <AvatarFallback>{getInitials(server.name)}</AvatarFallback>
         </Avatar>
         <Button
           size="xs"
@@ -45,12 +43,6 @@ const ServerCard = ({ server, isJoined, joinServer }: ServerCardProps) => {
           <Body.Sm className="text-base-700">{server.description}</Body.Sm>
         </div>
         <div className="text-base-700 mt-3 flex flex-row gap-2">
-          <span className="flex items-center gap-1">
-            <div className="h-2 w-2 rounded-full bg-emerald-500" />
-            <Label.Sm>
-              {t("onlineCount", { count: server.onlineCount })}
-            </Label.Sm>
-          </span>
           <span className="flex items-center gap-1">
             <div className="bg-base-400 h-2 w-2 rounded-full" />
             <Label.Sm>

@@ -1,6 +1,7 @@
 "use client";
 
-import { ServerRail } from "@/components/server-rail";
+import { DesktopLayout } from "@/components/desktop-layout";
+import { MobileLayout } from "@/components/mobile-layout";
 import { UserControlPanel } from "@/components/user-control-panel";
 import { useFriendsRealtime } from "@/hooks/friends/use-friends-realtime";
 import { useServersRealtime } from "@/hooks/servers/use-servers-realtime";
@@ -10,6 +11,7 @@ import { usePresence } from "@/hooks/use-presence";
 import { useRequireAuth } from "@/hooks/use-require-auth";
 import { useVoice } from "@/lib/voice-context";
 import { VoiceChannel } from "@/types/server";
+import { useEffect, useState } from "react";
 
 type Props = {
   children: React.ReactNode;
@@ -35,6 +37,15 @@ function Layout({ children, sidebar, members }: Props) {
     toggleDeafen,
   } = useVoice();
 
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 768);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
   if (isLoading || !user) return null;
 
   const activeVoiceChannel: VoiceChannel | undefined = activeChannelId
@@ -47,39 +58,35 @@ function Layout({ children, sidebar, members }: Props) {
       }
     : undefined;
 
-  return (
-    <div className="flex h-full w-full gap-1 p-1">
-      <div className="flex flex-col">
-        <div className="flex flex-1 gap-1 overflow-hidden">
-          <div className="overflow-y-auto">
-            <ServerRail servers={servers ?? []} />
-          </div>
-          <div className="bg-base-100 w-60 overflow-y-auto p-1">{sidebar}</div>
-        </div>
-        <div className="bg-base-100 outline-base-200 shrink-0 p-1 outline-4">
-          {setup && (
-            <UserControlPanel
-              user={user}
-              setup={{
-                ...setup,
-                isMicrophoneMuted: isMuted,
-                isHeadphonesMuted: isDeafened,
-              }}
-              channel={activeVoiceChannel}
-              onToggleMute={toggleMute}
-              onToggleDeafen={toggleDeafen}
-              onLeave={leave}
-              presenceStatus={"online"}
-            />
-          )}
-        </div>
-      </div>
-      <div className="bg-base-100 flex min-h-0 flex-1 flex-col p-1">
-        {children}
-      </div>
-      <div className="bg-base-100 flex overflow-hidden p-1">{members}</div>
-    </div>
-  );
+  const controlPanel = setup ? (
+    <UserControlPanel
+      user={user}
+      setup={{
+        ...setup,
+        isMicrophoneMuted: isMuted,
+        isHeadphonesMuted: isDeafened,
+      }}
+      channel={activeVoiceChannel}
+      onToggleMute={toggleMute}
+      onToggleDeafen={toggleDeafen}
+      onLeave={leave}
+      presenceStatus={"online"}
+    />
+  ) : null;
+
+  const sharedProps = {
+    children,
+    sidebar,
+    members,
+    servers: servers ?? [],
+    controlPanel,
+  };
+
+  if (isMobile) {
+    return <MobileLayout {...sharedProps} />;
+  }
+
+  return <DesktopLayout {...sharedProps} />;
 }
 
 export default function ChannelsLayout(props: Props) {
