@@ -120,15 +120,15 @@ services:
     build: ./analytics
     container_name: analytics
     ports:
-      - "3010:3010"
+      - "${ANALYTICS_PORT}:${ANALYTICS_PORT}"
     environment:
-      - PORT=3010
-      - PGHOST=postgres
-      - PGPORT=5432
+      - PORT=${ANALYTICS_PORT}
+      - PGHOST=${ANALYTICS_DB_HOST}
+      - PGPORT=${ANALYTICS_DB_PORT}
       - PGUSER=${POSTGRES_USER}
       - PGPASSWORD=${POSTGRES_PASSWORD}
-      - PGDATABASE=concord_app
-      - DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/concord_app
+      - PGDATABASE=${ANALYTICS_DB_NAME}
+      - DATABASE_URL=${ANALYTICS_DATABASE_URL}
     env_file:
       - .env
 
@@ -137,13 +137,13 @@ services:
     build: ./analytics-ui
     container_name: analytics-ui
     ports:
-      - "3011:3011"
+      - "${ANALYTICS_UI_PORT}:${ANALYTICS_UI_PORT}"
     volumes:
       - ./analytics-ui/app:/app
       - /app/node_modules
     environment:
-      - VITE_ANALYTICS_BASE_URL=https://localhost:8443/api/analytics
-      - VITE_ANALYTICS_WS_URL=https://localhost:8443
+      - VITE_ANALYTICS_BASE_URL=${VITE_ANALYTICS_BASE_URL}
+      - VITE_ANALYTICS_WS_URL=${VITE_ANALYTICS_WS_URL}
 
 networks:
   concord:

@@ -10,6 +10,7 @@ import { fastifyCorsOptions, socketCorsOptions } from "./config/cors";
 import { healthRoutes } from "./routes/health.routes";
 import { analyticsRoutes } from "./routes/analytics.routes";
 import { exportRoutes } from "./routes/export.routes";
+import { ensureRealtimeDbObjects } from "./db/realtime-notify";
 import { startRealtime } from "./services/realtime.service";
 
 async function main() {
@@ -38,15 +39,14 @@ async function main() {
 
   await app.ready();
 
+  await ensureRealtimeDbObjects();
+  app.log.info("analytics realtime DB objects ensured");
+
   const io = new IOServer(app.server, {
     cors: socketCorsOptions,
   });
 
-  io.on("connection", (socket) => {
-    app.log.info({ id: socket.id }, "analytics socket connected");
-  });
-
-  startRealtime(io, app.log);
+  await startRealtime(io, app.log);
 
   await app.listen({ port: env.PORT, host: env.HOST });
 }

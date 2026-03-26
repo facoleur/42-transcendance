@@ -1,143 +1,217 @@
+const DEFAULT_ANALYTICS_BASE_URL = "http://localhost:3010/api/analytics";
+const DEFAULT_EXPORT_BASENAME = "analytics";
+const DEFAULT_TOP_LIMIT = 5;
+const EMPTY_ERROR_TEXT = "";
+
 const BASE_URL =
-  import.meta.env.VITE_ANALYTICS_BASE_URL ??
-  "http://localhost:3010/api/analytics";
+  import.meta.env.VITE_ANALYTICS_BASE_URL ?? DEFAULT_ANALYTICS_BASE_URL;
+
+type NullableFilterId = string | null;
+
+type BaseFilters = {
+  from: string;
+  to: string;
+  serverId: NullableFilterId;
+  channelId: NullableFilterId;
+  userId: NullableFilterId;
+};
+
+type LimitedFilters = BaseFilters & {
+  limit: number;
+};
+
+type LabeledValue = {
+  label: string;
+  value: number;
+};
+
+type TimeseriesPoint = {
+  ts: string;
+  messages: number;
+};
+
+type ActiveUsersTimeseriesPoint = {
+  ts: string;
+  activeUsers: number;
+};
+
+type ServerItem = {
+  serverId: string;
+  serverName: string;
+};
+
+type TopChannelItem = {
+  channelId: string;
+  channelName: string;
+  messages: number;
+};
+
+type TopUserItem = {
+  userId: string;
+  username: string;
+  messages: number;
+};
+
+type ChannelShareItem = {
+  channelId: string;
+  channelName: string;
+  value: number;
+};
+
+type DownloadResult = {
+  blob: Blob;
+  filename: string;
+};
 
 export type SummaryResponse = {
-  filters: {
-    from: string;
-    to: string;
-    serverId: string | null;
-    channelId: string | null;
-    userId: string | null;
-  };
+  filters: BaseFilters;
   totals: {
     messages: number;
     activeUsers: number;
     friendRequests: number;
   };
   breakdown: {
-    dmVsServer: { label: string; value: number }[];
+    dmVsServer: LabeledValue[];
   };
 };
 
 export type ServersResponse = {
-  items: { serverId: string; serverName: string }[];
+  items: ServerItem[];
 };
 
 export type TimeseriesResponse = {
-  filters: {
-    from: string;
-    to: string;
-    serverId: string | null;
-    channelId: string | null;
-    userId: string | null;
-  };
-  points: { ts: string; messages: number }[];
+  filters: BaseFilters;
+  points: TimeseriesPoint[];
 };
 
 export type TopChannelsResponse = {
-  filters: {
-    from: string;
-    to: string;
-    limit: number;
-    serverId: string | null;
-    channelId: string | null;
-    userId: string | null;
-  };
-  items: { channelId: string; channelName: string; messages: number }[];
+  filters: LimitedFilters;
+  items: TopChannelItem[];
 };
 
 export type TopUsersResponse = {
-  filters: {
-    from: string;
-    to: string;
-    limit: number;
-    serverId: string | null;
-    channelId: string | null;
-    userId: string | null;
-  };
-  items: { userId: string; username: string; messages: number }[];
+  filters: LimitedFilters;
+  items: TopUserItem[];
 };
 
 export type ActiveUsersTimeseriesResponse = {
-  filters: {
-    from: string;
-    to: string;
-    serverId: string | null;
-    channelId: string | null;
-    userId: string | null;
-  };
-  points: { ts: string; activeUsers: number }[];
+  filters: BaseFilters;
+  points: ActiveUsersTimeseriesPoint[];
 };
 
 export type ChannelShareResponse = {
-  filters: {
-    from: string;
-    to: string;
-    serverId: string | null;
-    channelId: string | null;
-    userId: string | null;
-  };
-  items: { channelId: string; channelName: string; value: number }[];
+  filters: BaseFilters;
+  items: ChannelShareItem[];
 };
 
-function qs(params: Record<string, string | number | null | undefined>) {
-  const u = new URLSearchParams();
-  for (const [k, v] of Object.entries(params)) {
-    if (v === null || v === undefined || v === "") continue;
-    u.set(k, String(v));
+type QueryParamValue = string | number | null | undefined;
+type QueryParams = Record<string, QueryParamValue>;
+
+function toQueryString(params: QueryParams): string {
+  const searchParams = new URLSearchParams();
+
+  for (const [key, value] of Object.entries(params)) {
+    if (value === null || value === undefined || value === "") {
+      continue;
+    }
+
+    searchParams.set(key, String(value));
   }
-  return u.toString();
+
+  return searchParams.toString();
+}
+
+function buildApiUrl(path: string): string {
+  return `${BASE_URL}${path}`;
+}
+
+function buildExportUrl(path: string, params: Record<string, string>): string {
+  const url = new URL(`${BASE_URL}${path}`, window.location.origin);
+
+  for (const [key, value] of Object.entries(params)) {
+    if (!value) {
+      continue;
+    }
+
+    url.searchParams.set(key, value);
+  }
+
+  return url.toString();
 }
 
 async function getJson<T>(path: string): Promise<T> {
-  const res = await fetch(`${BASE_URL}${path}`);
-  if (!res.ok) {
-    const text = await res.text().catch(() => "");
-    throw new Error(`HTTP ${res.status} ${res.statusText}: ${text}`);
+  const response = await fetch(buildApiUrl(path));
+
+  if (!response.ok) {
+    const errorText = await response.text().catch(() => EMPTY_ERROR_TEXT);
+    throw new Error(
+      `HTTP ${response.status} ${response.statusText}: ${errorText}`,
+    );
   }
-  return res.json() as Promise<T>;
+
+  return response.json() as Promise<T>;
+}
+
+async function fetchBlob(path: string, params: Record<string, string>): Promise<Blob> {
+  const response = await fetch(buildExportUrl(path, params));
+
+  if (!response.ok) {
+    throw new Error(`Export failed: ${response.status}`);
+  }
+
+  return response.blob();
+}
+
+async function downloadFile(
+  path: string,
+  params: Record<string, string>,
+  filename: string,
+): Promise<DownloadResult> {
+  const blob = await fetchBlob(path, params);
+  return { blob, filename };
 }
 
 export function getSummary(from: string, to: string, serverId?: string) {
-  return getJson<SummaryResponse>(`/summary?${qs({ from, to, serverId })}`);
+  return getJson<SummaryResponse>(
+    `/summary?${toQueryString({ from, to, serverId })}`,
+  );
 }
 
 export function getTimeseries(from: string, to: string, serverId?: string) {
   return getJson<TimeseriesResponse>(
-    `/timeseries?${qs({ from, to, serverId })}`,
+    `/timeseries?${toQueryString({ from, to, serverId })}`,
   );
 }
 
 export function getTopChannels(
   from: string,
   to: string,
-  limit = 5,
+  limit = DEFAULT_TOP_LIMIT,
   serverId?: string,
 ) {
   return getJson<TopChannelsResponse>(
-    `/top/channels?${qs({ from, to, limit, serverId })}`,
+    `/top/channels?${toQueryString({ from, to, limit, serverId })}`,
   );
 }
 
 export function getServers() {
-  return getJson<ServersResponse>(`/filters/servers`);
+  return getJson<ServersResponse>("/filters/servers");
 }
 
 export function getHealth() {
   return getJson<{ ok?: boolean; status?: string; service?: string }>(
-    `/health`,
+    "/health",
   );
 }
 
 export function getTopUsers(
   from: string,
   to: string,
-  limit = 5,
+  limit = DEFAULT_TOP_LIMIT,
   serverId?: string,
 ) {
   return getJson<TopUsersResponse>(
-    `/top/users?${qs({ from, to, limit, serverId })}`,
+    `/top/users?${toQueryString({ from, to, limit, serverId })}`,
   );
 }
 
@@ -147,66 +221,50 @@ export function getActiveUsersTimeseries(
   serverId?: string,
 ) {
   return getJson<ActiveUsersTimeseriesResponse>(
-    `/active-users/timeseries?${qs({ from, to, serverId })}`,
+    `/active-users/timeseries?${toQueryString({ from, to, serverId })}`,
   );
 }
 
 export function getChannelShare(from: string, to: string, serverId?: string) {
   return getJson<ChannelShareResponse>(
-    `/channel-share?${qs({ from, to, serverId })}`,
+    `/channel-share?${toQueryString({ from, to, serverId })}`,
   );
 }
 
-export async function downloadCsv(params: Record<string, string>) {
-  const url = new URL(`${BASE_URL}/export/csv`, window.location.origin);
-  Object.entries(params).forEach(([k, v]) => {
-    if (v) url.searchParams.set(k, v);
-  });
-
-  const res = await fetch(url.toString());
-  if (!res.ok) throw new Error(`CSV export failed: ${res.status}`);
-
-  const blob = await res.blob();
-  return { blob, filename: "analytics.csv" };
+export function downloadCsv(params: Record<string, string>) {
+  return downloadFile("/export/csv", params, `${DEFAULT_EXPORT_BASENAME}.csv`);
 }
 
-export async function downloadPdf(params: Record<string, string>) {
-  const url = new URL(`${BASE_URL}/export/pdf`, window.location.origin);
-  Object.entries(params).forEach(([k, v]) => {
-    if (v) url.searchParams.set(k, v);
-  });
-
-  const res = await fetch(url.toString());
-  if (!res.ok) throw new Error(`PDF export failed: ${res.status}`);
-
-  const blob = await res.blob();
-  return { blob, filename: "analytics.pdf" };
+export function downloadPdf(params: Record<string, string>) {
+  return downloadFile("/export/pdf", params, `${DEFAULT_EXPORT_BASENAME}.pdf`);
 }
 
 export async function downloadJson(params: Record<string, string>) {
-  const qs = new URLSearchParams(params).toString();
+  const queryString = new URLSearchParams(params).toString();
+  const response = await fetch(buildApiUrl(`/export/json?${queryString}`));
 
-  const res = await fetch(`${BASE_URL}/export/json?${qs}`);
-
-  if (!res.ok) {
-    throw new Error(`HTTP ${res.status}`);
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
   }
 
-  const blob = await res.blob();
+  const blob = await response.blob();
 
   return {
     blob,
-    filename: "analytics-export.json",
+    filename: `${DEFAULT_EXPORT_BASENAME}-export.json`,
   };
 }
 
 export function triggerDownload(blob: Blob, filename: string) {
-  const a = document.createElement("a");
+  const link = document.createElement("a");
   const objectUrl = URL.createObjectURL(blob);
-  a.href = objectUrl;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+
+  link.href = objectUrl;
+  link.download = filename;
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
   URL.revokeObjectURL(objectUrl);
 }
