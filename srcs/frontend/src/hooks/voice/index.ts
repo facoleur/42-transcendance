@@ -79,9 +79,13 @@ export function useVoiceChannel() {
       const call = peer.current.call(data.peerId, localStream.current, {
         metadata: { username: userRef.current?.username ?? "Unknown" },
       });
-      call.on("stream", (stream) => audio.play(data.peerId, stream));
+      call.on("stream", (stream) => {
+        audio.play(data.peerId, stream);
+        speaking.track(data.peerId, stream);
+      });
       call.on("close", () => {
         audio.stop(data.peerId);
+        speaking.untrack(data.peerId);
         setParticipants((prev) => prev.filter((p) => p.peerId !== data.peerId));
       });
       calls.current.set(data.peerId, call);

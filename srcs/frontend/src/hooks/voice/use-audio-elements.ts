@@ -18,6 +18,9 @@ export function useAudioElements() {
     el.muted = deafened.current;
     document.body.appendChild(el);
     elements.current.set(peerId, el);
+    el.play().catch((err) =>
+      console.warn("[audio] autoplay blocked for", peerId, err),
+    );
   }
 
   function stop(peerId: string) {
