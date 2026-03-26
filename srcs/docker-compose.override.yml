@@ -3,13 +3,22 @@
 
 services:
   keycloak:
-    command: keycloak-26.5.2/bin/kc.sh start-dev --import-realm
+    command: >
+      sh -c "envsubst '$$PUBLIC_URL' < /tmp/realm.template.json > keycloak-26.5.2/data/import/concord-realm.json &&
+             keycloak-26.5.2/bin/kc.sh start-dev --import-realm"
 
   backend:
     volumes:
       - ./backend/app:/app
       - ./socketdocs:/app/socketdocs
       - uploads_data:/uploads
+    develop:
+      watch:
+        - action: sync
+          path: ./backend/app
+          target: /app
+          ignore:
+            - node_modules/
 
   websocket:
     command: npm run dev

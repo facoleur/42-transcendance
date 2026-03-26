@@ -48,12 +48,12 @@ export const authHandler = {
 
     const params = new URLSearchParams({
       client_id: "backend",
-      redirect_uri: "http://localhost/api/auth/exchange",
+      redirect_uri: `${process.env.KC_PUBLIC_URL}/api/auth/exchange`,
       response_type: "code",
       scope: "openid",
     });
 
-    const url = `http://localhost/realms/concord/protocol/openid-connect/auth?${params.toString()}`;
+    const url = `${process.env.KC_PUBLIC_URL}/realms/concord/protocol/openid-connect/auth?${params.toString()}`;
     return reply.redirect(url);
   },
 

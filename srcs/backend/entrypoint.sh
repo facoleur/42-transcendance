@@ -13,8 +13,6 @@ npm install --include=dev
 
 npx prisma generate
 
-npm run build
-
 if [ "$NODE_ENV" = "production" ]; then
   npx prisma migrate deploy
   exec npm run start
