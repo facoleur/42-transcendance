@@ -34,28 +34,10 @@ export default function FriendRequestsPage() {
   const { data: receivedRequests = [], isLoading: isReceivedLoading } =
     useReceivedFriendRequests();
 
-  // const { submit: acceptRequest } = useAcceptFriendRequest();
-  // const { submit: rejectRequest } = useRejectFriendRequest();
-
   const { submit: updateRequest } = useUpdateFriendRequest();
-
-  // const filteredFriendRequests = useMemo(() => {
-  //   const filterFn = tabFilters[activeTab];
-  //   return friendRequests.filter(
-  //     (friendRequest) =>
-  //       filterFn(friendRequest, user!.id) &&
-  //       matchesSearch<FriendRequest>(friendRequest, search),
-  //   );
-  // }, [friendRequests, search, activeTab]);
 
   const friendRequests: FriendRequest[] =
     activeTab === "received" ? receivedRequests : sentRequests;
-
-  //  const filteredFriendRequests = friendRequests.filter((friendRequest) =>
-  //    friendRequest.senderUsername.toLowerCase().includes(search.toLowerCase()) ||
-  //    friendRequest.receiverUsername.toLowerCase().includes(search.toLowerCase()),
-  //  );
-
   const socket = useSocketStore();
   useEffect(() => {
     socket.on("friend:requests", () => {});
@@ -79,16 +61,6 @@ export default function FriendRequestsPage() {
       </ChannelHeader>
 
       <div className="flex h-full flex-1 flex-col gap-1">
-        {/* <SearchInput
-          value={search}
-          onChange={setSearch}
-          placeholder={t("searchPlaceholder")}
-        />
-
-        <Label.Xs className="text-base-800">
-          {t("count", { count: filteredFriendRequests.length })}
-        </Label.Xs> */}
-
         <FriendRequestList
           searchBar={
             <SearchInput
@@ -150,31 +122,6 @@ export default function FriendRequestsPage() {
             />
           ))}
         </FriendRequestList>
-
-        {/* <div className="flex-1 overflow-y-auto">
-          {filteredFriendRequests.map((pendingRequest) => (
-            <FriendListItem
-              key={pendingRequest.id}
-              friend={pendingRequest}
-              actions={
-                pendingRequest.status === "received" ? (
-                  <>
-                    <Button size={"sm"} variant="ghost">
-                      {t("acceptRequest")}
-                    </Button>
-                    <Button size={"sm"} variant="ghost">
-                      {t("rejectRequest")}
-                    </Button>
-                  </>
-                ) : (
-                  <Button size={"sm"} variant="ghost">
-                    {t("cancelRequest")}
-                  </Button>
-                )
-              }
-            />
-          ))}
-        </div> */}
       </div>
     </div>
   );

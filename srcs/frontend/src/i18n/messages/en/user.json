@@ -1,3 +1,11 @@
 {
-  "userSettings": "User Settings"
+  "userSettings": "User Settings",
+  "profile": "Profile",
+  "bio": "Bio",
+  "bioPlaceholder": "Tell us about yourself",
+  "username": "Username",
+  "email": "Email",
+  "save": "Save",
+  "cancel": "Cancel",
+  "logout": "Logout"
 }

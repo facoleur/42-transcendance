@@ -65,7 +65,6 @@ export const CreateServerDialog = ({
               shape="square"
               placeholder={t("uploadLogo")}
               onUpload={(file) => setLogoFile(file)}
-              onRemove={() => setLogoFile(null)}
             />
           </div>
 
