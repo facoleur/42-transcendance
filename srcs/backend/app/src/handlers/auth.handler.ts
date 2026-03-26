@@ -27,7 +27,6 @@ export const authHandler = {
         params.set("client_secret", process.env.CLIENT_SECRET);
 
       const url = `${process.env.KC_INTERNAL_URL}/realms/concord/protocol/openid-connect/logout`;
-      console.log("url:", url);
       await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -38,7 +37,6 @@ export const authHandler = {
     const logoutParams = new URLSearchParams({
       client_id: "backend",
       post_logout_redirect_uri: `${process.env.KC_PUBLIC_URL}/`,
-      // post_logout_redirect_uri: `https://youtube.com`,
     });
     const keycloakEndSessionUrl = `${
       process.env.KC_PUBLIC_URL
@@ -93,7 +91,6 @@ export const authHandler = {
           secure: process.env.NODE_ENV === "production",
           path: "/",
         };
-        console.log("res expires in: ", typeof res.data.expires_in);
         return reply
           .setCookie("access_token", res.data.access_token, {
             ...cookieOpts,
