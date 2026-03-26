@@ -8,9 +8,11 @@ export default function Page() {
   const params = useParams();
   const channelId = params.dmId as string;
 
-  const { data: dms } = useDmList();
+  const { data: dms, isLoading } = useDmList();
 
   const dm = dms?.find((d) => d.id === channelId);
+
+  if (isLoading) return null;
 
   if (!dm) notFound();
 

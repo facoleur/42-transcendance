@@ -6,14 +6,15 @@ async function fetchAPI<T>(
   endpoint: string,
   options?: RequestInit,
 ): Promise<T> {
-  const { headers, ...rest } = options ?? {};
+  const { headers, body, ...rest } = options ?? {};
 
   const res = await fetch(`${BASE_URL}${endpoint}`, {
     credentials: "include",
     headers: {
-      "Content-Type": "application/json",
-      ...headers, // override si défini
+      ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
+      ...headers,
     },
+    ...(body !== undefined ? { body } : {}),
     ...rest,
   });
 
