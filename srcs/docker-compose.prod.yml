@@ -17,23 +17,3 @@ services:
     environment:
       - NEXT_PUBLIC_BASE_URL=https://${DOMAIN}/api
 
-  nginx:
-    entrypoint: ["/entrypoint.prod.sh"]
-    env_file:
-      - .env
-    volumes:
-      - ./nginx/default.prod.conf:/etc/nginx/templates/default.prod.conf:ro
-      - ./nginx/entrypoint.prod.sh:/entrypoint.prod.sh:ro
-      - certbot_conf:/etc/letsencrypt
-      - certbot_www:/var/www/certbot
-
-  certbot:
-    image: certbot/certbot
-    container_name: certbot
-    volumes:
-      - certbot_conf:/etc/letsencrypt
-      - certbot_www:/var/www/certbot
-
-volumes:
-  certbot_conf:
-  certbot_www:

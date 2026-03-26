@@ -28,6 +28,9 @@ services:
     <<: *defaults
     build: ./websocket
     container_name: websocket
+    environment:
+      - KC_PUBLIC_URL=https://${DOMAIN}
+      - KC_INTERNAL_URL=http://keycloak:8080
 
   frontend:
     <<: *defaults

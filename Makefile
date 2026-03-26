@@ -6,7 +6,7 @@ DOCKER_COMPOSE_PROD := docker compose -f srcs/docker-compose.yml -f srcs/docker-
 SERVICE ?= # USAGE for rules with $(SERVICE): "make logs SERVICE=nginx"
 
 .PHONY: all start stop clean fclean re build create up down restart rebuild logs ps prune \
-        prod prod-build prod-down prod-logs prod-ps prod-restart prod-rebuild prod-prune cert cert-renew
+        prod prod-build prod-down prod-logs prod-ps prod-restart prod-rebuild prod-prune
 
 # ── Dev (default) ──────────────────────────────────────────
 all: $(NAME)
@@ -79,11 +79,3 @@ prod-rebuild:
 
 prod-prune:
 	$(DOCKER_COMPOSE_PROD) down -v --rmi local --remove-orphans
-
-cert:
-	$(DOCKER_COMPOSE_PROD) run --rm certbot certonly --webroot -w /var/www/certbot -d $(DOMAIN) --agree-tos --non-interactive --email $(EMAIL)
-	$(DOCKER_COMPOSE_PROD) exec nginx nginx -s reload
-
-cert-renew:
-	$(DOCKER_COMPOSE_PROD) run --rm certbot renew
-	$(DOCKER_COMPOSE_PROD) exec nginx nginx -s reload
