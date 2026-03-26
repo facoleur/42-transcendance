@@ -82,32 +82,7 @@
           },
           "unit": "short"
         },
-        "overrides": [
-          {
-            "__systemRef": "hideSeriesFrom",
-            "matcher": {
-              "id": "byNames",
-              "options": {
-                "mode": "exclude",
-                "names": [
-                  "GET /api/auth/login 302"
-                ],
-                "prefix": "All except:",
-                "readOnly": true
-              }
-            },
-            "properties": [
-              {
-                "id": "custom.hideFrom",
-                "value": {
-                  "legend": false,
-                  "tooltip": true,
-                  "viz": true
-                }
-              }
-            ]
-          }
-        ]
+        "overrides": []
       },
       "gridPos": {
         "h": 7,
@@ -133,7 +108,7 @@
       "targets": [
         {
           "editorMode": "code",
-          "expr": "sum by (route, method, status_code) (rate(http_requests_total{job=\"backend\"}[$__rate_interval])) * 60",
+          "expr": "sum by (route, method, status_code) (rate(http_requests_total{job=\"backend\"}[$__rate_interval])) * 60 or vector(0)",
           "legendFormat": "{{method}} {{route}} {{status_code}}",
           "range": true,
           "refId": "A"
@@ -229,7 +204,7 @@
             "uid": "prometheus-main"
           },
           "editorMode": "code",
-          "expr": "sum(increase(http_requests_total{job=\"backend\"}[5m]))",
+          "expr": "sum(increase(http_requests_total{job=\"backend\"}[5m])) or vector(0)",
           "instant": false,
           "legendFormat": "requests",
           "range": true,
@@ -539,32 +514,7 @@
           },
           "unit": "s"
         },
-        "overrides": [
-          {
-            "__systemRef": "hideSeriesFrom",
-            "matcher": {
-              "id": "byNames",
-              "options": {
-                "mode": "exclude",
-                "names": [
-                  "/api/auth/me"
-                ],
-                "prefix": "All except:",
-                "readOnly": true
-              }
-            },
-            "properties": [
-              {
-                "id": "custom.hideFrom",
-                "value": {
-                  "legend": false,
-                  "tooltip": true,
-                  "viz": true
-                }
-              }
-            ]
-          }
-        ]
+        "overrides": []
       },
       "gridPos": {
         "h": 9,
@@ -590,7 +540,7 @@
       "targets": [
         {
           "editorMode": "code",
-          "expr": "topk(8, ((histogram_quantile(0.95, sum by (le, route) (increase(http_request_duration_seconds_bucket{job=\"backend\"}[$__range]))) and on(route) (sum by (route) (increase(http_request_duration_seconds_count{job=\"backend\"}[$__range])) > 0)) or on(route) (sum by (route) (increase(http_request_duration_seconds_count{job=\"backend\"}[$__range])) * 0)))",
+          "expr": "topk(8, ((histogram_quantile(0.95, sum by (le, route) (increase(http_request_duration_seconds_bucket{job=\"backend\"}[$__range]))) and on(route) (sum by (route) (increase(http_request_duration_seconds_count{job=\"backend\"}[$__range])) > 0)) or on(route) (sum by (route) (increase(http_request_duration_seconds_count{job=\"backend\"}[$__range])) * 0))) or vector(0)",
           "legendFormat": "{{route}}",
           "range": true,
           "refId": "A"

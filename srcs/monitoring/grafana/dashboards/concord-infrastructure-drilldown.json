@@ -101,7 +101,7 @@
           "format": "time_series",
           "legendFormat": "__auto",
           "range": true,
-          "refId": "nginx_up"
+          "refId": "postgres_exporter_up"
         }
       ],
       "title": "Postgres Exporter Up",
@@ -864,7 +864,7 @@
         {
           "editorMode": "builder",
           "expr": "nginx_http_requests_total{job=\"nginx_exporter\"}",
-          "legendFormat": "nginx_http_requests_total",
+          "legendFormat": "total requests",
           "range": true,
           "refId": "Nginx http requests total"
         }
@@ -1897,7 +1897,7 @@
               }
             ]
           },
-          "unit": "bytes"
+          "unit": "decbytes"
         },
         "overrides": []
       },
@@ -1929,11 +1929,11 @@
             "uid": "prometheus-main"
           },
           "editorMode": "code",
-          "expr": "sum by (name) (\n  rate(container_memory_working_set_bytes{job=\"cadvisor\",id=~\"/docker/.+\",name!=\"\"}[5m])\n)",
+          "expr": "sum by (container_label_com_docker_compose_service) (\n  avg_over_time(container_memory_working_set_bytes{\n    job=\"cadvisor\",\n    id=~\"/docker/[0-9a-f]{64}\",\n    container_label_com_docker_compose_service!=\"\"\n  }[5m])\n)\n",
           "instant": false,
           "legendFormat": "__auto",
           "range": true,
-          "refId": "Container memory"
+          "refId": "Container memory query by docker compose service"
         }
       ],
       "title": "Container Memory Usage",
@@ -2101,13 +2101,13 @@
     ]
   },
   "time": {
-    "from": "now-1h",
+    "from": "now-15m",
     "to": "now"
   },
   "timepicker": {},
   "timezone": "browser",
   "title": "Concord - Infrastructure Drilldown",
   "uid": "concord-infrastructure-drilldown",
-  "version": 13,
+  "version": 2,
   "weekStart": ""
 }
