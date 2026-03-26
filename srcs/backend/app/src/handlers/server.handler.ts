@@ -52,8 +52,10 @@ export const serverHandler = {
       if (
         err instanceof Prisma.PrismaClientKnownRequestError &&
         err.code === "P2002"
-      )
+      ) {
         throw new HttpError(409, "Server name already exists");
+      }
+      throw new HttpError(500, "Error");
     }
   },
 
@@ -82,8 +84,10 @@ export const serverHandler = {
       if (
         err instanceof Prisma.PrismaClientKnownRequestError &&
         err.code === "P2002"
-      )
+      ) {
         throw new HttpError(409, "Server name already exists");
+      }
+      throw new HttpError(500, "Error");
     }
   },
 
