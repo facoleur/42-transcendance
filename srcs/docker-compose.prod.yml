@@ -13,4 +13,4 @@ services:
 
   frontend:
     environment:
-      - NEXT_PUBLIC_BASE_URL=http://72.62.20.8/api
+      - NEXT_PUBLIC_BASE_URL=https://${DOMAIN}/api
