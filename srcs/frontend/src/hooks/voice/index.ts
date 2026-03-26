@@ -118,7 +118,7 @@ export function useVoiceChannel() {
 
     const p = new Peer({
       host: location.hostname,
-      port: Number(location.port) || 80,
+      port: Number(location.port) || (location.protocol === "https:" ? 443 : 80),
       path: "/peerjs",
       secure: location.protocol === "https:",
     });
