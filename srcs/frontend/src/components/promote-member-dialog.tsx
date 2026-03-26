@@ -32,12 +32,19 @@ export function PromoteMemberDialog({
   const t = useTranslations("server");
 
   return (
-    <Dialog open={open} onOpenChange={(o) => { if (!o && !isPending) onOpenChange(false); }}>
+    <Dialog
+      open={open}
+      onOpenChange={(o) => {
+        if (!o && !isPending) onOpenChange(false);
+      }}
+    >
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{t("promoteMember")}</DialogTitle>
           <DialogDescription>
-            {t("promoteMemberDescription", { username: member?.username ?? "" })}
+            {t("promoteMemberDescription", {
+              username: member?.username ?? "",
+            })}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
@@ -48,7 +55,9 @@ export function PromoteMemberDialog({
           </DialogClose>
           <Button disabled={isPending} onClick={onConfirm}>
             {isPending ? (
-              <div className="animate-spin"><IconLoader2 size={16} /></div>
+              <div className="animate-spin">
+                <IconLoader2 size={16} />
+              </div>
             ) : (
               t("promoteMember")
             )}

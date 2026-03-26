@@ -1,0 +1,18 @@
+# Production overrides — use with: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+services:
+  keycloak:
+    command: >
+      sh -c "envsubst '$$PUBLIC_URL' < /tmp/realm.template.json > keycloak-26.5.2/data/import/concord-realm.json &&
+             keycloak-26.5.2/bin/kc.sh start --import-realm --hostname-strict=false"
+
+  backend:
+    environment:
+      - NODE_ENV=production
+
+  websocket:
+    environment:
+      - NODE_ENV=production
+
+  frontend:
+    environment:
+      - NEXT_PUBLIC_BASE_URL=https://${DOMAIN}/api

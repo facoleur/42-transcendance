@@ -8,7 +8,8 @@
     "rejectRequest": "Reject",
     "cancelRequest": "Cancel",
     "received": "Received",
-    "sent": "Sent"
+    "sent": "Sent",
+    "addFriend": "Add Friend"
   },
   "count": "{count} friends",
   "online": "Online",

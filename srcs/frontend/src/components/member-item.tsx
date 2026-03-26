@@ -1,17 +1,13 @@
 "use client";
 
-import {
-  Avatar,
-  AvatarBadge,
-  AvatarFallback,
-  AvatarImage,
-} from "@/components/ui/avatar";
+import { AvatarStatus } from "@/components/avatar-status";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/typography";
 import { useSendFriendRequest } from "@/hooks/friends/use-add-friend";
 import useFriends from "@/hooks/friends/use-friends";
+import { useUserStatus } from "@/hooks/use-presence";
 import { useRequireAuth } from "@/hooks/use-require-auth";
-import { cn } from "@/lib/utils";
 import { BannedMember, ServerMember } from "@/types/server";
 import {
   IconCheck,
@@ -51,6 +47,7 @@ export function MemberItem({
   const t = useTranslations("server");
   const { user } = useRequireAuth();
   const isUser = member.id === user?.id;
+  const status = useUserStatus(member.id);
   const { data: friends = [] } = useFriends();
   const isFriend = friends.some((f) => f.id === member.id);
 
@@ -61,20 +58,16 @@ export function MemberItem({
     error,
   } = useSendFriendRequest();
 
-  console.log("error", error);
-
   return (
     <div className="group/member hover:bg-base-200 flex items-center justify-between gap-2 px-1 py-1">
       <div className="flex min-w-0 items-center gap-2">
-        <Avatar size={"sm"}>
-          <AvatarImage src={member.avatarUrl} alt={member.username} />
-          <AvatarFallback>{member.username[0].toUpperCase()}</AvatarFallback>
-          <AvatarBadge
-            className={cn(
-              member.status === "online" ? "bg-emerald-500" : "bg-base-400",
-            )}
-          />
-        </Avatar>
+        <AvatarStatus
+          size="sm"
+          showUsername={false}
+          username={member.username}
+          status={status}
+          avatar={member.avatar}
+        />
         <div className="min-w-0">
           <Label.Sm className="block truncate font-medium">
             {member.username}
@@ -160,7 +153,7 @@ export function BannedMemberItem({
     <div className="group/member hover:bg-base-200 flex items-center justify-between gap-2 px-1 py-1">
       <div className="flex min-w-0 items-center gap-2">
         <Avatar size={"sm"}>
-          <AvatarImage src={member.avatarUrl} alt={member.username} />
+          <AvatarImage src={member.avatar} alt={member.username} />
           <AvatarFallback>{member.username[0].toUpperCase()}</AvatarFallback>
         </Avatar>
         <Label.Sm className="block truncate font-medium">

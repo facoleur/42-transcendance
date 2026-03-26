@@ -34,7 +34,12 @@ export const DeleteChannelDialog = ({
   );
 
   return (
-    <Dialog open={open} onOpenChange={(next) => { if (!isPending) onOpenChange(next); }}>
+    <Dialog
+      open={open}
+      onOpenChange={(next) => {
+        if (!isPending) onOpenChange(next);
+      }}
+    >
       <DialogContent>
         <DialogHeader>
           <DialogTitle>
@@ -49,9 +54,15 @@ export const DeleteChannelDialog = ({
 
         <DialogFooter>
           <DialogClose asChild>
-            <Button variant="ghost" disabled={isPending}>{t("cancel")}</Button>
+            <Button variant="ghost" disabled={isPending}>
+              {t("cancel")}
+            </Button>
           </DialogClose>
-          <Button variant="destructive" onClick={() => submit()} disabled={isPending}>
+          <Button
+            variant="destructive"
+            onClick={() => submit()}
+            disabled={isPending}
+          >
             {t("deleteChannelConfirm")}
           </Button>
         </DialogFooter>

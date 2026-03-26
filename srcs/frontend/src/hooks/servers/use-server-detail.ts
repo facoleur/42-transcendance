@@ -11,8 +11,6 @@ function useServerDetail(serverId: string): UseQueryResult<ServerWithChannels> {
     queryFn: () => serverQueries.detail(serverId),
   });
 
-  console.log(query.data);
-
   return query;
 }
 

@@ -8,6 +8,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/typography";
+import { useUserStatus } from "@/hooks/use-presence";
 import { Friend } from "@/types/friend";
 import { useTranslations } from "next-intl";
 import { ReactNode } from "react";
@@ -25,7 +26,7 @@ type TabBarProps = {
 
 export const TabBar = ({ tabs, activeTab, onTabChange }: TabBarProps) => {
   return (
-    <div className="flex flex-row items-center gap-1">
+    <div className="flex flex-1 flex-row items-center gap-1 md:flex-none">
       {tabs.map((tab) => (
         <Button
           key={tab.id}
@@ -33,6 +34,7 @@ export const TabBar = ({ tabs, activeTab, onTabChange }: TabBarProps) => {
           aria-selected={activeTab === tab.id}
           size={"xs"}
           variant={activeTab === tab.id ? "secondary" : "ghost"}
+          className="w-full flex-1 md:w-fit!"
         >
           {tab.label}
         </Button>
@@ -86,12 +88,14 @@ type FriendListItemProps = {
 };
 
 export const FriendListItem = ({ friend, actions }: FriendListItemProps) => {
+  const status = useUserStatus(friend.id);
+
   return (
     <div className="hover:bg-base-200 flex flex-row items-center justify-between gap-2 p-1 duration-75 hover:duration-0">
       <AvatarStatus
         username={friend.username}
-        status={friend.status}
-        avatar={friend.avatarUrl}
+        status={status}
+        avatar={friend.avatar}
         size="sm"
       />
 

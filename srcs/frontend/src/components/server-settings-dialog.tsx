@@ -13,8 +13,10 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { UploadImage } from "@/components/ui/upload-image";
 import useDeleteServer from "@/hooks/servers/use-delete-server";
 import useRenameServer from "@/hooks/servers/use-rename-server";
+import { useUploadServerLogo } from "@/hooks/servers/use-upload-server-logo";
 import { BaseServer } from "@/types/server";
 import { IconLoader2 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
@@ -51,7 +53,11 @@ const DeleteServerDialog = ({
           <DialogClose>
             <Button variant="ghost">{t("cancel")}</Button>
           </DialogClose>
-          <Button variant="destructive" onClick={onConfirm} disabled={isPending}>
+          <Button
+            variant="destructive"
+            onClick={onConfirm}
+            disabled={isPending}
+          >
             {t("deleteServer")}
           </Button>
         </DialogFooter>
@@ -86,6 +92,8 @@ export const ServerSettingsDialog = ({
     error: deleteError,
   } = useDeleteServer(server.id, { onSuccess: () => setOpen(false) });
 
+  const { mutate: uploadLogo } = useUploadServerLogo(server.id);
+
   const isPending = isRenaming || isDeleting;
 
   const handleOpenChange = (next: boolean) => {
@@ -107,6 +115,20 @@ export const ServerSettingsDialog = ({
         </DialogHeader>
 
         <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-2">
+            <Label>{t("serverLogo")}</Label>
+            <div className="flex items-center gap-4">
+              <UploadImage
+                src={server.logo}
+                shape="square"
+                onUpload={uploadLogo}
+              />
+              <span className="text-muted-foreground text-sm">
+                {t("clickToChangeLogo")}
+              </span>
+            </div>
+          </div>
+
           <div className="flex flex-col gap-2">
             <Label>{t("serverName")}</Label>
             <Input

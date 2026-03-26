@@ -1,0 +1,30 @@
+# gen by claude code
+
+stages:
+  - deploy
+
+deploy-prod:
+  stage: deploy
+  image: alpine:latest
+  when: manual
+  before_script:
+    - apk add --no-cache openssh-client rsync
+    - eval $(ssh-agent -s)
+    - chmod 600 "$SSH_PRIVATE_KEY"
+    - ssh-add "$SSH_PRIVATE_KEY"
+    - mkdir -p ~/.ssh
+    - ssh-keyscan -H $PROD_HOST >> ~/.ssh/known_hosts
+  script:
+    # Sync code to VPS
+    - rsync -avz --delete
+        --exclude '.git'
+        --exclude 'node_modules'
+        --exclude 'srcs/.env'
+        --exclude 'srcs/.env.prod'
+        ./ $PROD_USER@$PROD_HOST:/opt/concord/
+
+    # Build and restart (.env.prod already on server)
+    - ssh $PROD_USER@$PROD_HOST "cd /opt/concord && make prod"
+  environment:
+    name: production
+    url: http://72.62.20.8

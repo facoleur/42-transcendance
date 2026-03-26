@@ -5,7 +5,9 @@ import { channelQueries } from "@/services/queries/channels";
 import { queryKeys } from "@/services/query-keys";
 import { z } from "zod";
 
-const schema = z.object({ name: z.string().min(1, "Channel name is required") });
+const schema = z.object({
+  name: z.string().min(1, "Channel name is required"),
+});
 
 function useRenameChannel(
   channelId: string,

@@ -25,7 +25,8 @@ export function groupMessages(messages: Message[]): MessageGroup[] {
       groups.push({
         id: msg.id,
         authorId: msg.userId,
-        // authorAvatar: msg.authorAvatarUrl,
+        authorAvatar: msg.user?.avatar,
+        author: msg.user?.username ?? "user",
         messages: [msg],
       });
     }

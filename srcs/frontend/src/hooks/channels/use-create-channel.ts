@@ -16,8 +16,7 @@ function useCreateChannel(
 ) {
   return useMutationForm({
     schema,
-    mutationFn: ({ name, type }) =>
-      channelQueries.create(name, type, serverId),
+    mutationFn: ({ name, type }) => channelQueries.create(name, type, serverId),
     onSuccess,
     invalidate: [queryKeys.channels.byServer(serverId)],
     errorMessages: { 403: "You don't have permission to create channels." },

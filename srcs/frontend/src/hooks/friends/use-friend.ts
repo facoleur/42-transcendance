@@ -6,17 +6,10 @@ import { Friend } from "@/types/friend";
 import { useQuery, UseQueryResult } from "@tanstack/react-query";
 
 function useFriend(friendId: string): UseQueryResult<Friend> {
-  const query = useQuery({
+  return useQuery({
     queryKey: queryKeys.friends.detail(friendId),
-    queryFn: () => friendQueries.list(),
+    queryFn: () => friendQueries.detail(friendId),
   });
-
-  const friend = query.data?.find((f) => f.id === friendId);
-
-  return {
-    ...query,
-    data: friend,
-  };
 }
 
 export default useFriend;

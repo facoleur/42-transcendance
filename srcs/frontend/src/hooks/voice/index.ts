@@ -1,7 +1,7 @@
 "use client";
 
 import { useAuth } from "@/lib/auth-context";
-import { useSocketContext } from "@/lib/socket-context";
+import { useSocketStore } from "@/lib/socket-store";
 import Peer, { MediaConnection } from "peerjs";
 import { useEffect, useRef, useState } from "react";
 import { useAudioElements } from "./use-audio-elements";
@@ -29,12 +29,14 @@ type LeavePayload = { channelId: string; serverId: string; peerId: string };
 
 export function useVoiceChannel() {
   const { user } = useAuth();
-  const { send, on } = useSocketContext();
+  const { send, on } = useSocketStore.getState();
   const audio = useAudioElements();
   const speaking = useSpeakingDetection();
 
   const userRef = useRef(user);
-  useEffect(() => { userRef.current = user; }, [user]);
+  useEffect(() => {
+    userRef.current = user;
+  }, [user]);
 
   const peer = useRef<Peer | null>(null);
   const localStream = useRef<MediaStream | null>(null);
@@ -53,11 +55,25 @@ export function useVoiceChannel() {
     const offJoin = on("voice:join", (raw) => {
       const data = raw as JoinPayload;
       if (data.channelId !== activeChannel.current?.id) return;
-      if (!localStream.current || !peer.current || calls.current.has(data.peerId)) return;
+      if (
+        !localStream.current ||
+        !peer.current ||
+        calls.current.has(data.peerId)
+      )
+        return;
 
       setParticipants((prev) =>
-        prev.some((p) => p.peerId === data.peerId) ? prev :
-        [...prev, { peerId: data.peerId, username: data.username, avatarUrl: data.avatarUrl, isSpeaking: false }]
+        prev.some((p) => p.peerId === data.peerId)
+          ? prev
+          : [
+              ...prev,
+              {
+                peerId: data.peerId,
+                username: data.username,
+                avatarUrl: data.avatarUrl,
+                isSpeaking: false,
+              },
+            ],
       );
 
       const call = peer.current.call(data.peerId, localStream.current, {
@@ -79,7 +95,10 @@ export function useVoiceChannel() {
       setParticipants((prev) => prev.filter((p) => p.peerId !== data.peerId));
     });
 
-    return () => { offJoin(); offLeave(); };
+    return () => {
+      offJoin();
+      offLeave();
+    };
   }, []);
 
   // ─── Join ─────────────────────────────────────────────────────────────────
@@ -99,7 +118,7 @@ export function useVoiceChannel() {
 
     const p = new Peer({
       host: location.hostname,
-      port: Number(location.port) || 80,
+      port: Number(location.port) || (location.protocol === "https:" ? 443 : 80),
       path: "/peerjs",
       secure: location.protocol === "https:",
     });
@@ -110,27 +129,45 @@ export function useVoiceChannel() {
       activeChannel.current = { id, serverId };
       setChannelId(id);
       setChannelName(name);
-      setParticipants([{ peerId: myPeerId, username, avatarUrl: "", isSpeaking: false }]);
+      setParticipants([
+        { peerId: myPeerId, username, avatarUrl: "", isSpeaking: false },
+      ]);
 
       speaking.track(myPeerId, stream);
       speaking.start((speakingMap) => {
         setParticipants((prev) =>
           prev.map((p) =>
-            speakingMap[p.peerId] !== undefined && speakingMap[p.peerId] !== p.isSpeaking
+            speakingMap[p.peerId] !== undefined &&
+            speakingMap[p.peerId] !== p.isSpeaking
               ? { ...p, isSpeaking: speakingMap[p.peerId] }
               : p,
           ),
         );
       });
 
-      send("voice:join", { channelId: id, serverId, peerId: myPeerId, username, avatarUrl: "" });
+      send("voice:join", {
+        channelId: id,
+        serverId,
+        peerId: myPeerId,
+        username,
+        avatarUrl: "",
+      });
     });
 
     // Incoming call from someone already in the channel
     p.on("call", (call) => {
       setParticipants((prev) =>
-        prev.some((p) => p.peerId === call.peer) ? prev :
-        [...prev, { peerId: call.peer, username: call.metadata?.username ?? "Unknown", avatarUrl: "", isSpeaking: false }]
+        prev.some((p) => p.peerId === call.peer)
+          ? prev
+          : [
+              ...prev,
+              {
+                peerId: call.peer,
+                username: call.metadata?.username ?? "Unknown",
+                avatarUrl: "",
+                isSpeaking: false,
+              },
+            ],
       );
       call.answer(localStream.current!);
       call.on("stream", (stream) => {
@@ -145,7 +182,9 @@ export function useVoiceChannel() {
       calls.current.set(call.peer, call);
     });
 
-    p.on("error", (err) => console.error("[voice] PeerJS error:", err.type, err));
+    p.on("error", (err) =>
+      console.error("[voice] PeerJS error:", err.type, err),
+    );
   }
 
   // ─── Leave ────────────────────────────────────────────────────────────────
@@ -192,8 +231,10 @@ export function useVoiceChannel() {
 
   // ─── Server room ──────────────────────────────────────────────────────────
 
-  const joinServerRoom = (serverId: string) => send("server:join", { serverId });
-  const leaveServerRoom = (serverId: string) => send("server:leave", { serverId });
+  const joinServerRoom = (serverId: string) =>
+    send("server:join", { serverId });
+  const leaveServerRoom = (serverId: string) =>
+    send("server:leave", { serverId });
 
   return {
     activeChannelId: channelId,

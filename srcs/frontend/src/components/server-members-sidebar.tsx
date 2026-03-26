@@ -4,17 +4,21 @@ import { BanMemberDialog } from "@/components/ban-member-dialog";
 import { KickMemberDialog } from "@/components/kick-member-dialog";
 import { BannedMemberItem, MemberItem } from "@/components/member-item";
 import { PromoteMemberDialog } from "@/components/promote-member-dialog";
+import { ServerAccessDenied } from "@/components/server-access-denied";
 import { Button } from "@/components/ui/button";
 import { Sidebar } from "@/components/ui/sidebar";
 import { Label } from "@/components/ui/typography";
-import useBannedMembers from "@/hooks/servers/use-banned-members";
 import useBanMember from "@/hooks/servers/use-ban-member";
+import useBannedMembers from "@/hooks/servers/use-banned-members";
 import useKickMember from "@/hooks/servers/use-kick-member";
 import usePromoteMember from "@/hooks/servers/use-promote-member";
 import useServerMembers from "@/hooks/servers/use-server-members";
+import { useServerMembersRealtime } from "@/hooks/servers/use-server-members-realtime";
+import { useServerRemoved } from "@/hooks/servers/use-server-removed";
 import useUnbanMember from "@/hooks/servers/use-unban-member";
 import { useIsAdmin } from "@/hooks/use-is-admin";
 import { useRequireAuth } from "@/hooks/use-require-auth";
+import { useSocketStore } from "@/lib/socket-store";
 import { ServerMember } from "@/types/server";
 import { IconChevronRight } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
@@ -36,7 +40,11 @@ export function ServerMembersSidebar({ serverId }: ServerMembersSidebarProps) {
 
   const { user } = useRequireAuth();
   const isAdmin = useIsAdmin(serverId);
+  const isRemoved = useServerRemoved(serverId);
+  const presences = useSocketStore((s) => s.presences);
   const { data: members = [] } = useServerMembers(serverId);
+  useServerMembersRealtime(serverId);
+
   const { data: bannedMembers = [] } = useBannedMembers(serverId);
   const { submit: kick, isPending: isKicking } = useKickMember(serverId, {
     onSuccess: () => setKickTarget(null),
@@ -44,16 +52,19 @@ export function ServerMembersSidebar({ serverId }: ServerMembersSidebarProps) {
   const { submit: ban, isPending: isBanning } = useBanMember(serverId, {
     onSuccess: () => setBanTarget(null),
   });
-  const { submit: promote, isPending: isPromoting } = usePromoteMember(serverId, {
-    onSuccess: () => setPromoteTarget(null),
-  });
+  const { submit: promote, isPending: isPromoting } = usePromoteMember(
+    serverId,
+    {
+      onSuccess: () => setPromoteTarget(null),
+    },
+  );
   const { submit: unban, isPending: isUnbanning } = useUnbanMember(serverId);
 
   const isPending = isKicking || isBanning || isPromoting;
 
   const filtered = members.filter((m) => {
-    if (filter === "online") return m.status === "online";
-    if (filter === "offline") return m.status === "offline";
+    if (filter === "online") return presences.get(m.id) === "online";
+    if (filter === "offline") return presences.get(m.id) !== "online";
     return true;
   });
 
@@ -61,6 +72,8 @@ export function ServerMembersSidebar({ serverId }: ServerMembersSidebarProps) {
   if (isAdmin) memberFilters.push("banned");
 
   if (!user) return null;
+
+  if (isRemoved) return <ServerAccessDenied />;
 
   return (
     <div className="flex">
@@ -96,7 +109,9 @@ export function ServerMembersSidebar({ serverId }: ServerMembersSidebarProps) {
           <div className="flex flex-col">
             {filter === "banned" ? (
               bannedMembers.length === 0 ? (
-                <Label.Sm className="text-base-500 px-2 py-1">{t("noBannedMembers")}</Label.Sm>
+                <Label.Sm className="text-base-500 px-2 py-1">
+                  {t("noBannedMembers")}
+                </Label.Sm>
               ) : (
                 bannedMembers.map((member) => (
                   <BannedMemberItem
@@ -113,7 +128,10 @@ export function ServerMembersSidebar({ serverId }: ServerMembersSidebarProps) {
                   key={member.id}
                   member={member}
                   canModerate={
-                    isAdmin && member.id !== user.id && member.role !== "admin" && member.role !== "owner"
+                    isAdmin &&
+                    member.id !== user.id &&
+                    member.role !== "admin" &&
+                    member.role !== "owner"
                   }
                   isPending={isPending}
                   onKick={() => setKickTarget(member)}
@@ -140,21 +158,27 @@ export function ServerMembersSidebar({ serverId }: ServerMembersSidebarProps) {
       <KickMemberDialog
         member={kickTarget}
         open={kickTarget !== null}
-        onOpenChange={(open) => { if (!open) setKickTarget(null); }}
+        onOpenChange={(open) => {
+          if (!open) setKickTarget(null);
+        }}
         onConfirm={() => kickTarget && kick(kickTarget.id)}
         isPending={isKicking}
       />
       <BanMemberDialog
         member={banTarget}
         open={banTarget !== null}
-        onOpenChange={(open) => { if (!open) setBanTarget(null); }}
+        onOpenChange={(open) => {
+          if (!open) setBanTarget(null);
+        }}
         onConfirm={() => banTarget && ban(banTarget.id)}
         isPending={isBanning}
       />
       <PromoteMemberDialog
         member={promoteTarget}
         open={promoteTarget !== null}
-        onOpenChange={(open) => { if (!open) setPromoteTarget(null); }}
+        onOpenChange={(open) => {
+          if (!open) setPromoteTarget(null);
+        }}
         onConfirm={() => promoteTarget && promote(promoteTarget.id)}
         isPending={isPromoting}
       />

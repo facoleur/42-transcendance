@@ -32,7 +32,12 @@ export function KickMemberDialog({
   const t = useTranslations("server");
 
   return (
-    <Dialog open={open} onOpenChange={(o) => { if (!o && !isPending) onOpenChange(false); }}>
+    <Dialog
+      open={open}
+      onOpenChange={(o) => {
+        if (!o && !isPending) onOpenChange(false);
+      }}
+    >
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{t("kickMember")}</DialogTitle>
@@ -46,9 +51,15 @@ export function KickMemberDialog({
               {t("cancel")}
             </Button>
           </DialogClose>
-          <Button variant="destructive" disabled={isPending} onClick={onConfirm}>
+          <Button
+            variant="destructive"
+            disabled={isPending}
+            onClick={onConfirm}
+          >
             {isPending ? (
-              <div className="animate-spin"><IconLoader2 size={16} /></div>
+              <div className="animate-spin">
+                <IconLoader2 size={16} />
+              </div>
             ) : (
               t("kickMember")
             )}

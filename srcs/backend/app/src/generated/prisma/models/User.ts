@@ -498,10 +498,6 @@ export type UserUncheckedCreateNestedManyWithoutFriendsInput = {
   connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
 export type UserUpdateManyWithoutFriendofNestedInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutFriendofInput, Prisma.UserUncheckedCreateWithoutFriendofInput> | Prisma.UserCreateWithoutFriendofInput[] | Prisma.UserUncheckedCreateWithoutFriendofInput[]
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutFriendofInput | Prisma.UserCreateOrConnectWithoutFriendofInput[]

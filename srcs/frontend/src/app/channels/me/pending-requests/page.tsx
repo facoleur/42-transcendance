@@ -1,5 +1,6 @@
 "use client";
 
+import { AddFriendDialog } from "@/components/add-friend-dialog";
 import { ChannelHeader } from "@/components/channel-header";
 import {
   FriendList,
@@ -12,9 +13,10 @@ import { useReceivedFriendRequests } from "@/hooks/friends/use-received-friend-r
 import { useSentFriendRequests } from "@/hooks/friends/use-sent-friend-requests";
 import { useUpdateFriendRequest } from "@/hooks/friends/use-update-friend-request";
 import { useRequireAuth } from "@/hooks/use-require-auth";
+import { useSocketStore } from "@/lib/socket-store";
 import { FriendRequest } from "@/types/friend";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const TABS = ["received", "sent"] as const;
 type TabId = (typeof TABS)[number];
@@ -62,6 +64,11 @@ export default function FriendRequestsPage() {
   //    friendRequest.receiverUsername.toLowerCase().includes(search.toLowerCase()),
   //  );
 
+  const socket = useSocketStore();
+  useEffect(() => {
+    socket.on("friend:requests", () => {});
+  }, []);
+
   return (
     <div className="flex w-full flex-1 flex-col gap-2">
       <ChannelHeader>
@@ -71,6 +78,11 @@ export default function FriendRequestsPage() {
           activeTab={activeTab}
           onTabChange={(tabId) => setActiveTab(tabId as TabId)}
           getTabLabel={(tab) => t(tab)}
+          action={
+            <AddFriendDialog
+              trigger={<Button size={"xs"}>{t("addFriend")}</Button>}
+            />
+          }
         />
       </ChannelHeader>
 
@@ -99,6 +111,7 @@ export default function FriendRequestsPage() {
           {friendRequests.map((pendingRequest) => (
             <FriendListItem
               key={pendingRequest.id}
+              // @ts-ignore
               friend={pendingRequest}
               actions={
                 activeTab === "received" ? (
@@ -132,12 +145,12 @@ export default function FriendRequestsPage() {
                   <Button
                     size="xs"
                     variant="ghost"
-                    onClick={() =>
-                      updateRequest({
+                    onClick={() => {
+                      return updateRequest({
                         targetUserId: pendingRequest.receiverId,
                         status: "cancel",
-                      })
-                    }
+                      });
+                    }}
                   >
                     {t("cancelRequest")}
                   </Button>

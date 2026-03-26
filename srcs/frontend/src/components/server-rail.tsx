@@ -31,7 +31,7 @@ export const ServerRail = ({ servers }: { servers: BaseServer[] }) => {
                 <Avatar>
                   <AvatarImage
                     className="rounded-none"
-                    src={server.logoUrl}
+                    src={server.logo}
                     alt={server.name}
                   />
                   <AvatarFallback className="border-none bg-transparent">
