@@ -6,7 +6,7 @@ RUN npm i
 
 COPY . ./
 
-ARG NEXT_PUBLIC_BASE_URL=http://localhost/api
+ARG NEXT_PUBLIC_BASE_URL
 ENV NEXT_PUBLIC_BASE_URL=$NEXT_PUBLIC_BASE_URL
 
 RUN npm run build
