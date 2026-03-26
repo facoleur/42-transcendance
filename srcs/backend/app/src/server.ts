@@ -1,8 +1,10 @@
 import Fastify, { type FastifyError, type FastifyInstance } from "fastify";
 import cors from "@fastify/cors";
 import cookie from "@fastify/cookie";
+import multipart from "@fastify/multipart";
 import swagger from "@fastify/swagger";
 import swaggerUI from "@fastify/swagger-ui";
+import fastifyStatic from "@fastify/static";
 import { authPlugin } from "./plugins/auth.plugin";
 import { metricsPlugin } from "./plugins/metrics.plugin";
 import { authRoutes } from "./routes/auth.routes";
@@ -10,35 +12,20 @@ import { userRoutes } from "./routes/users.routes";
 import { channelRoutes } from "./routes/channels.routes";
 import { serverRoutes } from "./routes/servers.routes";
 import { messageRoutes } from "./routes/messages.routes";
-import { requestRoutes } from "./routes/requests.routes";
-import { redis } from "./redis";
-import fastifyEnv from "@fastify/env";
-import { channelRepo } from "./repositories/channel.repo";
+// import { requestRoutes } from "./routes/requests.routes";
+import { HttpError } from "./errors";
+import path from "node:path";
+import { userSchema } from "./schemas/user.schema";
+import { serverSchema } from "./schemas/server.schema";
+import { channelSchema } from "./schemas/channel.schema";
+import { messageSchema } from "./schemas/message.schema";
+import { requestSchema } from "./schemas/request.schema";
+// import { serverBanSchema } from "./schemas/serverBan.schema";
+// import { userBlockSchema } from "./schemas/userBlock.schema";
+// import { serverRoleSchema } from "./schemas/serverRole.schema";
 
 const port = 3000;
 const host = "0.0.0.0";
-
-const UserSchema = {
-  $id: "User",
-  type: "object",
-  properties: {
-    id: { type: "string" },
-    username: { type: "string" },
-    bio: { type: ["string", "null"] },
-    avatar: { type: ["string", "null"] },
-    email: { type: "string" },
-    createdAt: { type: "string", format: "date-time" },
-  },
-};
-
-const ServerSchema = {
-  $id: "Server",
-  type: "object",
-  properties: {
-    id: { type: "string" },
-    name: { type: "string" },
-  },
-};
 
 class Server {
   public server: FastifyInstance;
@@ -75,11 +62,18 @@ class Server {
     this.server.register(channelRoutes);
     this.server.register(serverRoutes);
     this.server.register(messageRoutes);
-    this.server.register(requestRoutes);
-
-    //////
-    this.server.addSchema(UserSchema); /////
-    this.server.addSchema(ServerSchema);
+    // this.server.register(requestRoutes);
+    this.server.get("/api/socket/docs", async (req, reply) => {
+      reply.sendFile("../../socketdocs/index.html");
+    });
+    this.server.addSchema(userSchema.user);
+    this.server.addSchema(serverSchema.server);
+    this.server.addSchema(channelSchema.channel);
+    this.server.addSchema(messageSchema.message);
+    this.server.addSchema(requestSchema.request);
+    // this.server.addSchema(serverBanSchema.serverBan);
+    // this.server.addSchema(userBlockSchema.userBlock);
+    // this.server.addSchema(serverRoleSchema.serverRole);
   }
 
   async setUpServer(): Promise<void> {
@@ -91,7 +85,8 @@ class Server {
     await this.server.register(swaggerUI, {
       routePrefix: "/api/docs",
     });
-    await this.server.register(metricsPlugin);
+
+	await this.server.register(metricsPlugin);
     await this.server.register(cookie);
     await this.server.register(authPlugin);
 
@@ -130,10 +125,6 @@ class Server {
     try {
       await this.init();
       await this.server.listen({ port: port, host: host });
-      const allChannels = await channelRepo.getChannels({
-        userId: "",
-      });
-      redis.publish("init", JSON.stringify(allChannels));
     } catch (err) {
       this.server.log.error(err);
       process.exit(1);

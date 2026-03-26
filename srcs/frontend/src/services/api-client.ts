@@ -1,31 +1,23 @@
 "use client";
 
-// import getAuthHeader from "@/services/get-auth-header";
-
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
 async function fetchAPI<T>(
   endpoint: string,
-  options?: RequestInit & { auth?: boolean },
+  options?: RequestInit,
 ): Promise<T> {
   const { headers, ...rest } = options ?? {};
-
-  console.log("endpoint", `${BASE_URL}${endpoint}`);
 
   const res = await fetch(`${BASE_URL}${endpoint}`, {
     credentials: "include",
     headers: {
       "Content-Type": "application/json",
-      // ...(auth && (await getAuthHeader())),
-      ...headers,
+      ...headers, // override si défini
     },
     ...rest,
   });
 
-  if (!res.ok) {
-    throw res;
-  }
-
+  if (!res.ok) throw res;
   return res.json();
 }
 

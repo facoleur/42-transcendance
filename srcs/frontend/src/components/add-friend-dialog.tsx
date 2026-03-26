@@ -11,7 +11,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import useAddFriend from "@/hooks/friends/use-add-friend";
+import { useSendFriendRequest } from "@/hooks/friends/use-add-friend";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -21,14 +21,17 @@ type AddFriendDialogProps = {
 
 export const AddFriendDialog = ({ trigger }: AddFriendDialogProps) => {
   const t = useTranslations("friend");
-  const [friendId, setFriendId] = useState("");
+  const [targetUsername, setTargetUsername] = useState("");
   const {
-    mutate: addFriend,
+    submit: addFriend,
     isPending,
     isSuccess,
-    isError,
     error,
-  } = useAddFriend();
+  } = useSendFriendRequest({
+    onSuccess: () => {
+      setTargetUsername("");
+    },
+  });
 
   return (
     <Dialog>
@@ -40,25 +43,24 @@ export const AddFriendDialog = ({ trigger }: AddFriendDialogProps) => {
 
         <div className="space-y-1">
           <Input
-            value={friendId}
-            onChange={(e) => setFriendId(e.target.value)}
+            value={targetUsername}
+            onChange={(e) => setTargetUsername(e.target.value)}
             placeholder={t("searchFriends")}
           />
-
           {isSuccess && (
             <p className="text-sm text-green-500">{t("addFriendSuccess")}</p>
           )}
-          {isError && (
-            // <p className="text-sm text-red-500">{t("addFriendError")}</p>
-            <p className="text-sm text-red-500">{JSON.stringify(error)}</p>
-          )}
+          {error && <p className="text-destructive text-sm">{error}</p>}
         </div>
 
         <DialogFooter>
           <DialogClose asChild>
             <Button variant="ghost">{t("cancel")}</Button>
           </DialogClose>
-          <Button onClick={() => addFriend(friendId)} disabled={isPending}>
+          <Button
+            onClick={() => addFriend(targetUsername)}
+            disabled={isPending}
+          >
             {t("addFriend")}
           </Button>
         </DialogFooter>

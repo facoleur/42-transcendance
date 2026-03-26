@@ -53,7 +53,8 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   Server: 'Server',
   ServerRole: 'ServerRole',
-  Ban: 'Ban',
+  ServerBan: 'ServerBan',
+  UserBlock: 'UserBlock',
   User: 'User',
   Request: 'Request',
   Message: 'Message',
@@ -79,7 +80,7 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 export const ServerScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  ownerId: 'ownerId'
+  logo: 'logo'
 } as const
 
 export type ServerScalarFieldEnum = (typeof ServerScalarFieldEnum)[keyof typeof ServerScalarFieldEnum]
@@ -95,14 +96,24 @@ export const ServerRoleScalarFieldEnum = {
 export type ServerRoleScalarFieldEnum = (typeof ServerRoleScalarFieldEnum)[keyof typeof ServerRoleScalarFieldEnum]
 
 
-export const BanScalarFieldEnum = {
+export const ServerBanScalarFieldEnum = {
   id: 'id',
   serverId: 'serverId',
   userId: 'userId',
   createdAt: 'createdAt'
 } as const
 
-export type BanScalarFieldEnum = (typeof BanScalarFieldEnum)[keyof typeof BanScalarFieldEnum]
+export type ServerBanScalarFieldEnum = (typeof ServerBanScalarFieldEnum)[keyof typeof ServerBanScalarFieldEnum]
+
+
+export const UserBlockScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  blockedUserId: 'blockedUserId',
+  createdAt: 'createdAt'
+} as const
+
+export type UserBlockScalarFieldEnum = (typeof UserBlockScalarFieldEnum)[keyof typeof UserBlockScalarFieldEnum]
 
 
 export const UserScalarFieldEnum = {

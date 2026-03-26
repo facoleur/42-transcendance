@@ -1,6 +1,10 @@
 export type SettingModal =
   | { type: "text" | "email" | "password"; title: string }
-  | { type: "select"; title: string; options: { label: string; value: string }[] }
+  | {
+      type: "select";
+      title: string;
+      options: { label: string; value: string }[];
+    }
   | { type: "confirm"; title: string; danger?: boolean };
 
 export type SettingRow = {

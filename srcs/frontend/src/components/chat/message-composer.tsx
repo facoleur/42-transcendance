@@ -36,7 +36,7 @@ export const MessageComposer = ({
 
   return (
     <div
-      className="bg-background border-base-300 flex w-full items-center justify-between border p-px"
+      className="bg-base-0 border-base-300 flex w-full items-center justify-between border p-px"
       onClick={() => inputRef.current?.focus()}
     >
       <Input
@@ -46,7 +46,7 @@ export const MessageComposer = ({
           setMessage(e.target.value)
         }
         placeholder={t("messagePlaceholder", { channelName })}
-        className="h-full w-full border-none p-0 hover:border-none focus:border-none"
+        className="w-full border-none hover:border-none focus:border-none"
         onKeyDown={handleKeyDown}
       />
       <Button onClick={handleSend}>{t("sendMessage")}</Button>

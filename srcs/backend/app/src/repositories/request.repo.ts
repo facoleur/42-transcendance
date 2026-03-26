@@ -1,85 +1,47 @@
-
-import  prisma  from "../prisma";
+import prisma from "../prisma";
 
 export const requestRepo = {
-    
-    async getRequests(data: {
-        userId: string
-    }) {
-        return prisma.request.findMany({
-            where: {
-                OR: [
-                    { senderId: data.userId },
-                    { receiverId: data.userId }
-                ]
-            }
-        });            
-    },
+  async createRequest(data: { userId: string; receiverId: string }) {
+    return prisma.request.create({
+      data: {
+        sender: { connect: { id: data.userId } },
+        receiver: { connect: { id: data.receiverId } },
+      },
+    });
+  },
 
-    async findById(data: {
-        requestId: string;
-    }) {
-        return prisma.request.findUnique({
-            where: { id: data.requestId }
-        });
-    },
+  async getRequest(data: { senderId: string; receiverId: string }) {
+    return prisma.request.findUnique({
+      where: {
+        senderId_receiverId: {
+          senderId: data.senderId,
+          receiverId: data.receiverId,
+        },
+      },
+    });
+  },
 
-    async find(data: {
-        userId1: string;
-        userId2: string;
-    }) {
-        return prisma.request.findFirst({
-            where: {
-                OR: [
-                    { senderId: data.userId1, receiverId: data.userId2 },
-                    { receiverId: data.userId2, senderId: data.userId1 },
-                ]
-            }
-        });
-    },
+  async deleteRequest(data: { requestId: string }) {
+    return prisma.request.delete({
+      where: { id: data.requestId },
+    });
+  },
 
-    async deleteRequest(data: {
-        requestId: string
-    }) {
-        return prisma.request.delete({
-            where: { id: data.requestId }
-        });
-    },
+  async getUserRequestsSent(data: { userId: string }) {
+    return prisma.request.findMany({
+      where: { senderId: data.userId },
+      include: {
+        receiver: { select: { id: true, username: true, avatar: true } },
+      },
+    });
+  },
 
-    async sendRequest(data: {
-        userId: string;
-        targetUserId: string
-    }) {
-        return prisma.request.create({
-            data: { 
-                senderId: data.userId,
-                receiverId: data.targetUserId,
-                status: "pending"
-            }
-        });            
-    },
-    async acceptRequest(data: {
-        requestId: string;
-    }) {
-        return prisma.request.update({
-            where: { 
-                id: data.requestId             
-            },
-            data: {
-                status: "accepted"
-            }
-        });            
-    },
-
-
-    async cancelRequest(data: {
-        requestId: string
-    }) {
-        return prisma.request.update({
-            where: { id: data.requestId },
-            data: { status: "cancelled" }
-        });            
-    },
-
-
-}
+  async getUserRequestsReceived(data: { userId: string }) {
+    return prisma.request.findMany({
+      where: { receiverId: data.userId },
+      include: {
+        sender: { select: { id: true, username: true, avatar: true } },
+      },
+    });
+  },
+};

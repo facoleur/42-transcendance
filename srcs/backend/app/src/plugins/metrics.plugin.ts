@@ -2,7 +2,7 @@ import fp from "fastify-plugin";
 import type { FastifyInstance } from "fastify";
 import * as client from "prom-client";
 import prisma from "../prisma";
-import { redis } from "../redis";
+import { pub as redisClient } from "../redis";
 
 export const metricsPlugin = fp(async (server: FastifyInstance) => {
   const register = new client.Registry();
@@ -82,7 +82,7 @@ export const metricsPlugin = fp(async (server: FastifyInstance) => {
       if (service === "postgres") {
         await prisma.$queryRawUnsafe("SELECT 1");
       } else if (service === "redis") {
-        await redis.ping();
+        await redisClient.ping();
       } else {
         const controller = new AbortController();
         const timeout = setTimeout(

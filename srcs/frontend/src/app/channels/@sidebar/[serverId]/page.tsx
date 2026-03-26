@@ -1,19 +1,25 @@
 "use client";
 
+import { ServerAccessDenied } from "@/components/server-access-denied";
 import { ServerSidebar } from "@/components/server-sidebar";
 import useServerChannels from "@/hooks/servers/use-server-channels";
 import useServerDetail from "@/hooks/servers/use-server-detail";
+import { useVoice } from "@/lib/voice-context";
 import { useParams } from "next/navigation";
+import { useEffect } from "react";
 
 export default function ServerSidebarSlot() {
-  const params = useParams();
-  const serverId = params.serverId as string;
-
-  const { data: server, isLoading } = useServerDetail(serverId);
+  const { serverId } = useParams<{ serverId: string }>();
+  const { data: server, isLoading, isError } = useServerDetail(serverId);
   const { textChannels, voiceChannels } = useServerChannels(serverId);
+  const { joinServerRoom, leaveServerRoom } = useVoice();
 
-  console.log(server);
+  useEffect(() => {
+    joinServerRoom(serverId);
+    return () => leaveServerRoom(serverId);
+  }, [serverId]);
 
+  if (isError || (!server?.name && !isLoading)) return <ServerAccessDenied />;
   if (isLoading || !server) return <div>Loading...</div>;
 
   return <ServerSidebar server={{ ...server, textChannels, voiceChannels }} />;

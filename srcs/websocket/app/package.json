@@ -7,13 +7,17 @@
     "socket.io": "^4.8.3"
   },
   "devDependencies": {
-    "nodemon": "^3.1.11",
+    "@asyncapi/cli": "^6.0.0",
+    "@asyncapi/generator": "^3.2.0",
+    "@asyncapi/html-template": "^3.5.5",
     "ts-node-dev": "^2.0.0",
+    "tsx": "^4.21.0",
     "typescript": "^5.9.3"
   },
   "scripts": {
+    "generate-docs": "npx @asyncapi/cli validate ./src/asyncapi.yaml && asyncapi generate fromTemplate ./src/asyncapi.yaml @asyncapi/html-template -o ../../socketdocs --force-write",
     "build": "tsc -p tsconfig.json",
     "start": "node dist/server.js",
-    "dev": "ts-node-dev --respawn --transpile-only src/server.ts"
+    "dev": "tsx watch src/server.ts"
   }
 }

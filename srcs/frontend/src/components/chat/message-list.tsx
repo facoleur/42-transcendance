@@ -4,7 +4,7 @@ import { MessageGroup } from "@/components/chat/message-group";
 import { groupMessages } from "@/lib/group-messages";
 import type { Message } from "@/types/messages";
 import { useVirtualizer } from "@tanstack/react-virtual";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 
 type MessageListProps = {
   messages: Message[];
@@ -23,8 +23,13 @@ const MessageList = ({ messages }: MessageListProps) => {
     measureElement: (el) => el.getBoundingClientRect().height,
   });
 
+  useEffect(() => {
+    if (groupedMessages.length === 0) return;
+    rowVirtualizer.scrollToIndex(groupedMessages.length - 1, { align: "end" });
+  }, [groupedMessages.length, rowVirtualizer]);
+
   return (
-    <div ref={parentRef}>
+    <div ref={parentRef} className="h-full overflow-y-auto">
       <div
         style={{
           height: rowVirtualizer.getTotalSize(),

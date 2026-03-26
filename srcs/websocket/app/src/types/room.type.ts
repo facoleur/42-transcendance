@@ -1,7 +1,5 @@
-
-
-
-export type Room  = {
-    id: string;
-    users: string[]
-}
+export type Room = {
+  id: string;
+  users: Set<string>;
+  channels: Set<string>;
+};

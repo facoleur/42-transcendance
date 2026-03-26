@@ -15,11 +15,11 @@ npm install
 
 The frontend requires **three processes** running in parallel:
 
-| Process | Command | Port |
-|---|---|---|
-| Next.js app | `npm run dev` | 3000 |
-| JSON mock API | `npx json-server db.json --port 3001` | 3001 |
-| Socket.io server | `npx tsx src/server.ts` | 3002 |
+| Process          | Command                               | Port |
+| ---------------- | ------------------------------------- | ---- |
+| Next.js app      | `npm run dev`                         | 3000 |
+| JSON mock API    | `npx json-server db.json --port 3001` | 3001 |
+| Socket.io server | `npx tsx src/server.ts`               | 3002 |
 
 Open three terminals in `frontend/` and start each one.
 
@@ -33,10 +33,10 @@ Copy `.env.local` and fill in the values:
 cp .env.local .env.local   # already present, just check the values
 ```
 
-| Variable | Default | Description |
-|---|---|---|
-| `NEXT_PUBLIC_BASE_URL` | `http://localhost:3001` | json-server base URL (browser-side) |
-| `AUTH_SECRET` | — | NextAuth secret, generate with `npx auth secret` |
+| Variable               | Default                 | Description                                      |
+| ---------------------- | ----------------------- | ------------------------------------------------ |
+| `NEXT_PUBLIC_BASE_URL` | `http://localhost:3001` | json-server base URL (browser-side)              |
+| `AUTH_SECRET`          | —                       | NextAuth secret, generate with `npx auth secret` |
 
 > `JSON_SERVER_URL` is only needed for the socket server in Docker (see below).
 
@@ -81,10 +81,12 @@ frontend/
 ## Conventions
 
 **Components**
+
 - Dumb by default — no data fetching, no business logic
 - Side effects only in hooks
 
 **i18n**
+
 - Split `[locale].json` by feature/page under `messages/`
 - Regenerate types after editing messages:
   ```bash
@@ -92,7 +94,6 @@ frontend/
   ```
 
 ## Tools
-
 
 =======
 | | |

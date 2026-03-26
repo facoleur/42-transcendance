@@ -37,8 +37,8 @@ export const NewDmDialog = ({ children }: NewDmDialogProps) => {
     const q = debouncedQuery.toLowerCase();
     return friends.filter(
       (f) =>
-        f.displayName.toLowerCase().includes(q) ||
-        f.username.toLowerCase().includes(q),
+        f.username?.toLowerCase().includes(q) ||
+        f.username?.toLowerCase().includes(q),
     );
   }, [debouncedQuery, friends]);
 
@@ -91,14 +91,14 @@ type FriendRowProps = {
 const FriendRow = ({ friend, onSelect }: FriendRowProps) => (
   <button
     onClick={() => onSelect(friend)}
-    className="hover:bg-accent flex w-full flex-row items-center gap-2 rounded-md p-2 text-left transition-colors"
+    className="hover:bg-base-200 flex w-full flex-row items-center gap-2 rounded-md p-1 text-left transition-colors"
   >
     <Avatar>
-      <AvatarImage src={friend.avatarUrl} alt={friend.displayName} />
+      <AvatarImage src={friend.avatar} alt={friend.username} />
       <AvatarFallback>{getInitials(friend.username)}</AvatarFallback>
     </Avatar>
     <div className="flex w-full flex-col leading-none">
-      <span className="text-sm">{friend.displayName}</span>
+      <span className="text-sm">{friend.username}</span>
       <span className="text-base-600 text-xs">@{friend.username}</span>
     </div>
   </button>

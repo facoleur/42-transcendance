@@ -20,8 +20,8 @@ const MessageGroup = ({ group }: MessageGroupProps) => {
           <div className="w-8 shrink-0 pt-1.5 pl-1.5">
             {i === 0 && (
               <Avatar size="sm">
-                <AvatarImage src={group.authorAvatar} />
-                <AvatarFallback>{getInitials(group.authorName)}</AvatarFallback>
+                <AvatarImage src={group.authorAvatar ?? ""} />
+                <AvatarFallback>{getInitials(group.author)}</AvatarFallback>
               </Avatar>
             )}
           </div>
@@ -30,7 +30,7 @@ const MessageGroup = ({ group }: MessageGroupProps) => {
             {i === 0 && (
               <div className="flex flex-row items-center gap-2">
                 <Label.Sm className="text-base-900 font-medium">
-                  {group.authorName}
+                  {group.author}
                 </Label.Sm>
                 <Label.Sm className="text-base-600">
                   {formatMessageTime(
@@ -53,7 +53,7 @@ type MessageBubbleProps = {
 };
 
 const MessageBubble = ({ message }: MessageBubbleProps) => {
-  return <Label.Sm className="text-base-900">{message.content}</Label.Sm>;
+  return <Label.Sm className="text-base-900">{message.text}</Label.Sm>;
 };
 
 export { MessageGroup };

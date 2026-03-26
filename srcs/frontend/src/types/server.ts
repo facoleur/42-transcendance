@@ -3,14 +3,19 @@ import { UserStatus } from "@/types/user";
 export type BaseServer = {
   id: string;
   name: string;
-  logoUrl?: string;
+  logo?: string;
   description?: string;
 };
 
+export type UserServer = BaseServer & {
+  role: "admin" | "member" | "owner";
+};
+
 export type ServerMember = {
+  id: string;
   username: string;
-  avatarUrl: string;
-  status: UserStatus;
+  avatar: string;
+  status?: UserStatus;
   role: "owner" | "admin" | "member";
 };
 
@@ -26,6 +31,12 @@ export type ServerWithCount = BaseServer & {
 
 export type ServerWithMembers = BaseServer & {
   members: ServerMember[];
+};
+
+export type BannedMember = {
+  id: string;
+  username: string;
+  avatar: string;
 };
 
 export type BaseChannel = {

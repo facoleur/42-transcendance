@@ -1,3 +1,5 @@
+"use client";
+
 import { Label } from "@/components/ui/typography";
 
 export default function DiscoverSidebar() {
@@ -8,4 +10,3 @@ export default function DiscoverSidebar() {
     </div>
   );
 }
-``;

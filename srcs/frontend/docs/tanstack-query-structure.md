@@ -51,40 +51,41 @@ Centralize all keys in one place. This is critical for cache invalidation when s
 // lib/query-keys.ts
 export const queryKeys = {
   messages: {
-    all:      (channelId: string) => ["messages", channelId] as const,
-    infinite: (channelId: string) => ["messages", channelId, "infinite"] as const,
+    all: (channelId: string) => ["messages", channelId] as const,
+    infinite: (channelId: string) =>
+      ["messages", channelId, "infinite"] as const,
   },
   servers: {
-    all:      () => ["servers"] as const,
-    detail:   (id: string) => ["servers", id] as const,
+    all: () => ["servers"] as const,
+    detail: (id: string) => ["servers", id] as const,
     channels: (id: string) => ["servers", id, "channels"] as const,
   },
   dms: {
-    all:    () => ["dms"] as const,
+    all: () => ["dms"] as const,
     detail: (id: string) => ["dms", id] as const,
   },
   friends: {
-    all:     () => ["friends"] as const,
+    all: () => ["friends"] as const,
     pending: () => ["friends", "pending"] as const,
   },
   user: {
     me: () => ["user", "me"] as const,
   },
-}
+};
 ```
 
 #### 2. What goes through REST (useQuery) vs Socket
 
-| Data | Fetch via | Real-time via | Why |
-|---|---|---|---|
-| **Message history** | `useInfiniteQuery` | Socket pushes new msgs into cache | Need pagination for scroll-back, socket for live |
-| **Servers list** | `useQuery` | Socket (server added/removed) | Rarely changes, REST is fine for initial load |
-| **Channel list** | `useQuery` | Socket (channel CRUD) | Same as above |
-| **Friends list** | `useQuery` | Socket (friend request events) | Infrequent updates |
-| **DM list** | `useQuery` | Socket (new DM conversation) | Need ordering by recent activity |
-| **User presence** | **None** — socket only | Socket (presence events) | Too ephemeral for REST, pure real-time |
-| **Typing indicators** | **None** — socket only | Socket | Ephemeral, no caching needed |
-| **Voice/WebRTC state** | **None** — socket only | Socket + WebRTC signaling | Pure real-time |
+| Data                   | Fetch via              | Real-time via                     | Why                                              |
+| ---------------------- | ---------------------- | --------------------------------- | ------------------------------------------------ |
+| **Message history**    | `useInfiniteQuery`     | Socket pushes new msgs into cache | Need pagination for scroll-back, socket for live |
+| **Servers list**       | `useQuery`             | Socket (server added/removed)     | Rarely changes, REST is fine for initial load    |
+| **Channel list**       | `useQuery`             | Socket (channel CRUD)             | Same as above                                    |
+| **Friends list**       | `useQuery`             | Socket (friend request events)    | Infrequent updates                               |
+| **DM list**            | `useQuery`             | Socket (new DM conversation)      | Need ordering by recent activity                 |
+| **User presence**      | **None** — socket only | Socket (presence events)          | Too ephemeral for REST, pure real-time           |
+| **Typing indicators**  | **None** — socket only | Socket                            | Ephemeral, no caching needed                     |
+| **Voice/WebRTC state** | **None** — socket only | Socket + WebRTC signaling         | Pure real-time                                   |
 
 #### 3. Socket → Query Cache bridge pattern
 
@@ -95,16 +96,14 @@ This is the most important pattern for your app. Sockets don't replace React Que
 // e.g., in use-message-socket.ts
 
 // On "message:new" socket event:
-queryClient.setQueryData(
-  queryKeys.messages.infinite(channelId),
-  (old) => prependMessage(old, newMessage)
-)
+queryClient.setQueryData(queryKeys.messages.infinite(channelId), (old) =>
+  prependMessage(old, newMessage),
+);
 
 // On "message:delete" socket event:
-queryClient.setQueryData(
-  queryKeys.messages.infinite(channelId),
-  (old) => removeMessage(old, messageId)
-)
+queryClient.setQueryData(queryKeys.messages.infinite(channelId), (old) =>
+  removeMessage(old, messageId),
+);
 ```
 
 This means: REST loads the initial data, sockets keep it live, and React Query is the **single source of truth** for the UI.
@@ -128,13 +127,13 @@ This replaces your current `useState` + `fetchMessages()` + `loadMore()` pattern
 new QueryClient({
   defaultOptions: {
     queries: {
-      staleTime: 1000 * 60 * 5,    // 5 min — sockets keep data fresh anyway
-      gcTime: 1000 * 60 * 30,       // 30 min — keep cached channels in memory
-      refetchOnWindowFocus: false,   // sockets handle freshness
+      staleTime: 1000 * 60 * 5, // 5 min — sockets keep data fresh anyway
+      gcTime: 1000 * 60 * 30, // 30 min — keep cached channels in memory
+      refetchOnWindowFocus: false, // sockets handle freshness
       retry: 2,
     },
   },
-})
+});
 ```
 
 `refetchOnWindowFocus: false` is key — in a socket-driven app, you don't want REST refetches fighting with socket updates.

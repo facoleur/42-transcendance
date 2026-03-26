@@ -49,14 +49,14 @@ All `build:`, `volumes:`, and `nginx` mount paths in `srcs/docker-compose.yml` n
 
 ## Summary
 
-| Area | Status |
-|---|---|
-| `docker-compose.yml` paths | Broken — must fix |
-| `srcs/requirements/` leftovers | Should be deleted |
-| `.env` in git | Should be gitignored |
-| Backend file naming | Inconsistent casing |
-| `websocket/app/` nesting | Inconsistent with other services |
-| `socket-context.tsx` in `lib/` | Minor misplacement |
-| Backend architecture | Good |
-| Frontend architecture | Good |
-| WebSocket architecture | Clean |
+| Area                           | Status                           |
+| ------------------------------ | -------------------------------- |
+| `docker-compose.yml` paths     | Broken — must fix                |
+| `srcs/requirements/` leftovers | Should be deleted                |
+| `.env` in git                  | Should be gitignored             |
+| Backend file naming            | Inconsistent casing              |
+| `websocket/app/` nesting       | Inconsistent with other services |
+| `socket-context.tsx` in `lib/` | Minor misplacement               |
+| Backend architecture           | Good                             |
+| Frontend architecture          | Good                             |
+| WebSocket architecture         | Clean                            |

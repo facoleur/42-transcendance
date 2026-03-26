@@ -9,10 +9,18 @@
 * 🟢 You can import this file directly.
 */
 
-export const RequestStatus = {
-  pending: 'pending',
-  accepted: 'accepted',
-  cancelled: 'cancelled'
+export const RoleType = {
+  admin: 'admin',
+  user: 'user'
 } as const
 
-export type RequestStatus = (typeof RequestStatus)[keyof typeof RequestStatus]
+export type RoleType = (typeof RoleType)[keyof typeof RoleType]
+
+
+export const ChannelType = {
+  dm: 'dm',
+  voice: 'voice',
+  text: 'text'
+} as const
+
+export type ChannelType = (typeof ChannelType)[keyof typeof ChannelType]

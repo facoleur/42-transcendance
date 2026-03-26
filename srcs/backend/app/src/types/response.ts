@@ -1,4 +1,1 @@
-
-export interface ResponseData {
-    
-}
+export interface ResponseData {}

@@ -1,6 +1,7 @@
 "use client";
 
 import { AddFriendDialog } from "@/components/add-friend-dialog";
+import { BlockUserDialog } from "@/components/block-user-dialog";
 import { ChannelHeader } from "@/components/channel-header";
 import {
   FriendList,
@@ -8,41 +9,38 @@ import {
   SearchInput,
 } from "@/components/friend-list";
 import { FriendsHeader } from "@/components/friends-header";
+import { RemoveFriendDialog } from "@/components/remove-friend-dialog";
 import { Button } from "@/components/ui/button";
 import useFriends from "@/hooks/friends/use-friends";
 import { matchesSearch } from "@/lib/match-search";
+import { useSocketStore } from "@/lib/socket-store";
 import { Friend } from "@/types/friend";
+import { IconBan, IconMessage, IconUserMinus } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 
-const TABS = ["online", "all", "blocked"] as const;
+const TABS = ["all", "online", "blocked"] as const;
 type TabId = (typeof TABS)[number];
-
-const tabFilters: Record<TabId, (friend: Friend) => boolean> = {
-  online: (friend) => friend.status === "online",
-  all: () => true,
-  blocked: () => false, // TODO: needs blocked users data
-};
 
 export default function FriendsPage() {
   const t = useTranslations("friend");
 
-  const [activeTab, setActiveTab] = useState<TabId>("online");
+  const [activeTab, setActiveTab] = useState<TabId>("all");
   const [search, setSearch] = useState("");
 
   const { data: friends } = useFriends();
+  const presences = useSocketStore((s) => s.presences);
+
   const filteredFriends = useMemo(() => {
-    const tabFilter = tabFilters[activeTab];
-
     return (
-      friends?.filter(
-        (friend) => tabFilter(friend) && matchesSearch<Friend>(friend, search),
-      ) ?? []
+      friends?.filter((friend) => {
+        if (activeTab === "online" && presences.get(friend.id) !== "online")
+          return false;
+        if (activeTab === "blocked") return false; // TODO: needs blocked users data
+        return matchesSearch<Friend>(friend, search);
+      }) ?? []
     );
-  }, [friends, activeTab, search]);
-
-  
-
+  }, [friends, activeTab, search, presences]);
 
   return (
     <div className="flex w-full flex-1 flex-col gap-2">
@@ -73,48 +71,42 @@ export default function FriendsPage() {
           count={filteredFriends.length}
         >
           {filteredFriends.map((friend) => (
-            <FriendListItem key={friend.id} friend={friend} />
-          ))}
-        </FriendList>
-        {/* <SearchInput
-          value={search}
-          onChange={setSearch}
-          placeholder={t("searchPlaceholder")}
-        />
-
-        <Label.Xs className="text-base-800">
-          {t("count", { count: filteredFriends.length })}
-        </Label.Xs>
-
-        <div className="flex-1 overflow-y-auto">
-          {filteredFriends.map((friend) => (
             <FriendListItem
               key={friend.id}
               friend={friend}
               actions={
                 <>
-                  <Button size={"icon-sm"} variant="ghost">
-                    {<IconMessage />}
+                  <Button size="icon-sm" variant="ghost" tooltip={t("startDm")}>
+                    <IconMessage size={16} />
                   </Button>
 
-                  <FriendActionDropdown
-                    actions={[
-                      { label: t("removeFriend"), value: "remove" },
-                      { label: t("blockUser"), value: "block" },
-                    ]}
-                    onAction={(value) => {
-                      console.log(value);
-                    }}
+                  <RemoveFriendDialog
+                    friendId={friend.id}
+                    username={friend.username}
                   >
-                    <Button size={"icon-sm"} variant="ghost">
-                      {<IconDots />}
+                    <Button
+                      size="icon-sm"
+                      variant="ghost"
+                      tooltip={t("removeFriend")}
+                    >
+                      <IconUserMinus size={16} />
                     </Button>
-                  </FriendActionDropdown>
+                  </RemoveFriendDialog>
+
+                  <BlockUserDialog friend={friend}>
+                    <Button
+                      size="icon-sm"
+                      variant="ghost"
+                      tooltip={t("blockUser")}
+                    >
+                      <IconBan size={16} />
+                    </Button>
+                  </BlockUserDialog>
                 </>
               }
             />
           ))}
-        </div> */}
+        </FriendList>
       </div>
     </div>
   );

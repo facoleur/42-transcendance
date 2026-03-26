@@ -1,6 +1,5 @@
 type Searchable = {
   username: string;
-  displayName: string;
 };
 
 const matchesSearch = <T extends Searchable>(
@@ -11,10 +10,7 @@ const matchesSearch = <T extends Searchable>(
 
   const q = query.toLowerCase();
 
-  return (
-    item.displayName.toLowerCase().includes(q) ||
-    item.username.toLowerCase().includes(q)
-  );
+  return item.username.toLowerCase().includes(q);
 };
 
 export { matchesSearch };

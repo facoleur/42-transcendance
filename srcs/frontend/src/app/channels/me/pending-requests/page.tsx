@@ -1,5 +1,6 @@
 "use client";
 
+import { AddFriendDialog } from "@/components/add-friend-dialog";
 import { ChannelHeader } from "@/components/channel-header";
 import {
   FriendList,
@@ -7,18 +8,25 @@ import {
   SearchInput,
 } from "@/components/friend-list";
 import { FriendsHeader } from "@/components/friends-header";
-import useFriendRequests from "@/hooks/friends/use-pending-requests";
-import { matchesSearch } from "@/lib/match-search";
+import { Button } from "@/components/ui/button";
+import { useReceivedFriendRequests } from "@/hooks/friends/use-received-friend-request";
+import { useSentFriendRequests } from "@/hooks/friends/use-sent-friend-requests";
+import { useUpdateFriendRequest } from "@/hooks/friends/use-update-friend-request";
+import { useRequireAuth } from "@/hooks/use-require-auth";
+import { useSocketStore } from "@/lib/socket-store";
 import { FriendRequest } from "@/types/friend";
 import { useTranslations } from "next-intl";
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 const TABS = ["received", "sent"] as const;
 type TabId = (typeof TABS)[number];
 
-const tabFilters: Record<TabId, (request: FriendRequest) => boolean> = {
-  received: (request) => request.direction === "received",
-  sent: (request) => request.direction === "sent",
+const tabFilters: Record<
+  TabId,
+  (request: FriendRequest, userId: string) => boolean
+> = {
+  received: (request, userId) => request.senderId === userId,
+  sent: (request, userId) => request.receiverId === userId,
 };
 
 export default function FriendRequestsPage() {
@@ -27,16 +35,39 @@ export default function FriendRequestsPage() {
   const [activeTab, setActiveTab] = useState<TabId>("received");
   const [search, setSearch] = useState("");
 
-  const { data: friendRequests = [] } = useFriendRequests();
+  const { user, isLoading: isUserLoading } = useRequireAuth();
 
-  const filteredFriendRequests = useMemo(() => {
-    const filterFn = tabFilters[activeTab];
-    return friendRequests.filter(
-      (friendRequest) =>
-        filterFn(friendRequest) &&
-        matchesSearch<FriendRequest>(friendRequest, search),
-    );
-  }, [friendRequests, search, activeTab]);
+  const { data: sentRequests = [], isLoading: isSentLoading } =
+    useSentFriendRequests();
+  const { data: receivedRequests = [], isLoading: isReceivedLoading } =
+    useReceivedFriendRequests();
+
+  // const { submit: acceptRequest } = useAcceptFriendRequest();
+  // const { submit: rejectRequest } = useRejectFriendRequest();
+
+  const { submit: updateRequest } = useUpdateFriendRequest();
+
+  // const filteredFriendRequests = useMemo(() => {
+  //   const filterFn = tabFilters[activeTab];
+  //   return friendRequests.filter(
+  //     (friendRequest) =>
+  //       filterFn(friendRequest, user!.id) &&
+  //       matchesSearch<FriendRequest>(friendRequest, search),
+  //   );
+  // }, [friendRequests, search, activeTab]);
+
+  const friendRequests: FriendRequest[] =
+    activeTab === "received" ? receivedRequests : sentRequests;
+
+  //  const filteredFriendRequests = friendRequests.filter((friendRequest) =>
+  //    friendRequest.senderUsername.toLowerCase().includes(search.toLowerCase()) ||
+  //    friendRequest.receiverUsername.toLowerCase().includes(search.toLowerCase()),
+  //  );
+
+  const socket = useSocketStore();
+  useEffect(() => {
+    socket.on("friend:requests", () => {});
+  }, []);
 
   return (
     <div className="flex w-full flex-1 flex-col gap-2">
@@ -47,6 +78,11 @@ export default function FriendRequestsPage() {
           activeTab={activeTab}
           onTabChange={(tabId) => setActiveTab(tabId as TabId)}
           getTabLabel={(tab) => t(tab)}
+          action={
+            <AddFriendDialog
+              trigger={<Button size={"xs"}>{t("addFriend")}</Button>}
+            />
+          }
         />
       </ChannelHeader>
 
@@ -69,10 +105,58 @@ export default function FriendRequestsPage() {
               placeholder={t("searchPlaceholder")}
             />
           }
-          count={filteredFriendRequests.length}
+          // count={filteredFriendRequests.length}
+          count={friendRequests.length}
         >
-          {filteredFriendRequests.map((pendingRequest) => (
-            <FriendListItem key={pendingRequest.id} friend={pendingRequest} />
+          {friendRequests.map((pendingRequest) => (
+            <FriendListItem
+              key={pendingRequest.id}
+              // @ts-ignore
+              friend={pendingRequest}
+              actions={
+                activeTab === "received" ? (
+                  <>
+                    <Button
+                      size="xs"
+                      variant="ghost"
+                      onClick={() =>
+                        updateRequest({
+                          targetUserId: pendingRequest.senderId,
+                          status: "accept",
+                        })
+                      }
+                    >
+                      {t("acceptRequest")}
+                    </Button>
+                    <Button
+                      size="xs"
+                      variant="ghost"
+                      onClick={() =>
+                        updateRequest({
+                          targetUserId: pendingRequest.senderId,
+                          status: "reject",
+                        })
+                      }
+                    >
+                      {t("rejectRequest")}
+                    </Button>
+                  </>
+                ) : (
+                  <Button
+                    size="xs"
+                    variant="ghost"
+                    onClick={() => {
+                      return updateRequest({
+                        targetUserId: pendingRequest.receiverId,
+                        status: "cancel",
+                      });
+                    }}
+                  >
+                    {t("cancelRequest")}
+                  </Button>
+                )
+              }
+            />
           ))}
         </FriendList>
 
@@ -82,7 +166,7 @@ export default function FriendRequestsPage() {
               key={pendingRequest.id}
               friend={pendingRequest}
               actions={
-                pendingRequest.direction === "received" ? (
+                pendingRequest.status === "received" ? (
                   <>
                     <Button size={"sm"} variant="ghost">
                       {t("acceptRequest")}

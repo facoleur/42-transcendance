@@ -386,7 +386,8 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   Server: 'Server',
   ServerRole: 'ServerRole',
-  Ban: 'Ban',
+  ServerBan: 'ServerBan',
+  UserBlock: 'UserBlock',
   User: 'User',
   Request: 'Request',
   Message: 'Message',
@@ -406,7 +407,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "server" | "serverRole" | "ban" | "user" | "request" | "message" | "channel"
+    modelProps: "server" | "serverRole" | "serverBan" | "userBlock" | "user" | "request" | "message" | "channel"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -558,77 +559,151 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    Ban: {
-      payload: Prisma.$BanPayload<ExtArgs>
-      fields: Prisma.BanFieldRefs
+    ServerBan: {
+      payload: Prisma.$ServerBanPayload<ExtArgs>
+      fields: Prisma.ServerBanFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.BanFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BanPayload> | null
+          args: Prisma.ServerBanFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServerBanPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.BanFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BanPayload>
+          args: Prisma.ServerBanFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServerBanPayload>
         }
         findFirst: {
-          args: Prisma.BanFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BanPayload> | null
+          args: Prisma.ServerBanFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServerBanPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.BanFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BanPayload>
+          args: Prisma.ServerBanFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServerBanPayload>
         }
         findMany: {
-          args: Prisma.BanFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BanPayload>[]
+          args: Prisma.ServerBanFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServerBanPayload>[]
         }
         create: {
-          args: Prisma.BanCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BanPayload>
+          args: Prisma.ServerBanCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServerBanPayload>
         }
         createMany: {
-          args: Prisma.BanCreateManyArgs<ExtArgs>
+          args: Prisma.ServerBanCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.BanCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BanPayload>[]
+          args: Prisma.ServerBanCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServerBanPayload>[]
         }
         delete: {
-          args: Prisma.BanDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BanPayload>
+          args: Prisma.ServerBanDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServerBanPayload>
         }
         update: {
-          args: Prisma.BanUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BanPayload>
+          args: Prisma.ServerBanUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServerBanPayload>
         }
         deleteMany: {
-          args: Prisma.BanDeleteManyArgs<ExtArgs>
+          args: Prisma.ServerBanDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.BanUpdateManyArgs<ExtArgs>
+          args: Prisma.ServerBanUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.BanUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BanPayload>[]
+          args: Prisma.ServerBanUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServerBanPayload>[]
         }
         upsert: {
-          args: Prisma.BanUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BanPayload>
+          args: Prisma.ServerBanUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServerBanPayload>
         }
         aggregate: {
-          args: Prisma.BanAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateBan>
+          args: Prisma.ServerBanAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateServerBan>
         }
         groupBy: {
-          args: Prisma.BanGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.BanGroupByOutputType>[]
+          args: Prisma.ServerBanGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ServerBanGroupByOutputType>[]
         }
         count: {
-          args: Prisma.BanCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.BanCountAggregateOutputType> | number
+          args: Prisma.ServerBanCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ServerBanCountAggregateOutputType> | number
+        }
+      }
+    }
+    UserBlock: {
+      payload: Prisma.$UserBlockPayload<ExtArgs>
+      fields: Prisma.UserBlockFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.UserBlockFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserBlockPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.UserBlockFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserBlockPayload>
+        }
+        findFirst: {
+          args: Prisma.UserBlockFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserBlockPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.UserBlockFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserBlockPayload>
+        }
+        findMany: {
+          args: Prisma.UserBlockFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserBlockPayload>[]
+        }
+        create: {
+          args: Prisma.UserBlockCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserBlockPayload>
+        }
+        createMany: {
+          args: Prisma.UserBlockCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.UserBlockCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserBlockPayload>[]
+        }
+        delete: {
+          args: Prisma.UserBlockDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserBlockPayload>
+        }
+        update: {
+          args: Prisma.UserBlockUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserBlockPayload>
+        }
+        deleteMany: {
+          args: Prisma.UserBlockDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.UserBlockUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.UserBlockUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserBlockPayload>[]
+        }
+        upsert: {
+          args: Prisma.UserBlockUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserBlockPayload>
+        }
+        aggregate: {
+          args: Prisma.UserBlockAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateUserBlock>
+        }
+        groupBy: {
+          args: Prisma.UserBlockGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserBlockGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.UserBlockCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserBlockCountAggregateOutputType> | number
         }
       }
     }
@@ -970,7 +1045,7 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 export const ServerScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  ownerId: 'ownerId'
+  logo: 'logo'
 } as const
 
 export type ServerScalarFieldEnum = (typeof ServerScalarFieldEnum)[keyof typeof ServerScalarFieldEnum]
@@ -986,14 +1061,24 @@ export const ServerRoleScalarFieldEnum = {
 export type ServerRoleScalarFieldEnum = (typeof ServerRoleScalarFieldEnum)[keyof typeof ServerRoleScalarFieldEnum]
 
 
-export const BanScalarFieldEnum = {
+export const ServerBanScalarFieldEnum = {
   id: 'id',
   serverId: 'serverId',
   userId: 'userId',
   createdAt: 'createdAt'
 } as const
 
-export type BanScalarFieldEnum = (typeof BanScalarFieldEnum)[keyof typeof BanScalarFieldEnum]
+export type ServerBanScalarFieldEnum = (typeof ServerBanScalarFieldEnum)[keyof typeof ServerBanScalarFieldEnum]
+
+
+export const UserBlockScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  blockedUserId: 'blockedUserId',
+  createdAt: 'createdAt'
+} as const
+
+export type UserBlockScalarFieldEnum = (typeof UserBlockScalarFieldEnum)[keyof typeof UserBlockScalarFieldEnum]
 
 
 export const UserScalarFieldEnum = {
@@ -1086,6 +1171,20 @@ export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMod
 
 
 /**
+ * Reference to a field of type 'RoleType'
+ */
+export type EnumRoleTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RoleType'>
+    
+
+
+/**
+ * Reference to a field of type 'RoleType[]'
+ */
+export type ListEnumRoleTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RoleType[]'>
+    
+
+
+/**
  * Reference to a field of type 'DateTime'
  */
 export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
@@ -1100,16 +1199,16 @@ export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
- * Reference to a field of type 'RequestStatus'
+ * Reference to a field of type 'ChannelType'
  */
-export type EnumRequestStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RequestStatus'>
+export type EnumChannelTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChannelType'>
     
 
 
 /**
- * Reference to a field of type 'RequestStatus[]'
+ * Reference to a field of type 'ChannelType[]'
  */
-export type ListEnumRequestStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RequestStatus[]'>
+export type ListEnumChannelTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChannelType[]'>
     
 
 
@@ -1223,7 +1322,8 @@ export type PrismaClientOptions = ({
 export type GlobalOmitConfig = {
   server?: Prisma.ServerOmit
   serverRole?: Prisma.ServerRoleOmit
-  ban?: Prisma.BanOmit
+  serverBan?: Prisma.ServerBanOmit
+  userBlock?: Prisma.UserBlockOmit
   user?: Prisma.UserOmit
   request?: Prisma.RequestOmit
   message?: Prisma.MessageOmit

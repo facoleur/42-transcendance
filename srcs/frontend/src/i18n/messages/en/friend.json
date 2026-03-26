@@ -8,7 +8,8 @@
     "rejectRequest": "Reject",
     "cancelRequest": "Cancel",
     "received": "Received",
-    "sent": "Sent"
+    "sent": "Sent",
+    "addFriend": "Add Friend"
   },
   "count": "{count} friends",
   "online": "Online",
@@ -22,7 +23,11 @@
   "addFriendError": "Could not send request. Check the username and try again.",
   "cancel": "Cancel",
   "removeFriend": "Remove Friend",
+  "removeFriendConfirmTitle": "Remove Friend",
+  "removeFriendConfirmDescription": "Are you sure you want to remove {username} as a friend?",
   "blockUser": "Block User",
+  "blockUserConfirmTitle": "Block User",
+  "blockUserConfirmDescription": "Are you sure you want to block {username}?",
   "startDm": "Start DM",
   "invite": "Invite"
 }

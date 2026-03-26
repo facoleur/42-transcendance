@@ -1,43 +1,48 @@
-
 import prisma from "../prisma";
 
-
 export const messageRepo = {
-    
-    // async create(data: MessageCreateInput) {
+  async getMessages(data: { userId: string; channelId: string }) {
+    return prisma.message.findMany({
+      where: { channelId: data.channelId },
+      include: {
+        user: { select: { id: true, username: true, avatar: true } },
+      },
+    });
+  },
 
-    //     try {
-    //         const message = await prisma.message.create({
-    //             data: {
-    //                 text: data.text,
-    //                 user: { connect: { id: data.userId } },
-    //                 channel: { connect: { id: data.channelId } }
-    //             },
-    //             include: {
-    //                 user: true
-    //             }
-    //         });
-            
-    //         return { ok: true, data: message }
+  async createMessage(data: {
+    userId: string;
+    channelId: string;
+    text: string;
+  }) {
+    return prisma.message.create({
+      data: {
+        text: data.text,
+        channel: {
+          connect: { id: data.channelId },
+        },
+        user: {
+          connect: { id: data.userId },
+        },
+      },
+      include: {
+        user: { select: { id: true, username: true, avatar: true } },
+      },
+    });
+  },
 
-    //     } catch (err) {            
-    //         return { ok: false, error: { message: "Error" } }
-    //     }
-    // },
+  async getMessage(data: { messageId: string }) {
+    return prisma.message.findUnique({
+      where: { id: data.messageId },
+      include: {
+        user: { select: { id: true, username: true, avatar: true } },
+      },
+    });
+  },
 
-    // async get(data: MessagesGetInput) {
-
-    //     try {
-    //         const messages = await prisma.message.findMany({
-    //             where: {
-    //                 ...(data.userId && { userId: data.userId}),
-    //                 ...(data.channelId && { channelId: data.channelId }),
-    //                 ...(data.messageId && { id: data.messageId })
-    //             }
-    //         });
-    //         return { ok: true, data: messages }
-    //     } catch (err) {
-    //         return { ok: false, error: { messahe: "Error" }}
-    //     }
-    // }
-}
+  async deleteMessage(data: { messageId: string }) {
+    return prisma.message.delete({
+      where: { id: data.messageId },
+    });
+  },
+};

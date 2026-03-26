@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ButtonGroup } from "@/components/ui/button-group";
 import { Label } from "@/components/ui/typography";
 import { UserSettingsDialog } from "@/components/user-settings-dialog";
+import { useUploadAvatar } from "@/hooks/users/use-upload-avatar";
 import { VoiceChannel } from "@/types/server";
 import { User, UserControlPanelSetup } from "@/types/user";
 import {
@@ -15,25 +16,30 @@ import {
   IconSettings,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
+import { useRef } from "react";
 
 type UserControlPanelProps = {
   user: User;
-  presenceStatus?: "online" | "offline";
+  presenceStatus: "online" | "offline";
   setup: UserControlPanelSetup;
   channel?: VoiceChannel;
   onToggleMute: () => void;
   onToggleDeafen: () => void;
+  onLeave?: () => void;
 };
 
 export const UserControlPanel = ({
   user,
-  presenceStatus = "online",
+  presenceStatus,
   setup,
   channel,
   onToggleMute,
   onToggleDeafen,
+  onLeave,
 }: UserControlPanelProps) => {
   const t = useTranslations("userControlPanel");
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const { mutate: uploadAvatar } = useUploadAvatar();
 
   return (
     <div className="flex flex-col gap-3">
@@ -46,18 +52,34 @@ export const UserControlPanel = ({
             <Label.Xs className="text-base-600">{channel.name}</Label.Xs>
           </div>
 
-          <Button variant="ghost" size="icon-sm">
+          <Button variant="ghost" size="icon-sm" onClick={onLeave}>
             <IconPhoneEnd />
           </Button>
         </div>
       )}
 
       <div className="flex items-center justify-between gap-2">
-        <AvatarStatus
-          username={user?.username}
-          status={presenceStatus}
-          avatar="https://github.com/shadcn.png"
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="image/*"
+          className="hidden"
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            if (file) uploadAvatar(file);
+            e.target.value = "";
+          }}
         />
+        <button
+          className="cursor-pointer"
+          onClick={() => fileInputRef.current?.click()}
+        >
+          <AvatarStatus
+            username={user?.username}
+            status={presenceStatus}
+            avatar={user?.avatar ?? undefined}
+          />
+        </button>
 
         <div className="flex items-center">
           <ButtonGroup hoverAll>

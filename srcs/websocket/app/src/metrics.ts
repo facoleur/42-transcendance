@@ -36,9 +36,29 @@ export const websocketEventsEmittedTotal = new client.Counter({
 });
 
 // Initialize known label values so time series exist before first event emit.
-websocketRedisMessagesTotal.labels("init").inc(0);
-websocketRedisMessagesTotal.labels("/api/channels/create").inc(0);
-websocketRedisMessagesTotal.labels("/api/messages/create").inc(0);
-websocketRedisMessagesTotal.labels("/api/requests/create").inc(0);
-websocketEventsEmittedTotal.labels("channel-new").inc(0);
-websocketEventsEmittedTotal.labels("/api/messages/create").inc(0);
+[
+  "server:created",
+  "server:joined",
+  "server:left",
+  "server:banned",
+  "message:created",
+  "channel:created",
+  "user:channels",
+  "friend:requests",
+  "friend:updated",
+].forEach((channel) => websocketRedisMessagesTotal.labels(channel).inc(0));
+
+[
+  "message:created",
+  "member:joined",
+  "server:added",
+  "member:left",
+  "server:removed",
+  "member:banned",
+  "friend:requests",
+  "friend:updated",
+  "user:online",
+  "user:offline",
+  "voice:join",
+  "voice:leave",
+].forEach((event) => websocketEventsEmittedTotal.labels(event).inc(0));

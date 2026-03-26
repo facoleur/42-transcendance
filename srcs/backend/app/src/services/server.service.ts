@@ -1,146 +1,125 @@
-import { HttpError } from "../errors";
-import { Prisma } from "../generated/prisma/client";
+import { pub } from "../redis";
 import { serverRepo } from "../repositories/server.repo";
+import { serverBanRepo } from "../repositories/serverBan.repo";
 import { serverRoleRepo } from "../repositories/serverRole.repo";
+import { channelRepo } from "../repositories/channel.repo";
 
 export const serverService = {
+  async createServer(data: { name: string; userId: string }) {
+    const userId = data.userId;
+    const server = await serverRepo.createServer(data);
+    pub.publish("server:created", JSON.stringify({ ...server, userId }));
+    return server;
+  },
 
-    async createServer(data: {
-        name: string;
-        userId: string
-    }) {
+  async getServers() {
+    return serverRepo.getServers();
+  },
 
-        if (!data.name)
-            throw new HttpError(400, "Server name required");
-        try {
-            const server = await serverRepo.createServer(data);
-            return server;
-        } catch(err: any) {
-            if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002')
-                throw new HttpError(409, "Server name already exists")
-        }
-    },
+  async getServersMe(data: { userId: string }) {
+    return serverRepo.getUserServers(data);
+  },
 
-    async getServers() {        
-        return serverRepo.getServers();
-    },
+  async getServer(data: { serverId: string }) {
+    return serverRepo.getServer(data);
+  },
 
-    async getServer(data: {
-        serverId: string;
-        userId: string
-    }) {   
-        if (!data.serverId)
-            throw new Error("Server ID is required");
-        return serverRepo.getServer(data);
-    },
+  async updateServer(data: { serverId: string; name?: string }) {
+    return serverRepo.updateServer(data);
+  },
 
-    async updateServer(data: { 
-        serverId: string; 
-        userId: string;
-        name: string
-    }) {
-        if (data.name) {
-            try {
-                const server = await serverRepo.updateServer(data);
-                return server;
-            } catch (err) {
-                if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002')
-                    throw new HttpError(409, "Server name already exists")
-            }
-        }            
-        return serverRepo.getServer({
-            userId: data.userId,
-            serverId: data.serverId
-        });
+  async updateServerLogo(data: { serverId: string; logo: string }) {
+    return serverRepo.updateServer({
+      serverId: data.serverId,
+      logo: data.logo,
+    });
+  },
 
-    },
+  async deleteServer(data: { userId: string; serverId: string }) {
+    return serverRepo.deleteServer(data);
+  },
 
-    async deleteServer(data: {
-        userId: string;
-        serverId: string
-    }) {
-        return serverRepo.deleteServer(data);
-    },
+  async getServerUsers(data: { serverId: string; userId: string }) {
+    return serverRepo.getServerUsers(data);
+  },
 
-    async getServerUsers(data: {
-        serverId: string;
-    }) {
-        return serverRepo.getServerUsers(data);
-    },
+  async joinServer(data: { userId: string; serverId: string }) {
+    const { userId, serverId } = data;
 
-    async joinServer(data: {
-        userId: string;
-        serverId: string;
-    }) {
-        const role = await serverRoleRepo.getUser(data);
-        if (!role)
-            return serverRepo.joinServer(data);
-        return serverRepo.getServer(data);
-    },
+    const server = await serverRepo.joinServer({ userId, serverId });
+    pub.publish("server:joined", JSON.stringify({ ...server, userId }));
+    return server;
+  },
 
-  
-    async leaveServer(data: {
-        userId: string;
-        serverId: string
-    }) {
-        const role = await serverRoleRepo.getUser(data);
-        console.log("user role in delete: ", role);
-        if (!role)
-            throw new HttpError(401, "Unauthorized");
-        if (role.role !== 'owner')
-            return serverRepo.leaveServer(data);
+  async leaveServer(data: { userId: string; serverId: string }) {
+    const result = await serverRepo.leaveServer(data);
+    pub.publish(
+      "server:left",
+      JSON.stringify({ serverId: data.serverId, userId: data.userId }),
+    );
+    return result;
+  },
 
-        return serverRepo.getServer(data);
-    },
+  async kickServer(data: {
+    userId: string;
+    serverId: string;
+    targetUserId: string;
+  }) {
+    const result = await serverRepo.kickServer(data);
+    pub.publish(
+      "server:left",
+      JSON.stringify({ serverId: data.serverId, userId: data.targetUserId }),
+    );
+    return result;
+  },
 
-    async kickServer(data: {
-        userId: string;
-        serverId: string;
-        targetUserId: string
-    }) {
-        const role = await serverRoleRepo.getUser(data);
-        console.log("user role in kick: ", role);
-        if (role && role.role === "owner" && data.userId != data.targetUserId)
-            return serverRepo.kickServer(data);
-        if (role && role.role !== "owner")
-            throw new HttpError(403, "Forbidden");
-        if (data.userId === data.targetUserId)
-            throw new HttpError(409, "Can't kick yourself")
-        throw new HttpError(500, "Error");
-    },
+  async banServer(data: { userId: string; serverId: string }) {
+    await serverRepo.kickServer({
+      serverId: data.serverId,
+      targetUserId: data.userId,
+    });
+    pub.publish(
+      "server:left",
+      JSON.stringify({ serverId: data.serverId, userId: data.userId }),
+    );
+    pub.publish(
+      "server:banned",
+      JSON.stringify({ serverId: data.serverId, userId: data.userId }),
+    );
+    return serverBanRepo.createServerBan({
+      userId: data.userId,
+      serverId: data.serverId,
+    });
+  },
 
-    async banServer(data: {
-        userId: string;
-        serverId: string;
-        targetUserId: string
-    }) {
-        if (data.targetUserId) {
-            const role = await serverRoleRepo.getUser(data);
-            console.log("user role in ban: ", role);
-            if (role && role.role === "owner" && data.userId != data.targetUserId)
-                return serverRepo.banServer(data);
-            if (role && role.role !== 'owner')
-                throw new HttpError(403, "Forbidden");
-            if (data.userId === data.targetUserId)
-                throw new HttpError(409, "Can't ban yourself");
-            throw new HttpError(500, "Error");
-        }
-        // return serverRepo.banServer(data);
-    },
+  async getServerBans(data: { userId: string; serverId: string }) {
+    return serverBanRepo.getServerBans({
+      serverId: data.serverId,
+    });
+  },
 
-    async getServerChannels(data: {
-        userId: string;
-        serverId: string;
-    }) {
-        // return serverRepo.banServer(data);
-    },
+  async unbanServer(data: { userId: string; serverId: string }) {
+    const result = await serverBanRepo.deleteServerBan(data);
+    pub.publish(
+      "server:banned",
+      JSON.stringify({ serverId: data.serverId, userId: data.userId }),
+    );
+    return result;
+  },
 
-    async createServerChannel(data: {
-        userId: string;
-        serverId: string;
-    }) {
-        // return serverRepo.banServer(data);
-    },
+  async promoteUser(data: {
+    serverId: string;
+    targetUserId: string;
+    role: "admin" | "user";
+  }) {
+    return serverRoleRepo.updateServerRole({
+      userId: data.targetUserId,
+      serverId: data.serverId,
+      role: data.role,
+    });
+  },
 
-
-}
+  async getUserServerChannels(data: { userId: string; serverId: string }) {
+    return channelRepo.getServerChannels({ serverId: data.serverId });
+  },
+};

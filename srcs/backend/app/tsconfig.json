@@ -40,19 +40,14 @@
     "isolatedModules": true,
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
-    "skipLibCheck": true,
+    "skipLibCheck": true
   },
 
-  "include": [
-    "src/**/*",
-    "src/types/**/*.d.ts"
-  ],
+  "include": ["src/**/*", "src/types/**/*.d.ts"],
   "ts-node": {
     "files": true
   }
 }
-
-
 
 // {
 //     "compilerOptions": {

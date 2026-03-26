@@ -1,7 +1,7 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Label } from "@/components/ui/typography";
 import { getInitials } from "@/lib/utils";
-import type { VoiceParticipant } from "@/types/voice-panel";
+import type { VoiceParticipant } from "@/hooks/voice";
 
 type VoiceChannelPanelProps = {
   participants: VoiceParticipant[];
@@ -19,7 +19,7 @@ export const VoiceChannelPanel = ({ participants }: VoiceChannelPanelProps) => {
       }}
     >
       {participants.map((p) => (
-        <VoiceParticipant key={p.username} participant={p} />
+        <VoiceParticipant key={p.peerId} participant={p} />
       ))}
     </div>
   );
