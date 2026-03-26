@@ -6,6 +6,7 @@ import chat from "@/i18n/messages/en/chat.json";
 import common from "@/i18n/messages/en/common.json";
 import demo from "@/i18n/messages/en/demo.json";
 import discover from "@/i18n/messages/en/discover.json";
+import dm from "@/i18n/messages/en/dm.json";
 import friend from "@/i18n/messages/en/friend.json";
 import me from "@/i18n/messages/en/me.json";
 import server from "@/i18n/messages/en/server.json";
@@ -21,6 +22,7 @@ declare module "next-intl" {
       common: typeof common;
       demo: typeof demo;
       discover: typeof discover;
+      dm: typeof dm;
       friend: typeof friend;
       me: typeof me;
       server: typeof server;

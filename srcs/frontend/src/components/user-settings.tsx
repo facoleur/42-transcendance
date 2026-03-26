@@ -1,8 +1,8 @@
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { SelectMode } from "@/components/select-mode";
 import { SelectTheme } from "@/components/select-theme";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { UploadImage } from "@/components/ui/upload-image";
 import {
   Select,
   SelectContent,
@@ -11,6 +11,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { UploadImage } from "@/components/ui/upload-image";
 import useSettings from "@/hooks/settings/use-settings";
 import { useRequireAuth } from "@/hooks/use-require-auth";
 import { useUpdateProfile } from "@/hooks/users/use-update-profile";
@@ -120,6 +121,7 @@ function SettingSectionView({
       <div className="divide-y">
         <SelectTheme />
         <SelectMode />
+        <LanguageSwitcher />
 
         {section.rows.map((row) => (
           <SettingRowView

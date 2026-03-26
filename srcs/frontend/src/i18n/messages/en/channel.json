@@ -16,5 +16,10 @@
   "deleteChannel": "Delete Channel",
   "deleteChannelTitle": "Delete {name}",
   "deleteChannelDescription": "Are you sure you want to delete {name}? This action cannot be undone.",
-  "deleteChannelConfirm": "Delete Channel"
+  "deleteChannelConfirm": "Delete Channel",
+  "notFound": {
+    "title": "Channel not found",
+    "description": "This channel doesn't exist or you don't have access to it.",
+    "returnHome": "Return Home"
+  }
 }

@@ -2,7 +2,7 @@
 
 import { Chat } from "@/components/chat/chat";
 import useDmList from "@/hooks/dms/use-dms-list";
-import { useParams } from "next/navigation";
+import { notFound, useParams } from "next/navigation";
 
 export default function Page() {
   const params = useParams();
@@ -12,7 +12,7 @@ export default function Page() {
 
   const dm = dms?.find((d) => d.id === channelId);
 
-  return (
-    dm && <Chat channelName={dm.name} channelId={channelId} channelType="dm" />
-  );
+  if (!dm) notFound();
+
+  return <Chat channelName={dm.name} channelId={channelId} channelType="dm" />;
 }
