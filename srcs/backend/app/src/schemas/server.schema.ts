@@ -50,6 +50,7 @@ export const serverSchema = {
       id: { type: "string" },
       name: { type: "string" },
       logo: { type: ["string", "null"] },
+      membersCount: { type: "number" },
     },
     required: ["id", "name"],
   },

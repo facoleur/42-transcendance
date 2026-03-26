@@ -1,4 +1,3 @@
-import type { ChannelType } from "../generated/prisma/enums";
 import prisma from "../prisma";
 
 export const serverRepo = {
@@ -17,7 +16,20 @@ export const serverRepo = {
   },
 
   async getServers() {
-    return prisma.server.findMany();
+    const servers = await prisma.server.findMany({
+      include: {
+        _count: {
+          select: {
+            roles: true,
+          },
+        },
+      },
+    });
+
+    return servers.map((server) => ({
+      ...server,
+      membersCount: server._count.roles,
+    }));
   },
 
   async getUserServers(data: { userId: string }) {
