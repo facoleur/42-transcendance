@@ -1,0 +1,1463 @@
+apiVersion: 1
+
+groups:
+- orgId: 1
+  name: Exporter connectivity
+  folder: Concord
+  interval: 30s
+  rules:
+
+  - uid: postgres_exporter_down
+    title: Postgres Exporter Down
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prometheus-main
+      model:
+        datasource:
+          type: prometheus
+          uid: prometheus-main
+        editorMode: code
+        expr: (max_over_time(up{job="postgres_exporter"}[5m])) or on() vector(0)
+        instant: true
+        intervalMs: 1000
+        maxDataPoints: 43200
+        range: false
+        refId: A
+    - refId: B
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: mean
+        refId: B
+        type: reduce
+    - refId: C
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params:
+            - 1
+            type: lt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: B
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: threshold
+    dashboardUid: concord-infrastructure-drilldown
+    panelId: 21
+    noDataState: NoData
+    execErrState: Error
+    for: 5m
+    annotations:
+      __dashboardUid__: concord-infrastructure-drilldown
+      __panelId__: '21'
+      summary: Prometheus cannot scrape postgres_exporter.
+    labels:
+      severity: warning
+      service: postgres
+      type: exporter-connectivity
+    isPaused: false
+  - uid: redis_exporter_down
+    title: Redis Exporter Down
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prometheus-main
+      model:
+        datasource:
+          type: prometheus
+          uid: prometheus-main
+        editorMode: code
+        expr: (max_over_time(up{job="redis_exporter"}[5m])) or on() vector(0)
+        instant: true
+        intervalMs: 1000
+        maxDataPoints: 43200
+        range: false
+        refId: A
+    - refId: B
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: mean
+        refId: B
+        type: reduce
+    - refId: C
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params:
+            - 1
+            type: lt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: B
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: threshold
+    dashboardUid: concord-infrastructure-drilldown
+    panelId: 22
+    noDataState: NoData
+    execErrState: Error
+    for: 1m
+    annotations:
+      __dashboardUid__: concord-infrastructure-drilldown
+      __panelId__: '22'
+      summary: Prometheus cannot scrape redis_exporter.
+    labels:
+      severity: warning
+      service: redis
+      type: exporter-connectivity
+    isPaused: false
+  - uid: nginx_exporter_down
+    title: Nginx Exporter Down
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prometheus-main
+      model:
+        datasource:
+          type: prometheus
+          uid: prometheus-main
+        editorMode: code
+        expr: (max_over_time(up{job="nginx_exporter"}[5m])) or on() vector(0)
+        instant: true
+        intervalMs: 1000
+        maxDataPoints: 43200
+        range: false
+        refId: A
+    - refId: B
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: mean
+        refId: B
+        type: reduce
+    - refId: C
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params:
+            - 1
+            type: lt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: B
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: threshold
+    dashboardUid: concord-infrastructure-drilldown
+    panelId: 20
+    noDataState: NoData
+    execErrState: Error
+    for: 1m
+    annotations:
+      __dashboardUid__: concord-infrastructure-drilldown
+      __panelId__: '20'
+      summary: Prometheus cannot scrape nginx_exporter.
+    labels:
+      severity: warning
+      service: nginx
+      type: exporter-connectivity
+    isPaused: false
+  - uid: nginx_up_zero
+    title: Nginx Metrics Not Collectable
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prometheus-main
+      model:
+        datasource:
+          type: prometheus
+          uid: prometheus-main
+        editorMode: code
+        expr: "(max_over_time(nginx_up[2m])) or on() vector(0)"
+        instant: true
+        intervalMs: 1000
+        maxDataPoints: 43200
+        range: false
+        refId: A
+    - refId: B
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: mean
+        refId: B
+        type: reduce
+    - refId: C
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params:
+            - 1
+            type: lt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: B
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: threshold
+    dashboardUid: concord-infrastructure-drilldown
+    panelId: 23
+    noDataState: NoData
+    execErrState: Error
+    for: 1m
+    annotations:
+      __dashboardUid__: concord-infrastructure-drilldown
+      __panelId__: '23'
+      summary: nginx_exporter cannot collect metrics from Nginx stub_status.
+    labels:
+      severity: critical
+      service: nginx
+      type: exporter-connectivity
+    isPaused: false
+
+- orgId: 1
+  name: Application health
+  folder: Concord
+  interval: 1m
+  rules:
+  - uid: backend_5xx_ratio_warning
+    title: Backend 5xx Ratio Warning
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prometheus-main
+      model:
+        datasource:
+          type: prometheus
+          uid: prometheus-main
+        editorMode: code
+        expr: ((sum(rate(http_requests_total{job="backend",status_code=~"5.."}[5m]))
+          / clamp_min(sum(rate(http_requests_total{job="backend"}[5m])), 0.001)))
+          or on() vector(0)
+        instant: true
+        intervalMs: 1000
+        maxDataPoints: 43200
+        range: false
+        refId: A
+    - refId: B
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: mean
+        refId: B
+        type: reduce
+    - refId: C
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params:
+            - 0.02
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: B
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: threshold
+    dashboardUid: concord-backend-drilldown
+    panelId: 2
+    noDataState: NoData
+    execErrState: Error
+    for: 5m
+    annotations:
+      __dashboardUid__: concord-backend-drilldown
+      __panelId__: '2'
+      summary: Backend 5xx ratio is above 2%.
+    labels:
+      severity: warning
+      service: backend
+      type: application-health
+    isPaused: false
+  - uid: backend_5xx_ratio_critical
+    title: Backend 5xx Ratio Critical
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prometheus-main
+      model:
+        datasource:
+          type: prometheus
+          uid: prometheus-main
+        editorMode: code
+        expr: ((sum(rate(http_requests_total{job="backend",status_code=~"5.."}[5m]))
+          / clamp_min(sum(rate(http_requests_total{job="backend"}[5m])), 0.001)))
+          or on() vector(0)
+        instant: true
+        intervalMs: 1000
+        maxDataPoints: 43200
+        range: false
+        refId: A
+    - refId: B
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: mean
+        refId: B
+        type: reduce
+    - refId: C
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params:
+            - 0.05
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: B
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: threshold
+    dashboardUid: concord-backend-drilldown
+    panelId: 2
+    noDataState: NoData
+    execErrState: Error
+    for: 5m
+    annotations:
+      __dashboardUid__: concord-backend-drilldown
+      __panelId__: '2'
+      summary: Backend 5xx ratio is above 5%.
+    labels:
+      severity: critical
+      service: backend
+      type: application-health
+    isPaused: false
+  - uid: backend_p95_latency_warning
+    title: Backend p95 Latency Warning
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prometheus-main
+      model:
+        datasource:
+          type: prometheus
+          uid: prometheus-main
+        editorMode: code
+        expr: (histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{job="backend"}[5m]))))
+          or on() vector(0)
+        instant: true
+        intervalMs: 1000
+        maxDataPoints: 43200
+        range: false
+        refId: A
+    - refId: B
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: mean
+        refId: B
+        type: reduce
+    - refId: C
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params:
+            - 0.5
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: B
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: threshold
+    dashboardUid: concord-backend-drilldown
+    panelId: 3
+    noDataState: NoData
+    execErrState: Error
+    for: 0s
+    annotations:
+      __dashboardUid__: concord-backend-drilldown
+      __panelId__: '3'
+      summary: Backend p95 latency is above 500ms.
+    labels:
+      severity: warning
+      service: backend
+      type: application-health
+    isPaused: false
+  - uid: backend_p95_latency_critical
+    title: Backend p95 Latency Critical
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prometheus-main
+      model:
+        datasource:
+          type: prometheus
+          uid: prometheus-main
+        editorMode: code
+        expr: (histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{job="backend"}[5m]))))
+          or on() vector(0)
+        instant: true
+        intervalMs: 1000
+        maxDataPoints: 43200
+        range: false
+        refId: A
+    - refId: B
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: mean
+        refId: B
+        type: reduce
+    - refId: C
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params:
+            - 1
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: B
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: threshold
+    dashboardUid: concord-backend-drilldown
+    panelId: 3
+    noDataState: NoData
+    execErrState: Error
+    for: 5m
+    annotations:
+      __dashboardUid__: concord-backend-drilldown
+      __panelId__: '3'
+      summary: Backend p95 latency is above 1000ms.
+    labels:
+      severity: critical
+      service: backend
+      type: application-health
+    isPaused: false
+  - uid: websocket_auth_fail_warn
+    title: Websocket Auth Failures Warning
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prometheus-main
+      model:
+        datasource:
+          type: prometheus
+          uid: prometheus-main
+        editorMode: code
+        expr: (sum(increase(websocket_auth_failures_total{job="websocket"}[5m])))
+          or on() vector(0)
+        instant: true
+        intervalMs: 1000
+        maxDataPoints: 43200
+        range: false
+        refId: A
+    - refId: B
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: mean
+        refId: B
+        type: reduce
+    - refId: C
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params:
+            - 5
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: B
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: threshold
+    dashboardUid: concord-infrastructure-drilldown
+    panelId: 26
+    noDataState: NoData
+    execErrState: Error
+    for: 5m
+    annotations:
+      __dashboardUid__: concord-infrastructure-drilldown
+      __panelId__: '26'
+      summary: Websocket auth failures are above 5 over 5 minutes.
+    labels:
+      severity: warning
+      service: websocket
+      type: application-health
+    isPaused: false
+  - uid: websocket_auth_fail_crit
+    title: Websocket Auth Failures Critical
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prometheus-main
+      model:
+        datasource:
+          type: prometheus
+          uid: prometheus-main
+        editorMode: code
+        expr: (sum(increase(websocket_auth_failures_total{job="websocket"}[5m])))
+          or on() vector(0)
+        instant: true
+        intervalMs: 1000
+        maxDataPoints: 43200
+        range: false
+        refId: A
+    - refId: B
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: mean
+        refId: B
+        type: reduce
+    - refId: C
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params:
+            - 20
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: B
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: threshold
+    dashboardUid: concord-infrastructure-drilldown
+    panelId: 26
+    noDataState: NoData
+    execErrState: Error
+    for: 5m
+    annotations:
+      __dashboardUid__: concord-infrastructure-drilldown
+      __panelId__: '26'
+      summary: Websocket auth failures are above 20 over 5 minutes.
+    labels:
+      severity: critical
+      service: websocket
+      type: application-health
+    isPaused: false
+  - uid: container_restarts
+    title: Container Restarts
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 7200
+        to: 0
+      datasourceUid: prometheus-main
+      model:
+        datasource:
+          type: prometheus
+          uid: prometheus-main
+        editorMode: code
+        expr: (sum by (container_label_com_docker_compose_service) (changes(container_start_time_seconds{job="cadvisor",id=~"/docker/[0-9a-f]{64}",container_label_com_docker_compose_service!=""}[1h])))
+          or on() vector(0)
+        instant: true
+        intervalMs: 1000
+        maxDataPoints: 43200
+        range: false
+        refId: A
+    - refId: B
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: mean
+        refId: B
+        type: reduce
+    - refId: C
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params:
+            - 0
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: B
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: threshold
+    dashboardUid: concord-infrastructure-drilldown
+    panelId: 11
+    noDataState: NoData
+    execErrState: Error
+    for: 0s
+    annotations:
+      __dashboardUid__: concord-infrastructure-drilldown
+      __panelId__: '11'
+      summary: At least one container restarted in the last hour.
+    labels:
+      severity: warning
+      service: infra
+      type: application-health
+    isPaused: false
+  - uid: container_memory_high
+    title: Critical Service Memory High
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 1200
+        to: 0
+      datasourceUid: prometheus-main
+      model:
+        datasource:
+          type: prometheus
+          uid: prometheus-main
+        editorMode: code
+        expr: (sum by (container_label_com_docker_compose_service) (container_memory_working_set_bytes{job="cadvisor",id=~"/docker/[0-9a-f]{64}",container_label_com_docker_compose_service=~"backend|websocket|postgres|redis|nginx"}))
+          or on() vector(0)
+        instant: true
+        intervalMs: 1000
+        maxDataPoints: 43200
+        range: false
+        refId: A
+    - refId: B
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: mean
+        refId: B
+        type: reduce
+    - refId: C
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params:
+            - 100000000
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: B
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: threshold
+    dashboardUid: concord-infrastructure-drilldown
+    panelId: 9
+    noDataState: NoData
+    execErrState: Error
+    for: 10m
+    annotations:
+      __dashboardUid__: concord-infrastructure-drilldown
+      __panelId__: '9'
+      summary: A critical service's working-set memory is above 1GB for at least 10
+        minutes.
+    labels:
+      severity: warning
+      service: infra
+      type: application-health
+    isPaused: false
+  - uid: host_memory_pressure_high
+    title: Host Memory Pressure High
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 1200
+        to: 0
+      datasourceUid: prometheus-main
+      model:
+        datasource:
+          type: prometheus
+          uid: prometheus-main
+        editorMode: code
+        expr: (sum(container_memory_working_set_bytes{job="cadvisor",id=~"/docker/[0-9a-f]{64}"})
+          / clamp_min(max(machine_memory_bytes{job="cadvisor"}), 1)) or on() vector(0)
+        instant: true
+        intervalMs: 1000
+        maxDataPoints: 43200
+        range: false
+        refId: A
+    - refId: B
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: mean
+        refId: B
+        type: reduce
+    - refId: C
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params:
+            - 0.85
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: B
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: threshold
+    dashboardUid: concord-infrastructure-drilldown
+    panelId: 9
+    noDataState: NoData
+    execErrState: Error
+    for: 10m
+    annotations:
+      __dashboardUid__: concord-infrastructure-drilldown
+      __panelId__: '9'
+      summary: Total container working-set memory exceeds 85% of host memory for at
+        least 10 minutes.
+    labels:
+      severity: warning
+      service: infra
+      type: application-health
+    isPaused: false
+- orgId: 1
+  name: Services Down
+  folder: Concord
+  interval: 1m
+  rules:
+  - uid: backend_down
+    title: Backend Down
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prometheus-main
+      model:
+        datasource:
+          type: prometheus
+          uid: prometheus-main
+        editorMode: code
+        expr: (max_over_time(up{job="backend"}[2m])) or on() vector(0)
+        instant: true
+        intervalMs: 1000
+        maxDataPoints: 43200
+        range: false
+        refId: A
+    - refId: B
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: mean
+        refId: B
+        type: reduce
+    - refId: C
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params:
+            - 1
+            type: lt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: B
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: threshold
+    dashboardUid: concord-backend-drilldown
+    panelId: 4
+    noDataState: NoData
+    execErrState: Error
+    for: 2m
+    annotations:
+      __dashboardUid__: concord-backend-drilldown
+      __panelId__: '4'
+      summary: Backend target is down.
+    labels:
+      severity: critical
+      service: backend
+      type: service-down
+    isPaused: false
+  - uid: websocket_down
+    title: Websocket Down
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prometheus-main
+      model:
+        datasource:
+          type: prometheus
+          uid: prometheus-main
+        editorMode: code
+        expr: (max_over_time(up{job="websocket"}[2m])) or on() vector(0)
+        instant: true
+        intervalMs: 1000
+        maxDataPoints: 43200
+        range: false
+        refId: A
+    - refId: B
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: mean
+        refId: B
+        type: reduce
+    - refId: C
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params:
+            - 1
+            type: lt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: B
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: threshold
+    dashboardUid: concord-infrastructure-drilldown
+    panelId: 25
+    noDataState: NoData
+    execErrState: Error
+    for: 2m
+    annotations:
+      __dashboardUid__: concord-infrastructure-drilldown
+      __panelId__: '25'
+      summary: Websocket target is down.
+    labels:
+      severity: critical
+      service: websocket
+      type: service-down
+    isPaused: false
+  - uid: nginx_down
+    title: Nginx Down
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prometheus-main
+      model:
+        datasource:
+          type: prometheus
+          uid: prometheus-main
+        editorMode: code
+        expr: (count(container_last_seen{job="cadvisor",container_label_com_docker_compose_service="nginx"}))
+          or on() vector(0)
+        instant: true
+        intervalMs: 1000
+        maxDataPoints: 43200
+        range: false
+        refId: A
+    - refId: B
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: mean
+        refId: B
+        type: reduce
+    - refId: C
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params:
+            - 1
+            type: lt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: B
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: threshold
+    dashboardUid: concord-infrastructure-drilldown
+    panelId: 23
+    noDataState: NoData
+    execErrState: Error
+    for: 2m
+    annotations:
+      __dashboardUid__: concord-infrastructure-drilldown
+      __panelId__: '23'
+      summary: Nginx container is down or not visible to cAdvisor.
+    labels:
+      severity: critical
+      service: nginx
+      type: service-down
+    isPaused: false
+  - uid: integration_down
+    title: Integration Down
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: prometheus-main
+      model:
+        datasource:
+          type: prometheus
+          uid: prometheus-main
+        editorMode: code
+        expr: (min(min_over_time(integration_up{job="backend",service=~"postgres|redis|keycloak"}[2m])))
+          or on() vector(0)
+        instant: true
+        intervalMs: 1000
+        maxDataPoints: 43200
+        range: false
+        refId: A
+    - refId: B
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: mean
+        refId: B
+        type: reduce
+    - refId: C
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params:
+            - 1
+            type: lt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: B
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: threshold
+    dashboardUid: concord-backend-drilldown
+    panelId: 9
+    noDataState: NoData
+    execErrState: Error
+    for: 2m
+    annotations:
+      __dashboardUid__: concord-backend-drilldown
+      __panelId__: '9'
+      summary: At least one backend integration probe is down.
+    labels:
+      severity: critical
+      service: backend
+      type: service-down
+    isPaused: false

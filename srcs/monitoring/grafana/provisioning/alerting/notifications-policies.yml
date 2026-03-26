@@ -1,0 +1,36 @@
+apiVersion: 1
+policies:
+    - orgId: 1
+      receiver: empty
+      group_by:
+        - grafana_folder
+        - alertname
+      routes:
+        - receiver: Discord-warnings
+          object_matchers:
+            - - severity
+              - =
+              - warning
+        - receiver: Discord-critical-alerts
+          object_matchers:
+            - - severity
+              - =
+              - critical
+        - receiver: Discord-exporter-connectivity
+          object_matchers:
+            - - type
+              - =
+              - exporter-connectivity
+        - receiver: Discord-application-health
+          object_matchers:
+            - - type
+              - =
+              - application-health
+        - receiver: Discord-services-down
+          object_matchers:
+            - - type
+              - =
+              - service-down
+      group_wait: 10s
+      group_interval: 20s
+      repeat_interval: 4h
