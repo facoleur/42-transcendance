@@ -1,6 +1,7 @@
 FROM debian:trixie
 RUN apt-get update && \
 	apt-get install -y nginx openssl
+RUN rm -f /etc/nginx/sites-enabled/default
 
 RUN openssl req -x509 -nodes -days 365 \
 	-newkey rsa:2048 \

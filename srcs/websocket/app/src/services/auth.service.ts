@@ -3,7 +3,8 @@ import type { JWTVerifyResult } from "jose";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 import { Socket } from "socket.io";
 
-const keycloakIssuer = "http://localhost/realms/concord";
+const keycloakPublicUrl = process.env.KC_PUBLIC_URL ?? "http://localhost:8080";
+const keycloakIssuer = `${keycloakPublicUrl}/realms/concord`;
 const keycloakJWKS = createRemoteJWKSet(
   new URL("http://keycloak:8080/realms/concord/protocol/openid-connect/certs"),
 );

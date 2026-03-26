@@ -45,15 +45,16 @@ export const authHandler = {
 
   async login(req: FastifyRequest, reply: FastifyReply) {
     if (req.user) return reply.redirect("/");
+    const publicUrl = process.env.KC_PUBLIC_URL ?? "http://localhost:8080";
 
     const params = new URLSearchParams({
       client_id: "backend",
-      redirect_uri: "http://localhost/api/auth/exchange",
+      redirect_uri: `${publicUrl}/api/auth/exchange`,
       response_type: "code",
       scope: "openid",
     });
 
-    const url = `http://localhost/realms/concord/protocol/openid-connect/auth?${params.toString()}`;
+    const url = `${publicUrl}/realms/concord/protocol/openid-connect/auth?${params.toString()}`;
     return reply.redirect(url);
   },
 
