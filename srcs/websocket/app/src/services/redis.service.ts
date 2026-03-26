@@ -4,6 +4,7 @@ import { friendService } from "./friend.service";
 import { messageService } from "./message.service";
 import { serverService } from "./server.service";
 import { userService } from "./user.service";
+import { websocketRedisMessagesTotal } from "../metrics";
 // import { serverService } from "./server.service";
 // import { messageService } from "./message.service";
 // import { channelService } from "./channel.service";
@@ -83,6 +84,7 @@ sub.on("error", (err) => console.log("redis error sub:", err.message));
 
 sub.on("message", (channel, message) => {
   console.log("[event]:", channel);
+  websocketRedisMessagesTotal.inc({ channel });
 
   const handler = handlers[channel];
   if (handler) handler(message);

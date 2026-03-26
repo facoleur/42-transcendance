@@ -1,0 +1,47 @@
+apiVersion: 1
+contactPoints:
+    - orgId: 1
+      name: Discord-application-health
+      receivers:
+        - uid: cfh50rthgwzk0f
+          type: discord
+          settings:
+            url: ${DISCORD_WEBHOOK_APPLICATION_HEALTH}
+            use_discord_username: false
+          disableResolveMessage: false
+    - orgId: 1
+      name: Discord-critical-alerts
+      receivers:
+        - uid: ffh50pkbp6n7ke
+          type: discord
+          settings:
+            url: ${DISCORD_WEBHOOK_CRITICAL_ALERTS}
+            use_discord_username: false
+          disableResolveMessage: false
+    - orgId: 1
+      name: Discord-exporter-connectivity
+      receivers:
+        - uid: ffh50vm6ndfr4d
+          type: discord
+          settings:
+            url: ${DISCORD_WEBHOOK_EXPORTER_CONNECTIVITY}
+            use_discord_username: false
+          disableResolveMessage: false
+    - orgId: 1
+      name: Discord-services-down
+      receivers:
+        - uid: dfh50trvwe5mob
+          type: discord
+          settings:
+            url: ${DISCORD_WEBHOOK_SERVICES_DOWN}
+            use_discord_username: false
+          disableResolveMessage: false
+    - orgId: 1
+      name: Discord-warnings
+      receivers:
+        - uid: ffh50ns682a68f
+          type: discord
+          settings:
+            url: ${DISCORD_WEBHOOK_WARNINGS}
+            use_discord_username: false
+          disableResolveMessage: false

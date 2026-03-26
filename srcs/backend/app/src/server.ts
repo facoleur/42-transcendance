@@ -5,6 +5,7 @@ import fastifyStatic from "@fastify/static";
 import swagger from "@fastify/swagger";
 import swaggerUI from "@fastify/swagger-ui";
 import Fastify, { type FastifyError, type FastifyInstance } from "fastify";
+import { metricsPlugin } from "./plugins/metrics.plugin";
 import { authPlugin } from "./plugins/auth.plugin";
 import { authRoutes } from "./routes/auth.routes";
 import { channelRoutes } from "./routes/channels.routes";
@@ -61,7 +62,6 @@ class Server {
     this.server.register(channelRoutes);
     this.server.register(serverRoutes);
     this.server.register(messageRoutes);
-    // this.server.register(requestRoutes);
     this.server.get("/api/socket/docs", async (req, reply) => {
       reply.sendFile("../../socketdocs/index.html");
     });
@@ -70,9 +70,6 @@ class Server {
     this.server.addSchema(channelSchema.channel);
     this.server.addSchema(messageSchema.message);
     this.server.addSchema(requestSchema.request);
-    // this.server.addSchema(serverBanSchema.serverBan);
-    // this.server.addSchema(userBlockSchema.userBlock);
-    // this.server.addSchema(serverRoleSchema.serverRole);
   }
 
   async setUpServer(): Promise<void> {
@@ -89,6 +86,7 @@ class Server {
       prefix: "/api/socket/docs",
     });
 
+    await this.server.register(metricsPlugin);
     await this.server.register(cookie);
     await this.server.register(multipart, {
       limits: { fileSize: 4 * 1024 * 1024 },
@@ -97,7 +95,7 @@ class Server {
 
     this.server.setErrorHandler((error: FastifyError, request, reply) => {
       if (error.validation) {
-        console.log("error: ", error);
+        // console.log("error: ", error);
         return reply.status(400).send({
           statusCode: 400,
           message: "Bad request",
@@ -109,7 +107,7 @@ class Server {
           message: error.message,
         });
       }
-      console.log("error: ", error);
+      // console.log("error: ", error);
       return reply.status(500).send({
         statusCode: 500,
         message: "Internal server error",

@@ -5,7 +5,7 @@ DOCKER_COMPOSE := docker compose -f srcs/docker-compose.yml -f srcs/docker-compo
 DOCKER_COMPOSE_PROD := docker compose -f srcs/docker-compose.yml -f srcs/docker-compose.prod.yml --env-file srcs/.env
 SERVICE ?= # USAGE for rules with $(SERVICE): "make logs SERVICE=nginx"
 
-.PHONY: all start stop clean fclean re build create up down restart rebuild logs ps prune \
+.PHONY: all start stop clean fclean re build create up down recreate restart rebuild logs ps check prune \
         prod prod-build prod-down prod-logs prod-ps prod-restart prod-rebuild prod-prune
 
 # ── Dev (default) ──────────────────────────────────────────
@@ -24,10 +24,13 @@ up:
 	$(DOCKER_COMPOSE) up --watch $(SERVICE)
 
 down:
-	$(DOCKER_COMPOSE) down
+	$(DOCKER_COMPOSE) down $(SERVICE)
 
 restart:
 	$(DOCKER_COMPOSE) restart $(SERVICE)
+
+recreate:
+	$(DOCKER_COMPOSE) up -d --force-recreate $(SERVICE)
 
 rebuild:
 	$(DOCKER_COMPOSE) up --watch --build $(SERVICE)
@@ -36,13 +39,17 @@ logs:
 	$(DOCKER_COMPOSE) logs -f $(SERVICE)
 
 ps:
-	$(DOCKER_COMPOSE) ps
+	$(DOCKER_COMPOSE) ps $(SERVICE)
+
+check:
+	$(DOCKER_COMPOSE) config > /dev/null
+	@echo "docker-compose.yml syntax/config is valid"
 
 start:
-	$(DOCKER_COMPOSE) start
+	$(DOCKER_COMPOSE) start $(SERVICE)
 
 stop:
-	$(DOCKER_COMPOSE) stop
+	$(DOCKER_COMPOSE) stop $(SERVICE)
 
 clean:
 	$(DOCKER_COMPOSE) down

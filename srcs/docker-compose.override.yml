@@ -22,8 +22,6 @@ services:
 
   websocket:
     command: npm run dev
-    volumes:
-      - ./websocket/app:/app
     ports:
       - 3001:3001
     develop:
@@ -46,7 +44,7 @@ services:
             - .next/
     environment:
       - WATCHPACK_POLLING=true
-      - NEXT_PUBLIC_BASE_URL=https://${DOMAIN}/api
+      - NEXT_PUBLIC_BASE_URL=${PUBLIC_URL:-https://localhost:1443}/api
 
   postgres:
     ports:

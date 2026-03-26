@@ -45,6 +45,7 @@ export const authHandler = {
 
   async login(req: FastifyRequest, reply: FastifyReply) {
     if (req.user) return reply.redirect("/");
+    const publicUrl = process.env.KC_PUBLIC_URL ?? "http://localhost:8080";
 
     const params = new URLSearchParams({
       client_id: "backend",
