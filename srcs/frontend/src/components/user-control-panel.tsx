@@ -71,13 +71,13 @@ export const UserControlPanel = ({
           }}
         />
         <button
-          className="cursor-pointer"
+          className="max-w-20 cursor-pointer"
           onClick={() => fileInputRef.current?.click()}
         >
           <AvatarStatus
-            username={user?.username}
+            username={user.username}
             status={presenceStatus}
-            avatar={user?.avatar ?? undefined}
+            avatar={user.avatar ?? ""}
           />
         </button>
 
