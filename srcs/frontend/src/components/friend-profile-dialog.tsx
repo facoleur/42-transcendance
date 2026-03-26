@@ -1,4 +1,9 @@
-import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { FriendProfile } from "@/types/friend";
 import { useTranslations } from "next-intl";
 
@@ -16,15 +21,19 @@ import { getInitials } from "@/lib/utils";
 type FriendProfileDialogProps = {
   friend: FriendProfile;
   children: React.ReactNode;
+  showActions?: boolean;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 };
 
 export const FriendProfileDialog = (props: FriendProfileDialogProps) => {
   const t = useTranslations("friend");
 
   return (
-    <Dialog>
+    <Dialog open={props.open} onOpenChange={props.onOpenChange}>
       <DialogTrigger asChild>{props.children}</DialogTrigger>
       <DialogContent>
+        <DialogTitle className="sr-only">{props.friend.username}</DialogTitle>
         <div className="flex flex-col gap-4 py-2">
           <div className="relative">
             <Avatar size="xl">
@@ -47,7 +56,7 @@ export const FriendProfileDialog = (props: FriendProfileDialogProps) => {
             <Label.Sm>@{props.friend.username}</Label.Sm>
           </div>
           {props.friend.bio && <Body.Sm>{props.friend.bio}</Body.Sm>}
-          <Button>{t("startDm")}</Button>
+          {props.showActions !== false && <Button>{t("startDm")}</Button>}
         </div>
       </DialogContent>
     </Dialog>
