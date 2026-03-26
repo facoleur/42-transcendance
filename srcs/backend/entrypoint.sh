@@ -9,11 +9,9 @@ nvm use 24
 
 cd /app
 
-npm install
+npm install --include=dev
 
 npx prisma generate
-
-npm run build
 
 if [ "$NODE_ENV" = "production" ]; then
   npx prisma migrate deploy

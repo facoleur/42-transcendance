@@ -1,0 +1,7 @@
+{
+  "notFound": {
+    "title": "Conversation not found",
+    "description": "This conversation doesn't exist or you don't have access to it.",
+    "returnHome": "Return Home"
+  }
+}

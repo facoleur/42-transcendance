@@ -2,11 +2,11 @@ RM := rm -rf
 
 NAME := concord
 DOCKER_COMPOSE := docker compose -f srcs/docker-compose.yml -f srcs/docker-compose.override.yml
-DOCKER_COMPOSE_PROD := docker compose -f srcs/docker-compose.yml -f srcs/docker-compose.prod.yml --env-file srcs/.env.prod
+DOCKER_COMPOSE_PROD := docker compose -f srcs/docker-compose.yml -f srcs/docker-compose.prod.yml --env-file srcs/.env
 SERVICE ?= # USAGE for rules with $(SERVICE): "make logs SERVICE=nginx"
 
-.PHONY: all start stop clean fclean re build create up down restart recreate rebuild logs ps check prune \
-        prod prod-build prod-down prod-logs prod-ps prod-restart prod-rebuild
+.PHONY: all start stop clean fclean re build create up down recreate restart rebuild logs ps check prune \
+        prod prod-build prod-down prod-logs prod-ps prod-restart prod-rebuild prod-prune
 
 # ── Dev (default) ──────────────────────────────────────────
 all: $(NAME)
@@ -83,3 +83,6 @@ prod-restart:
 
 prod-rebuild:
 	$(DOCKER_COMPOSE_PROD) up -d --build $(SERVICE)
+
+prod-prune:
+	$(DOCKER_COMPOSE_PROD) down -v --rmi local --remove-orphans

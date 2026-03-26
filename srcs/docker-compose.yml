@@ -30,10 +30,16 @@ services:
     <<: *defaults
     build: ./websocket
     container_name: websocket
+    environment:
+      - KC_PUBLIC_URL=https://${DOMAIN}
+      - KC_INTERNAL_URL=http://keycloak:8080
 
   frontend:
     <<: *defaults
-    build: ./frontend
+    build:
+      context: ./frontend
+      args:
+        - NEXT_PUBLIC_BASE_URL=https://${DOMAIN}/api
     container_name: frontend
 
   postgres:

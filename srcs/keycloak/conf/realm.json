@@ -59,11 +59,8 @@
       "enabled": true,
       "publicClient": true,
       "standardFlowEnabled": true,
-      "redirectUris": [
-        "http://localhost/api/auth/exchange",
-        "http://localhost:8080/api/auth/exchange"
-      ],
-      "webOrigins": ["http://localhost", "http://localhost:8080"]
+      "redirectUris": ["${PUBLIC_URL}/api/auth/exchange"],
+      "webOrigins": ["${PUBLIC_URL}"]
     },
     {
       "clientId": "backend",
@@ -73,11 +70,8 @@
       "standardFlowEnabled": true,
       "directAccessGrantsEnabled": true,
       "serviceAccountsEnabled": true,
-      "redirectUris": [
-        "http://localhost/api/auth/exchange",
-        "http://localhost:8080/api/auth/exchange"
-      ],
-      "webOrigins": ["http://localhost", "http://localhost:8080"]
+      "redirectUris": ["${PUBLIC_URL}/api/auth/exchange"],
+      "webOrigins": ["${PUBLIC_URL}"]
     }
   ],
 
