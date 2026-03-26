@@ -12,13 +12,6 @@ services:
       - ./backend/app:/app
       - ./socketdocs:/app/socketdocs
       - uploads_data:/uploads
-    develop:
-      watch:
-        - action: sync
-          path: ./backend/app
-          target: /app
-          ignore:
-            - node_modules/
 
   websocket:
     command: npm run dev
