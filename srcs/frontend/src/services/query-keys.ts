@@ -16,6 +16,7 @@ export const queryKeys = {
   dms: {
     all: () => ["dms"] as const,
     detail: (id: string) => ["dms", id] as const,
+    byUser: (userId: string) => ["dms", "user", userId] as const,
   },
   friends: {
     all: () => ["friends"] as const,

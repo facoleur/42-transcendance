@@ -139,6 +139,7 @@ services:
 
   cadvisor: #14
     <<: *defaults
+
     image: gcr.io/cadvisor/cadvisor:v0.55.1
     container_name: cadvisor
     privileged: true
@@ -147,7 +148,7 @@ services:
       - --whitelisted_container_labels=com.docker.compose.project,com.docker.compose.service,com.docker.compose.container-number
       - --docker=unix:///var/run/docker.sock
       - --containerd=/rootfs/run/containerd/containerd.sock
-
+      - "--disable_metrics=disk"
     volumes:
       - /:/rootfs:ro
       - /etc/machine-id:/etc/machine-id:ro

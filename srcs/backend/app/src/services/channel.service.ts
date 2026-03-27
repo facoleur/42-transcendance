@@ -49,6 +49,10 @@ export const channelService = {
     return channel;
   },
 
+  async getDmChannel(data: { userId: string; friendId: string }) {
+    return channelRepo.findDmBetweenUsers(data);
+  },
+
   async getChannel(data: { channelId: string }) {
     return channelRepo.getChannel(data);
   },
