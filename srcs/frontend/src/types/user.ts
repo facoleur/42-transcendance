@@ -3,6 +3,7 @@ type UserStatus = "online" | "offline";
 type UserControlPanelSetup = {
   isMicrophoneMuted: boolean;
   isHeadphonesMuted: boolean;
+  volume: number;
 };
 
 type User = {

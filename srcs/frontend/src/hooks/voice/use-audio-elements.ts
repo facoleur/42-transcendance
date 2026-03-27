@@ -9,13 +9,21 @@ import { useRef } from "react";
 export function useAudioElements() {
   const elements = useRef<Map<string, HTMLAudioElement>>(new Map());
   const deafened = useRef(false);
+  const volume = useRef(1);
+
+  // console.log("deafenedL", deafened);
+  // console.log("volll", volume);
 
   function play(peerId: string, stream: MediaStream) {
     if (elements.current.has(peerId)) return;
+
+    console.log("volume.current:", volume.current);
+
     const el = document.createElement("audio");
     el.srcObject = stream;
     el.autoplay = true;
     el.muted = deafened.current;
+    el.volume = volume.current;
     document.body.appendChild(el);
     elements.current.set(peerId, el);
     el.play().catch((err) =>
@@ -43,5 +51,9 @@ export function useAudioElements() {
     });
   }
 
-  return { play, stop, stopAll, setDeafened };
+  function setVolume(value: number) {
+    volume.current = value;
+  }
+
+  return { play, stop, stopAll, setDeafened, setVolume };
 }
