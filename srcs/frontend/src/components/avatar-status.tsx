@@ -32,8 +32,10 @@ export const AvatarStatus = ({
         <AvatarBadge className={getStatusBadgeStyle(status)} />
       </Avatar>
       {showUsername && (
-        <div className="flex flex-col gap-1 leading-none">
-          <Label.Sm className="text-base-900">{username}</Label.Sm>
+        <div className="flex max-w-full flex-col gap-1 leading-none">
+          <Label.Sm className="text-base-900 flex-1 truncate">
+            {username}
+          </Label.Sm>
           <Label.Xs className="text-base-600">{status}</Label.Xs>
         </div>
       )}

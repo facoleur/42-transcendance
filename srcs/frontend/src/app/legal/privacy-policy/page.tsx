@@ -1,4 +1,4 @@
-import LegalPageLayout from "./LegalPageLayout";
+import LegalPageLayout from "../components/LegalPageLayout";
 
 export default function PrivacyPolicyPage() {
   return (

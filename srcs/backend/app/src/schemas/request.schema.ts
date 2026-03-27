@@ -27,14 +27,25 @@ const updateRequestBody = {
   required: ["status"],
 };
 
+const requestUser = {
+  type: "object",
+  properties: {
+    id: { type: "string" },
+    username: { type: "string" },
+    avatar: { type: "string" },
+  },
+};
+
 export const requestSchema = {
   request: {
     $id: "Request",
     type: "object",
     properties: {
       id: { type: "string" },
-      senderId: { type: "string" },
-      receiverId: { type: "string" },
+      // senderId: { type: "string" },
+      // receiverId: { type: "string" },
+      sender: requestUser,
+      receiver: requestUser,
       status: {
         type: "string",
         enum: ["pending"], // "accepted", "cancelled"]

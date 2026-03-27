@@ -1,4 +1,5 @@
 import { HttpError } from "../errors";
+import { pub } from "../redis";
 import { channelRepo } from "../repositories/channel.repo";
 import { requestRepo } from "../repositories/request.repo";
 import { serverRepo } from "../repositories/server.repo";
@@ -6,7 +7,6 @@ import { serverBanRepo } from "../repositories/serverBan.repo";
 import { userRepo } from "../repositories/user.repo";
 import { userBlockRepo } from "../repositories/userBlock.repo";
 import { authService } from "./auth.service";
-import { pub } from "../redis";
 
 export const userService = {
   async createUser(data: {
@@ -41,7 +41,7 @@ export const userService = {
             "Content-Type": "application/json",
           },
           body: JSON.stringify(payload),
-        },
+        }
       );
 
       if (res.ok) {
@@ -85,7 +85,7 @@ export const userService = {
           headers: {
             Authorization: `Bearer ${serviceToken}`,
           },
-        },
+        }
       );
       if (res.ok) return userRepo.deleteUser(data);
     }
@@ -112,11 +112,21 @@ export const userService = {
 
     if (status === "accept") {
       await userRepo.addUserFriend({ userId, targetUserId });
-      await channelRepo.createChannel({
-        userId: userId,
-        type: "dm",
+      const existingDm = await channelRepo.findDmBetweenUsers({
+        userId,
         friendId: targetUserId,
       });
+      if (!existingDm) {
+        const channel = await channelRepo.createChannel({
+          userId: userId,
+          type: "dm",
+          friendId: targetUserId,
+        });
+        pub.publish(
+          "channel:created",
+          JSON.stringify({ ...channel, users: [userId, targetUserId] }),
+        );
+      }
       pub.publish("friend:updated", JSON.stringify({ userId }));
       pub.publish("friend:updated", JSON.stringify({ userId: targetUserId }));
     }
@@ -130,7 +140,7 @@ export const userService = {
     pub.publish("friend:updated", JSON.stringify({ userId: data.userId }));
     pub.publish(
       "friend:updated",
-      JSON.stringify({ userId: data.targetUserId }),
+      JSON.stringify({ userId: data.targetUserId })
     );
     return {
       statusCode: 200,

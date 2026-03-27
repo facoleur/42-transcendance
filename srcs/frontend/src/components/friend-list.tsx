@@ -1,4 +1,5 @@
 import { AvatarStatus } from "@/components/avatar-status";
+import { FriendProfileDialog } from "@/components/friend-profile-dialog";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -8,10 +9,11 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/typography";
+import useFriend from "@/hooks/friends/use-friend";
 import { useUserStatus } from "@/hooks/use-presence";
 import { Friend } from "@/types/friend";
 import { useTranslations } from "next-intl";
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 
 type Tab = {
   id: string;
@@ -89,15 +91,33 @@ type FriendListItemProps = {
 
 export const FriendListItem = ({ friend, actions }: FriendListItemProps) => {
   const status = useUserStatus(friend.id);
+  const [open, setOpen] = useState(false);
+  const { data: profile } = useFriend(open ? friend.id : "");
 
   return (
     <div className="hover:bg-base-200 flex flex-row items-center justify-between gap-2 p-1 duration-75 hover:duration-0">
-      <AvatarStatus
-        username={friend.username}
-        status={status}
-        avatar={friend.avatar}
-        size="sm"
-      />
+      <FriendProfileDialog
+        friend={
+          profile ?? {
+            username: friend.username,
+            avatar: friend.avatar,
+            bio: "",
+            status,
+          }
+        }
+        showActions={false}
+        open={open}
+        onOpenChange={setOpen}
+      >
+        <button type="button" className="cursor-pointer">
+          <AvatarStatus
+            username={friend.username}
+            status={status}
+            avatar={friend.avatar}
+            size="sm"
+          />
+        </button>
+      </FriendProfileDialog>
 
       {actions && <div>{actions}</div>}
     </div>
@@ -108,15 +128,16 @@ type FriendListProps = {
   searchBar: ReactNode;
   children: ReactNode;
   count?: number;
+  countLabel?: string;
 };
 
-export const FriendList = ({ searchBar, children, count }: FriendListProps) => {
+export const FriendList = ({ searchBar, children, count, countLabel }: FriendListProps) => {
   const t = useTranslations("friend");
   return (
     <div className="flex flex-1 flex-col gap-1">
       <div className="mb-2">{searchBar}</div>
       <Label.Xs className="text-base-800">
-        {t("count", { count: count ?? 0 })}
+        {countLabel ?? t("count", { count: count ?? 0 })}
       </Label.Xs>
       <div className="flex flex-col overflow-y-auto">{children}</div>
     </div>

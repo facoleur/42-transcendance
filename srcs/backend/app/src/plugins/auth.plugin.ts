@@ -40,7 +40,6 @@ export const authPlugin = fp(async (server: FastifyInstance) => {
           ...cookieOpts,
           maxAge: refresh_expires_in,
         });
-      // console.log("refreshed:  ");
     }
 
     if (!accessToken) {

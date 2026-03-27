@@ -36,7 +36,7 @@ export default function DiscoverPage() {
         />
       </div>
 
-      <div className="m-1 grid grid-cols-4 gap-1">
+      <div className="m-1 grid grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-4">
         {filteredServers.map((server) => (
           <ServerCard
             key={server.id}

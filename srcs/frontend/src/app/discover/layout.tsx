@@ -49,7 +49,7 @@ export default function DiscoverLayout({ children, sidebar }: Props) {
           <div className="bg-base-100 w-60 overflow-y-auto p-1">{sidebar}</div>
         </div>
 
-        <div className="border- bg-base-100 shrink-0 p-1 outline-4 outline-white">
+        <div className="border- bg-base-100 shrink-0 p-1 outline-4 outline-slate-200">
           {setup && (
             <UserControlPanel
               user={user}

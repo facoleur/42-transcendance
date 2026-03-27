@@ -17,7 +17,7 @@ export const userHandler = {
         firstName: string;
         lastName: string;
       };
-    }>,
+    }>
   ) {
     return userService.createUser({
       username: req.body.username,
@@ -40,7 +40,7 @@ export const userHandler = {
         bio: string;
         avatar: string;
       };
-    }>,
+    }>
   ) {
     return userService.updateUser({
       userId: req.user!.id,
@@ -56,7 +56,7 @@ export const userHandler = {
     const avatar = await uploadService.saveFile(
       `avatars/${req.user!.id}`,
       buffer,
-      data.mimetype,
+      data.mimetype
     );
     await userService.updateUser({ userId: req.user!.id, avatar });
     return { avatar };
@@ -71,7 +71,7 @@ export const userHandler = {
   },
 
   async getUserFriendById(
-    req: FastifyRequest<{ Params: { friendId: string } }>,
+    req: FastifyRequest<{ Params: { friendId: string } }>
   ) {
     const friendship = await userService.getUserFriend({
       userId: req.user!.id,
@@ -82,7 +82,7 @@ export const userHandler = {
   },
 
   async createUserFriend(
-    req: FastifyRequest<{ Body: { targetUsername: string } }>,
+    req: FastifyRequest<{ Body: { targetUsername: string } }>
   ) {
     const { targetUsername } = req.body;
     const userId = req.user!.id;
@@ -95,7 +95,8 @@ export const userHandler = {
       userBlockRepo.getBlock({ userId, blockedUserId: targetUser.id }),
       userBlockRepo.getBlock({ userId: targetUser.id, blockedUserId: userId }),
     ]);
-    if (block1 || block2) throw new HttpError(403, "Forbidden");
+    if (block1) throw new HttpError(403, "You have blocked this user.");
+    if (block2) throw new HttpError(403, "Forbidden");
 
     const [reverseRequest, existingRequest] = await Promise.all([
       requestRepo.getRequest({ senderId: targetUser.id, receiverId: userId }),
@@ -122,7 +123,7 @@ export const userHandler = {
   },
 
   async updateUserFriend(
-    req: FastifyRequest<{ Body: { targetUserId: string; status: string } }>,
+    req: FastifyRequest<{ Body: { targetUserId: string; status: string } }>
   ) {
     const { targetUserId, status } = req.body;
     const userId = req.user!.id;
@@ -154,7 +155,7 @@ export const userHandler = {
   },
 
   async deleteUserFriend(
-    req: FastifyRequest<{ Params: { targetUserId: string } }>,
+    req: FastifyRequest<{ Params: { targetUserId: string } }>
   ) {
     const { targetUserId } = req.params;
     if (!targetUserId || targetUserId === req.user!.id)

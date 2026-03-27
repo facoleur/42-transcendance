@@ -37,6 +37,7 @@ declare module "fastify" {
       serverId: string;
       role: string;
     } | null;
+    metricsStartTime?: bigint;
   }
 
   interface FastifyInstance {

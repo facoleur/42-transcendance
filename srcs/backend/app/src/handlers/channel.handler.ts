@@ -71,8 +71,10 @@ export const channelHandler = {
       if (
         err instanceof Prisma.PrismaClientKnownRequestError &&
         err.code === "P2002"
-      )
+      ) {
         throw new HttpError(409, "Channel name already exists");
+      }
+      throw new HttpError(500, "Error");
     }
   },
 
@@ -96,11 +98,10 @@ export const channelHandler = {
       });
       return channel;
     } catch (err: any) {
-      if (
-        err instanceof Prisma.PrismaClientKnownRequestError &&
-        err.code === "P2002"
-      )
+      if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
         throw new HttpError(409, "Channel name already exists");
+      }
+      throw new HttpError(500, "Error");
     }
   },
 

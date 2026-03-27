@@ -50,7 +50,7 @@ const DeleteServerDialog = ({
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <DialogClose>
+          <DialogClose asChild>
             <Button variant="ghost">{t("cancel")}</Button>
           </DialogClose>
           <Button

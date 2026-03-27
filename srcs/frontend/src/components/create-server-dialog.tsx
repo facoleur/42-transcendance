@@ -13,10 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { UploadImage } from "@/components/ui/upload-image";
 import useCreateServer from "@/hooks/servers/use-create-servers";
-import { serverQueries } from "@/services/queries/servers";
-import { queryKeys } from "@/services/query-keys";
 import { IconLoader2, IconPlus } from "@tabler/icons-react";
-import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -29,14 +26,10 @@ export const CreateServerDialog = ({
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const [logoFile, setLogoFile] = useState<File | null>(null);
-  const queryClient = useQueryClient();
 
   const { submit, isPending, error, clearError } = useCreateServer({
-    onSuccess: async (server) => {
-      if (logoFile) {
-        await serverQueries.uploadLogo(server.id, logoFile);
-        queryClient.invalidateQueries({ queryKey: queryKeys.servers.joined() });
-      }
+    logoFile,
+    onSuccess: () => {
       setOpen(false);
       setName("");
       setLogoFile(null);
@@ -72,7 +65,6 @@ export const CreateServerDialog = ({
               shape="square"
               placeholder={t("uploadLogo")}
               onUpload={(file) => setLogoFile(file)}
-              onRemove={() => setLogoFile(null)}
             />
           </div>
 

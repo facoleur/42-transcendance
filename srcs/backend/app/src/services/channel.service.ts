@@ -23,6 +23,14 @@ export const channelService = {
     serverId?: string | null;
     friendId?: string | null;
   }) {
+    if (data.type === "dm" && data.friendId) {
+      const existing = await channelRepo.findDmBetweenUsers({
+        userId: data.userId,
+        friendId: data.friendId,
+      });
+      if (existing) return existing;
+    }
+
     const channel = await channelRepo.createChannel(data);
     if (channel.type === "dm") {
       pub.publish(

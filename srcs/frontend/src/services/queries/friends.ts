@@ -1,10 +1,10 @@
 import { api } from "@/services/api-client";
-import { Friend, FriendRequest } from "@/types/friend";
+import { Friend, FriendProfile, FriendRequest } from "@/types/friend";
 
 export const friendQueries = {
   list: () => api.get<Friend[]>(`/users/me/friends`),
-  // todo: add friend details
-  detail: (friendId: string) => api.get<Friend>(`users/me/friends/${friendId}`),
+  detail: (friendId: string) =>
+    api.get<FriendProfile>(`/users/me/friends/${friendId}`),
 
   pendingRequests: () => api.get<FriendRequest[]>(`/requests`),
   sendRequest: (targetUsername: string) =>
@@ -26,5 +26,8 @@ export const friendQueries = {
   removeFriend: (friendId: string) =>
     api.delete<void>(`/users/me/friends/${friendId}`),
   blockFriend: (friendId: string) =>
-    api.delete<void>(`/users/me/blocks/${friendId}`),
+    api.post<void>(`/users/me/blocks`, { targetUserId: friendId }),
+  listBlocks: () => api.get<Friend[]>(`/users/me/blocks`),
+  unblockFriend: (targetUserId: string) =>
+    api.delete<void>(`/users/me/blocks/${targetUserId}`),
 };

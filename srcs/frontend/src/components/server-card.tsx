@@ -1,8 +1,9 @@
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Body, Label } from "@/components/ui/typography";
+import { getInitials } from "@/lib/utils";
 import { ServerWithCount } from "@/types/server";
 import { useTranslations } from "next-intl";
-import Image from "next/image";
 
 type ServerCardProps = {
   server: ServerWithCount;
@@ -13,16 +14,19 @@ type ServerCardProps = {
 const ServerCard = ({ server, isJoined, joinServer }: ServerCardProps) => {
   const t = useTranslations("server");
 
+  console.log("server.logo", server.logo);
+
   return (
     <div className="bg-base-200 space-y-1 p-2">
       <div className="items-top flex justify-between">
-        <Image
-          src={server.logo || ""}
-          alt={server.name}
-          width={32}
-          height={32}
-          className="h-8 w-8"
-        />
+        <Avatar>
+          <AvatarImage
+            className="rounded-none"
+            src={server.logo}
+            alt={server.name}
+          />
+          <AvatarFallback>{getInitials(server.name)}</AvatarFallback>
+        </Avatar>
         <Button
           size="xs"
           onClick={() => joinServer(server.id)}
@@ -39,12 +43,6 @@ const ServerCard = ({ server, isJoined, joinServer }: ServerCardProps) => {
           <Body.Sm className="text-base-700">{server.description}</Body.Sm>
         </div>
         <div className="text-base-700 mt-3 flex flex-row gap-2">
-          <span className="flex items-center gap-1">
-            <div className="h-2 w-2 rounded-full bg-emerald-500" />
-            <Label.Sm>
-              {t("onlineCount", { count: server.onlineCount })}
-            </Label.Sm>
-          </span>
           <span className="flex items-center gap-1">
             <div className="bg-base-400 h-2 w-2 rounded-full" />
             <Label.Sm>

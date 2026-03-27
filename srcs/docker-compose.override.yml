@@ -12,13 +12,6 @@ services:
       - ./backend/app:/app
       - ./socketdocs:/app/socketdocs
       - uploads_data:/uploads
-    develop:
-      watch:
-        - action: sync
-          path: ./backend/app
-          target: /app
-          ignore:
-            - node_modules/
 
   websocket:
     command: npm run dev
@@ -44,7 +37,7 @@ services:
             - .next/
     environment:
       - WATCHPACK_POLLING=true
-      - NEXT_PUBLIC_BASE_URL=https://${DOMAIN}/api
+      - NEXT_PUBLIC_BASE_URL=${PUBLIC_URL:-https://localhost:1443}/api
 
   postgres:
     ports:
