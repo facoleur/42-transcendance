@@ -5,8 +5,8 @@ import fastifyStatic from "@fastify/static";
 import swagger from "@fastify/swagger";
 import swaggerUI from "@fastify/swagger-ui";
 import Fastify, { type FastifyError, type FastifyInstance } from "fastify";
-import { metricsPlugin } from "./plugins/metrics.plugin";
 import { authPlugin } from "./plugins/auth.plugin";
+import { metricsPlugin } from "./plugins/metrics.plugin";
 import { authRoutes } from "./routes/auth.routes";
 import { channelRoutes } from "./routes/channels.routes";
 import { messageRoutes } from "./routes/messages.routes";
@@ -95,7 +95,6 @@ class Server {
 
     this.server.setErrorHandler((error: FastifyError, request, reply) => {
       if (error.validation) {
-        // console.log("error: ", error);
         return reply.status(400).send({
           statusCode: 400,
           message: "Bad request",
@@ -107,7 +106,6 @@ class Server {
           message: error.message,
         });
       }
-      // console.log("error: ", error);
       return reply.status(500).send({
         statusCode: 500,
         message: "Internal server error",

@@ -108,7 +108,6 @@ export const authService = {
   async checkToken(req: FastifyRequest) {
     const token = this.getToken("access", req);
 
-    console.log("token: ", token);
     if (token && (await this.isValidToken(token))) return true;
     return false;
   },

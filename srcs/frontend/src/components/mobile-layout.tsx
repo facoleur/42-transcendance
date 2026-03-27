@@ -33,9 +33,6 @@ export function MobileLayout({
     setShowMembers(false);
   }, [pathname]);
 
-  console.log("showMembers: ", showMembers);
-  console.log("showSidebar: ", showSidebar);
-
   return (
     <div className="flex h-full w-full flex-col p-1">
       <div className="flex min-h-0 flex-1 gap-1">

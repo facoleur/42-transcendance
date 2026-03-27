@@ -21,6 +21,7 @@
   "searchFriends": "Search Friends",
   "addFriendSuccess": "Friend request sent!",
   "addFriendError": "Could not send request. Check the username and try again.",
+  "addFriendBlockedError": "You have blocked this user. Unblock them first.",
   "cancel": "Cancel",
   "removeFriend": "Remove Friend",
   "removeFriendConfirmTitle": "Remove Friend",
@@ -29,5 +30,7 @@
   "blockUserConfirmTitle": "Block User",
   "blockUserConfirmDescription": "Are you sure you want to block {username}?",
   "startDm": "Start DM",
-  "invite": "Invite"
+  "invite": "Invite",
+  "unblock": "Unblock",
+  "blockedCount": "{count} blocked"
 }

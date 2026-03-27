@@ -57,6 +57,18 @@ export const channelRepo = {
     });
   },
 
+  async findDmBetweenUsers(data: { userId: string; friendId: string }) {
+    return prisma.channel.findFirst({
+      where: {
+        type: "dm",
+        AND: [
+          { users: { some: { id: data.userId } } },
+          { users: { some: { id: data.friendId } } },
+        ],
+      },
+    });
+  },
+
   async createChannel(data: {
     name?: string | null;
     userId: string;
