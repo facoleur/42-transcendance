@@ -50,7 +50,13 @@ export const AddFriendDialog = ({ trigger }: AddFriendDialogProps) => {
           {isSuccess && (
             <p className="text-sm text-green-500">{t("addFriendSuccess")}</p>
           )}
-          {error && <p className="text-destructive text-sm">{error}</p>}
+          {error && (
+            <p className="text-destructive text-sm">
+              {error === "You have blocked this user."
+                ? t("addFriendBlockedError")
+                : t("addFriendError")}
+            </p>
+          )}
         </div>
 
         <DialogFooter>

@@ -112,11 +112,21 @@ export const userService = {
 
     if (status === "accept") {
       await userRepo.addUserFriend({ userId, targetUserId });
-      await channelRepo.createChannel({
-        userId: userId,
-        type: "dm",
+      const existingDm = await channelRepo.findDmBetweenUsers({
+        userId,
         friendId: targetUserId,
       });
+      if (!existingDm) {
+        const channel = await channelRepo.createChannel({
+          userId: userId,
+          type: "dm",
+          friendId: targetUserId,
+        });
+        pub.publish(
+          "channel:created",
+          JSON.stringify({ ...channel, users: [userId, targetUserId] }),
+        );
+      }
       pub.publish("friend:updated", JSON.stringify({ userId }));
       pub.publish("friend:updated", JSON.stringify({ userId: targetUserId }));
     }

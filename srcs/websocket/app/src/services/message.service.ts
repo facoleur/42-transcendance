@@ -1,10 +1,9 @@
-import { io } from "../server";
 import { websocketEventsEmittedTotal } from "../metrics";
+import { io } from "../server";
 
 export const messageService = {
   messageCreated(message: string) {
     const msg = JSON.parse(message);
-    console.log(msg);
     const room = msg.channelId;
 
     websocketEventsEmittedTotal.inc({ event: "message:created" });
