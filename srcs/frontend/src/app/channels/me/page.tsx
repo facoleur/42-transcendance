@@ -32,15 +32,16 @@ export default function FriendsPage() {
   const presences = useSocketStore((s) => s.presences);
 
   const filteredFriends = useMemo(() => {
-    return (
-      friends?.filter((friend) => {
-        if (activeTab === "online" && presences.get(friend.id) !== "online")
-          return false;
-        if (activeTab === "blocked") return false; // TODO: needs blocked users data
-        return matchesSearch<Friend>(friend, search);
-      }) ?? []
-    );
-  }, [friends, activeTab, search, presences]);
+    const blocked = blockedFriends.map((bf) => ({ ...bf, blocked: true as const }));
+    const friends = [...realFriends, ...blocked];
+
+    return friends.filter((friend: Friend) => {
+      if (activeTab === "all") return !friend.blocked && matchesSearch<Friend>(friend, search);
+      if (activeTab === "online") return !friend.blocked && presences.get(friend.id) === "online" && matchesSearch<Friend>(friend, search);
+      if (activeTab === "blocked") return friend.blocked === true && matchesSearch<Friend>(friend, search);
+      return false;
+    });
+  }, [realFriends, blockedFriends, activeTab, search, presences]);
 
   return (
     <div className="flex w-full flex-1 flex-col gap-2">
@@ -69,6 +70,7 @@ export default function FriendsPage() {
             />
           }
           count={filteredFriends.length}
+          countLabel={activeTab === "blocked" ? t("blockedCount", { count: filteredFriends.length }) : undefined}
         >
           {filteredFriends.map((friend) => (
             <FriendListItem

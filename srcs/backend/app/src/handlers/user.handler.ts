@@ -95,7 +95,8 @@ export const userHandler = {
       userBlockRepo.getBlock({ userId, blockedUserId: targetUser.id }),
       userBlockRepo.getBlock({ userId: targetUser.id, blockedUserId: userId }),
     ]);
-    if (block1 || block2) throw new HttpError(403, "Forbidden");
+    if (block1) throw new HttpError(403, "You have blocked this user.");
+    if (block2) throw new HttpError(403, "Forbidden");
 
     const [reverseRequest, existingRequest] = await Promise.all([
       requestRepo.getRequest({ senderId: targetUser.id, receiverId: userId }),
