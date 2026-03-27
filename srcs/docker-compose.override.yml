@@ -22,8 +22,6 @@ services:
 
   websocket:
     command: npm run dev
-    volumes:
-      - ./websocket/app:/app
     ports:
       - 3001:3001
     develop:

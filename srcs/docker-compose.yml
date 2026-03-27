@@ -56,13 +56,19 @@ services:
     <<: *defaults
     container_name: nginx
     build: ./nginx
+    depends_on:
+      - frontend
+      - backend
+      - analytics
+      - analytics-ui
+      - websocket
+      - keycloak
     ports:
       - 80:80
       - 8443:8443
     volumes:
-      # - ./nginx/def+analytics.conf:/etc/nginx/conf.d/default.conf
-      # - ./nginx/certs:/etc/nginx/certs
-      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+      - ./nginx/def+analytics.conf:/etc/nginx/conf.d/default.conf
+      - ./nginx/certs:/etc/nginx/certs
 
   peerjs:    #9
     <<: *defaults
