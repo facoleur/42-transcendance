@@ -11,11 +11,13 @@ import {
 import { FriendsHeader } from "@/components/friends-header";
 import { RemoveFriendDialog } from "@/components/remove-friend-dialog";
 import { Button } from "@/components/ui/button";
+import { useBlockedUsers } from "@/hooks/friends/use-blocked-users";
 import useFriends from "@/hooks/friends/use-friends";
+import { useUnblockUser } from "@/hooks/friends/use-unblock-user";
 import { matchesSearch } from "@/lib/match-search";
 import { useSocketStore } from "@/lib/socket-store";
 import { Friend } from "@/types/friend";
-import { IconBan, IconMessage, IconUserMinus } from "@tabler/icons-react";
+import { IconBan, IconUserMinus } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 
@@ -28,20 +30,20 @@ export default function FriendsPage() {
   const [activeTab, setActiveTab] = useState<TabId>("all");
   const [search, setSearch] = useState("");
 
-  const { data: friends } = useFriends();
+  const { data: friends = [] } = useFriends();
+  const { data: blockedUsers = [] } = useBlockedUsers();
   const presences = useSocketStore((s) => s.presences);
 
-  const filteredFriends = useMemo(() => {
-    const blocked = blockedFriends.map((bf) => ({ ...bf, blocked: true as const }));
-    const friends = [...realFriends, ...blocked];
-
-    return friends.filter((friend: Friend) => {
-      if (activeTab === "all") return !friend.blocked && matchesSearch<Friend>(friend, search);
-      if (activeTab === "online") return !friend.blocked && presences.get(friend.id) === "online" && matchesSearch<Friend>(friend, search);
-      if (activeTab === "blocked") return friend.blocked === true && matchesSearch<Friend>(friend, search);
-      return false;
+  const displayed = useMemo(() => {
+    if (activeTab === "blocked") {
+      return blockedUsers.filter((u) => matchesSearch<Friend>(u, search));
+    }
+    return friends.filter((friend) => {
+      if (activeTab === "online" && presences.get(friend.id) !== "online")
+        return false;
+      return matchesSearch<Friend>(friend, search);
     });
-  }, [realFriends, blockedFriends, activeTab, search, presences]);
+  }, [friends, blockedUsers, activeTab, search, presences]);
 
   return (
     <div className="flex w-full flex-1 flex-col gap-2">
@@ -69,47 +71,60 @@ export default function FriendsPage() {
               placeholder={t("searchPlaceholder")}
             />
           }
-          count={filteredFriends.length}
-          countLabel={activeTab === "blocked" ? t("blockedCount", { count: filteredFriends.length }) : undefined}
+          count={displayed.length}
         >
-          {filteredFriends.map((friend) => (
+          {displayed.map((friend) => (
             <FriendListItem
               key={friend.id}
               friend={friend}
               actions={
-                <>
-                  <Button size="icon-sm" variant="ghost" tooltip={t("startDm")}>
-                    <IconMessage size={16} />
-                  </Button>
-
-                  <RemoveFriendDialog
-                    friendId={friend.id}
-                    username={friend.username}
-                  >
-                    <Button
-                      size="icon-sm"
-                      variant="ghost"
-                      tooltip={t("removeFriend")}
+                activeTab === "blocked" ? (
+                  <UnblockButton userId={friend.id} label={t("unblock")} />
+                ) : (
+                  <>
+                    <RemoveFriendDialog
+                      friendId={friend.id}
+                      username={friend.username}
                     >
-                      <IconUserMinus size={16} />
-                    </Button>
-                  </RemoveFriendDialog>
+                      <Button
+                        size="icon-sm"
+                        variant="ghost"
+                        tooltip={t("removeFriend")}
+                      >
+                        <IconUserMinus size={16} />
+                      </Button>
+                    </RemoveFriendDialog>
 
-                  <BlockUserDialog friend={friend}>
-                    <Button
-                      size="icon-sm"
-                      variant="ghost"
-                      tooltip={t("blockUser")}
-                    >
-                      <IconBan size={16} />
-                    </Button>
-                  </BlockUserDialog>
-                </>
+                    <BlockUserDialog friend={friend}>
+                      <Button
+                        size="icon-sm"
+                        variant="ghost"
+                        tooltip={t("blockUser")}
+                      >
+                        <IconBan size={16} />
+                      </Button>
+                    </BlockUserDialog>
+                  </>
+                )
               }
             />
           ))}
         </FriendList>
       </div>
     </div>
+  );
+}
+
+function UnblockButton({ userId, label }: { userId: string; label: string }) {
+  const { submit: unblock, isPending } = useUnblockUser(userId);
+  return (
+    <Button
+      size="xs"
+      variant="ghost"
+      onClick={() => unblock()}
+      disabled={isPending}
+    >
+      {label}
+    </Button>
   );
 }

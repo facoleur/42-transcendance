@@ -30,5 +30,7 @@
   "blockUserConfirmTitle": "Block User",
   "blockUserConfirmDescription": "Are you sure you want to block {username}?",
   "startDm": "Start DM",
-  "invite": "Invite"
+  "invite": "Invite",
+  "unblock": "Unblock",
+  "blockedCount": "{count} blocked"
 }

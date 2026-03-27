@@ -26,5 +26,8 @@ export const friendQueries = {
   removeFriend: (friendId: string) =>
     api.delete<void>(`/users/me/friends/${friendId}`),
   blockFriend: (friendId: string) =>
-    api.delete<void>(`/users/me/blocks/${friendId}`),
+    api.post<void>(`/users/me/blocks`, { targetUserId: friendId }),
+  listBlocks: () => api.get<Friend[]>(`/users/me/blocks`),
+  unblockFriend: (targetUserId: string) =>
+    api.delete<void>(`/users/me/blocks/${targetUserId}`),
 };
