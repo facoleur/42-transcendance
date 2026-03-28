@@ -103,6 +103,8 @@ export function useVoiceChannel() {
   }, []);
 
   async function join(id: string, name: string, serverId: string) {
+    new Audio("/join.mp3").play().catch(() => {});
+
     if (activeChannel.current?.id === id) return;
     if (activeChannel.current) leave();
 
@@ -180,6 +182,7 @@ export function useVoiceChannel() {
   }
 
   function leave() {
+    new Audio("/leave.mp3").play().catch(() => {});
     if (!activeChannel.current) return;
 
     send("voice:leave", {
