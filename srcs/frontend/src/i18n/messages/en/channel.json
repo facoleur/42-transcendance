@@ -20,5 +20,9 @@
   "notFound": {
     "title": "Resource not found",
     "description": "This resource doesn't exist or you don't have access to it."
+  },
+  "noChannel": {
+    "title": "No text channels yet",
+    "description": "Create a text channel to get started."
   }
 }

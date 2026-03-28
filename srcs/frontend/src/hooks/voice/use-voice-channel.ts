@@ -114,6 +114,7 @@ export function useVoiceChannel() {
       return;
     }
     localStream.current = stream;
+    localStream.current.getAudioTracks()[0].enabled = !muted;
 
     const p = new Peer({
       host: location.hostname,
@@ -211,10 +212,10 @@ export function useVoiceChannel() {
   }, []);
 
   function toggleMuted() {
+    const next = !muted;
+    setMuted(next);
     const track = localStream.current?.getAudioTracks()[0];
-    if (!track) return;
-    track.enabled = !track.enabled;
-    setMuted(!track.enabled);
+    if (track) track.enabled = !next;
   }
 
   function toggleDeaf() {

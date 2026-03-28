@@ -137,33 +137,32 @@ services:
     command:
       - --nginx.scrape-uri=http://nginx:8080/stub_status
 
-  cadvisor: #14
+  # cadvisor: #14
+  #   <<: *defaults
+  #   image: gcr.io/cadvisor/cadvisor:v0.55.1
+  #   container_name: cadvisor
+  #   privileged: true
+  #   command:
+  #     - --store_container_labels=false
+  #     - --whitelisted_container_labels=com.docker.compose.project,com.docker.compose.service,com.docker.compose.container-number
+  #     - --docker=unix:///var/run/docker.sock
+  #     - --containerd=/rootfs/run/containerd/containerd.sock
+  #     - "--disable_metrics=disk"
+  #   volumes:
+  #     - /:/rootfs:ro
+  #     - /etc/machine-id:/etc/machine-id:ro
+  #     - /var/run:/var/run:ro
+  #     - /sys:/sys:ro
+  #     - /var/lib/docker:/var/lib/docker:ro
+  #     - /dev/disk/:/dev/disk:ro
+  #     - /var/run/docker.sock:/var/run/docker.sock
+
+  peerjs: #9
     <<: *defaults
-
-    image: gcr.io/cadvisor/cadvisor:v0.55.1
-    container_name: cadvisor
-    privileged: true
-    command:
-      - --store_container_labels=false
-      - --whitelisted_container_labels=com.docker.compose.project,com.docker.compose.service,com.docker.compose.container-number
-      - --docker=unix:///var/run/docker.sock
-      - --containerd=/rootfs/run/containerd/containerd.sock
-      - "--disable_metrics=disk"
-    volumes:
-      - /:/rootfs:ro
-      - /etc/machine-id:/etc/machine-id:ro
-      - /var/run:/var/run:ro
-      - /sys:/sys:ro
-      - /var/lib/docker:/var/lib/docker:ro
-      - /dev/disk/:/dev/disk:ro
-      - /var/run/docker.sock:/var/run/docker.sock
-
-#  peerjs:    #9
-#   <<: *defaults
-#   image: peerjs/peerjs-server
-#   container_name: peerjs
-#   ports:
-#    - 9000:9000
+    image: peerjs/peerjs-server
+    container_name: peerjs
+    ports:
+      - 9000:9000
 
 networks:
   concord:

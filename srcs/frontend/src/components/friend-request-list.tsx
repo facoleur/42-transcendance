@@ -62,21 +62,19 @@ export const FriendRequestListItem = ({
 type FriendRequestListProps = {
   searchBar: ReactNode;
   children: ReactNode;
-  count?: number;
+  countLabel: string;
 };
 
 export const FriendRequestList = ({
   searchBar,
   children,
-  count,
+  countLabel,
 }: FriendRequestListProps) => {
   const t = useTranslations("friend");
   return (
     <div className="flex flex-1 flex-col gap-1">
       <div className="mb-2">{searchBar}</div>
-      <Label.Xs className="text-base-800">
-        {t("count", { count: count ?? 0 })}
-      </Label.Xs>
+      <Label.Xs className="text-base-800">{countLabel}</Label.Xs>
       <div className="flex flex-col overflow-y-auto">{children}</div>
     </div>
   );

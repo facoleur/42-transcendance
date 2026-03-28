@@ -3,6 +3,8 @@
   "request": {
     "title": "Pending Requests",
     "count": "{count} pending requests",
+    "sentCount": "{count} sent friend requests",
+    "receivedCount": "{count} received friend requests",
     "searchPlaceholder": "Search pending requests",
     "acceptRequest": "Accept",
     "rejectRequest": "Reject",
@@ -11,7 +13,10 @@
     "sent": "Sent",
     "addFriend": "Add Friend"
   },
-  "count": "{count} friends",
+  "allCount": "{count} friends",
+  "onlineCount": "{count} online",
+  "requestCount": "{count} pending requests",
+  "blockedCount": "{count} blocked",
   "online": "Online",
   "all": "All",
   "blocked": "Blocked",
@@ -31,6 +36,5 @@
   "blockUserConfirmDescription": "Are you sure you want to block {username}?",
   "startDm": "Start DM",
   "invite": "Invite",
-  "unblock": "Unblock",
-  "blockedCount": "{count} blocked"
+  "unblock": "Unblock"
 }

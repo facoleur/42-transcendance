@@ -16,7 +16,6 @@ type AudioStore = {
   channel: ActiveVoiceChannel;
   participants: VoiceParticipant[];
   setChannel: (value: ActiveVoiceChannel) => void;
-  // setParticipants: (value: VoiceParticipant[]) => void;
   setParticipants: (
     fn: (prev: VoiceParticipant[]) => VoiceParticipant[],
   ) => void;
@@ -40,8 +39,6 @@ const useAudioStore = create<AudioStore>((set, get) => ({
   },
 
   participants: [],
-  // setParticipants: (value) => set({ participants: value }),
-  // setParticipants: (fn: (prev: VoiceParticipant[]) => VoiceParticipant[]) => void,
   setParticipants: (fn) =>
     set((prev) => ({ participants: fn(prev.participants) })),
 
@@ -49,18 +46,9 @@ const useAudioStore = create<AudioStore>((set, get) => ({
   deaf: false,
   volume: 1,
 
-  setMuted: (value) => {
-    console.log("hey muted");
-    return set({ muted: value });
-  },
-  setDeaf: (value) => {
-    console.log("hey deaf");
-    return set({ deaf: value });
-  },
-  setVolume: (value) => {
-    console.log("hey vol");
-    return set({ volume: value });
-  },
+  setMuted: (value) => set({ muted: value }),
+  setDeaf: (value) => set({ deaf: value }),
+  setVolume: (value) => set({ volume: value }),
 }));
 
 export { useAudioStore };
