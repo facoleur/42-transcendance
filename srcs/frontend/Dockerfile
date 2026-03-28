@@ -1,16 +1,20 @@
-FROM node:22
+FROM node:22-alpine AS base
 WORKDIR /app
-
 COPY package*.json ./
+
+FROM base as dev
 RUN npm i
+COPY . .
+EXPOSE 3000
+CMD ["npm", "run", "dev"]
 
-COPY . ./
-
+FROM base as prod
 ARG NEXT_PUBLIC_BASE_URL
 ENV NEXT_PUBLIC_BASE_URL=$NEXT_PUBLIC_BASE_URL
-
-# RUN npm run build
-
+RUN npm i
+COPY . .
 EXPOSE 3000
+RUN npm run build
+CMD ["npm", "run", "start"]
 
-CMD ["npm", "run", "dev"]
+

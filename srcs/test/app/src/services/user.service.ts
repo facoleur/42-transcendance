@@ -1,4 +1,4 @@
-const BASE_URL = "http://localhost"; // your Fastify service URL
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL; // your Fastify service URL
 
 export type User = {
   id: string;
@@ -14,7 +14,7 @@ export const userService = {
       password: string;
       firstName: string;
       lastName: string;
-    }>,
+    }>
   ) {
     let payload = {
       username: `user${Date.now()}`,
@@ -158,7 +158,7 @@ export const userService = {
         headers: {
           Authorization: `Bearer ${data.token}`,
         },
-      },
+      }
     );
     return { status: response.status, body: await response.json() };
   },

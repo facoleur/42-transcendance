@@ -151,7 +151,7 @@ export type ServerBanGroupByOutputType = {
   _max: ServerBanMaxAggregateOutputType | null
 }
 
-type GetServerBanGroupByPayload<T extends ServerBanGroupByArgs> = Prisma.PrismaPromise<
+export type GetServerBanGroupByPayload<T extends ServerBanGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<ServerBanGroupByOutputType, T['by']> &
       {
@@ -1211,6 +1211,11 @@ export type ServerBanFindManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Skip the first `n` ServerBans.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of ServerBans.
+   */
   distinct?: Prisma.ServerBanScalarFieldEnum | Prisma.ServerBanScalarFieldEnum[]
 }
 

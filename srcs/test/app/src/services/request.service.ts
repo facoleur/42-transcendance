@@ -1,6 +1,6 @@
 import { userService, type User } from "./user.service.js";
 
-const BASE_URL = "http://localhost";
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
 export type Request = {
   id: string;

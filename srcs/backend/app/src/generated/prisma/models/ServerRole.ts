@@ -151,7 +151,7 @@ export type ServerRoleGroupByOutputType = {
   _max: ServerRoleMaxAggregateOutputType | null
 }
 
-type GetServerRoleGroupByPayload<T extends ServerRoleGroupByArgs> = Prisma.PrismaPromise<
+export type GetServerRoleGroupByPayload<T extends ServerRoleGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<ServerRoleGroupByOutputType, T['by']> &
       {
@@ -1211,6 +1211,11 @@ export type ServerRoleFindManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Skip the first `n` ServerRoles.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of ServerRoles.
+   */
   distinct?: Prisma.ServerRoleScalarFieldEnum | Prisma.ServerRoleScalarFieldEnum[]
 }
 

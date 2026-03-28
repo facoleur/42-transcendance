@@ -1,6 +1,6 @@
 FROM debian:trixie
 RUN apt update && \
-    apt install -y \ 
+    apt install -y \
         wget \
         unzip \
         curl \
