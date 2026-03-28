@@ -14,8 +14,6 @@ type ServerCardProps = {
 const ServerCard = ({ server, isJoined, joinServer }: ServerCardProps) => {
   const t = useTranslations("server");
 
-  console.log("server.logo", server.logo);
-
   return (
     <div className="bg-base-200 space-y-1 p-2">
       <div className="items-top flex justify-between">

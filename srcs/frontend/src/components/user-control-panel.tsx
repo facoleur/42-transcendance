@@ -1,3 +1,4 @@
+import { AudioOutputDropdown } from "@/components/audio-output-dropdown";
 import { AvatarStatus } from "@/components/avatar-status";
 import { Button } from "@/components/ui/button";
 import { ButtonGroup } from "@/components/ui/button-group";
@@ -96,7 +97,7 @@ export const UserControlPanel = ({
         </button>
 
         <div className="flex items-center">
-          <input
+          {/* <input
             type="range"
             value={volume}
             step={0.01}
@@ -105,7 +106,7 @@ export const UserControlPanel = ({
             onChange={(value) =>
               changeVolume(Number(value.currentTarget.value))
             }
-          />
+          /> */}
 
           <ButtonGroup hoverAll>
             <Button
@@ -124,9 +125,12 @@ export const UserControlPanel = ({
             <Button variant="ghost" size="icon-sm" onClick={() => toggleDeaf()}>
               {deaf ? <IconHeadphonesOff /> : <IconHeadphones />}
             </Button>
-            <Button variant="ghost" size="icon-sm" className="w-4">
-              <IconChevronDown />
-            </Button>
+
+            <AudioOutputDropdown volume={volume} changeVolume={changeVolume}>
+              <Button variant="ghost" size="icon-sm" className="w-4">
+                <IconChevronDown />
+              </Button>
+            </AudioOutputDropdown>
           </ButtonGroup>
 
           <UserSettingsDialog>

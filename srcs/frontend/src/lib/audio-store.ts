@@ -32,7 +32,6 @@ type AudioStore = {
 const useAudioStore = create<AudioStore>((set, get) => ({
   channel: null,
   setChannel: (value) => {
-    console.log("settin' channel...");
     return set({
       channel: value,
     });
