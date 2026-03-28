@@ -1,6 +1,6 @@
 "use client";
 
-import { useVoiceChannel } from "@/hooks/voice";
+import { useVoiceChannel } from "@/hooks/voice/use-voice-channel";
 import { createContext, useContext } from "react";
 
 type VoiceContext = ReturnType<typeof useVoiceChannel>;

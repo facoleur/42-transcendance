@@ -6,11 +6,8 @@ import { UserControlPanel } from "@/components/user-control-panel";
 import { useFriendsRealtime } from "@/hooks/friends/use-friends-realtime";
 import { useServersRealtime } from "@/hooks/servers/use-servers-realtime";
 import { useUserServers } from "@/hooks/servers/use-user-servers";
-import useSetup from "@/hooks/setup/use-setup";
 import { usePresence } from "@/hooks/use-presence";
 import { useRequireAuth } from "@/hooks/use-require-auth";
-import { useVoice } from "@/lib/voice-context";
-import { VoiceChannel } from "@/types/server";
 import { useEffect, useState } from "react";
 
 type Props = {
@@ -26,16 +23,6 @@ function Layout({ children, sidebar, members }: Props) {
   useServersRealtime();
 
   const { data: servers } = useUserServers();
-  const { data: setup } = useSetup();
-  const {
-    activeChannelId,
-    activeChannelName,
-    isMuted,
-    isDeafened,
-    leave,
-    toggleMute,
-    toggleDeafen,
-  } = useVoice();
 
   const [isMobile, setIsMobile] = useState(false);
 
@@ -48,31 +35,9 @@ function Layout({ children, sidebar, members }: Props) {
 
   if (isLoading || !user) return null;
 
-  const activeVoiceChannel: VoiceChannel | undefined = activeChannelId
-    ? {
-        id: activeChannelId,
-        name: activeChannelName ?? "",
-        users: [],
-        serverId: "",
-        type: "voice",
-      }
-    : undefined;
-
-  const controlPanel = setup ? (
-    <UserControlPanel
-      user={user}
-      setup={{
-        ...setup,
-        isMicrophoneMuted: isMuted,
-        isHeadphonesMuted: isDeafened,
-      }}
-      channel={activeVoiceChannel}
-      onToggleMute={toggleMute}
-      onToggleDeafen={toggleDeafen}
-      onLeave={leave}
-      presenceStatus={"online"}
-    />
-  ) : null;
+  const controlPanel = (
+    <UserControlPanel user={user} presenceStatus={"online"} />
+  );
 
   const sharedProps = {
     children,
@@ -90,9 +55,5 @@ function Layout({ children, sidebar, members }: Props) {
 }
 
 export default function ChannelsLayout(props: Props) {
-  return (
-    // <VoiceProvider>
-    <Layout {...props} />
-    // </VoiceProvider>
-  );
+  return <Layout {...props} />;
 }

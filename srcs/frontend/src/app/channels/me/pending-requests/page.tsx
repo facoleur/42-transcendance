@@ -69,7 +69,7 @@ export default function FriendRequestsPage() {
               placeholder={t("searchPlaceholder")}
             />
           }
-          count={friendRequests.length}
+          countLabel={t(`${activeTab}Count`, { count: friendRequests.length })}
         >
           {friendRequests.map((pendingRequest) => (
             <FriendRequestListItem
