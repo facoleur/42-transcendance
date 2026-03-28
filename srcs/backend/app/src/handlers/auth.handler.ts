@@ -50,7 +50,6 @@ export const authHandler = {
 
   async login(req: FastifyRequest, reply: FastifyReply) {
     if (req.user) return reply.redirect("/");
-    // const publicUrl = process.env.KC_PUBLIC_URL ?? "http://localhost:8080";
 
     const params = new URLSearchParams({
       client_id: "backend",
@@ -59,8 +58,9 @@ export const authHandler = {
       scope: "openid",
     });
 
-    // const url = `${process.env.KC_PUBLIC_URL}/realms/concord/protocol/openid-connect/auth?${params.toString()}`;
-    const url = `https://localhost:1443/realms/concord/protocol/openid-connect/auth?${params.toString()}`;
+    const url = `${
+      process.env.KC_PUBLIC_URL
+    }/realms/concord/protocol/openid-connect/auth?${params.toString()}`;
 
     return reply.redirect(url);
   },
