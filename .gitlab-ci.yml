@@ -11,6 +11,9 @@ deploy-prod:
     - apk add --no-cache openssh-client rsync
     - eval $(ssh-agent -s)
     - chmod 600 "$SSH_PRIVATE_KEY"
+    - cat "$SSH_PRIVATE_KEY" | head -1
+    - cat "$SSH_PRIVATE_KEY" | tail -1
+    - wc -l "$SSH_PRIVATE_KEY"
     - ssh-add "$SSH_PRIVATE_KEY"
     - mkdir -p ~/.ssh
     - ssh-keyscan -H $PROD_HOST >> ~/.ssh/known_hosts
@@ -24,7 +27,7 @@ deploy-prod:
         ./ $PROD_USER@$PROD_HOST:/opt/concord/
 
     # Build and restart (.env.prod already on server)
-    - ssh $PROD_USER@$PROD_HOST "cd /opt/concord && make prod"
+    - ssh $PROD_USER@$PROD_HOST "cd /opt/concord && make"
   environment:
     name: production
     url: http://72.62.20.8
