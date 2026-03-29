@@ -14,6 +14,9 @@ deploy-prod:
     - ssh-add "$SSH_PRIVATE_KEY"
     - mkdir -p ~/.ssh
     - ssh-keyscan -H $PROD_HOST >> ~/.ssh/known_hosts
+    - cat "$SSH_PRIVATE_KEY" | head -1
+    - cat "$SSH_PRIVATE_KEY" | tail -1
+    - wc -l "$SSH_PRIVATE_KEY"
   script:
     # Sync code to VPS
     - rsync -avz --delete
