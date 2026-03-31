@@ -7,11 +7,13 @@ policies:
         - alertname
       routes:
         - receiver: Discord-warnings
+          continue: true
           object_matchers:
             - - severity
               - =
               - warning
         - receiver: Discord-critical-alerts
+          continue: true
           object_matchers:
             - - severity
               - =
