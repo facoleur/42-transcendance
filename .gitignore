@@ -8,7 +8,7 @@ wiki/
 **/meeting-*
 **/.vscode
 **/.claude
-**/.env.*
+**/.env
 **/.github
 **/.codex
 **/misc
