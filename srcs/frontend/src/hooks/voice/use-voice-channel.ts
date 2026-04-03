@@ -1,20 +1,12 @@
 "use client";
 
+import { useAudioStore, VoiceParticipant } from "@/lib/audio-store";
 import { useAuth } from "@/lib/auth-context";
 import { useSocketStore } from "@/lib/socket-store";
 import Peer, { MediaConnection } from "peerjs";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import { useSpeakingDetection } from "./speaking-detections";
 import { useAudioElements } from "./use-audio-elements";
-import { useSpeakingDetection } from "./use-speaking";
-
-// ─── Types ────────────────────────────────────────────────────────────────────
-
-export type VoiceParticipant = {
-  peerId: string;
-  username: string;
-  avatarUrl: string;
-  isSpeaking: boolean;
-};
 
 type JoinPayload = {
   channelId: string;
@@ -23,15 +15,14 @@ type JoinPayload = {
   username: string;
   avatarUrl: string;
 };
-type LeavePayload = { channelId: string; serverId: string; peerId: string };
 
-// ─── Hook ─────────────────────────────────────────────────────────────────────
+type LeavePayload = { channelId: string; serverId: string; peerId: string };
 
 export function useVoiceChannel() {
   const { user } = useAuth();
   const { send, on } = useSocketStore.getState();
   const audio = useAudioElements();
-  const speaking = useSpeakingDetection();
+  const { speaking, track, untrack } = useSpeakingDetection();
 
   const userRef = useRef(user);
   useEffect(() => {
@@ -43,13 +34,19 @@ export function useVoiceChannel() {
   const calls = useRef<Map<string, MediaConnection>>(new Map());
   const activeChannel = useRef<{ id: string; serverId: string } | null>(null);
 
-  const [channelId, setChannelId] = useState<string | null>(null);
-  const [channelName, setChannelName] = useState<string | null>(null);
-  const [isMuted, setIsMuted] = useState(false);
-  const [isDeafened, setIsDeafened] = useState(false);
-  const [participants, setParticipants] = useState<VoiceParticipant[]>([]);
+  const {
+    channel,
+    participants,
+    setChannel,
+    setParticipants,
 
-  // ─── Socket listeners ──────────────────────────────────────────────────────
+    muted,
+    deaf,
+    volume,
+    setMuted,
+    setDeaf,
+    setVolume,
+  } = useAudioStore();
 
   useEffect(() => {
     const offJoin = on("voice:join", (raw) => {
@@ -62,7 +59,7 @@ export function useVoiceChannel() {
       )
         return;
 
-      setParticipants((prev) =>
+      setParticipants((prev: VoiceParticipant[]) =>
         prev.some((p) => p.peerId === data.peerId)
           ? prev
           : [
@@ -81,11 +78,11 @@ export function useVoiceChannel() {
       });
       call.on("stream", (stream) => {
         audio.play(data.peerId, stream);
-        speaking.track(data.peerId, stream);
+        track(data.peerId, stream);
       });
       call.on("close", () => {
         audio.stop(data.peerId);
-        speaking.untrack(data.peerId);
+        untrack(data.peerId);
         setParticipants((prev) => prev.filter((p) => p.peerId !== data.peerId));
       });
       calls.current.set(data.peerId, call);
@@ -105,9 +102,9 @@ export function useVoiceChannel() {
     };
   }, []);
 
-  // ─── Join ─────────────────────────────────────────────────────────────────
-
   async function join(id: string, name: string, serverId: string) {
+    new Audio("/join.mp3").play().catch(() => {});
+
     if (activeChannel.current?.id === id) return;
     if (activeChannel.current) leave();
 
@@ -119,10 +116,12 @@ export function useVoiceChannel() {
       return;
     }
     localStream.current = stream;
+    localStream.current.getAudioTracks()[0].enabled = !muted;
 
     const p = new Peer({
       host: location.hostname,
-      port: Number(location.port) || (location.protocol === "https:" ? 443 : 80),
+      port:
+        Number(location.port) || (location.protocol === "https:" ? 443 : 80),
       path: "/peerjs",
       secure: location.protocol === "https:",
     });
@@ -131,23 +130,15 @@ export function useVoiceChannel() {
     p.on("open", (myPeerId) => {
       const username = userRef.current?.username ?? "Unknown";
       activeChannel.current = { id, serverId };
-      setChannelId(id);
-      setChannelName(name);
-      setParticipants([
+      setChannel({
+        id,
+        name,
+      });
+      setParticipants(() => [
         { peerId: myPeerId, username, avatarUrl: "", isSpeaking: false },
       ]);
 
-      speaking.track(myPeerId, stream);
-      speaking.start((speakingMap) => {
-        setParticipants((prev) =>
-          prev.map((p) =>
-            speakingMap[p.peerId] !== undefined &&
-            speakingMap[p.peerId] !== p.isSpeaking
-              ? { ...p, isSpeaking: speakingMap[p.peerId] }
-              : p,
-          ),
-        );
-      });
+      track(myPeerId, stream);
 
       send("voice:join", {
         channelId: id,
@@ -158,7 +149,6 @@ export function useVoiceChannel() {
       });
     });
 
-    // Incoming call from someone already in the channel
     p.on("call", (call) => {
       setParticipants((prev) =>
         prev.some((p) => p.peerId === call.peer)
@@ -176,11 +166,11 @@ export function useVoiceChannel() {
       call.answer(localStream.current!);
       call.on("stream", (stream) => {
         audio.play(call.peer, stream);
-        speaking.track(call.peer, stream);
+        track(call.peer, stream);
       });
       call.on("close", () => {
         audio.stop(call.peer);
-        speaking.untrack(call.peer);
+        untrack(call.peer);
         setParticipants((prev) => prev.filter((p) => p.peerId !== call.peer));
       });
       calls.current.set(call.peer, call);
@@ -191,9 +181,8 @@ export function useVoiceChannel() {
     );
   }
 
-  // ─── Leave ────────────────────────────────────────────────────────────────
-
   function leave() {
+    new Audio("/leave.mp3").play().catch(() => {});
     if (!activeChannel.current) return;
 
     send("voice:leave", {
@@ -208,17 +197,16 @@ export function useVoiceChannel() {
     localStream.current = null;
     calls.current.clear();
     audio.stopAll();
-    speaking.stop();
+    // speaking.stop();
 
     activeChannel.current = null;
-    setParticipants([]);
-    setChannelId(null);
-    setChannelName(null);
-    setIsMuted(false);
-    setIsDeafened(false);
+    setParticipants(() => []);
+    setChannel(null);
+    // setChannelId(null);
+    // setChannelName(null);
+    setMuted(false);
+    setDeaf(false);
   }
-
-  // ─── Cleanup on tab / window close ────────────────────────────────────────
 
   useEffect(() => {
     const handleUnload = () => leave();
@@ -226,22 +214,24 @@ export function useVoiceChannel() {
     return () => window.removeEventListener("beforeunload", handleUnload);
   }, []);
 
-  // ─── Mute / Deafen ────────────────────────────────────────────────────────
-
-  function toggleMute() {
+  function toggleMuted() {
+    const next = !muted;
+    setMuted(next);
     const track = localStream.current?.getAudioTracks()[0];
-    if (!track) return;
-    track.enabled = !track.enabled;
-    setIsMuted(!track.enabled);
+    if (track) track.enabled = !next;
   }
 
-  function toggleDeafen() {
-    const next = !isDeafened;
+  function toggleDeaf() {
+    const next = !deaf;
     audio.setDeafened(next);
-    setIsDeafened(next);
+    setDeaf(next);
   }
 
-  // ─── Server room ──────────────────────────────────────────────────────────
+  function changeVolume(value: number) {
+    setVolume(value);
+    audio.setVolume(value);
+    setVolume(value);
+  }
 
   const joinServerRoom = (serverId: string) =>
     send("server:join", { serverId });
@@ -249,15 +239,19 @@ export function useVoiceChannel() {
     send("server:leave", { serverId });
 
   return {
-    activeChannelId: channelId,
-    activeChannelName: channelName,
-    isMuted,
-    isDeafened,
+    channel,
+    muted,
+    deaf,
+    volume,
     participants,
+    speaking,
     join,
     leave,
-    toggleMute,
-    toggleDeafen,
+
+    toggleMuted,
+    toggleDeaf,
+    changeVolume,
+
     joinServerRoom,
     leaveServerRoom,
   };

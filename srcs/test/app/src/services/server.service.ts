@@ -1,7 +1,7 @@
 import { channelService, type Channel } from "./channel.service.js";
 import { userService, type User } from "./user.service.js";
 
-const BASE_URL = "http://localhost";
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
 export type Server = {
   id: string;
@@ -79,7 +79,7 @@ export const serverService = {
         headers: {
           Authorization: `Bearer ${data.token}`,
         },
-      },
+      }
     );
 
     return { status: response.status, body: await response.json() };
@@ -93,7 +93,7 @@ export const serverService = {
         headers: {
           Authorization: `Bearer ${data.token}`,
         },
-      },
+      }
     );
     return { status: response.status, body: await response.json() };
   },
@@ -106,7 +106,7 @@ export const serverService = {
         headers: {
           Authorization: `Bearer ${data.token}`,
         },
-      },
+      }
     );
 
     return { status: response.status, body: await response.json() };
@@ -122,7 +122,7 @@ export const serverService = {
       {
         method: "DELETE",
         headers: { Authorization: `Bearer ${data.token}` },
-      },
+      }
     );
     return { status: response.status, body: await response.json() };
   },
@@ -143,7 +143,7 @@ export const serverService = {
         body: JSON.stringify({
           targetUserId: data.targetUserId,
         }),
-      },
+      }
     );
 
     return { status: response.status, body: await response.json() };
@@ -155,7 +155,7 @@ export const serverService = {
       {
         method: "GET",
         headers: { Authorization: `Bearer ${data.token}` },
-      },
+      }
     );
     return { status: response.status, body: await response.json() };
   },
@@ -166,7 +166,7 @@ export const serverService = {
       {
         method: "GET",
         headers: { Authorization: `Bearer ${data.token}` },
-      },
+      }
     );
     return { status: response.status, body: await response.json() };
   },
@@ -189,7 +189,7 @@ export const serverService = {
           name: data.name,
           type: data.type,
         }),
-      },
+      }
     );
     return { status: response.status, body: await response.json() };
   },

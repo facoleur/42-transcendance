@@ -1,11 +1,13 @@
+import { AudioOutputDropdown } from "@/components/audio-output-dropdown";
 import { AvatarStatus } from "@/components/avatar-status";
 import { Button } from "@/components/ui/button";
 import { ButtonGroup } from "@/components/ui/button-group";
 import { Label } from "@/components/ui/typography";
 import { UserSettingsDialog } from "@/components/user-settings-dialog";
 import { useUploadAvatar } from "@/hooks/users/use-upload-avatar";
+import { useVoice } from "@/lib/voice-context";
 import { VoiceChannel } from "@/types/server";
-import { User, UserControlPanelSetup } from "@/types/user";
+import { User } from "@/types/user";
 import {
   IconChevronDown,
   IconHeadphones,
@@ -19,27 +21,40 @@ import { useTranslations } from "next-intl";
 import { useRef } from "react";
 
 type UserControlPanelProps = {
+  // setup: UserControlPanelSetup;
+  // onToggleMute: () => void;
+  // updateVolume: (value: number) => void;
+  // onToggleDeafen: () => void;
   user: User;
   presenceStatus: "online" | "offline";
-  setup: UserControlPanelSetup;
   channel?: VoiceChannel;
-  onToggleMute: () => void;
-  onToggleDeafen: () => void;
   onLeave?: () => void;
 };
 
 export const UserControlPanel = ({
+  // setup,
+  // onToggleMute,
+  // updateVolume,
+  // onToggleDeafen,
+  // channel,
+  // onLeave,
   user,
   presenceStatus,
-  setup,
-  channel,
-  onToggleMute,
-  onToggleDeafen,
-  onLeave,
 }: UserControlPanelProps) => {
   const t = useTranslations("userControlPanel");
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { mutate: uploadAvatar } = useUploadAvatar();
+
+  const {
+    channel,
+    muted,
+    deaf,
+    volume,
+    toggleMuted,
+    toggleDeaf,
+    changeVolume,
+    leave,
+  } = useVoice();
 
   return (
     <div className="flex flex-col gap-3">
@@ -52,7 +67,7 @@ export const UserControlPanel = ({
             <Label.Xs className="text-base-600">{channel.name}</Label.Xs>
           </div>
 
-          <Button variant="ghost" size="icon-sm" onClick={onLeave}>
+          <Button variant="ghost" size="icon-sm" onClick={leave}>
             <IconPhoneEnd />
           </Button>
         </div>
@@ -82,30 +97,42 @@ export const UserControlPanel = ({
         </button>
 
         <div className="flex items-center">
+          {/* <input
+            type="range"
+            value={volume}
+            step={0.01}
+            min={0}
+            max={1}
+            onChange={(value) =>
+              changeVolume(Number(value.currentTarget.value))
+            }
+          /> */}
+
           <ButtonGroup hoverAll>
-            <Button variant="ghost" size="icon-sm" onClick={onToggleMute}>
-              {setup.isMicrophoneMuted ? (
-                <IconMicrophoneOff />
-              ) : (
-                <IconMicrophone />
-              )}
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              onClick={() => toggleMuted()}
+            >
+              {muted ? <IconMicrophoneOff /> : <IconMicrophone />}
             </Button>
             <Button variant="ghost" size="icon-sm" className="w-4">
               <IconChevronDown />
             </Button>
           </ButtonGroup>
+
           <ButtonGroup hoverAll>
-            <Button variant="ghost" size="icon-sm" onClick={onToggleDeafen}>
-              {setup.isHeadphonesMuted ? (
-                <IconHeadphonesOff />
-              ) : (
-                <IconHeadphones />
-              )}
+            <Button variant="ghost" size="icon-sm" onClick={() => toggleDeaf()}>
+              {deaf ? <IconHeadphonesOff /> : <IconHeadphones />}
             </Button>
-            <Button variant="ghost" size="icon-sm" className="w-4">
-              <IconChevronDown />
-            </Button>
+
+            <AudioOutputDropdown volume={volume} changeVolume={changeVolume}>
+              <Button variant="ghost" size="icon-sm" className="w-4">
+                <IconChevronDown />
+              </Button>
+            </AudioOutputDropdown>
           </ButtonGroup>
+
           <UserSettingsDialog>
             <Button variant="ghost" size="icon-sm">
               <IconSettings />

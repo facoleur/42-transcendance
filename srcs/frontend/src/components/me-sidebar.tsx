@@ -40,12 +40,12 @@ export const MeSidebar = () => {
             <Label.Sm>{item.label}</Label.Sm>
           </Link>
         ))}
-        <NewDmDialog>
+        {/* <NewDmDialog>
           <div className="hover:bg-base-200 text-base-600 hover:text-base-900 flex h-8 items-center gap-2 px-2 py-1.5 duration-75 hover:duration-0">
             <IconMessage size={16} />
             <Label.Sm>{t("newDm")}</Label.Sm>
           </div>
-        </NewDmDialog>
+        </NewDmDialog> */}
       </div>
 
       <Sidebar.Section title={t("directMessages")}>

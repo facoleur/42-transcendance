@@ -5,7 +5,7 @@ import { channelQueries } from "@/services/queries/channels";
 import { messageQueries } from "@/services/queries/messages";
 import { queryKeys } from "@/services/query-keys";
 import { Message } from "@/types/messages";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 
 export function useMessages(channelId: string) {
@@ -33,10 +33,14 @@ export function useMessages(channelId: string) {
     return () => unsub();
   }, [socket, channelId, queryClient, queryKey]);
 
+  const sendMessage = useMutation({
+    mutationFn: (content: string) =>
+      channelQueries.sendMessage(channelId, content),
+  });
+
   return {
     messages: query.data ?? [],
     isLoading: query.isLoading,
-    sendMessage: (content: string) =>
-      channelQueries.sendMessage(channelId, content),
+    sendMessage: sendMessage.mutate,
   };
 }

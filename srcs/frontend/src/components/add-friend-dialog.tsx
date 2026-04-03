@@ -27,6 +27,7 @@ export const AddFriendDialog = ({ trigger }: AddFriendDialogProps) => {
     isPending,
     isSuccess,
     error,
+    clearError,
   } = useSendFriendRequest({
     onSuccess: () => {
       setTargetUsername("");
@@ -36,7 +37,7 @@ export const AddFriendDialog = ({ trigger }: AddFriendDialogProps) => {
   return (
     <Dialog>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
-      <DialogContent>
+      <DialogContent onCloseAutoFocus={clearError}>
         <DialogHeader>
           <DialogTitle>{t("inviteFriends")}</DialogTitle>
         </DialogHeader>
@@ -50,13 +51,7 @@ export const AddFriendDialog = ({ trigger }: AddFriendDialogProps) => {
           {isSuccess && (
             <p className="text-sm text-green-500">{t("addFriendSuccess")}</p>
           )}
-          {error && (
-            <p className="text-destructive text-sm">
-              {error === "You have blocked this user."
-                ? t("addFriendBlockedError")
-                : t("addFriendError")}
-            </p>
-          )}
+          {error && <p className="text-destructive text-sm">{error}</p>}
         </div>
 
         <DialogFooter>

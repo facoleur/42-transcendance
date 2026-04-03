@@ -2,6 +2,7 @@
 
 import { DeleteChannelDialog } from "@/components/delete-channel-dialog";
 import { RenameChannelDialog } from "@/components/rename-channel-dialog";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -10,7 +11,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Label } from "@/components/ui/typography";
+import { Label, LabelSm } from "@/components/ui/typography";
+import { getInitials } from "@/lib/utils";
 import { useVoice } from "@/lib/voice-context";
 import { TextChannel, VoiceChannel } from "@/types/server";
 import {
@@ -19,12 +21,11 @@ import {
   IconPencil,
   IconTrash,
   IconVolume,
+  IconVolume2,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useState } from "react";
-
-// ── Shared dropdown (rename + delete) ────────────────────────────────────────
 
 type ChannelDropdownActionsProps = {
   channel: TextChannel | VoiceChannel;
@@ -83,8 +84,6 @@ function ChannelDropdownActions({
   );
 }
 
-// ── Text channel ──────────────────────────────────────────────────────────────
-
 type ChannelItemProps<T> = {
   channel: T;
   isAdmin: boolean;
@@ -108,30 +107,55 @@ export function TextChannelItem({
   );
 }
 
-// ── Voice channel ─────────────────────────────────────────────────────────────
-
 export function VoiceChannelItem({
   channel,
   isAdmin,
 }: ChannelItemProps<VoiceChannel>) {
-  const { activeChannelId, join, leave } = useVoice();
-  const isActive = activeChannelId === channel.id;
+  const { channel: activeChannel, join, speaking, participants } = useVoice();
+  const isActive = activeChannel?.id === channel.id;
 
   return (
-    <div className="group/item hover:bg-base-200 text-base-600 hover:text-base-900 relative flex items-center duration-75 hover:duration-0">
+    <div>
       <div
-        onClick={() =>
-          isActive ? leave() : join(channel.id, channel.name, channel.serverId)
-        }
-        className={`flex min-w-0 flex-1 cursor-pointer items-center gap-2 p-1 duration-75 hover:duration-0 ${isActive ? "bg-base-200 text-base-900" : ""}`}
+        className={`group/item hover:bg-base-200 text-base-600 hover:text-base-900 relative flex items-center duration-75 hover:duration-0 ${isActive ? "text-base-900 bg-base-200" : ""}`}
       >
-        <IconVolume
-          size={16}
-          className={`shrink-0 ${isActive ? "text-green-500" : ""}`}
-        />
-        <Label.Md className="truncate">{channel.name}</Label.Md>
+        <div
+          onClick={() => join(channel.id, channel.name, channel.serverId)}
+          className={`flex min-w-0 flex-1 cursor-pointer items-center gap-2 p-1 duration-75 hover:duration-0`}
+        >
+          <IconVolume size={16} className={`shrink-0`} />
+          <Label.Md className="truncate">{channel.name}</Label.Md>
+        </div>
+        <ChannelDropdownActions channel={channel} isAdmin={isAdmin} />
       </div>
-      <ChannelDropdownActions channel={channel} isAdmin={isAdmin} />
+
+      {isActive && (
+        <div>
+          {participants.map((p) => {
+            const isSpeaking = speaking[p.peerId] ?? false;
+            return (
+              <div
+                key={p.peerId}
+                className="ml-6 flex flex-row items-center gap-1 py-1"
+              >
+                <Avatar size="xs">
+                  <AvatarImage src={p.avatarUrl} />
+                  <AvatarFallback>{getInitials(p.username)}</AvatarFallback>
+                </Avatar>
+
+                <LabelSm
+                  className={`text-base-600 flex-1 ${isSpeaking ? "text-base-900" : "text-base-600"}`}
+                >
+                  {p.username}
+                </LabelSm>
+                {isSpeaking && (
+                  <IconVolume2 className="text-base-600 mr-2" size={14} />
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

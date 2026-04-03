@@ -39,7 +39,7 @@ class Server {
         },
       },
       logger:
-        process.env.NODE_ENV === "production"
+        process.env.NODE_ENV === "prod"
           ? true
           : {
               transport: {
@@ -74,7 +74,7 @@ class Server {
 
   async setUpServer(): Promise<void> {
     await this.server.register(cors, {
-      origin: "http://localhost",
+      origin: process.env.PUBLIC_URL!,
       credentials: true,
     });
     await this.server.register(swagger);

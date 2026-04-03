@@ -2,20 +2,19 @@
 
 import { useRef } from "react";
 
-/**
- * Manages one <audio> element per remote peer, appended to document.body.
- * Handles play and cleanup.
- */
 export function useAudioElements() {
   const elements = useRef<Map<string, HTMLAudioElement>>(new Map());
   const deafened = useRef(false);
+  const volume = useRef(1);
 
   function play(peerId: string, stream: MediaStream) {
     if (elements.current.has(peerId)) return;
+
     const el = document.createElement("audio");
     el.srcObject = stream;
     el.autoplay = true;
     el.muted = deafened.current;
+    el.volume = volume.current;
     document.body.appendChild(el);
     elements.current.set(peerId, el);
     el.play().catch((err) =>
@@ -43,5 +42,12 @@ export function useAudioElements() {
     });
   }
 
-  return { play, stop, stopAll, setDeafened };
+  function setVolume(value: number) {
+    volume.current = value;
+    elements.current.forEach((el) => {
+      el.volume = value;
+    });
+  }
+
+  return { play, stop, stopAll, setDeafened, setVolume };
 }

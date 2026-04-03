@@ -2,7 +2,7 @@ import { messageService } from "./message.service.js";
 import { serverService } from "./server.service.js";
 import { userService } from "./user.service.js";
 
-const BASE_URL = "http://localhost";
+const BASE_URL = process.env.PUBLIC_URL;
 
 export type Channel = {
   id: string;
@@ -84,7 +84,7 @@ export const channelService = {
       {
         method: "GET",
         headers: { Authorization: `Bearer ${data.token}` },
-      },
+      }
     );
 
     return { status: response.status, body: await response.json() };
@@ -107,7 +107,7 @@ export const channelService = {
           text: data.text,
           channelId: data.channelId,
         }),
-      },
+      }
     );
     return { status: response.status, body: await response.json() };
   },
@@ -118,7 +118,7 @@ export const channelService = {
       {
         method: "GET",
         headers: { Authorization: `Bearer ${data.token}` },
-      },
+      }
     );
     return { status: response.status, body: await response.json() };
   },

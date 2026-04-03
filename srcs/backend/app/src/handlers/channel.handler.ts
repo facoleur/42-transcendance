@@ -78,6 +78,17 @@ export const channelHandler = {
     }
   },
 
+  async getDmChannel(
+    req: FastifyRequest<{ Params: { userId: string } }>,
+  ) {
+    const channel = await channelService.getDmChannel({
+      userId: req.user!.id,
+      friendId: req.params.userId,
+    });
+    if (!channel) throw new HttpError(404, "Not found");
+    return channel;
+  },
+
   async getChannel(req: FastifyRequest<{ Params: { channelId: string } }>) {
     return req.channel;
   },

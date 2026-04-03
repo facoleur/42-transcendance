@@ -1,5 +1,5 @@
-import fp from "fastify-plugin";
 import type { FastifyInstance } from "fastify";
+import fp from "fastify-plugin";
 import * as client from "prom-client";
 import prisma from "../prisma";
 import { pub as redisClient } from "../redis";
@@ -8,16 +8,16 @@ export const metricsPlugin = fp(async (server: FastifyInstance) => {
   const register = new client.Registry();
   client.collectDefaultMetrics({ register }); // collect default Node.js metrics for the process
   const probeIntervalMs = Number(
-    process.env.INTEGRATION_PROBE_INTERVAL_MS ?? 15000,
+    process.env.INTEGRATION_PROBE_INTERVAL_MS ?? 15000
   );
   const keycloakProbeTimeoutMs = Number(
-    process.env.INTEGRATION_PROBE_TIMEOUT_MS ?? 5000,
+    process.env.INTEGRATION_PROBE_TIMEOUT_MS!
   );
-  const keycloakInternalUrl = (
-    process.env.KC_INTERNAL_URL ?? "http://keycloak:8080"
-  ).replace(/\/+$/, "");
-  const keycloakRealm = process.env.KEYCLOAK_REALM ?? "concord";
-  const keycloakDiscoveryUrl = `${keycloakInternalUrl}/realms/${encodeURIComponent(keycloakRealm)}/.well-known/openid-configuration`;
+  const keycloakInternalUrl = process.env.KC_INTERNAL_URL!.replace(/\/+$/, "");
+  const keycloakRealm = process.env.KC_REALM!;
+  const keycloakDiscoveryUrl = `${keycloakInternalUrl}/realms/${encodeURIComponent(
+    keycloakRealm
+  )}/.well-known/openid-configuration`;
   type IntegrationService = "postgres" | "redis" | "keycloak";
 
   const httpRequestsTotal = new client.Counter({
@@ -87,7 +87,7 @@ export const metricsPlugin = fp(async (server: FastifyInstance) => {
         const controller = new AbortController();
         const timeout = setTimeout(
           () => controller.abort(),
-          keycloakProbeTimeoutMs,
+          keycloakProbeTimeoutMs
         );
         let response: Response;
         try {
@@ -101,7 +101,7 @@ export const metricsPlugin = fp(async (server: FastifyInstance) => {
 
         if (!response.ok) {
           throw new Error(
-            `Keycloak probe failed with status ${response.status}`,
+            `Keycloak probe failed with status ${response.status}`
           );
         }
       }
