@@ -33,7 +33,8 @@ function Layout({ children, sidebar, members }: Props) {
     return () => window.removeEventListener("resize", check);
   }, []);
 
-  if (isLoading || !user) return null;
+  if (isLoading) return <div>Loading...</div>;
+  if (!user) return <div>should redirect...</div>;
 
   const controlPanel = (
     <UserControlPanel user={user} presenceStatus={"online"} />

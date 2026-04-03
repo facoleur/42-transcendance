@@ -21,8 +21,6 @@
 #   exec npm run dev
 # fi
 
-
-
 #!/bin/bash
 
 set -e
@@ -33,7 +31,7 @@ npm install --include=dev
 
 npx prisma generate
 
-if [ "$NODE_ENV" = "production" ]; then
+if [ "$NODE_ENV" = "prod" ]; then
   npx prisma migrate deploy
   exec npm run start
 else

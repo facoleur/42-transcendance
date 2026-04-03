@@ -12,7 +12,6 @@ wiki/
 **/.github
 **/.codex
 **/misc
-
 **/node_modules/
 **/.npm-cache/
 
@@ -22,3 +21,5 @@ wiki/
 *.log
 **/.next/
 
+
+srcs/socketdocs

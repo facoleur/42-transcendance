@@ -27,7 +27,7 @@ export const authPlugin = fp(async (server: FastifyInstance) => {
       const cookieOpts = {
         httpOnly: true,
         sameSite: "lax" as const,
-        secure: process.env.NODE_ENV === "production",
+        secure: process.env.NODE_ENV === "prod",
         path: "/",
       };
 
