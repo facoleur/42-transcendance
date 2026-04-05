@@ -1,4 +1,4 @@
-# Concord Monitoring Runbook (Cheat Sheet)
+# Runbook: Concord incident triage using monitoring
 
 Fast path for incident triage using Prometheus + Grafana.
 
