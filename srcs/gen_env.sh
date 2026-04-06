@@ -1,12 +1,10 @@
 #!/bin/sh
-# Generates srcs/.env from srcs/.env.example with secure random passwords.
-# Only runs if srcs/.env does not already exist.
 
 ENV_FILE="$(dirname "$0")/.env"
 EXAMPLE_FILE="$(dirname "$0")/.env.example"
 
 if [ -f "$ENV_FILE" ]; then
-	echo ".env already exists, skipping generation."
+	echo ".env already exists."
 	exit 0
 fi
 
@@ -27,6 +25,6 @@ sed \
 	-e "s|DATABASE_URL=.*|DATABASE_URL=postgresql://concord:$BACK_DB@postgres:5432/backenddb|" \
 	-e "s|POSTGRES_PASSWORD=.*|POSTGRES_PASSWORD=$PG|" \
 	-e "s|GF_SECURITY_ADMIN_PASSWORD=.*|GF_SECURITY_ADMIN_PASSWORD=$GF|" \
-	"$EXAMPLE_FILE" > "$ENV_FILE"
+	"$EXAMPLE_FILE" >"$ENV_FILE"
 
-echo ".env generated with secure passwords."
+echo ".env generated."
