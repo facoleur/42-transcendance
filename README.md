@@ -1,85 +1,101 @@
-_This project has been created as part of the 42 curriculum by @coffor, @fallan, @ichpakov and @lferro._
-
 # Concord
+_This project has been created as part of the 42 curriculum by @[coffor](https://intra.42.fr/users/coffor), @[fallan](https://intra.42.fr/users/fallan), @[ichpakov](https://intra.42.fr/users/ichpakov) and @[lferro](https://intra.42.fr/users/lferro)._
 
 ## Description
-Concord is our `ft_transcendence` project at Ecole 42 Lausanne: a Discord-like web application with servers, channels, direct messages, voice channels, friend management, role-based moderation, and real-time presence.
+Concord is our **`ft_transcendence`** project at Ecole 42 Lausanne: a Discord-like web application with servers, channels, direct messages, voice channels, friend management, role-based moderation, and real-time presence.
 
-The project is containerized and split into dedicated services:
-- frontend (`Next.js`)
-- backend API (`Fastify`)
-- realtime gateway (`Socket.IO`)
-- auth provider (`Keycloak`)
-- data layer (`PostgreSQL`, `Redis`)
-- reverse proxy (`Nginx`)
-- monitoring (`Prometheus`, `Grafana`, exporters)
+## Features list
+| Feature | Details
+|---|---|
+| Authentication | Keycloak login/exchange/logout, token verification, protected routes
+| User profile | `me` profile, bio update, avatar upload
+| Server lifecycle | discover, create, join, leave, rename, delete servers
+| Moderation and roles | member listing, promote/demote, kick, ban/unban
+| Channel management | create/rename/delete text and voice channels
+| Messaging | server text channels + DM channels + realtime message fan-out
+| Friends | add/remove friends, request accept/reject/cancel, friend updates
+| Presence | online/offline status over websocket events
+| Voice channels | Socket.IO room signaling + PeerJS/WebRTC peer connection flow for live voice, including join/leave events and in-call audio controls
+| Analytics dashboard | dedicated analytics API + UI, realtime updates, and CSV/PDF export flows
+| Monitoring | metrics endpoints and exporters on backend and infra, dashboards, and alerting
+| API documentation | Swagger docs for HTTP + generated socket docs
+
+## Modules
+| Module | Type | Points | Why chosen | How it is implemented | Contributors |
+|---|---:|---:|---|---|---|
+| Use a framework for frontend and backend | Major | 2 | Keep one modern TypeScript stack end to end and speed up team delivery. | Next.js frontend + Fastify backend. | Facoleur, Chika |
+| Real-time features via WebSockets | Major | 2 | A Discord-like app requires live updates without refresh. | Socket.IO service, realtime events, presence, message fan-out. | Facoleur, Chika |
+| Allow users to interact | Major | 2 | Social interaction is the core product value. | Chat, profile, friends, and DMs. | Facoleur, Chika |
+| Standard user management and authentication | Major | 2 | Identity and access control are mandatory foundations. | Profile update, avatar upload, auth middleware, Keycloak integration. | Chika, Facoleur |
+| Organization system | Major | 2 | Server-centric organization model is central to the app. | Servers as organizations with membership and role-based actions. | Facoleur, Chika |
+| Backend as microservices | Major | 2 | Separate HTTP and realtime responsibilities to keep services maintainable. | Dedicated backend API + websocket service + shared Redis pub/sub. | Facoleur, Chika, Ilia |
+| Advanced analytics dashboard with data visualization | Major | 2 | Provide product/usage insight beyond core chat features. | Dedicated analytics API + UI, interactive charts, realtime updates, CSV/PDF export. | Ilia |
+| Monitoring with Prometheus and Grafana | Major | 2 | Observe and debug a multi-service deployment faster. | Prometheus scraping, Grafana dashboards, alert rules, exporters. | Francis |
+| Use an ORM for the database | Minor | 1 | Standardize persistence access and reduce SQL boilerplate. | Prisma schema/client in backend. | Chika |
+| Custom design system | Minor | 1 | Keep UI components consistent and reusable across screens. | Reusable UI primitives. | Facoleur |
+| File upload and management | Minor | 1 | Required for server logos and user avatars with safe handling. | Validated avatar/server-logo upload pipeline. | Facoleur, Chika |
+
+Total: **19 points**.
 
 ## Team information
-Attribution below is based on the repository commit history, grouped by author aliases:
-- `Facoleur`: 235 commits
-- `Francis`: 106 commits (`Hullow`, `fallan`, `Francis Allan`)
-- `Chika`: 24 commits (`Chika`, expected login alias `chioffor`)
-- `Ilia`: 12 commits (`ichpakov`, `Iliachpa`, `Ilia Chpakovski`, expected login alias `iliachpak`)
+- **Product Owner**: Facoleur (@lferro)
+  - leading product scope definition
+  - keeping an overview on the project
+  - managing integration priorities
+- **Project Manager**: Francis (@fallan)
+  - organizing tasks
+  - defining team workflows
+  - organizing and running meetings
+- **Technical Lead**: Ilia (@ichpakov)
+  - defining the technical architecture
+  - making technology stack decisions
+- **Developers**: all team members
 
-Roles used for this README:
-- **Product Owner**: Facoleur
-  - product scope, frontend delivery direction, integration priorities
-- **Project Manager / Scrum Master**: Francis
-  - task organization, team workflow/process docs, monitoring/deployment coordination
-- **Technical Lead / Architect**: Ilia
-  - early architecture direction, technical structure experiments, data/analytics explorations
-- **Developer (backend/auth/testing lead)**: Chika
-  - backend endpoint implementation and integration test coverage
-- **Developers**: all team members contributed code
+## Individual contributions
+### Facoleur (@lferro)
+- led most frontend work (navigation, server/channel UI, chat screens, member/friend interactions)
+- implemented voice-channel client flow and major realtime UI integration
+- contributed to backend/websocket integration and deployment fixes
+- challenge handled: stabilizing voice + websocket behavior behind HTTPS/reverse proxy
 
-## project management
+### Chika (@coffor)
+- implemented large parts of backend routes, handlers, schemas, and services
+- integrated auth flows and endpoint contract cleanup
+- built the largest share of the `srcs/test` integration tests
+- challenge handled: backend refactor while keeping endpoint behavior testable
+
+### Ilia (@ichpakov)
+- contributed initial architecture structure and technical direction documentation
+- implemented an analytics service with realtime update service wiringe and a frontend dashboard structure with reusable chart/stat blocks, filter/header sections, and a realtime client hook
+- added data export for analytics outputs (CSV/PDF)
+- challenge handled: integrating a new analytics pipeline into an already evolving stack, while keeping API contracts stable
+
+### Francis (@fallan)
+- drove PM workflow docs and coordination artifacts (`Contributing`, meeting notes, planning docs)
+- added monitoring hooks to backend and infrastructure components
+- created visualizations, alerts and notifications based on monitored events
+- challenge handled: integrating monitoring hooks within various services
+
+## Project management
 - Work was organized asynchronously through GitLab issues + merge requests.
 - Conventional commit naming was used for issues and commits (`feat`, `fix`, `docs`, etc.).
 - Reviews were performed through merge requests with designated reviewers.
 - Team communication used Discord + regular sync meetings.
 - Team conventions and workflow rules are documented in `org/Contributing.md`.
 
-## Instructions
-### prerequisites
-- Docker + Docker Compose plugin
-- GNU Make
+## Technical stack
+The project is containerized and split into dedicated services:
+- Frontend (`Next.js`)
+- Backend API (`Fastify`)
+- Realtime gateway (`Socket.IO`)
+- Peer signaling server (`peerjs/peerjs-server`)
+- Analytics API + dashboard module (`Fastify` + `React/Vite`)
+- Auth provider (`Keycloak`)
+- Data layer (`PostgreSQL`, `Redis`)
+- Reverse proxy (`Nginx`)
+- Monitoring (`Prometheus`, `Grafana`, exporters)
 
-### local development
-```bash
-# from repo root
-make
-```
-
-Default access points:
-- app: `https://localhost:1443`
-- API docs (Swagger): `https://localhost:1443/api/docs`
-- socket docs (AsyncAPI static export): `https://localhost:1443/api/socket/docs`
-- Keycloak admin: `https://localhost:1443/admin/` (and host-mapped `http://localhost:18080`)
-- Grafana: `http://localhost:3002`
-
-Notes:
-- HTTPS uses a self-signed certificate in dev; your browser will warn on first access.
-- Environment values are read from `srcs/.env`.
-- Before sharing/deploying, replace all default/dev credentials.
-
-### useful commands
-```bash
-make logs SERVICE=backend
-make ps
-make restart SERVICE=frontend
-make clean
-make fclean
-```
-
-### production profile
-```bash
-make prod
-make prod-ps
-make prod-logs
-```
-
-## technical stack
-### frontend
+### Frontend
 - `Next.js 16` + `React 19` + `TypeScript`
 - `@tanstack/react-query` for server-state/cache workflows
 - `zustand` for socket/presence state
@@ -87,28 +103,35 @@ make prod-logs
 - `PeerJS` + WebRTC client flow for voice channels
 - custom reusable UI layer in `srcs/frontend/src/components/ui`
 
-### backend and realtime
+### Backend and Realtime
 - `Fastify` API (`srcs/backend/app`)
-- `Socket.IO` realtime service (`srcs/websocket/app`)
-- `Keycloak` for auth and identity flows
+- `Socket.IO` for realtime service (`srcs/websocket/app`)
+- `PeerJS` server (docker service) for WebRTC peer discovery/signaling, exposed through nginx at `/peerjs`
+- `Keycloak` for authentication and identity flows
 - `Redis` pub/sub and presence state
 
-### data
-- `PostgreSQL` as source of truth
+### Analytics
+- Dedicated analytics backend service (`Fastify`, TypeScript) for summary, timeseries, top channels/users, channel share, and export endpoints
+- Dedicated analytics dashboard UI (`React` + `Vite`) for interactive charts and filtered views
+- Realtime analytics updates through websocket integration
+- Export flows in CSV/PDF/JSON
+
+### Data
+- `PostgreSQL` database as source of truth
 - `Prisma` ORM/client generation for backend persistence
 
-### devops and observability
+### Devops and observability
 - `Docker Compose` orchestration (`dev` and `prod` profiles)
-- `Nginx` reverse proxy + TLS termination
-- `Prometheus` + `Grafana` + exporters (`postgres_exporter`, `redis_exporter`, `nginx_exporter`, `cAdvisor`)
+- `Nginx` reverse proxy + TLS termination (HTTPS on `:443`) with path-based routing to frontend/backend/websocket/keycloak/peerjs
+- `Prometheus` + service exporters (`postgres_exporter`, `redis_exporter`, `nginx_exporter`, `cAdvisor`) monitoring, `Grafana` visualization and alerts
 
-### why these choices
+### Justification
 - Fastify + Next.js keep a modern TypeScript stack end to end.
 - Keycloak externalizes authentication complexity (token lifecycle, identity provider capabilities).
 - Redis + Socket.IO provide low-latency cross-service event distribution.
 - Docker Compose made local integration and service isolation manageable for a school team project.
 
-## database schema
+## Database schema
 Main schema source: `srcs/backend/app/prisma/schema.prisma`
 
 ```mermaid
@@ -134,89 +157,63 @@ Key entities and fields:
 - `ServerRole`: user/server role (`admin`, `user`)
 - `ServerBan`, `UserBlock`, `Request`: moderation + friendship workflow data
 
-## features list
-| Feature | What is implemented | Main contributors (git history) |
-|---|---|---|
-| Authentication | Keycloak login/exchange/logout, token verification, protected routes | Chika, Facoleur |
-| User profile | `me` profile, bio update, avatar upload | Facoleur, Chika |
-| Server lifecycle | discover, create, join, leave, rename, delete servers | Facoleur, Chika |
-| Moderation and roles | member listing, promote/demote, kick, ban/unban | Facoleur, Chika |
-| Channel management | create/rename/delete text and voice channels | Facoleur, Chika |
-| Messaging | server text channels + DM channels + realtime message fan-out | Facoleur, Chika |
-| Friends | add/remove friends, request accept/reject/cancel, friend updates | Facoleur, Chika |
-| Presence | online/offline status over websocket events | Facoleur, Chika |
-| Voice channels | voice join/leave signaling and peer connection flow | Facoleur (primary), Chika |
-| Monitoring | metrics endpoints, dashboards, alerting, exporters | Francis |
-| API documentation | Swagger docs for HTTP + generated socket docs | Chika, Facoleur |
+## Instructions
+### Installation and setup
+Tools needed to run the project:
+- GNU Make
+- Docker
+- Docker Compose
 
-Explicitly not shipped (as documented in `docs/Features.md`):
-- reactions
-- server invites
-- typing indicators
-- read receipts
-- file uploads inside chat messages
-- screen sharing and bots
+Environment configuration:
+- For production, use `srcs/.env.prod` with your own secrets and URLs.
+- Replace default credentials before sharing/deploying.
 
-## modules
-Claimed modules for the current repository state:
+### How to run
+From the repository root:
 
-| Module | Type | Points | How it is implemented | Main contributors |
-|---|---:|---:|---|---|
-| Use a framework for frontend and backend | Major | 2 | Next.js frontend + Fastify backend | Facoleur, Chika |
-| Real-time features via WebSockets | Major | 2 | Socket.IO service, realtime events, presence, message fan-out | Facoleur, Chika |
-| Allow users to interact | Major | 2 | chat, profile, friends, DMs | Facoleur, Chika |
-| Standard user management and authentication | Major | 2 | profile update, avatar upload, auth middleware, Keycloak integration | Chika, Facoleur |
-| Organization system | Major | 2 | servers as organizations with membership and role-based actions | Facoleur, Chika |
-| Backend as microservices | Major | 2 | separated backend API + websocket service + shared Redis pub/sub | Facoleur, Chika, Ilia |
-| Monitoring with Prometheus and Grafana | Major | 2 | Prometheus scraping, Grafana dashboards, alert rules, exporters | Francis |
-| Use an ORM for the database | Minor | 1 | Prisma schema/client in backend | Chika |
-| Custom design system | Minor | 1 | reusable UI primitives in `srcs/frontend/src/components/ui` | Facoleur |
-| File upload and management | Minor | 1 | validated avatar/server-logo upload pipeline | Facoleur, Chika |
+Development mode:
+```bash
+make
+```
 
-Current total: **17 points**.
+Production mode:
+```bash
+make prod
+```
 
-Not claimed in this README (insufficient final-state evidence in current tree):
-- full 3-language translation completion (i18n scaffolding exists, full locale content does not)
-- complete PWA offline/installability validation (manifest exists, full delivery proof missing)
-- advanced analytics dashboard module from earlier iterations
+### Service endpoints (dev defaults)
+- App: `https://localhost:1443`
+- API docs (Swagger): `https://localhost:1443/api/docs`
+- Socket docs (AsyncAPI static export): `https://localhost:1443/api/socket/docs`
+- PeerJS signaling endpoint (proxied): `https://localhost:1443/peerjs`
+- Keycloak admin: `https://localhost:1443/admin/`
+- Keycloak host port: `http://localhost:18080`
+- Monitoring (Grafana): `http://localhost:3002`
 
-No custom “module of choice” is claimed in this version.
+Note:
+- HTTPS uses a self-signed certificate in dev; your browser will warn on first access.
+- HTTP traffic is redirected to HTTPS by nginx.
+- In deployment, use CA-issued certificates (for example via Let's Encrypt) instead of the dev self-signed cert.
 
-## individual contributions
-### Facoleur
-- led most shipped frontend work (navigation, server/channel UI, chat screens, member/friend interactions)
-- implemented voice-channel client flow and major realtime UI integration
-- contributed to backend/websocket integration and deployment fixes
-- challenge handled: stabilizing voice + websocket behavior behind HTTPS/reverse proxy
+### Useful make targets
+```bash
+make logs SERVICE=backend
+make ps
+make restart SERVICE=frontend
+make clean
+make fclean
+make prod-ps
+make prod-logs
+```
 
-### Chika
-- implemented/refactored large parts of backend routes, handlers, schemas, and services
-- integrated auth flows and endpoint contract cleanup
-- built the largest share of the `srcs/test` integration tests
-- challenge handled: backend refactor while keeping endpoint behavior testable
+## Resources
+### Project documents
+- Build workflow: `docs/BUILD.md`
+- Feature scope: `docs/Features.md`
+- Incident triage using monitoring: `docs/monitoring-incident-triage-runbook.md`
+- Architecture notes: `docs/architecture/ARCHITECTURE.en.md`
 
-### Ilia
-- contributed initial architecture structure and technical direction documentation
-- contributed infra/compose evolution and data-layer experimentation
-- developed an analytics module prototype in earlier iterations (not part of final shipped tree)
-- challenge handled: evolving architecture while project scope changed during integration
-
-### Francis
-- drove PM workflow docs and coordination artifacts (`Contributing`, meeting notes, planning docs)
-- implemented the monitoring stack (metrics, dashboards, alerting, runbooks)
-- improved compose/make/deploy operations and monitoring documentation
-- challenge handled: making monitoring reliable across containerized/dev constraints
-
-## resources
-### project documents
-- subject and README requirements: `docs/subject.md`
-- feature scope: `docs/Features.md`
-- example README inspiration: `docs/Example-README.md`
-- build workflow: `docs/BUILD.md`
-- architecture notes: `docs/architecture/ARCHITECTURE.en.md`
-- monitoring references: `docs/Monitoring-reference.md`, `docs/Incident-handling-with-monitoring-runbook.md`
-
-### external references
+### External references
 - Next.js docs: https://nextjs.org/docs
 - Fastify docs: https://fastify.dev/docs
 - Prisma docs: https://www.prisma.io/docs
@@ -227,11 +224,3 @@ No custom “module of choice” is claimed in this version.
 
 ### AI usage
 AI was used as a productivity tool for repetitive tasks and drafting support (debugging assistance, documentation drafts, and technical research), with manual team review before merge.
-
-[Placeholder] Add a final per-member AI usage log before defense (tool, task, file scope, validation method).  
-Short example style (from the provided Example README): “Setup node-tap test framework. Manage test integration for the backend.”
-
-## placeholders to fill before final defense
-- [Placeholder] Add 42 intra profile links for each teammate.  
-  Example style: “Benjamin Wach ([bwach]) - Project manager”.
-- [Placeholder] Confirm the final claimed module list/points against what is demonstrated live during evaluation.
