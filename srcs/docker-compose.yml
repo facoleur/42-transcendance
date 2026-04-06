@@ -215,7 +215,7 @@ services:
       - --whitelisted_container_labels=com.docker.compose.project,com.docker.compose.service,com.docker.compose.container-number
       - --docker=unix:///var/run/docker.sock
       - --containerd=/rootfs/run/containerd/containerd.sock
-      - "--disable_metrics=disk"
+      - "--disable_metrics=disk,referenced_memory"
       - --v=1 # logs verbosity level 0-10
     volumes:
       - /:/rootfs:ro
