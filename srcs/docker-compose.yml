@@ -138,91 +138,93 @@ services:
   peerjs: #9
     <<: *defaults
     image: peerjs/peerjs-server
+    platform: linux/amd64 # emulation for multiplatform compatibility
     container_name: peerjs
     ports:
       - 9000:9000
 
-  # prometheus:
-  #   <<: *defaults
-  #   image: prom/prometheus:v3.10.0
-  #   container_name: prometheus
-  #   depends_on:
-  #     - backend
-  #     - websocket
-  #     - redis
-  #     - nginx
-  #   command:
-  #     - --config.file=/etc/prometheus/prometheus.yml
-  #     - --storage.tsdb.path=/prometheus
-  #   volumes:
-  #     - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
-  #     - prometheusdata:/prometheus
+  prometheus:
+    <<: *defaults
+    image: prom/prometheus:v3.10.0
+    container_name: prometheus
+    depends_on:
+      - backend
+      - websocket
+      - redis
+      - nginx
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheusdata:/prometheus
 
-  # grafana:
-  #   <<: *defaults
-  #   image: grafana/grafana:12.4.0
-  #   container_name: grafana
-  #   depends_on:
-  #     - prometheus
-  #   env_file:
-  #     - .env
-  #   ports:
-  #     - 127.0.0.1:3002:3000
-  #   volumes:
-  #     - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
-  #     - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
-  #     - grafanadata:/var/lib/grafana
+  grafana:
+    <<: *defaults
+    image: grafana/grafana:12.4.0
+    container_name: grafana
+    depends_on:
+      - prometheus
+    env_file:
+      - .env
+    ports:
+      - 127.0.0.1:3002:3000
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafanadata:/var/lib/grafana
 
-  # postgres_exporter:
-  #   <<: *defaults
-  #   image: quay.io/prometheuscommunity/postgres-exporter:v0.18.1
-  #   container_name: postgres_exporter
-  #   depends_on:
-  #     - postgres
-  #   env_file:
-  #     - .env
-  #   environment:
-  #     - DATA_SOURCE_NAME=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?sslmode=disable
+  postgres_exporter:
+    <<: *defaults
+    image: quay.io/prometheuscommunity/postgres-exporter:v0.18.1
+    container_name: postgres_exporter
+    depends_on:
+      - postgres
+    env_file:
+      - .env
+    environment:
+      - DATA_SOURCE_NAME=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?sslmode=disable
 
-  # redis_exporter:
-  #   <<: *defaults
-  #   image: oliver006/redis_exporter:v1.82.0
-  #   container_name: redis_exporter
-  #   depends_on:
-  #     - redis
-  #   environment:
-  #     - REDIS_ADDR=redis://redis:6379
+  redis_exporter:
+    <<: *defaults
+    image: oliver006/redis_exporter:v1.82.0
+    container_name: redis_exporter
+    depends_on:
+      - redis
+    environment:
+      - REDIS_ADDR=redis://redis:6379
 
-  # nginx_exporter:
-  #   <<: *defaults
-  #   image: nginx/nginx-prometheus-exporter:1.5.1
-  #   container_name: nginx_exporter
-  #   depends_on:
-  #     - nginx
-  #   expose:
-  #     - "9113"
-  #   command:
-  #     - --nginx.scrape-uri=http://nginx:8080/stub_status
+  nginx_exporter:
+    <<: *defaults
+    image: nginx/nginx-prometheus-exporter:1.5.1
+    container_name: nginx_exporter
+    depends_on:
+      - nginx
+    expose:
+      - "9113"
+    command:
+      - --nginx.scrape-uri=http://nginx:8080/stub_status
 
-  # cadvisor: #14
-  #   <<: *defaults
-  #   image: gcr.io/cadvisor/cadvisor:v0.55.1
-  #   container_name: cadvisor
-  #   privileged: true
-  #   command:
-  #     - --store_container_labels=false
-  #     - --whitelisted_container_labels=com.docker.compose.project,com.docker.compose.service,com.docker.compose.container-number
-  #     - --docker=unix:///var/run/docker.sock
-  #     - --containerd=/rootfs/run/containerd/containerd.sock
-  #     - "--disable_metrics=disk"
-  #   volumes:
-  #     - /:/rootfs:ro
-  #     - /etc/machine-id:/etc/machine-id:ro
-  #     - /var/run:/var/run:ro
-  #     - /sys:/sys:ro
-  #     - /var/lib/docker:/var/lib/docker:ro
-  #     - /dev/disk/:/dev/disk:ro
-  #     - /var/run/docker.sock:/var/run/docker.sock
+  cadvisor: #14
+    <<: *defaults
+    image: gcr.io/cadvisor/cadvisor:v0.55.1
+    container_name: cadvisor
+    privileged: true
+    command:
+      - --store_container_labels=false
+      - --whitelisted_container_labels=com.docker.compose.project,com.docker.compose.service,com.docker.compose.container-number
+      - --docker=unix:///var/run/docker.sock
+      - --containerd=/rootfs/run/containerd/containerd.sock
+      - "--disable_metrics=disk"
+      - --v=1 # logs verbosity level 0-10
+    volumes:
+      - /:/rootfs:ro
+      - /etc/machine-id:/etc/machine-id:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker:/var/lib/docker:ro
+      - /dev/disk/:/dev/disk:ro
+      - /var/run/docker.sock:/var/run/docker.sock
 
 networks:
   concord:
