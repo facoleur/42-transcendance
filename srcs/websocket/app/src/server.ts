@@ -1,6 +1,7 @@
 import { createServer } from "http";
 import Redis from "ioredis";
 import { Server } from "socket.io";
+import { CLIENT_EVENTS, SOCKET_EVENTS } from "./events";
 import {
   register,
   websocketAuthFailuresTotal,
@@ -78,9 +79,8 @@ io.on("connection", async (socket) => {
 
   await redis.sadd("presence:online", userId);
 
-  websocketEventsEmittedTotal.inc({ event: "user:online" });
-
-  socket.broadcast.to([...socket.rooms]).emit("user:online", { userId });
+  websocketEventsEmittedTotal.inc({ event: SOCKET_EVENTS.USER_ONLINE });
+  socket.broadcast.to([...socket.rooms]).emit(SOCKET_EVENTS.USER_ONLINE, { userId });
   pub.publish("user:getChannels", JSON.stringify({ userId }));
 
   socket.on("disconnect", () => {
@@ -90,11 +90,11 @@ io.on("connection", async (socket) => {
     if (room && room.size > 0) return;
 
     redis.srem("presence:online", userId);
-    websocketEventsEmittedTotal.inc({ event: "user:offline" });
-    socket.broadcast.to([...socket.rooms]).emit("user:offline", { userId });
+    websocketEventsEmittedTotal.inc({ event: SOCKET_EVENTS.USER_OFFLINE });
+    socket.broadcast.to([...socket.rooms]).emit(SOCKET_EVENTS.USER_OFFLINE, { userId });
   });
 
-  socket.on("presence:get", async (userIds: string[], callback) => {
+  socket.on(CLIENT_EVENTS.PRESENCE_GET, async (userIds: string[], callback) => {
     const online = await redis.smismember("presence:online", userIds);
     const result = userIds.reduce((acc, id, i) => {
       acc[id] = online[i] ? "online" : "offline";
@@ -104,17 +104,17 @@ io.on("connection", async (socket) => {
   });
 
   // ── Server rooms (for voice channel discovery) ───────────
-  socket.on("server:join", ({ serverId }: { serverId: string }) => {
+  socket.on(CLIENT_EVENTS.SERVER_JOIN, ({ serverId }: { serverId: string }) => {
     socket.join(`server:${serverId}`);
   });
 
-  socket.on("server:leave", ({ serverId }: { serverId: string }) => {
+  socket.on(CLIENT_EVENTS.SERVER_LEAVE, ({ serverId }: { serverId: string }) => {
     socket.leave(`server:${serverId}`);
   });
 
   // ── Voice signaling ──────────────────────────────────────
   socket.on(
-    "voice:join",
+    CLIENT_EVENTS.VOICE_JOIN,
     (data: {
       channelId: string;
       serverId: string;
@@ -123,16 +123,16 @@ io.on("connection", async (socket) => {
       avatarUrl: string;
     }) => {
       socket.join(`voice:${data.channelId}`);
-      websocketEventsEmittedTotal.inc({ event: "voice:join" });
-      socket.to(`voice:${data.channelId}`).emit("voice:join", data);
+      websocketEventsEmittedTotal.inc({ event: SOCKET_EVENTS.VOICE_JOIN });
+      socket.to(`voice:${data.channelId}`).emit(SOCKET_EVENTS.VOICE_JOIN, data);
     }
   );
 
   socket.on(
-    "voice:leave",
+    CLIENT_EVENTS.VOICE_LEAVE,
     (data: { channelId: string; serverId: string; peerId: string }) => {
-      websocketEventsEmittedTotal.inc({ event: "voice:leave" });
-      socket.to(`voice:${data.channelId}`).emit("voice:leave", data);
+      websocketEventsEmittedTotal.inc({ event: SOCKET_EVENTS.VOICE_LEAVE });
+      socket.to(`voice:${data.channelId}`).emit(SOCKET_EVENTS.VOICE_LEAVE, data);
       socket.leave(`voice:${data.channelId}`);
     }
   );

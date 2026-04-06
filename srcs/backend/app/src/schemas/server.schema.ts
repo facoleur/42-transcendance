@@ -196,8 +196,18 @@ export const serverSchema = {
       200: {
         description: "get server users",
         type: "array",
-        items: { $ref: "User#" },
-        required: ["id", "username"],
+        items: {
+          allOf: [
+            { $ref: "User#" },
+            {
+              type: "object",
+              properties: {
+                role: { type: "string", enum: ["admin", "user"] },
+              },
+              required: ["role"],
+            },
+          ],
+        },
       },
       ...responseSchema.unauthorized,
       ...responseSchema.internalServerError,

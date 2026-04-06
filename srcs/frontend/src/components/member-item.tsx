@@ -12,7 +12,6 @@ import { BannedMember, ServerMember } from "@/types/server";
 import {
   IconCheck,
   IconChevronsUp,
-  IconCrownFilled,
   IconLoader2,
   IconShieldCheck,
   IconShieldX,
@@ -29,7 +28,7 @@ type BannedMemberItemProps = {
 
 export type MemberItemProps = {
   member: ServerMember;
-  canModerate: boolean;
+  isAdmin: boolean;
   isPending: boolean;
   onKick: () => void;
   onBan: () => void;
@@ -38,7 +37,7 @@ export type MemberItemProps = {
 
 export function MemberItem({
   member,
-  canModerate,
+  isAdmin,
   isPending,
   onKick,
   onBan,
@@ -58,6 +57,8 @@ export function MemberItem({
     error,
   } = useSendFriendRequest();
 
+  console.log(member.username, member.role);
+
   return (
     <div className="group/member hover:bg-base-200 flex items-center justify-between gap-2 px-1 py-1">
       <div className="flex min-w-0 items-center gap-2">
@@ -69,24 +70,21 @@ export function MemberItem({
           avatar={member.avatar}
         />
         <div className="min-w-0">
-          <Label.Sm className="block truncate font-medium">
-            {member.username}
-          </Label.Sm>
-          {member.role === "owner" && (
-            <Label.Xs className="text-base-500 block">Owner</Label.Xs>
-          )}
+          <div className="flex flex-row items-center gap-2">
+            <Label.Sm className="block truncate font-medium">
+              {member.username}
+            </Label.Sm>
+            {isUser && (
+              <Label.Xs className="text-base-500 block italic">
+                {t("you")}
+              </Label.Xs>
+            )}
+          </div>
+
           {member.role === "admin" && (
             <Label.Xs className="text-base-500 block">Admin</Label.Xs>
           )}
         </div>
-        {isUser && (
-          <Label.Xs className="text-base-500 block italic">{t("you")}</Label.Xs>
-        )}
-        {(member.role === "admin" || member.role === "owner") && (
-          <Label.Xs className="text-yellow-500">
-            <IconCrownFilled size={12} />
-          </Label.Xs>
-        )}
       </div>
 
       <div className="flex items-center gap-0.5 opacity-0 group-hover/member:opacity-100">
@@ -106,7 +104,7 @@ export function MemberItem({
             )}
           </Button>
         )}
-        {canModerate && (
+        {isAdmin && !isUser && (
           <>
             <Button
               variant="ghost"
@@ -126,15 +124,17 @@ export function MemberItem({
             >
               <IconShieldX size={14} />
             </Button>
-            <Button
-              variant="ghost"
-              size="icon-xs"
-              tooltip={t("promoteMember")}
-              disabled={isPending}
-              onClick={onPromote}
-            >
-              <IconChevronsUp size={14} />
-            </Button>
+            {member.role !== "admin" && (
+              <Button
+                variant="ghost"
+                size="icon-xs"
+                tooltip={t("promoteMember")}
+                disabled={isPending}
+                onClick={onPromote}
+              >
+                <IconChevronsUp size={14} />
+              </Button>
+            )}
           </>
         )}
       </div>

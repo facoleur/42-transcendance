@@ -31,11 +31,13 @@ export function useServerMembersRealtime(serverId: string) {
     const unsubJoined = socket.on("member:joined", invalidateMembers);
     const unsubLeft = socket.on("member:left", invalidateMembers);
     const unsubBanned = socket.on("member:banned", invalidateBans);
+    const unsubPromoted = socket.on("member:promoted", invalidateMembers);
 
     return () => {
       unsubJoined();
       unsubLeft();
       unsubBanned();
+      unsubPromoted();
     };
   }, [socket, queryClient, serverId]);
 }

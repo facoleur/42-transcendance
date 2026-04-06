@@ -3,6 +3,7 @@
 import { ServerAccessDenied } from "@/components/server-access-denied";
 import { ServerSidebar } from "@/components/server-sidebar";
 import useServerChannels from "@/hooks/servers/use-server-channels";
+import { useServerChannelsRealtime } from "@/hooks/servers/use-server-channels-realtime";
 import useServerDetail from "@/hooks/servers/use-server-detail";
 import { useVoice } from "@/lib/voice-context";
 import { useParams } from "next/navigation";
@@ -12,6 +13,7 @@ export default function ServerSidebarSlot() {
   const { serverId } = useParams<{ serverId: string }>();
   const { data: server, isLoading, isError } = useServerDetail(serverId);
   const { textChannels, voiceChannels } = useServerChannels(serverId);
+  useServerChannelsRealtime(serverId);
   const { joinServerRoom, leaveServerRoom } = useVoice();
 
   useEffect(() => {
