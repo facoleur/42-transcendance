@@ -20,23 +20,6 @@ Concord is our **`ft_transcendence`** project at Ecole 42 Lausanne: a Discord-li
 | Monitoring | metrics endpoints and exporters on backend and infra, dashboards, and alerting
 | API documentation | Swagger docs for HTTP + generated socket docs
 
-## Modules
-| Module | Type | Points | Why chosen | How it is implemented | Contributors |
-|---|---:|---:|---|---|---|
-| Use a framework for frontend and backend | Major | 2 | Keep one modern TypeScript stack end to end and speed up team delivery. | Next.js frontend + Fastify backend. | Facoleur, Chika |
-| Real-time features via WebSockets | Major | 2 | A Discord-like app requires live updates without refresh. | Socket.IO service, realtime events, presence, message fan-out. | Facoleur, Chika |
-| Allow users to interact | Major | 2 | Social interaction is the core product value. | Chat, profile, friends, and DMs. | Facoleur, Chika |
-| Standard user management and authentication | Major | 2 | Identity and access control are mandatory foundations. | Profile update, avatar upload, auth middleware, Keycloak integration. | Chika, Facoleur |
-| Organization system | Major | 2 | Server-centric organization model is central to the app. | Servers as organizations with membership and role-based actions. | Facoleur, Chika |
-| Backend as microservices | Major | 2 | Separate HTTP and realtime responsibilities to keep services maintainable. | Dedicated backend API + websocket service + shared Redis pub/sub. | Facoleur, Chika, Ilia |
-| Advanced analytics dashboard with data visualization | Major | 2 | Provide product/usage insight beyond core chat features. | Dedicated analytics API + UI, interactive charts, realtime updates, CSV/PDF export. | Ilia |
-| Monitoring with Prometheus and Grafana | Major | 2 | Observe and debug a multi-service deployment faster. | Prometheus scraping, Grafana dashboards, alert rules, exporters. | Francis |
-| Use an ORM for the database | Minor | 1 | Standardize persistence access and reduce SQL boilerplate. | Prisma schema/client in backend. | Chika |
-| Custom design system | Minor | 1 | Keep UI components consistent and reusable across screens. | Reusable UI primitives. | Facoleur |
-| File upload and management | Minor | 1 | Required for server logos and user avatars with safe handling. | Validated avatar/server-logo upload pipeline. | Facoleur, Chika |
-
-Total: **19 points**.
-
 ## Team information
 - **Product Owner**: Facoleur ([@lferro](https://intra.42.fr/users/lferro))
   - leading product scope definition
@@ -82,6 +65,23 @@ Total: **19 points**.
 - Reviews were performed through merge requests with designated reviewers.
 - Team communication used Discord + regular sync meetings.
 - Team conventions and workflow rules are documented in `org/Contributing.md`.
+
+## Modules
+| Module | Type | Points | Why chosen | How it is implemented | Contributors |
+|---|---:|---:|---|---|---|
+| Use a framework for frontend and backend | Major | 2 | Keep one modern TypeScript stack end to end and speed up team delivery. | Next.js frontend + Fastify backend. | Facoleur, Chika |
+| Real-time features via WebSockets | Major | 2 | A Discord-like app requires live updates without refresh. | Socket.IO service, realtime events, presence, message fan-out. | Facoleur, Chika |
+| Allow users to interact | Major | 2 | Social interaction is the core product value. | Chat, profile, friends, and DMs. | Facoleur, Chika |
+| Standard user management and authentication | Major | 2 | Identity and access control are mandatory foundations. | Profile update, avatar upload, auth middleware, Keycloak integration. | Chika, Facoleur |
+| Organization system | Major | 2 | Server-centric organization model is central to the app. | Servers as organizations with membership and role-based actions. | Facoleur, Chika |
+| Backend as microservices | Major | 2 | Separate HTTP and realtime responsibilities to keep services maintainable. | Dedicated backend API + websocket service + shared Redis pub/sub. | Facoleur, Chika, Ilia |
+| Advanced analytics dashboard with data visualization | Major | 2 | Provide product/usage insight beyond core chat features. | Dedicated analytics API + UI, interactive charts, realtime updates, CSV/PDF export. | Ilia |
+| Monitoring with Prometheus and Grafana | Major | 2 | Observe and debug a multi-service deployment faster. | Prometheus scraping, Grafana dashboards, alert rules, exporters. | Francis |
+| Use an ORM for the database | Minor | 1 | Standardize persistence access and reduce SQL boilerplate. | Prisma schema/client in backend. | Chika |
+| Custom design system | Minor | 1 | Keep UI components consistent and reusable across screens. | Reusable UI primitives. | Facoleur |
+| File upload and management | Minor | 1 | Required for server logos and user avatars with safe handling. | Validated avatar/server-logo upload pipeline. | Facoleur, Chika |
+
+Total: **19 points**.
 
 ## Technical stack
 The project is containerized and split into dedicated services:
