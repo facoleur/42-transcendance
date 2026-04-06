@@ -36,6 +36,9 @@ rebuild:
 logs:
 	$(DOCKER_COMPOSE) logs -f $(SERVICE)
 
+exec:
+	$(DOCKER_COMPOSE) exec -it $(SERVICE) sh
+
 ps:
 	$(DOCKER_COMPOSE) ps $(SERVICE)
 
