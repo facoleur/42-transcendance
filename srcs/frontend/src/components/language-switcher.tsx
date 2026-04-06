@@ -27,10 +27,7 @@ export function LanguageSwitcher() {
   };
 
   return (
-    <Select
-      value={currentLocale}
-      onValueChange={handleLocaleChange}
-    >
+    <Select value={currentLocale} onValueChange={handleLocaleChange}>
       <SelectTrigger>
         <SelectValue />
       </SelectTrigger>

@@ -3,7 +3,10 @@
 import { useAuth } from "@/lib/auth-context";
 import { useEffect } from "react";
 
-export function useRequireAuth() {
+export function useRequireAuth(): {
+  user: ReturnType<typeof useAuth>["user"];
+  isLoading: boolean;
+} {
   const { user, isLoading } = useAuth();
 
   useEffect(() => {

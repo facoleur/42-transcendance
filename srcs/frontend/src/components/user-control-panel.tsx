@@ -97,29 +97,9 @@ export const UserControlPanel = ({
         </button>
 
         <div className="flex items-center">
-          {/* <input
-            type="range"
-            value={volume}
-            step={0.01}
-            min={0}
-            max={1}
-            onChange={(value) =>
-              changeVolume(Number(value.currentTarget.value))
-            }
-          /> */}
-
-          <ButtonGroup hoverAll>
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              onClick={() => toggleMuted()}
-            >
-              {muted ? <IconMicrophoneOff /> : <IconMicrophone />}
-            </Button>
-            <Button variant="ghost" size="icon-sm" className="w-4">
-              <IconChevronDown />
-            </Button>
-          </ButtonGroup>
+          <Button variant="ghost" size="icon-sm" onClick={() => toggleMuted()}>
+            {muted ? <IconMicrophoneOff /> : <IconMicrophone />}
+          </Button>
 
           <ButtonGroup hoverAll>
             <Button variant="ghost" size="icon-sm" onClick={() => toggleDeaf()}>

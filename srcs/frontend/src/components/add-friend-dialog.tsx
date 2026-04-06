@@ -1,5 +1,6 @@
 "use client";
 
+import { DialogInfo } from "@/components/dialog-info";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -49,9 +50,10 @@ export const AddFriendDialog = ({ trigger }: AddFriendDialogProps) => {
             placeholder={t("searchFriends")}
           />
           {isSuccess && (
-            <p className="text-sm text-green-500">{t("addFriendSuccess")}</p>
+            <DialogInfo content={t("addFriendSuccess")} type="info" />
           )}
-          {error && <p className="text-destructive text-sm">{error}</p>}
+
+          <DialogInfo content={error} type="error" />
         </div>
 
         <DialogFooter>

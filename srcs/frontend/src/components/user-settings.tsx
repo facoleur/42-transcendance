@@ -120,10 +120,14 @@ export function UserSettings() {
 
       <div className="mt-2 flex gap-1">
         <Button variant="ghost" size="xs" asChild>
-          <Link href="/legal/privacy-policy">Privacy Policy</Link>
+          <Link target="_blank" href="/legal/privacy-policy">
+            {t("privacyPolicy")}
+          </Link>
         </Button>
         <Button variant="ghost" size="xs" asChild>
-          <Link href="/legal/terms-of-service">Terms of Service</Link>
+          <Link target="_blank" href="/legal/terms-of-service">
+            {t("termsOfService")}
+          </Link>
         </Button>
       </div>
 

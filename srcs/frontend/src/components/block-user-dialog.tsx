@@ -1,5 +1,6 @@
 "use client";
 
+import { DialogInfo } from "@/components/dialog-info";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -34,7 +35,9 @@ export const BlockUserDialog = ({ friend, children }: BlockUserDialogProps) => {
             {t("blockUserConfirmDescription", { username: friend.username })}
           </DialogDescription>
         </DialogHeader>
-        {error && <p className="text-destructive text-sm">{error}</p>}
+
+        <DialogInfo content={error} type="error" />
+
         <DialogFooter>
           <DialogClose asChild>
             <Button variant="ghost">{t("cancel")}</Button>

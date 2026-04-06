@@ -122,10 +122,8 @@ export const ServerSettingsDialog = ({
                 src={server.logo}
                 shape="square"
                 onUpload={uploadLogo}
+                placeholder={t("uploadLogo")}
               />
-              <span className="text-muted-foreground text-sm">
-                {t("clickToChangeLogo")}
-              </span>
             </div>
           </div>
 
@@ -137,7 +135,7 @@ export const ServerSettingsDialog = ({
               disabled={isPending}
             />
             {renameError && (
-              <p className="text-destructive text-sm">{renameError}</p>
+              <p className="text-sm text-red-600">{renameError}</p>
             )}
           </div>
 
@@ -149,7 +147,7 @@ export const ServerSettingsDialog = ({
               onConfirm={() => deleteServer()}
             />
             {deleteError && (
-              <p className="text-destructive text-sm">{deleteError}</p>
+              <p className="text-sm text-red-600">{deleteError}</p>
             )}
           </div>
         </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { DialogInfo } from "@/components/dialog-info";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -30,7 +31,11 @@ export const DeleteChannelDialog = ({
   const { submit, isPending, error } = useDeleteChannel(
     channel.id,
     channel.serverId,
-    { onSuccess: () => onOpenChange(false) },
+    {
+      onSuccess: () => {
+        onOpenChange(false);
+      },
+    },
   );
 
   return (
@@ -50,7 +55,7 @@ export const DeleteChannelDialog = ({
           </DialogDescription>
         </DialogHeader>
 
-        {error != null && <p className="text-destructive text-sm">{error}</p>}
+        <DialogInfo content={error} type="error" />
 
         <DialogFooter>
           <DialogClose asChild>

@@ -11,15 +11,14 @@ fi
 gen() { openssl rand -base64 24 | tr -d '/+=\n'; }
 
 KC_ADMIN=$(gen)
-KC_DB=$(gen)
+PG=$(gen)
 CS=$(gen)
 BACK_DB=$(gen)
-PG=$(gen)
 GF=$(gen)
 
 sed \
 	-e "s|KC_BOOTSTRAP_ADMIN_PASSWORD=.*|KC_BOOTSTRAP_ADMIN_PASSWORD=$KC_ADMIN|" \
-	-e "s|KC_DB_PASSWORD=.*|KC_DB_PASSWORD=$KC_DB|" \
+	-e "s|KC_DB_PASSWORD=.*|KC_DB_PASSWORD=$PG|" \
 	-e "s|CLIENT_SECRET=.*|CLIENT_SECRET=$CS|" \
 	-e "s|BACKEND_DB_PASSWORD=.*|BACKEND_DB_PASSWORD=$BACK_DB|" \
 	-e "s|DATABASE_URL=.*|DATABASE_URL=postgresql://concord:$BACK_DB@postgres:5432/backenddb|" \
