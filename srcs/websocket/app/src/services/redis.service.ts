@@ -10,18 +10,18 @@ import { userService } from "./user.service";
 const DEBUG = process.env.NODE_ENV !== "prod";
 
 const handlers: Record<string, (message: string) => void> = {
-  [REDIS_EVENTS.SERVER_CREATED]:  serverService.serverCreated,
-  [REDIS_EVENTS.SERVER_JOINED]:   serverService.serverJoined,
-  [REDIS_EVENTS.SERVER_LEFT]:     serverService.serverLeft,
-  [REDIS_EVENTS.SERVER_BANNED]:   serverService.serverBanned,
-  [REDIS_EVENTS.SERVER_DELETED]:  serverService.serverDeleted,
-  [REDIS_EVENTS.SERVER_UPDATED]:  serverService.serverUpdated,
+  [REDIS_EVENTS.SERVER_CREATED]: serverService.serverCreated,
+  [REDIS_EVENTS.SERVER_JOINED]: serverService.serverJoined,
+  [REDIS_EVENTS.SERVER_LEFT]: serverService.serverLeft,
+  [REDIS_EVENTS.SERVER_BANNED]: serverService.serverBanned,
+  [REDIS_EVENTS.SERVER_DELETED]: serverService.serverDeleted,
+  [REDIS_EVENTS.SERVER_UPDATED]: serverService.serverUpdated,
   [REDIS_EVENTS.MESSAGE_CREATED]: messageService.messageCreated,
   [REDIS_EVENTS.CHANNEL_CREATED]: channelService.channelCreated,
   [REDIS_EVENTS.CHANNEL_DELETED]: channelService.channelDeleted,
-  [REDIS_EVENTS.USER_CHANNELS]:   userService.onUserConnected,
+  [REDIS_EVENTS.USER_CHANNELS]: userService.onUserConnected,
   [REDIS_EVENTS.FRIEND_REQUESTS]: friendService.onFriendRequestUpdated,
-  [REDIS_EVENTS.FRIEND_UPDATED]:  friendService.onFriendUpdated,
+  [REDIS_EVENTS.FRIEND_UPDATED]: friendService.onFriendUpdated,
   [REDIS_EVENTS.MEMBER_PROMOTED]: serverService.memberPromoted,
 };
 
@@ -50,13 +50,14 @@ sub.on("message", (channel, message) => {
 
   if (DEBUG) {
     try {
-      console.log(`[redis→ws] ${channel}`, JSON.parse(message));
+      console.log(`[redis->ws] ${channel}`, JSON.parse(message));
     } catch {
-      console.log(`[redis→ws] ${channel}`, message);
+      console.log(`[redis->ws] ${channel}`, message);
     }
   }
 
   const handler = handlers[channel];
   if (handler) handler(message);
-  else if (DEBUG) console.warn(`[redis→ws] no handler for channel: ${channel}`);
+  else if (DEBUG)
+    console.warn(`[redis->ws] no handler for channel: ${channel}`);
 });
