@@ -127,6 +127,7 @@ export const channelHandler = {
     }
     return channelService.deleteChannel({
       channelId: req.params.channelId,
+      serverId: channel.serverId ?? "",
     });
   },
 

@@ -78,9 +78,11 @@ class Server {
       credentials: true,
     });
     await this.server.register(swagger);
-    await this.server.register(swaggerUI, {
-      routePrefix: "/api/docs",
-    });
+    if (process.env.NODE_ENV !== "prod") {
+      await this.server.register(swaggerUI, {
+        routePrefix: "/api/docs",
+      });
+    }
     await this.server.register(fastifyStatic, {
       root: path.join(__dirname, "../../../socketdocs"),
       prefix: "/api/socket/docs",
