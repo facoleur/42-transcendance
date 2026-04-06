@@ -22,7 +22,7 @@ up:
 	$(DOCKER_COMPOSE) up --watch $(SERVICE)
 
 down:
-	$(DOCKER_COMPOSE) down $(SERVICE)
+	$(DOCKER_COMPOSE) down $(SERVICE) --remove-orphans
 
 restart:
 	$(DOCKER_COMPOSE) restart $(SERVICE)
