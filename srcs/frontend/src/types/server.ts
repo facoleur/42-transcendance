@@ -8,7 +8,7 @@ export type BaseServer = {
 };
 
 export type UserServer = BaseServer & {
-  role: "admin" | "member" | "owner";
+  role: "admin" | "member";
 };
 
 export type ServerMember = {
@@ -16,7 +16,7 @@ export type ServerMember = {
   username: string;
   avatar: string;
   status?: UserStatus;
-  role: "owner" | "admin" | "member";
+  role: "admin" | "member";
 };
 
 export type ServerWithChannels = BaseServer & {

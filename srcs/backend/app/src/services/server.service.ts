@@ -9,6 +9,7 @@ export const serverService = {
     const userId = data.userId;
     const server = await serverRepo.createServer(data);
     pub.publish("server:created", JSON.stringify({ ...server, userId }));
+    pub.publish("server:joined", JSON.stringify({ ...server, userId }));
     return server;
   },
 
@@ -25,18 +26,24 @@ export const serverService = {
   },
 
   async updateServer(data: { serverId: string; name?: string }) {
-    return serverRepo.updateServer(data);
+    const result = await serverRepo.updateServer(data);
+    pub.publish("server:updated", JSON.stringify({ serverId: data.serverId }));
+    return result;
   },
 
   async updateServerLogo(data: { serverId: string; logo: string }) {
-    return serverRepo.updateServer({
+    const result = await serverRepo.updateServer({
       serverId: data.serverId,
       logo: data.logo,
     });
+    pub.publish("server:updated", JSON.stringify({ serverId: data.serverId }));
+    return result;
   },
 
   async deleteServer(data: { userId: string; serverId: string }) {
-    return serverRepo.deleteServer(data);
+    const result = await serverRepo.deleteServer(data);
+    pub.publish("server:deleted", JSON.stringify({ serverId: data.serverId }));
+    return result;
   },
 
   async getServerUsers(data: { serverId: string; userId: string }) {
@@ -112,11 +119,13 @@ export const serverService = {
     targetUserId: string;
     role: "admin" | "user";
   }) {
-    return serverRoleRepo.updateServerRole({
+    const result = await serverRoleRepo.updateServerRole({
       userId: data.targetUserId,
       serverId: data.serverId,
       role: data.role,
     });
+    pub.publish("member:promoted", JSON.stringify({ serverId: data.serverId }));
+    return result;
   },
 
   async getUserServerChannels(data: { userId: string; serverId: string }) {

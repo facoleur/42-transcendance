@@ -9,7 +9,7 @@ SERVICE ?= # Usage: "make logs SERVICE=nginx"
 
 all: $(NAME)
 
-srcs/.env:
+env:
 	@srcs/gen_env.sh
 
 $(NAME): srcs/.env
