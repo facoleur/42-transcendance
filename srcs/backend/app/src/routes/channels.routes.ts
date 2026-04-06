@@ -17,6 +17,7 @@ export async function channelRoutes(app: FastifyInstance) {
 
   app.get("/api/channels/dm/:userId", {
     preHandler: app.requireAuth,
+    schema: channelSchema.getDmChannel,
     handler: channelHandler.getDmChannel,
   });
 

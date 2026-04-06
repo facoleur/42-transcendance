@@ -73,6 +73,56 @@ export const serverSchema = {
     },
   },
 
+  getServerMe: {
+    summary: "Get current user's role in a server",
+    tags: ["Servers"],
+    params: serverParams,
+    response: {
+      200: {
+        type: "object",
+        properties: {
+          role: { type: "string", enum: ["admin", "user"] },
+        },
+        required: ["role"],
+      },
+      ...responseSchema.unauthorized,
+      ...responseSchema.forbidden,
+      ...responseSchema.badRequest,
+      ...responseSchema.internalServerError,
+    },
+  },
+
+  updateServerUser: {
+    summary: "Update a server member's role",
+    tags: ["Servers"],
+    params: {
+      type: "object",
+      properties: {
+        ...serverParams.properties,
+        targetUserId: { type: "string", minLength: 1 },
+      },
+      required: [...serverParams.required, "targetUserId"],
+    },
+    body: {
+      type: "object",
+      properties: {
+        role: { type: "string", enum: ["admin", "user"] },
+      },
+      required: ["role"],
+    },
+    response: {
+      200: {
+        description: "updated server member",
+        $ref: "Server#",
+      },
+      ...responseSchema.unauthorized,
+      ...responseSchema.forbidden,
+      ...responseSchema.notFound,
+      ...responseSchema.badRequest,
+      ...responseSchema.internalServerError,
+    },
+  },
+
   getServers: {
     summary: "Get public servers",
     tags: ["Servers"],

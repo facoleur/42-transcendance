@@ -36,14 +36,4 @@ export const serverRoleRepo = {
       where: { serverId: data.serverId, role: "admin" },
     });
   },
-
-  // async getRoles(data: {
-  //     serverId: string
-  // }) {
-  //     return prisma.serverRole.findMany({
-  //         where: {
-  //             serverId: data.serverId
-  //         }
-  //     })
-  // }
 };
