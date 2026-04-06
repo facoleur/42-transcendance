@@ -1,0 +1,51 @@
+:root {
+  --bg: #0f1115;
+  --panel: #151a22;
+  --panel-2: #1b2230;
+  --border: rgba(255, 255, 255, 0.08);
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.6);
+  --accent: #5865f2; /* discord-ish */
+  --good: #3ba55d;
+  --bad: #ed4245;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+}
+
+a { color: inherit; }
+
+input, button, select {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  outline: none;
+}
+
+input:focus, select:focus {
+  border-color: rgba(88, 101, 242, 0.55);
+  box-shadow: 0 0 0 3px rgba(88, 101, 242, 0.18);
+}
+
+button {
+  cursor: pointer;
+  background: var(--accent);
+  border: 1px solid rgba(88, 101, 242, 0.55);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

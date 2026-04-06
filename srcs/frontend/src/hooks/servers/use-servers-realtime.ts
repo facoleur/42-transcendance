@@ -15,10 +15,14 @@ export function useServersRealtime() {
 
     const unsubAdded = socket.on("server:added", invalidate);
     const unsubRemoved = socket.on("server:removed", invalidate);
+    const unsubUpdated = socket.on("server:updated", invalidate);
+    const unsubDeleted = socket.on("server:deleted", invalidate);
 
     return () => {
       unsubAdded();
       unsubRemoved();
+      unsubUpdated();
+      unsubDeleted();
     };
   }, [socket, queryClient]);
 }

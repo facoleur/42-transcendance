@@ -9,7 +9,10 @@ SERVICE ?= # Usage: "make logs SERVICE=nginx"
 
 all: $(NAME)
 
-$(NAME):
+env:
+	@srcs/gen_env.sh
+
+$(NAME): srcs/.env
 	$(DOCKER_COMPOSE) up --watch
 
 build:

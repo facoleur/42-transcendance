@@ -1,5 +1,6 @@
 "use client";
 
+import { DialogInfo } from "@/components/dialog-info";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -71,7 +72,7 @@ export const RenameChannelDialog = ({
           />
         </div>
 
-        {error != null && <p className="text-destructive text-sm">{error}</p>}
+        {error && <DialogInfo content={error} type="error" />}
 
         <DialogFooter>
           <Button

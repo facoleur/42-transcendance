@@ -9,11 +9,14 @@ import {
   useQueryClient,
   UseQueryResult,
 } from "@tanstack/react-query";
+import { useTranslations } from "next-intl";
+import { toast } from "sonner";
 
 function useDiscoverServers(): UseQueryResult<ServerWithCount[]> & {
   joinServer: (serverId: string) => void;
 } {
   const queryClient = useQueryClient();
+  const t = useTranslations("server");
 
   const query = useQuery({
     queryKey: queryKeys.servers.discover(),
@@ -24,6 +27,9 @@ function useDiscoverServers(): UseQueryResult<ServerWithCount[]> & {
     mutationFn: (serverId: string) => serverQueries.join(serverId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.servers.all() });
+    },
+    onError: () => {
+      toast.error(t("joinServerError"));
     },
   });
 

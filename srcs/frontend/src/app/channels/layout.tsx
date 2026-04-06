@@ -1,6 +1,7 @@
 "use client";
 
 import { DesktopLayout } from "@/components/desktop-layout";
+import { Loading } from "@/components/loading";
 import { MobileLayout } from "@/components/mobile-layout";
 import { UserControlPanel } from "@/components/user-control-panel";
 import { useFriendsRealtime } from "@/hooks/friends/use-friends-realtime";
@@ -18,6 +19,7 @@ type Props = {
 
 function Layout({ children, sidebar, members }: Props) {
   const { user, isLoading } = useRequireAuth();
+
   usePresence(user?.id);
   useFriendsRealtime();
   useServersRealtime();
@@ -33,7 +35,12 @@ function Layout({ children, sidebar, members }: Props) {
     return () => window.removeEventListener("resize", check);
   }, []);
 
-  if (isLoading || !user) return null;
+  if (isLoading || !user)
+    return (
+      <div className="h-full w-full items-center justify-center">
+        <Loading size={32} />
+      </div>
+    );
 
   const controlPanel = (
     <UserControlPanel user={user} presenceStatus={"online"} />

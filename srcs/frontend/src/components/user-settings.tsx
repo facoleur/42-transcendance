@@ -10,6 +10,7 @@ import { useUpdateProfile } from "@/hooks/users/use-update-profile";
 import { useUploadAvatar } from "@/hooks/users/use-upload-avatar";
 import { useAuth } from "@/lib/auth-context";
 import { useTranslations } from "next-intl";
+import Link from "next/link";
 import { useRef, useState } from "react";
 
 function ProfileSection({
@@ -116,6 +117,19 @@ export function UserSettings() {
       />
 
       <LanguageSwitcher />
+
+      <div className="mt-2 flex gap-1">
+        <Button variant="ghost" size="xs" asChild>
+          <Link target="_blank" href="/legal/privacy-policy">
+            {t("privacyPolicy")}
+          </Link>
+        </Button>
+        <Button variant="ghost" size="xs" asChild>
+          <Link target="_blank" href="/legal/terms-of-service">
+            {t("termsOfService")}
+          </Link>
+        </Button>
+      </div>
 
       <div className="flex items-center justify-between">
         <Button variant="destructive" className="w-fit" onClick={logout}>

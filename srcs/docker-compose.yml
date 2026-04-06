@@ -8,7 +8,9 @@ x-defaults: &defaults
 services:
   keycloak:
     <<: *defaults
-    build: ./keycloak
+    build:
+      context: ./keycloak
+      # target: ${NODE_ENV}
     container_name: keycloak
     ports:
       - 127.0.0.1:${KEYCLOAK_HOST_PORT}:8080
@@ -31,11 +33,23 @@ services:
       - CLIENT_SECRET=${CLIENT_SECRET}
     volumes:
       - ./keycloak/themes:/keycloak-26.5.2/themes
-    command: sh -c "envsubst '${PUBLIC_URL}' < /tmp/realm.template.json > keycloak-26.5.2/data/import/concord-realm.json && keycloak-26.5.2/bin/kc.sh ${KC_START_CMD}"
+    command: sh -c "envsubst '${PUBLIC_URL} ${CLIENT_SECRET} ${SMTP_USER} ${SMTP_PASSWORD} ${GOOGLE_CLIENT_ID} ${GOOGLE_CLIENT_SECRET}' < /tmp/realm.template.json > keycloak-26.5.2/data/import/concord-realm.json && keycloak-26.5.2/bin/kc.sh ${KC_START_CMD}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test:
+        ["CMD-SHELL", "curl -f http://localhost:9000/health/ready || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
 
   backend:
     <<: *defaults
-    build: ./backend
+    build:
+      context: ./backend
+      # target: ${NODE_ENV}
     container_name: backend
     volumes:
       - uploads_data:/uploads
@@ -58,10 +72,17 @@ services:
       - BACKEND_DB_DATABASE=${BACKEND_DB_DATABASE}
       - DB_HOST=${DB_HOST}
       - DB_PORT=${DB_PORT}
+    depends_on:
+      keycloak:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
 
   websocket:
     <<: *defaults
-    build: ./websocket
+    build:
+      context: ./websocket
+      target: ${NODE_ENV}
     container_name: websocket
     environment:
       - NODE_ENV=${NODE_ENV}
@@ -89,6 +110,12 @@ services:
       - POSTGRES_DB=${POSTGRES_DB}
     ports:
       - 5432:5432
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
 
   redis:
     <<: *defaults
@@ -99,6 +126,7 @@ services:
     <<: *defaults
     build:
       context: ./frontend
+      target: ${NODE_ENV}
       args:
         - NEXT_PUBLIC_BASE_URL=${PUBLIC_URL}/api
     container_name: frontend
@@ -130,18 +158,52 @@ services:
       - ${NGINX_HTTP_PORT}:80
       - ${NGINX_HTTPS_PORT}:443
     expose:
-      - "8080" # must remain open for scraping by nginx_exporter
+      - 8080 # must remain open for scraping by nginx_exporter
     volumes:
       - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
       - uploads_data:/uploads
 
-  peerjs: #9
+  peerjs:
     <<: *defaults
     image: peerjs/peerjs-server
     platform: linux/amd64 # emulation for multiplatform compatibility
     container_name: peerjs
     ports:
       - 9000:9000
+
+  analytics:
+    <<: *defaults
+    build: ./analytics
+    container_name: analytics
+    depends_on:
+      - postgres
+    ports:
+      - "${ANALYTICS_PORT}:${ANALYTICS_PORT}"
+    environment:
+      - PORT=${ANALYTICS_PORT}
+      - PGHOST=${ANALYTICS_DB_HOST}
+      - PGPORT=${ANALYTICS_DB_PORT}
+      - PGUSER=${POSTGRES_USER}
+      - PGPASSWORD=${POSTGRES_PASSWORD}
+      - PGDATABASE=${ANALYTICS_DB_NAME}
+      - DATABASE_URL=${ANALYTICS_DATABASE_URL}
+    env_file:
+      - .env
+
+  analytics-ui:
+    <<: *defaults
+    build: ./analytics-ui
+    container_name: analytics-ui
+    depends_on:
+      - analytics
+    ports:
+      - "${ANALYTICS_UI_PORT}:${ANALYTICS_UI_PORT}"
+    volumes:
+      - ./analytics-ui/app:/app
+      - /app/node_modules
+    environment:
+      - VITE_ANALYTICS_BASE_URL=${VITE_ANALYTICS_BASE_URL}
+      - VITE_ANALYTICS_WS_URL=${VITE_ANALYTICS_WS_URL}
 
   prometheus:
     <<: *defaults
