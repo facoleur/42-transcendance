@@ -42,13 +42,11 @@ export const requestSchema = {
     type: "object",
     properties: {
       id: { type: "string" },
-      // senderId: { type: "string" },
-      // receiverId: { type: "string" },
       sender: requestUser,
       receiver: requestUser,
       status: {
         type: "string",
-        enum: ["pending"], // "accepted", "cancelled"]
+        enum: ["pending"],
       },
     },
   },
@@ -125,21 +123,4 @@ export const requestSchema = {
       ...responseSchema.badRequest,
     },
   },
-
-  // deleteRequest: {
-  //     summary: "Delete a request",
-  //     tags: ["Requests"],
-  //     params: requestParams,
-  //     response: {
-  //         200: {
-  //             description: "deleted request",
-  //             $ref: "Request"
-  //         },
-  //         ...responseSchema.unauthorized,
-  //         ...responseSchema.internalServerError,
-  //         ...responseSchema.forbidden,
-  //         ...responseSchema.notFound,
-  //         ...responseSchema.badRequest,
-  //     }
-  // },
 };

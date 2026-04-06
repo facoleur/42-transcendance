@@ -3,12 +3,6 @@ import { userHandler } from "../handlers/user.handler";
 import { userSchema } from "../schemas/user.schema";
 
 export async function userRoutes(app: FastifyInstance) {
-  // app.get("/api/users", {
-  //     preHandler: app.requireAuth,
-  //     schema: userSchema.getUsers,
-  //     handler: userHandler.getUsers
-  // });
-
   app.post("/api/users", {
     schema: userSchema.createUser,
     handler: userHandler.createUser,
@@ -46,6 +40,7 @@ export async function userRoutes(app: FastifyInstance) {
 
   app.get("/api/users/me/friends/:friendId", {
     preHandler: app.requireAuth,
+    schema: userSchema.getUserFriendById,
     handler: userHandler.getUserFriendById,
   });
 
@@ -114,10 +109,4 @@ export async function userRoutes(app: FastifyInstance) {
     schema: userSchema.unblockUser,
     handler: userHandler.unblockUser,
   });
-
-  // app.get("/api/users/me/serverRoles", {
-  //     preHandler: app.requireAuth,
-  //     schema: userSchema.getUserServerRoles,
-  //     handler: userHandler.getUserServerRoles,
-  // });
 }

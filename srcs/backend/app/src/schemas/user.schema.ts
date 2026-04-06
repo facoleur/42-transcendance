@@ -14,21 +14,6 @@ export const userSchema = {
     },
   },
 
-  // getUsers: {
-  //     summary: "Get users",
-  //     tags: ["Users"],
-  //     response: {
-  //         200: {
-  //             description: "list of users",
-  //             type: 'array',
-  //             items: { $ref: "User#"},
-  //             required: ["id", "username", "email", "createdAt"]
-  //         },
-  //         ...responseSchema.unauthorized,
-  //         ...responseSchema.internalServerError
-  //     }
-  // },
-
   createUser: {
     summary: "Create a user",
     tags: ["Users"],
@@ -129,6 +114,27 @@ export const userSchema = {
         },
       },
       ...responseSchema.unauthorized,
+      ...responseSchema.badRequest,
+      ...responseSchema.internalServerError,
+    },
+  },
+
+  getUserFriendById: {
+    summary: "Get a specific friend by ID",
+    tags: ["Users"],
+    params: {
+      type: "object",
+      properties: {
+        friendId: { type: "string", minLength: 1 },
+      },
+      required: ["friendId"],
+    },
+    response: {
+      200: {
+        $ref: "User#",
+      },
+      ...responseSchema.unauthorized,
+      ...responseSchema.notFound,
       ...responseSchema.badRequest,
       ...responseSchema.internalServerError,
     },

@@ -11,10 +11,10 @@ export const channelService = {
     const channels = await channelRepo.getUserChannels(data);
     return channels.map((ch) => ({
       ...ch,
-      name: ch.type === "dm" ? ch.users[0]?.username ?? ch.name : ch.name,
+      name: ch.type === "dm" ? (ch.users[0]?.username ?? ch.name) : ch.name,
       recipientId: ch.type === "dm" ? ch.users[0]?.id : undefined,
       recipientAvatar:
-        ch.type === "dm" ? ch.users[0]?.avatar ?? undefined : undefined,
+        ch.type === "dm" ? (ch.users[0]?.avatar ?? undefined) : undefined,
     }));
   },
 
@@ -37,7 +37,7 @@ export const channelService = {
     if (channel.type === "dm") {
       pub.publish(
         "channel:created",
-        JSON.stringify({ ...channel, users: [data.userId, data.friendId] })
+        JSON.stringify({ ...channel, users: [data.userId, data.friendId] }),
       );
     } else {
       const serverUsers = data.serverId
@@ -45,7 +45,7 @@ export const channelService = {
         : [];
       pub.publish(
         "channel:created",
-        JSON.stringify({ ...channel, users: serverUsers.map((u) => u.id) })
+        JSON.stringify({ ...channel, users: serverUsers.map((u) => u.id) }),
       );
     }
     return channel;
@@ -69,21 +69,16 @@ export const channelService = {
 
   async deleteChannel(data: { channelId: string; serverId: string }) {
     const result = await channelRepo.deleteChannel(data);
-    pub.publish("channel:deleted", JSON.stringify({ channelId: data.channelId, serverId: data.serverId }));
+    pub.publish(
+      "channel:deleted",
+      JSON.stringify({ channelId: data.channelId, serverId: data.serverId }),
+    );
     return result;
   },
 
   async getChannelMessages(data: { channelId: string; userId: string }) {
     return messageService.getMessages(data);
   },
-
-  // async createChannelMessage(data: {
-  //   channelId: string;
-  //   userId: string;
-  //   text: string;
-  // }) {
-  //   return messageService.createMessage(data);
-  // },
 
   async createChannelMessage(data: {
     channelId: string;
