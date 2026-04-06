@@ -1,5 +1,6 @@
 "use client";
 
+import { DialogInfo } from "@/components/dialog-info";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -101,7 +102,7 @@ export const CreateChannelDialog = ({
               e.key === "Enter" && submit({ name: name.trim(), type })
             }
           />
-          {error && <p className="text-destructive text-sm">{error}</p>}
+          {error && <DialogInfo content={error} type="error" />}
         </div>
 
         <DialogFooter>

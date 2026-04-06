@@ -1,10 +1,10 @@
 import { type FastifyRequest } from "fastify";
-import { channelService } from "../services/channel.service";
 import { HttpError } from "../errors";
-import type { ChannelType } from "../generated/prisma/enums";
-import { serverService } from "../services/server.service";
 import { Prisma } from "../generated/prisma/client";
+import type { ChannelType } from "../generated/prisma/enums";
 import { serverRoleRepo } from "../repositories/serverRole.repo";
+import { channelService } from "../services/channel.service";
+import { serverService } from "../services/server.service";
 
 export const channelHandler = {
   async validate(
@@ -78,9 +78,7 @@ export const channelHandler = {
     }
   },
 
-  async getDmChannel(
-    req: FastifyRequest<{ Params: { userId: string } }>,
-  ) {
+  async getDmChannel(req: FastifyRequest<{ Params: { userId: string } }>) {
     const channel = await channelService.getDmChannel({
       userId: req.user!.id,
       friendId: req.params.userId,
@@ -99,17 +97,26 @@ export const channelHandler = {
       Body: { name: string };
     }>,
   ) {
-    if (!req.serverRole || req.serverRole.role !== "admin")
-      throw new HttpError(403, "Forbidden");
-    try {
-      const channel = await channelService.updateChannel({
+    const channel = req.channel!;
+    if (channel.serverId) {
+      const role = await serverRoleRepo.getServerRole({
+        serverId: channel.serverId,
         userId: req.user!.id,
-        channelId: req.channel!.id,
+      });
+      if (!role || role.role !== "admin") throw new HttpError(403, "Forbidden");
+    }
+    try {
+      const updated = await channelService.updateChannel({
+        userId: req.user!.id,
+        channelId: channel.id,
         name: req.body.name,
       });
-      return channel;
+      return updated;
     } catch (err: any) {
-      if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
+      if (
+        err instanceof Prisma.PrismaClientKnownRequestError &&
+        err.code === "P2002"
+      ) {
         throw new HttpError(409, "Channel name already exists");
       }
       throw new HttpError(500, "Error");

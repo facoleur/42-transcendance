@@ -65,12 +65,12 @@ const EmptyChat = ({ channelName, channelType }: EmptyChatProps) => {
         <IconHash size={24} className="text-base-500" />
       )}
       <Label.Lg className="text-base-800 font-medium">
-        {!isDm && t("emptyDm.title", { channelName })}
+        {!isDm && t("emptyChannel.title", { channelName })}
       </Label.Lg>
       <Label.Md className="text-base-500 mt-1">
         {isDm
-          ? t("emptyChannel.description", { channelName })
-          : t("emptyChannel.title", { channelName })}
+          ? t("emptyDm.description", { channelName })
+          : t("emptyChannel.description", { channelName })}
       </Label.Md>
     </div>
   );

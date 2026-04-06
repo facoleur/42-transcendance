@@ -1,5 +1,6 @@
 "use client";
 
+import { DialogInfo } from "@/components/dialog-info";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -13,7 +14,6 @@ import {
 import useDeleteChannel from "@/hooks/channels/use-delete-channel";
 import { TextChannel, VoiceChannel } from "@/types/server";
 import { useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
 
 type DeleteChannelDialogProps = {
   channel: TextChannel | VoiceChannel;
@@ -27,7 +27,6 @@ export const DeleteChannelDialog = ({
   onOpenChange,
 }: DeleteChannelDialogProps) => {
   const t = useTranslations("channel");
-  const router = useRouter();
 
   const { submit, isPending, error } = useDeleteChannel(
     channel.id,
@@ -35,7 +34,6 @@ export const DeleteChannelDialog = ({
     {
       onSuccess: () => {
         onOpenChange(false);
-        router.push(`/channels/${channel.serverId}`);
       },
     },
   );
@@ -57,7 +55,7 @@ export const DeleteChannelDialog = ({
           </DialogDescription>
         </DialogHeader>
 
-        {error != null && <p className="text-destructive text-sm">{error}</p>}
+        <DialogInfo content={error} type="error" />
 
         <DialogFooter>
           <DialogClose asChild>

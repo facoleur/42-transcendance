@@ -7,5 +7,7 @@
   "email": "Email",
   "save": "Save",
   "cancel": "Cancel",
-  "logout": "Logout"
+  "logout": "Logout",
+  "privacyPolicy": "Privacy Policy",
+  "termsOfService": "Terms of Service"
 }

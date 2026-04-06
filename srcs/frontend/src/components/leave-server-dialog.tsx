@@ -1,5 +1,6 @@
 "use client";
 
+import { DialogInfo } from "@/components/dialog-info";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -26,7 +27,7 @@ export const LeaveServerDialog = ({
   children,
 }: LeaveServerDialogProps) => {
   const t = useTranslations("server");
-  const { submit: leaveServer, isPending } = useLeaveServer(serverId);
+  const { submit: leaveServer, isPending, error } = useLeaveServer(serverId);
 
   return (
     <Dialog>
@@ -36,6 +37,7 @@ export const LeaveServerDialog = ({
           <DialogTitle>{t("leaveServer")}</DialogTitle>
           <DialogDescription>
             {t("description", { serverName })}
+            <DialogInfo content={error} type="error" />
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
