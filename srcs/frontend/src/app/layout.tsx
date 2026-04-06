@@ -1,5 +1,6 @@
 import "@/app/globals.css";
 import ClientProviders from "@/components/client-providers";
+import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/auth-context";
 import { SocketInit } from "@/lib/socket-init";
 import { VoiceProvider } from "@/lib/voice-context";
@@ -27,6 +28,7 @@ export default function RootLayout({
               <VoiceProvider>
                 <div className="flex h-screen overflow-hidden">{children}</div>
               </VoiceProvider>
+              <Toaster position="bottom-center" />
             </NextIntlClientProvider>
           </AuthProvider>
         </ClientProviders>

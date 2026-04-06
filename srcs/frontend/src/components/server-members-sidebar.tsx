@@ -130,7 +130,7 @@ export function ServerMembersSidebar({ serverId }: ServerMembersSidebarProps) {
                   isAdmin={isAdmin}
                   isPending={isPending}
                   onKick={() => setKickTarget(member)}
-                  onBanAction={() => setBanTarget(member)}
+                  onBan={() => setBanTarget(member)}
                   onPromote={() => setPromoteTarget(member)}
                 />
               ))

@@ -7,6 +7,7 @@ import { queryKeys } from "@/services/query-keys";
 import { Message } from "@/types/messages";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
+import { toast } from "sonner";
 
 export function useMessages(channelId: string) {
   const queryClient = useQueryClient();
@@ -36,6 +37,11 @@ export function useMessages(channelId: string) {
   const sendMessage = useMutation({
     mutationFn: (content: string) =>
       channelQueries.sendMessage(channelId, content),
+    onError: async (err) => {
+      if (err instanceof Response && err.status === 403) {
+        toast.error("This conversation is closed.");
+      }
+    },
   });
 
   return {

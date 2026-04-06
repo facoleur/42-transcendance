@@ -13,6 +13,7 @@ import {
 import useDeleteChannel from "@/hooks/channels/use-delete-channel";
 import { TextChannel, VoiceChannel } from "@/types/server";
 import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
 
 type DeleteChannelDialogProps = {
   channel: TextChannel | VoiceChannel;
@@ -26,11 +27,17 @@ export const DeleteChannelDialog = ({
   onOpenChange,
 }: DeleteChannelDialogProps) => {
   const t = useTranslations("channel");
+  const router = useRouter();
 
   const { submit, isPending, error } = useDeleteChannel(
     channel.id,
     channel.serverId,
-    { onSuccess: () => onOpenChange(false) },
+    {
+      onSuccess: () => {
+        onOpenChange(false);
+        router.push(`/channels/${channel.serverId}`);
+      },
+    },
   );
 
   return (

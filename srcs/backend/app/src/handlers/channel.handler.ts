@@ -99,7 +99,7 @@ export const channelHandler = {
       Body: { name: string };
     }>,
   ) {
-    if (!req.serverRole || req.serverRole.role !== "owner")
+    if (!req.serverRole || req.serverRole.role !== "admin")
       throw new HttpError(403, "Forbidden");
     try {
       const channel = await channelService.updateChannel({

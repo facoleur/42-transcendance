@@ -122,10 +122,8 @@ export const ServerSettingsDialog = ({
                 src={server.logo}
                 shape="square"
                 onUpload={uploadLogo}
+                placeholder={t("uploadLogo")}
               />
-              <span className="text-muted-foreground text-sm">
-                {t("clickToChangeLogo")}
-              </span>
             </div>
           </div>
 
