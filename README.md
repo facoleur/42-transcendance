@@ -38,39 +38,39 @@ Concord is our **`ft_transcendence`** project at Ecole 42 Lausanne: a Discord-li
 Total: **19 points**.
 
 ## Team information
-- **Product Owner**: Facoleur (@lferro)
+- **Product Owner**: Facoleur ([@lferro](https://intra.42.fr/users/lferro))
   - leading product scope definition
   - keeping an overview on the project
   - managing integration priorities
-- **Project Manager**: Francis (@fallan)
+- **Project Manager**: Francis ([@fallan](https://intra.42.fr/users/fallan))
   - organizing tasks
   - defining team workflows
   - organizing and running meetings
-- **Technical Lead**: Ilia (@ichpakov)
+- **Technical Lead**: Ilia ([@ichpakov](https://intra.42.fr/users/))
   - defining the technical architecture
   - making technology stack decisions
 - **Developers**: all team members
 
 ## Individual contributions
-### Facoleur (@lferro)
+### Facoleur ([@lferro](https://intra.42.fr/users/lferro))
 - led most frontend work (navigation, server/channel UI, chat screens, member/friend interactions)
 - implemented voice-channel client flow and major realtime UI integration
 - contributed to backend/websocket integration and deployment fixes
 - challenge handled: stabilizing voice + websocket behavior behind HTTPS/reverse proxy
 
-### Chika (@coffor)
+### Chika ([@coffor](https://intra.42.fr/users/coffor))
 - implemented large parts of backend routes, handlers, schemas, and services
 - integrated auth flows and endpoint contract cleanup
 - built the largest share of the `srcs/test` integration tests
 - challenge handled: backend refactor while keeping endpoint behavior testable
 
-### Ilia (@ichpakov)
+### Ilia ([@ichpakov](https://intra.42.fr/users/ichpakov))
 - contributed initial architecture structure and technical direction documentation
 - implemented an analytics service with realtime update service wiringe and a frontend dashboard structure with reusable chart/stat blocks, filter/header sections, and a realtime client hook
 - added data export for analytics outputs (CSV/PDF)
 - challenge handled: integrating a new analytics pipeline into an already evolving stack, while keeping API contracts stable
 
-### Francis (@fallan)
+### Francis ([@fallan](https://intra.42.fr/users/fallan))
 - drove PM workflow docs and coordination artifacts (`Contributing`, meeting notes, planning docs)
 - added monitoring hooks to backend and infrastructure components
 - created visualizations, alerts and notifications based on monitored events
