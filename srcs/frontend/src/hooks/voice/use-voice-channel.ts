@@ -1,6 +1,6 @@
 "use client";
 
-import { useAudioStore, VoiceParticipant } from "@/lib/audio-store";
+import { useAudioStore } from "@/lib/audio-store";
 import { useAuth } from "@/lib/auth-context";
 import { useSocketStore } from "@/lib/socket-store";
 import Peer, { MediaConnection } from "peerjs";
@@ -59,19 +59,15 @@ export function useVoiceChannel() {
       )
         return;
 
-      setParticipants((prev: VoiceParticipant[]) =>
-        prev.some((p) => p.peerId === data.peerId)
-          ? prev
-          : [
-              ...prev,
-              {
-                peerId: data.peerId,
-                username: data.username,
-                avatarUrl: data.avatarUrl,
-                isSpeaking: false,
-              },
-            ],
-      );
+      setParticipants((prev) => [
+        ...prev.filter((p) => p.peerId !== data.peerId),
+        {
+          peerId: data.peerId,
+          username: data.username,
+          avatarUrl: data.avatarUrl,
+          isSpeaking: false,
+        },
+      ]);
 
       const call = peer.current.call(data.peerId, localStream.current, {
         metadata: { username: userRef.current?.username ?? "Unknown" },
@@ -150,19 +146,10 @@ export function useVoiceChannel() {
     });
 
     p.on("call", (call) => {
-      setParticipants((prev) =>
-        prev.some((p) => p.peerId === call.peer)
-          ? prev
-          : [
-              ...prev,
-              {
-                peerId: call.peer,
-                username: call.metadata?.username ?? "Unknown",
-                avatarUrl: "",
-                isSpeaking: false,
-              },
-            ],
-      );
+      setParticipants((prev) => [
+        ...prev.filter((p) => p.peerId !== call.peer),
+        { peerId: call.peer, username: call.metadata?.username ?? "Unknown", avatarUrl: "", isSpeaking: false },
+      ]);
       call.answer(localStream.current!);
       call.on("stream", (stream) => {
         audio.play(call.peer, stream);
