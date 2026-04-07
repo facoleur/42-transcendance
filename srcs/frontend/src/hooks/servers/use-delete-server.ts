@@ -3,6 +3,7 @@
 import useMutationForm from "@/hooks/use-mutation-form";
 import { serverQueries } from "@/services/queries/servers";
 import { queryKeys } from "@/services/query-keys";
+import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 
 function useDeleteServer(
@@ -10,6 +11,7 @@ function useDeleteServer(
   { onSuccess }: { onSuccess?: () => void } = {},
 ) {
   const router = useRouter();
+  const t = useTranslations("server.errors.delete");
 
   return useMutationForm({
     mutationFn: () => serverQueries.delete(serverId),
@@ -18,7 +20,7 @@ function useDeleteServer(
       onSuccess?.();
     },
     invalidate: [queryKeys.servers.all()],
-    errorMessages: { 403: "You don't have permission to delete this server." },
+    errorMessages: { 403: t("403") },
   });
 }
 

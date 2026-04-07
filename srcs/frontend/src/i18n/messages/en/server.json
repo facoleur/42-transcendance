@@ -48,5 +48,18 @@
   "noBannedMembers": "No banned members",
   "kickMemberDescription": "Are you sure you want to kick {username}? They will be removed from this server but can rejoin.",
   "promoteMemberDescription": "Are you sure you want to promote {username} to Admin? They will gain full moderation permissions.",
-  "joinServerError": "You can't join this server."
+  "joinServerError": "You can't join this server.",
+  "validation": {
+    "nameRequired": "Server name is required"
+  },
+  "errors": {
+    "create": { "403": "You cannot create a server." },
+    "rename": { "403": "You don't have permission to rename this server." },
+    "delete": { "403": "You don't have permission to delete this server." },
+    "kick": { "403": "You don't have permission to kick members." },
+    "ban": { "403": "You don't have permission to ban members." },
+    "unban": { "403": "You don't have permission to unban members." },
+    "promote": { "403": "You don't have permission to promote members." },
+    "leave": { "404": "Server not found." }
+  }
 }

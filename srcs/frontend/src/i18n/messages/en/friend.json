@@ -36,5 +36,28 @@
   "blockUserConfirmDescription": "Are you sure you want to block {username}?",
   "startDm": "Start DM",
   "invite": "Invite",
-  "unblock": "Unblock"
+  "unblock": "Unblock",
+  "errors": {
+    "sendRequest": {
+      "404": "User not found.",
+      "409": "You have already sent a friend request to this user.",
+      "403": "You cannot send a friend request to this user."
+    },
+    "block": {
+      "404": "Friend not found.",
+      "403": "You cannot block this user."
+    },
+    "remove": {
+      "404": "Friend not found.",
+      "403": "You cannot remove this user from your friends."
+    },
+    "unblock": {
+      "404": "User not found.",
+      "403": "You cannot unblock this user."
+    },
+    "updateRequest": {
+      "404": "Friend request not found.",
+      "403": "You cannot update this friend request."
+    }
+  }
 }
