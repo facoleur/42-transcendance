@@ -2,6 +2,7 @@
 
 import { QueryKey, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
+import { toast } from "sonner";
 import { ZodType } from "zod";
 
 type Options<TInput, TData> = {
@@ -36,7 +37,7 @@ function useMutationForm<TInput, TData = unknown>({
       setIsSuccess(false);
       const data = await error.json();
       const msg = errorMessages?.[error.status] ?? data.message;
-      console.error("Mutation error:", { status: error.status, data, msg });
+      toast.error(msg);
       setError(msg);
     },
   });
