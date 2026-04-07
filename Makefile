@@ -5,7 +5,7 @@ ENV = set -a && . srcs/.env && set +a
 DOCKER_COMPOSE := $(ENV) && docker compose -f srcs/docker-compose.yml
 SERVICE ?= # Usage: "make logs SERVICE=nginx"
 
-.PHONY: all start stop clean fclean re build create up down recreate restart rebuild logs ps check prune
+.PHONY: all start stop clean fclean re build create up down recreate restart rebuild logs ps check prune relocal
 
 all: $(NAME)
 
@@ -63,5 +63,9 @@ fclean: clean
 
 prune: clean
 	$(DOCKER_COMPOSE) down -v --rmi local --remove-orphans
+
+relocal:
+	$(DOCKER_COMPOSE) down -v --rmi local --remove-orphans
+	$(DOCKER_COMPOSE) up --watch --build --pull never $(SERVICE)
 
 re: prune all
