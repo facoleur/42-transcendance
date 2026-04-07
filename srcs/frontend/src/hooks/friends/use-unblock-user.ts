@@ -12,5 +12,9 @@ export function useUnblockUser(
     mutationFn: () => friendQueries.unblockFriend(userId),
     onSuccess,
     invalidate: [queryKeys.blocks.all()],
+    errorMessages: {
+      404: "User not found.",
+      403: "You cannot unblock this user.",
+    },
   });
 }

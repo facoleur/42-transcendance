@@ -9,6 +9,11 @@ function useSendFriendRequest({ onSuccess }: { onSuccess?: () => void } = {}) {
     mutationFn: (username: string) => friendQueries.sendRequest(username),
     onSuccess,
     invalidate: [queryKeys.friends.pendingSent()],
+    errorMessages: {
+      404: "User not found.",
+      409: "You have already sent a friend request to this user.",
+      403: "You cannot send a friend request to this user.",
+    },
   });
 }
 

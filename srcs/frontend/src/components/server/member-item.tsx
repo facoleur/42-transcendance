@@ -57,8 +57,6 @@ export function MemberItem({
     error,
   } = useSendFriendRequest();
 
-  console.log(member.username, member.role);
-
   return (
     <div className="group/member hover:bg-base-200 flex items-center justify-between gap-2 px-1 py-1">
       <div className="flex min-w-0 items-center gap-2">

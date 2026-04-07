@@ -17,6 +17,10 @@ function useUpdateFriendRequest({
     }) => friendQueries.updateRequest(targetUserId, status),
     onSuccess,
     invalidate: [queryKeys.friends.all(), queryKeys.dms.all()],
+    errorMessages: {
+      404: "Friend request not found.",
+      403: "You cannot update this friend request.",
+    },
   });
 }
 

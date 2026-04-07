@@ -2,18 +2,10 @@
 
 import { QueryKey, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
-import { ZodSchema } from "zod";
-
-function statusMessage(status: number): string {
-  if (status === 403) return "You don't have permission to do this.";
-  if (status === 404) return "Resource not found.";
-  if (status === 409) return "A conflict occurred (e.g. name already taken).";
-  if (status >= 500) return "Server error. Please try again later.";
-  return "Something went wrong.";
-}
+import { ZodType } from "zod";
 
 type Options<TInput, TData> = {
-  schema?: ZodSchema<TInput>;
+  schema?: ZodType<TInput>;
   mutationFn: (data: TInput) => Promise<TData>;
   onSuccess?: (data: TData) => void | Promise<void>;
   invalidate?: QueryKey[];
@@ -40,27 +32,12 @@ function useMutationForm<TInput, TData = unknown>({
       );
       onSuccess?.(data);
     },
-    onError: async (err) => {
+    onError: async (error: Response) => {
       setIsSuccess(false);
-      if (err instanceof Response) {
-        try {
-          const data = await err.json();
-          if (data.message) {
-            setError(data.message);
-            return;
-          }
-        } catch {}
-        const msg =
-          errorMessages?.[err.status] ??
-          errorMessages?.["default"] ??
-          statusMessage(err.status);
-        setError(msg);
-        return;
-      }
-      setError(
-        errorMessages?.["default"] ??
-          (err instanceof Error ? err.message : "Something went wrong."),
-      );
+      const data = await error.json();
+      const msg = errorMessages?.[error.status] ?? data.message;
+      console.error("Mutation error:", { status: error.status, data, msg });
+      setError(msg);
     },
   });
 
@@ -68,6 +45,7 @@ function useMutationForm<TInput, TData = unknown>({
     (values?: TInput) => {
       setError(null);
       setIsSuccess(false);
+
       if (schema && values !== undefined) {
         const result = schema.safeParse(values);
         if (!result.success) {

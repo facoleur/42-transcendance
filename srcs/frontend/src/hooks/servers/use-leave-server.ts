@@ -18,6 +18,9 @@ function useLeaveServer(
       onSuccess?.();
     },
     invalidate: [queryKeys.servers.all()],
+    errorMessages: {
+      404: "Server not found.",
+    },
   });
 }
 

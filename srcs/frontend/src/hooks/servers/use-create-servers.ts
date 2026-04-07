@@ -26,6 +26,9 @@ function useCreateServer({
     },
     onSuccess,
     invalidate: [queryKeys.servers.all(), queryKeys.servers.joined()],
+    errorMessages: {
+      403: "You cannot create a server.",
+    },
   });
 }
 

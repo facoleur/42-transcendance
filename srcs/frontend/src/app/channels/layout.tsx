@@ -5,7 +5,6 @@ import { MobileLayout } from "@/components/layout/mobile-layout";
 import { Loading } from "@/components/ui/loading";
 import { UserControlPanel } from "@/components/user/user-control-panel";
 import { useFriendsRealtime } from "@/hooks/friends/use-friends-realtime";
-import { useJoinServerRooms } from "@/hooks/servers/use-join-server-rooms";
 import { useServersRealtime } from "@/hooks/servers/use-servers-realtime";
 import { useUserServers } from "@/hooks/servers/use-user-servers";
 import { usePresence } from "@/hooks/use-presence";
@@ -23,7 +22,6 @@ function Layout({ children, sidebar, members }: Props) {
   usePresence(user?.id);
   useFriendsRealtime();
   useServersRealtime();
-  useJoinServerRooms();
 
   const { data: servers = [] } = useUserServers();
 

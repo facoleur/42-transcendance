@@ -12,6 +12,10 @@ function useBlockUser(
     mutationFn: () => friendQueries.blockFriend(friendId),
     onSuccess,
     invalidate: [queryKeys.friends.all()],
+    errorMessages: {
+      404: "Friend not found.",
+      403: "You cannot block this user.",
+    },
   });
 }
 

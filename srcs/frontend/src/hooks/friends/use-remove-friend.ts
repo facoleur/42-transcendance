@@ -12,6 +12,10 @@ function useRemoveFriend(
     mutationFn: () => friendQueries.removeFriend(friendId),
     onSuccess,
     invalidate: [queryKeys.friends.all()],
+    errorMessages: {
+      404: "Friend not found.",
+      403: "You cannot remove this user from your friends.",
+    },
   });
 }
 
