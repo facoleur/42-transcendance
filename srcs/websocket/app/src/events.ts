@@ -42,6 +42,9 @@ export const SOCKET_EVENTS = {
   FRIEND_REQUESTS: "friend:requests",
   FRIEND_UPDATED: "friend:updated",
 
+  // DMs
+  DM_CREATED: "dm:created",
+
   // Voice
   VOICE_JOIN: "voice:join",
   VOICE_LEAVE: "voice:leave",

@@ -20,6 +20,11 @@ export const channelService = {
         channelId: channel.id,
         serverId: channel.serverId,
       });
+    } else {
+      // Notify each user so their DM list refreshes
+      channel.users.forEach((userId: string) => {
+        emitToRoom(`user:${userId}`, SOCKET_EVENTS.DM_CREATED, {});
+      });
     }
   },
 
