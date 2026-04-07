@@ -11,7 +11,7 @@ function useSendFriendRequest({ onSuccess }: { onSuccess?: () => void } = {}) {
   return useMutationForm({
     mutationFn: (username: string) => friendQueries.sendRequest(username),
     onSuccess,
-    invalidate: [queryKeys.friends.pendingSent()],
+    invalidate: [queryKeys.friends.pendingSent(), queryKeys.dms.all()],
     errorMessages: {
       404: t("404"),
       409: t("409"),

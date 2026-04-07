@@ -2,6 +2,7 @@
 
 import { ServerRail } from "@/components/server/server-rail";
 import { BaseServer } from "@/types/server";
+import { usePathname } from "next/navigation";
 
 type Props = {
   children: React.ReactNode;
@@ -18,6 +19,10 @@ export function DesktopLayout({
   servers,
   controlPanel,
 }: Props) {
+  const pathname = usePathname();
+
+  console.log(pathname);
+
   return (
     <div className="flex h-full w-full gap-1 p-1">
       <div className="flex flex-col">
@@ -34,7 +39,9 @@ export function DesktopLayout({
       <div className="bg-base-100 flex min-h-0 flex-1 flex-col p-1">
         {children}
       </div>
-      <div className="bg-base-100 flex overflow-hidden p-1">{members}</div>
+      {pathname !== "/channels/me" && (
+        <div className="bg-base-100 flex overflow-hidden p-1">{members}</div>
+      )}
     </div>
   );
 }
