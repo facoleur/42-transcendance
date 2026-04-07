@@ -143,7 +143,6 @@ services:
     environment:
       - WATCHPACK_POLLING=true
       - NEXT_PUBLIC_BASE_URL=${PUBLIC_URL}/api
-    command: npm run dev
 
   nginx:
     <<: *defaults
