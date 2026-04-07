@@ -1,4 +1,8 @@
 {
+  "presence": {
+    "online": "Online",
+    "offline": "Offline"
+  },
   "userSettings": "User Settings",
   "profile": "Profile",
   "bio": "Bio",
