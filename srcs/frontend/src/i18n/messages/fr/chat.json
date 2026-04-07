@@ -1,0 +1,12 @@
+{
+  "messagePlaceholder": "Message {channelName}",
+  "sendMessage": "Envoyer le message",
+  "emptyChannel": {
+    "title": "Bienvenue sur #{channelName} !",
+    "description": "Ceci est le début du salon #{channelName}."
+  },
+  "emptyDm": {
+    "title": "Ceci est le début de votre historique de messages privés avec {channelName}.",
+    "description": "Seuls vous et {channelName} participez à cette conversation."
+  }
+}

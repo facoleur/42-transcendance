@@ -1,0 +1,25 @@
+{
+  "createChannel": "Créer un salon",
+  "text": "Texte",
+  "voice": "Vocal",
+  "createChannelButton": "Créer un salon",
+  "createChannelButtonDescription": "Créez un nouveau salon pour commencer une conversation.",
+  "cancel": "Annuler",
+  "channelName": "Nom du salon",
+  "renameChannel": "Renommer le salon",
+  "renameChannelDescription": "Saisissez un nouveau nom pour {name}.",
+  "newChannelName": "Nouveau nom du salon",
+  "renameChannelSave": "Enregistrer",
+  "deleteChannel": "Supprimer le salon",
+  "deleteChannelTitle": "Supprimer {name}",
+  "deleteChannelDescription": "Voulez-vous vraiment supprimer {name} ? Cette action est irréversible.",
+  "deleteChannelConfirm": "Supprimer le salon",
+  "notFound": {
+    "title": "Ressource introuvable",
+    "description": "Cette ressource n'existe pas ou vous n'y avez pas accès."
+  },
+  "noChannel": {
+    "title": "Aucun salon textuel pour le moment",
+    "description": "Créez un salon textuel pour commencer."
+  }
+}

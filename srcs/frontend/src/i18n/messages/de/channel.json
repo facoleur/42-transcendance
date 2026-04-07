@@ -1,0 +1,25 @@
+{
+  "createChannel": "Kanal erstellen",
+  "text": "Text",
+  "voice": "Sprache",
+  "createChannelButton": "Kanal erstellen",
+  "createChannelButtonDescription": "Erstelle einen neuen Kanal, um eine Unterhaltung zu starten.",
+  "cancel": "Abbrechen",
+  "channelName": "Kanalname",
+  "renameChannel": "Kanal umbenennen",
+  "renameChannelDescription": "Gib einen neuen Namen für {name} ein.",
+  "newChannelName": "Neuer Kanalname",
+  "renameChannelSave": "Speichern",
+  "deleteChannel": "Kanal löschen",
+  "deleteChannelTitle": "{name} löschen",
+  "deleteChannelDescription": "Möchtest du {name} wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.",
+  "deleteChannelConfirm": "Kanal löschen",
+  "notFound": {
+    "title": "Ressource nicht gefunden",
+    "description": "Diese Ressource existiert nicht oder du hast keinen Zugriff darauf."
+  },
+  "noChannel": {
+    "title": "Noch keine Textkanäle",
+    "description": "Erstelle einen Textkanal, um loszulegen."
+  }
+}
