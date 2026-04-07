@@ -91,7 +91,7 @@ body,
 .pf-v5-c-login__main {
   background-color: var(--base-100) !important;
   border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  padding: 2rem !important;
+  padding: 1rem !important;
   width: 100% !important;
   max-width: 420px !important;
   margin: 0 auto !important;
@@ -590,4 +590,63 @@ input#otp {
 .kc-social-links > li > a::after {
   border-bottom: none !important;
   border: none !important;
+}
+
+/* ── Mobile ──────────────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .login-pf-page,
+  #kc-container-nav-tabs {
+    padding: 0.5rem !important;
+    align-items: flex-start !important;
+  }
+
+  #kc-registration-container {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  .card-pf,
+  #kc-content,
+  .pf-c-login__main,
+  .pf-v5-c-login__main {
+    padding: 0.5rem !important;
+  }
+
+  /* Prevent iOS Safari from zooming into focused inputs */
+  .form-control,
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="tel"],
+  input[type="number"],
+  select,
+  textarea,
+  .pf-c-form-control,
+  .pf-v5-c-form-control {
+    font-size: 1rem !important;
+    height: 2.75rem !important;
+  }
+
+  /* Larger touch targets */
+  .btn-primary,
+  #kc-login,
+  input[type="submit"].btn-primary,
+  .pf-c-button.pf-m-primary,
+  .pf-v5-c-button.pf-m-primary {
+    height: 2.75rem !important;
+  }
+
+  .zocial,
+  .social-section a,
+  .kc-social-item,
+  .kc-social-links > li > a {
+    height: 2.75rem !important;
+  }
+
+  /* Pull locale selector out of absolute flow so it doesn't overlap the card */
+  #kc-locale {
+    position: static !important;
+    margin-bottom: 1rem !important;
+    text-align: right !important;
+  }
 }
