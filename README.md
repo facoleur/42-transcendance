@@ -1,5 +1,5 @@
 # Concord
-_This project has been created as part of the 42 curriculum by @[coffor](https://intra.42.fr/users/coffor), @[fallan](https://intra.42.fr/users/fallan), @[ichpakov](https://intra.42.fr/users/ichpakov) and @[lferro](https://intra.42.fr/users/lferro)._
+_This project has been created as part of the 42 curriculum by @[coffor](https://gitlab.com/chioffor), @[fallan](https://gitlab.com/hullow), @[ichpakov](https://github.com/iliachpak) and @[lferro](https://github.com/facoleur)._
 
 ## Description
 Concord is our **`ft_transcendence`** project at Ecole 42 Lausanne: a Discord-like web application with servers, channels, direct messages, voice channels, friend management, role-based moderation, and real-time presence.
@@ -21,11 +21,11 @@ Concord is our **`ft_transcendence`** project at Ecole 42 Lausanne: a Discord-li
 | API documentation | Swagger docs for HTTP + generated socket docs
 
 ## Team information
-- **Product Owner**: Facoleur ([@lferro](https://intra.42.fr/users/lferro))
+- **Product Owner**: Facoleur ([@lferro](https://github.com/facoleur))
   - leading product scope definition
   - keeping an overview on the project
   - managing integration priorities
-- **Project Manager**: Francis ([@fallan](https://intra.42.fr/users/fallan))
+- **Project Manager**: Francis ([@fallan](https://gitlab.com/hullow))
   - organizing tasks
   - defining team workflows
   - organizing and running meetings
@@ -35,25 +35,25 @@ Concord is our **`ft_transcendence`** project at Ecole 42 Lausanne: a Discord-li
 - **Developers**: all team members
 
 ## Individual contributions
-### Facoleur ([@lferro](https://intra.42.fr/users/lferro))
+### Facoleur ([@lferro](https://github.com/facoleur))
 - led most frontend work (navigation, server/channel UI, chat screens, member/friend interactions)
 - implemented voice-channel client flow and major realtime UI integration
 - contributed to backend/websocket integration and deployment fixes
 - challenge handled: stabilizing voice + websocket behavior behind HTTPS/reverse proxy
 
-### Chika ([@coffor](https://intra.42.fr/users/coffor))
+### Chika ([@coffor](https://gitlab.com/chioffor))
 - implemented large parts of backend routes, handlers, schemas, and services
 - integrated auth flows and endpoint contract cleanup
 - built the largest share of the `srcs/test` integration tests
 - challenge handled: backend refactor while keeping endpoint behavior testable
 
-### Ilia ([@ichpakov](https://intra.42.fr/users/ichpakov))
+### Ilia ([@ichpakov](https://github.com/iliachpak))
 - contributed initial architecture structure and technical direction documentation
 - implemented an analytics service with realtime update service wiringe and a frontend dashboard structure with reusable chart/stat blocks, filter/header sections, and a realtime client hook
 - added data export for analytics outputs (CSV/PDF)
 - challenge handled: integrating a new analytics pipeline into an already evolving stack, while keeping API contracts stable
 
-### Francis ([@fallan](https://intra.42.fr/users/fallan))
+### Francis ([@fallan](https://gitlab.com/hullow))
 - drove PM workflow docs and coordination artifacts (`Contributing`, meeting notes, planning docs)
 - added monitoring hooks to backend and infrastructure components
 - created visualizations, alerts and notifications based on monitored events
@@ -98,9 +98,13 @@ The project is containerized and split into dedicated services:
 ### Frontend
 - `Next.js 16` + `React 19` + `TypeScript`
 - `@tanstack/react-query` for server-state/cache workflows
-- `zustand` for socket/presence state
+- `zustand` for voice channel state and global websocket state
 - `next-intl` for i18n scaffolding
 - `PeerJS` + WebRTC client flow for voice channels
+- `mdx-js` for rendering mdx files (legal pages)
+- `hark` for voice detection
+- `shadcn` for base UI compnents and tailwind css for styling
+- `zod` for schema validation
 - custom reusable UI layer in `srcs/frontend/src/components/ui`
 
 ### Backend and Realtime
@@ -165,7 +169,8 @@ Tools needed to run the project:
 - Docker Compose
 
 Environment configuration:
-- For production, use `srcs/.env.prod` with your own secrets and URLs.
+- Use `srcs/.env` with your own secrets and URLs.
+- To set the production or dev mode, use the `NODE_ENV=production/dev`. In production, change the `KC_START_CMD` variable (cf. line 8-11 in .env.example).
 - Replace default credentials before sharing/deploying.
 
 ### How to run
@@ -193,7 +198,6 @@ make prod
 Note:
 - HTTPS uses a self-signed certificate in dev; your browser will warn on first access.
 - HTTP traffic is redirected to HTTPS by nginx.
-- In deployment, use CA-issued certificates (for example via Let's Encrypt) instead of the dev self-signed cert.
 
 ### Useful make targets
 ```bash
@@ -214,6 +218,7 @@ make prod-logs
 - Architecture notes: `docs/architecture/ARCHITECTURE.en.md`
 
 ### External references
+- We contributed resources we found useful in a [wiki](https://gitlab.com/42l-transcendence/Concord/-/wikis/home)
 - Next.js docs: https://nextjs.org/docs
 - Fastify docs: https://fastify.dev/docs
 - Prisma docs: https://www.prisma.io/docs
