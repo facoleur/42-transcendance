@@ -87,14 +87,18 @@ function ChannelDropdownActions({
 type ChannelItemProps<T> = {
   channel: T;
   isAdmin: boolean;
+  isActive: boolean;
 };
 
 export function TextChannelItem({
   channel,
   isAdmin,
+  isActive,
 }: ChannelItemProps<TextChannel>) {
   return (
-    <div className="group/item hover:bg-base-200 text-base-600 hover:text-base-900 relative flex items-center duration-75 hover:duration-0">
+    <div
+      className={`group/item hover:bg-base-200 text-base-600 hover:text-base-900 relative flex items-center duration-75 hover:duration-0 ${isActive ? "text-base-900 bg-base-200" : ""}`}
+    >
       <Link
         href={`/channels/${channel.serverId}/${channel.id}`}
         className="flex min-w-0 flex-1 items-center gap-2 p-1"

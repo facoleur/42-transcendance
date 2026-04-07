@@ -22,7 +22,7 @@ export const DialogInfo = ({
     return (
       <div className={`flex flex-row gap-2 p-2 text-sm ${typeMap[type].cn}`}>
         {typeMap[type].icon}
-        <div>{content}</div>
+        <span>{content}</span>
       </div>
     );
   }

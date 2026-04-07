@@ -116,7 +116,10 @@ export function UserSettings() {
         avatar={user?.avatar ?? null}
       />
 
-      <LanguageSwitcher />
+      <div className="flex flex-col gap-1">
+        <span className="font-medium">{t("language")}</span>
+        <LanguageSwitcher />
+      </div>
 
       <div className="mt-2 flex gap-1">
         <Button variant="ghost" size="xs" asChild>

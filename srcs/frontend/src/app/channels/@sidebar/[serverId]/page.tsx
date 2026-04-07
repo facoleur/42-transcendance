@@ -2,6 +2,7 @@
 
 import { ServerAccessDenied } from "@/components/server/server-access-denied";
 import { ServerSidebar } from "@/components/server/server-sidebar";
+import { Loading } from "@/components/ui/loading";
 import useServerChannels from "@/hooks/servers/use-server-channels";
 import { useServerChannelsRealtime } from "@/hooks/servers/use-server-channels-realtime";
 import useServerDetail from "@/hooks/servers/use-server-detail";
@@ -22,7 +23,7 @@ export default function ServerSidebarSlot() {
   }, [serverId]);
 
   if (isError || (!server?.name && !isLoading)) return <ServerAccessDenied />;
-  if (isLoading || !server) return <div>Loading...</div>;
+  if (isLoading || !server) return <Loading size={20} />;
 
   return <ServerSidebar server={{ ...server, textChannels, voiceChannels }} />;
 }

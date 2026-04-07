@@ -1,27 +1,19 @@
 "use client";
 
-import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { useRef, useState } from "react";
 
 type UploadImageProps = {
   src?: string | null;
   placeholder?: string;
-  shape?: "circle" | "square";
   onUpload: (file: File) => void;
 };
 
-export function UploadImage({
-  src,
-  placeholder,
-  shape = "square",
-  onUpload,
-}: UploadImageProps) {
+export function UploadImage({ src, placeholder, onUpload }: UploadImageProps) {
   const [localPreview, setLocalPreview] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const displayed = localPreview ?? src ?? null;
-  const rounded = shape === "circle" ? "rounded-full" : "rounded-md";
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -48,21 +40,18 @@ export function UploadImage({
         className="hover:border-base-400 w-fit cursor-pointer border border-dashed border-transparent p-0.5"
       >
         {displayed ? (
-          <div className={cn("relative h-20 w-20", rounded)}>
+          <div className="relative h-20 w-20">
             <Image
               src={displayed}
               alt="Preview"
-              fill
-              className={cn("object-cover", rounded)}
+              width={200}
+              height={200}
+              className="h-20 w-20 object-cover"
+              unoptimized
             />
           </div>
         ) : (
-          <div
-            className={cn(
-              "border-base-300 flex h-20 w-20 items-center justify-center border",
-              rounded,
-            )}
-          >
+          <div className="border-base-300 flex h-20 w-20 items-center justify-center border">
             {placeholder && (
               <span className="text-base-500 px-1 text-center text-xs">
                 {placeholder}

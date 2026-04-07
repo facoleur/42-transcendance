@@ -39,7 +39,7 @@ export const uploadService = {
             .toFormat(ext as keyof sharp.FormatEnum)
             .toBuffer();
 
-    const relativePath = `${key}.${ext}`;
+    const relativePath = `${key}-${Date.now()}.${ext}`;
     const fullPath = join(UPLOAD_DIR, relativePath);
     await mkdir(dirname(fullPath), { recursive: true });
     await writeFile(fullPath, processed);

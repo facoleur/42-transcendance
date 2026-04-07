@@ -5,6 +5,7 @@ import {
   Dialog,
   DialogClose,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -41,6 +42,9 @@ export const AddFriendDialog = ({ trigger }: AddFriendDialogProps) => {
       <DialogContent onCloseAutoFocus={clearError}>
         <DialogHeader>
           <DialogTitle>{t("inviteFriends")}</DialogTitle>
+          <DialogDescription className="sr-only">
+            {t("inviteFriends")}
+          </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-1">

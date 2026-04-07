@@ -1,3 +1,7 @@
 {
-  "voiceConnected": "Voice Connected"
+  "voiceConnected": "Voice Connected",
+  "mute": "Mute",
+  "deafen": "Deafen",
+  "settings": "Settings",
+  "outputOptions": "Output Options"
 }

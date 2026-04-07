@@ -34,6 +34,7 @@
   "blockUser": "Block User",
   "blockUserConfirmTitle": "Block User",
   "blockUserConfirmDescription": "Are you sure you want to block {username}?",
+  "viewProfileDescription": "View {username}'s profile and manage your friendship.",
   "startDm": "Start DM",
   "invite": "Invite",
   "unblock": "Unblock",

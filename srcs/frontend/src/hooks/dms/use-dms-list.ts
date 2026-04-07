@@ -1,11 +1,18 @@
 "use client";
 
+import { useSocketEvent } from "@/hooks/use-socket-event";
 import { dmQueries } from "@/services/queries/dms";
 import { queryKeys } from "@/services/query-keys";
 import { ChannelMessage } from "@/types/dm";
-import { useQuery, UseQueryResult } from "@tanstack/react-query";
+import { useQueryClient, useQuery, UseQueryResult } from "@tanstack/react-query";
 
 function useDmList(): UseQueryResult<ChannelMessage[]> {
+  const queryClient = useQueryClient();
+
+  useSocketEvent("dm:created", () => {
+    queryClient.invalidateQueries({ queryKey: queryKeys.dms.all() });
+  });
+
   const query = useQuery({
     queryKey: queryKeys.dms.all(),
     queryFn: async () => {

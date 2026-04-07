@@ -97,24 +97,39 @@ export const UserControlPanel = ({
         </button>
 
         <div className="flex items-center">
-          <Button variant="ghost" size="icon-sm" onClick={() => toggleMuted()}>
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            tooltip={t("mute")}
+            onClick={() => toggleMuted()}
+          >
             {muted ? <IconMicrophoneOff /> : <IconMicrophone />}
           </Button>
 
           <ButtonGroup hoverAll>
-            <Button variant="ghost" size="icon-sm" onClick={() => toggleDeaf()}>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              tooltip={t("deafen")}
+              onClick={() => toggleDeaf()}
+            >
               {deaf ? <IconHeadphonesOff /> : <IconHeadphones />}
             </Button>
 
             <AudioOutputDropdown volume={volume} changeVolume={changeVolume}>
-              <Button variant="ghost" size="icon-sm" className="w-4">
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                className="w-4"
+                tooltip={t("outputOptions")}
+              >
                 <IconChevronDown />
               </Button>
             </AudioOutputDropdown>
           </ButtonGroup>
 
           <UserSettingsDialog>
-            <Button variant="ghost" size="icon-sm">
+            <Button variant="ghost" size="icon-sm" tooltip={t("settings")}>
               <IconSettings />
             </Button>
           </UserSettingsDialog>

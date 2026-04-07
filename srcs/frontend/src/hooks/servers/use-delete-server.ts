@@ -19,7 +19,7 @@ function useDeleteServer(
       router.push("/channels/me");
       onSuccess?.();
     },
-    invalidate: [queryKeys.servers.all()],
+    invalidate: [queryKeys.servers.joined()],
     errorMessages: { 403: t("403") },
   });
 }

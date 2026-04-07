@@ -11,6 +11,7 @@ import { useIsAdmin } from "@/hooks/use-is-admin";
 import { ServerWithChannels } from "@/types/server";
 import { IconDoorExit, IconPlus, IconSettings } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
+import { usePathname } from "next/navigation";
 
 type ServerSidebarProps = {
   server: ServerWithChannels;
@@ -19,6 +20,8 @@ type ServerSidebarProps = {
 export const ServerSidebar = ({ server }: ServerSidebarProps) => {
   const t = useTranslations("server");
   const isAdmin = useIsAdmin(server.id);
+
+  const pathname = usePathname();
 
   return (
     <div className="flex flex-col gap-4">
@@ -91,6 +94,7 @@ export const ServerSidebar = ({ server }: ServerSidebarProps) => {
             key={channel.id}
             channel={channel}
             isAdmin={isAdmin}
+            isActive={pathname.endsWith(channel.id)}
           />
         ))}
       </Sidebar.Section>

@@ -2,6 +2,7 @@
   "onlineCount": "{count} online",
   "membersCount": "{count} members",
   "createServer": "Create Server",
+  "createServerDescription": "Set up your new server with a name and icon.",
   "serverName": "Server Name",
   "serverNameDescription": "The name of the server.",
   "serverNamePlaceholder": "Enter the name of the server.",
@@ -52,8 +53,12 @@
   "validation": {
     "nameRequired": "Server name is required"
   },
+  "logoUpload": {
+    "400": "Invalid file type.",
+    "413": "Server logo is too large."
+  },
   "errors": {
-    "create": { "403": "You cannot create a server." },
+    "create": { "403": "You cannot create a server.", "413": "Server logo is too large." },
     "rename": { "403": "You don't have permission to rename this server." },
     "delete": { "403": "You don't have permission to delete this server." },
     "kick": { "403": "You don't have permission to kick members." },
