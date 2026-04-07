@@ -5,9 +5,7 @@ import { AuthProvider } from "@/lib/auth-context";
 import { SocketInit } from "@/lib/socket-init";
 import { VoiceProvider } from "@/lib/voice-context";
 import { NextIntlClientProvider } from "next-intl";
-import { Inter, Rubik } from "next/font/google";
-
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+import { Rubik } from "next/font/google";
 
 const rubik = Rubik({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -18,6 +16,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={rubik.variable} suppressHydrationWarning>
+      <link rel="icon" href="/favicon.png" sizes="any" />
       <body
         className={`${rubik.variable} bg-base-200 text-base-800 mx-auto w-full antialiased`}
       >

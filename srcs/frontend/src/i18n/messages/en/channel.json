@@ -21,5 +21,13 @@
   "noChannel": {
     "title": "No text channels yet",
     "description": "Create a text channel to get started."
+  },
+  "validation": {
+    "nameRequired": "Channel name is required"
+  },
+  "errors": {
+    "create": { "403": "You don't have permission to create channels." },
+    "rename": { "403": "You don't have permission to rename this channel." },
+    "delete": { "403": "You don't have permission to delete this channel." }
   }
 }

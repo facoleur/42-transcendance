@@ -1,7 +1,7 @@
 "use client";
 
-import { type Socket, io } from "socket.io-client";
 import { UserStatus } from "@/types/user";
+import { type Socket, io } from "socket.io-client";
 import { create } from "zustand";
 
 type EventHandler = (payload: unknown) => void;
@@ -41,10 +41,9 @@ export const useSocketStore = create<SocketStore>((set, get) => ({
 
     socket.onAny((event, payload) => {
       if (process.env.NODE_ENV !== "production")
-        console.log(`[socket←] ${event}`, payload ?? "");
-      get()
-        .listeners.get(event)
-        ?.forEach((h) => h(payload));
+        get()
+          .listeners.get(event)
+          ?.forEach((h) => h(payload));
     });
 
     set({ socket });

@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/typography";
 import { getStatusBadgeStyle } from "@/lib/styling";
 import { getInitials } from "@/lib/utils";
 import { UserStatus } from "@/types/user";
+import { useTranslations } from "next-intl";
 
 export type AvatarStatusProps = {
   username: string;
@@ -24,6 +25,7 @@ export const AvatarStatus = ({
   size = "default",
   showUsername = true,
 }: AvatarStatusProps) => {
+  const t = useTranslations("user.presence");
   return (
     <div className="flex flex-row items-center gap-2">
       <Avatar size={size}>
@@ -36,7 +38,7 @@ export const AvatarStatus = ({
           <Label.Sm className="text-base-900 flex-1 truncate">
             {username}
           </Label.Sm>
-          <Label.Xs className="text-base-600">{status}</Label.Xs>
+          <Label.Xs className="text-base-600">{t(status)}</Label.Xs>
         </div>
       )}
     </div>

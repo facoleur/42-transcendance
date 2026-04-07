@@ -4,9 +4,9 @@ import useMutationForm from "@/hooks/use-mutation-form";
 import { serverQueries } from "@/services/queries/servers";
 import { queryKeys } from "@/services/query-keys";
 import type { BaseServer } from "@/types/server";
+import { useTranslations } from "next-intl";
+import { useMemo } from "react";
 import { z } from "zod";
-
-const schema = z.object({ name: z.string().min(1, "Server name is required") });
 
 function useCreateServer({
   onSuccess,
@@ -15,6 +15,13 @@ function useCreateServer({
   onSuccess?: (data: BaseServer) => void | Promise<void>;
   logoFile?: File | null;
 } = {}) {
+  const t = useTranslations("server");
+
+  const schema = useMemo(
+    () => z.object({ name: z.string().min(1, t("validation.nameRequired")) }),
+    [t],
+  );
+
   return useMutationForm({
     schema,
     mutationFn: async ({ name }) => {
@@ -26,6 +33,9 @@ function useCreateServer({
     },
     onSuccess,
     invalidate: [queryKeys.servers.all(), queryKeys.servers.joined()],
+    errorMessages: {
+      403: t("errors.create.403"),
+    },
   });
 }
 
