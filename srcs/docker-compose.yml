@@ -241,11 +241,12 @@ services:
     image: quay.io/prometheuscommunity/postgres-exporter:v0.18.1
     container_name: postgres_exporter
     depends_on:
-      - postgres
+      postgres:
+        condition: service_healthy
     env_file:
       - .env
     environment:
-      - DATA_SOURCE_NAME=postgresql://${BACKEND_DB_USER}:${BACKEND_DB_PASSWORD}@postgres:5432/${BACKEND_DB_DATABASE}?sslmode=disable
+      - DATA_SOURCE_NAME=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${BACKEND_DB_DATABASE}?sslmode=disable
 
   redis_exporter:
     <<: *defaults
