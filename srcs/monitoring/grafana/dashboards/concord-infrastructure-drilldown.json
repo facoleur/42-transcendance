@@ -1716,7 +1716,7 @@
       "targets": [
         {
           "editorMode": "code",
-          "expr": "sum by (container_label_com_docker_compose_service) (\n  rate(container_network_receive_bytes_total{\n    job=\"cadvisor\",\n    id=~\"/docker/[0-9a-f]{64}\",\n    container_label_com_docker_compose_service!=\"\"\n  }[5m])\n)\n",
+          "expr": "sum by (container_label_com_docker_compose_service) (\n  rate(container_network_receive_bytes_total{\n    job=\"cadvisor\",\n    container_label_com_docker_compose_project=\"concord\",\n    container_label_com_docker_compose_service!=\"\",\n    id=~\".*docker[-/][0-9a-f]{64}([.]scope)?$\"\n  }[5m])\n)\n",
           "legendFormat": "RX {{container_label_com_docker_compose_service}}",
           "range": true,
           "refId": "RX (bytes received)"
@@ -1727,7 +1727,7 @@
             "uid": "prometheus-main"
           },
           "editorMode": "code",
-          "expr": "sum by (container_label_com_docker_compose_service) (\n  rate(container_network_transmit_bytes_total{\n    job=\"cadvisor\",\n    id=~\"/docker/[0-9a-f]{64}\",\n    container_label_com_docker_compose_service!=\"\"\n  }[5m])\n)\n",
+          "expr": "sum by (container_label_com_docker_compose_service) (\n  rate(container_network_transmit_bytes_total{\n    job=\"cadvisor\",\n    container_label_com_docker_compose_project=\"concord\",\n    container_label_com_docker_compose_service!=\"\",\n    id=~\".*docker[-/][0-9a-f]{64}([.]scope)?$\"\n  }[5m])\n)\n",
           "instant": false,
           "legendFormat": "TX {{container_label_com_docker_compose_service}}",
           "range": true,
@@ -1828,9 +1828,9 @@
             "uid": "prometheus-main"
           },
           "editorMode": "code",
-          "expr": "sum by (container_label_com_docker_compose_service) (\n  rate(container_cpu_usage_seconds_total{\n    job=\"cadvisor\",\n    cpu=\"total\",\n    id=~\"/docker/[0-9a-f]{64}\",\n    container_label_com_docker_compose_service!=\"\"\n  }[5m])\n)\n",
+          "expr": "sum by (container_label_com_docker_compose_service) (\n  rate(container_cpu_usage_seconds_total{\n    job=\"cadvisor\",\n    cpu=\"total\",\n    container_label_com_docker_compose_project=\"concord\",\n    container_label_com_docker_compose_service!=\"\",\n    id=~\".*docker[-/][0-9a-f]{64}([.]scope)?$\"\n  }[5m])\n)\n",
           "instant": false,
-          "legendFormat": "__auto",
+          "legendFormat": "{{container_label_com_docker_compose_service}}",
           "range": true,
           "refId": "Container CPU usage by name"
         }
@@ -1929,9 +1929,9 @@
             "uid": "prometheus-main"
           },
           "editorMode": "code",
-          "expr": "sum by (container_label_com_docker_compose_service) (\n  avg_over_time(container_memory_working_set_bytes{\n    job=\"cadvisor\",\n    id=~\"/docker/[0-9a-f]{64}\",\n    container_label_com_docker_compose_service!=\"\"\n  }[5m])\n)\n",
+          "expr": "sum by (container_label_com_docker_compose_service) (\n  avg_over_time(container_memory_working_set_bytes{\n    job=\"cadvisor\",\n    container_label_com_docker_compose_project=\"concord\",\n    container_label_com_docker_compose_service!=\"\",\n    id=~\".*docker[-/][0-9a-f]{64}([.]scope)?$\"\n  }[5m])\n)\n",
           "instant": false,
-          "legendFormat": "__auto",
+          "legendFormat": "{{container_label_com_docker_compose_service}}",
           "range": true,
           "refId": "Container memory query by docker compose service"
         }
@@ -2030,7 +2030,7 @@
             "uid": "prometheus-main"
           },
           "editorMode": "code",
-          "expr": "sum by (container_label_com_docker_compose_service) (\n  changes(container_start_time_seconds{\n    job=\"cadvisor\",\n    id=~\"/docker/[0-9a-f]{64}\",\n    container_label_com_docker_compose_service!=\"\"\n  }[1h])\n)\n",
+          "expr": "sum by (container_label_com_docker_compose_service) (\n  changes(container_start_time_seconds{\n    job=\"cadvisor\",\n    container_label_com_docker_compose_project=\"concord\",\n    container_label_com_docker_compose_service!=\"\",\n    id=~\".*docker[-/][0-9a-f]{64}([.]scope)?$\"\n  }[1h])\n)\n",
           "legendFormat": "{{container_label_com_docker_compose_service}}",
           "range": true,
           "refId": "C"

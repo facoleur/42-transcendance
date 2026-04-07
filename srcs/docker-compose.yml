@@ -273,10 +273,10 @@ services:
     container_name: cadvisor
     privileged: true
     command:
-      - --store_container_labels=false
+      - --store_container_labels=true
       - --whitelisted_container_labels=com.docker.compose.project,com.docker.compose.service,com.docker.compose.container-number
-      - --docker=unix:///var/run/docker.sock
-      - --containerd=/rootfs/run/containerd/containerd.sock
+      - --docker=unix:///run/user/${DOCKER_UID:-1000}/docker.sock
+      - --containerd=/run/user/${DOCKER_UID:-1000}/docker/containerd/containerd.sock
       - "--disable_metrics=disk,referenced_memory"
       - --v=1 # logs verbosity level 0-10
     volumes:
@@ -286,7 +286,8 @@ services:
       - /sys:/sys:ro
       - /var/lib/docker:/var/lib/docker:ro
       - /dev/disk/:/dev/disk:ro
-      - /var/run/docker.sock:/var/run/docker.sock
+      - /run/user/${DOCKER_UID:-1000}/docker.sock:/run/user/${DOCKER_UID:-1000}/docker.sock
+      - /run/user/${DOCKER_UID:-1000}/docker/containerd/containerd.sock:/run/user/${DOCKER_UID:-1000}/docker/containerd/containerd.sock
 
 networks:
   concord:
