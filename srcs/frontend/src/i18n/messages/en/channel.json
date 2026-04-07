@@ -1,10 +1,7 @@
 {
   "createChannel": "Create Channel",
   "text": "Text",
-  "textDescription": "Text channels are used to send and receive text messages.",
   "voice": "Voice",
-  "voiceDescription": "Voice channels are used to send and receive voice messages.",
-  "createChannelDescription": "Create a new channel to start a conversation.",
   "createChannelButton": "Create Channel",
   "createChannelButtonDescription": "Create a new channel to start a conversation.",
   "cancel": "Cancel",
@@ -20,5 +17,9 @@
   "notFound": {
     "title": "Resource not found",
     "description": "This resource doesn't exist or you don't have access to it."
+  },
+  "noChannel": {
+    "title": "No text channels yet",
+    "description": "Create a text channel to get started."
   }
 }

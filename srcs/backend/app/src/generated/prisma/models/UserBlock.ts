@@ -151,7 +151,7 @@ export type UserBlockGroupByOutputType = {
   _max: UserBlockMaxAggregateOutputType | null
 }
 
-type GetUserBlockGroupByPayload<T extends UserBlockGroupByArgs> = Prisma.PrismaPromise<
+export type GetUserBlockGroupByPayload<T extends UserBlockGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<UserBlockGroupByOutputType, T['by']> &
       {
@@ -1207,6 +1207,11 @@ export type UserBlockFindManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Skip the first `n` UserBlocks.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of UserBlocks.
+   */
   distinct?: Prisma.UserBlockScalarFieldEnum | Prisma.UserBlockScalarFieldEnum[]
 }
 

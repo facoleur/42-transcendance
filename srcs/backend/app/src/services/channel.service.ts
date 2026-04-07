@@ -1,7 +1,9 @@
-import { ChannelType, Prisma } from "../generated/prisma/client";
+import { HttpError } from "../errors";
+import { ChannelType } from "../generated/prisma/client";
 import { pub } from "../redis";
 import { channelRepo } from "../repositories/channel.repo";
 import { serverRepo } from "../repositories/server.repo";
+import { userBlockRepo } from "../repositories/userBlock.repo";
 import { messageService } from "./message.service";
 
 export const channelService = {
@@ -49,6 +51,10 @@ export const channelService = {
     return channel;
   },
 
+  async getDmChannel(data: { userId: string; friendId: string }) {
+    return channelRepo.findDmBetweenUsers(data);
+  },
+
   async getChannel(data: { channelId: string }) {
     return channelRepo.getChannel(data);
   },
@@ -61,8 +67,13 @@ export const channelService = {
     return channelRepo.updateChannel(data);
   },
 
-  async deleteChannel(data: { channelId: string }) {
-    return channelRepo.deleteChannel(data);
+  async deleteChannel(data: { channelId: string; serverId: string }) {
+    const result = await channelRepo.deleteChannel(data);
+    pub.publish(
+      "channel:deleted",
+      JSON.stringify({ channelId: data.channelId, serverId: data.serverId }),
+    );
+    return result;
   },
 
   async getChannelMessages(data: { channelId: string; userId: string }) {
@@ -74,6 +85,24 @@ export const channelService = {
     userId: string;
     text: string;
   }) {
+    const channel = await channelRepo.getChannel({ channelId: data.channelId });
+    if (channel?.type === "dm") {
+      const users = await channelRepo.getChannelUsers({
+        channelId: data.channelId,
+      });
+      const recipient = users?.find((u) => u.id !== data.userId);
+      if (recipient) {
+        const block1 = await userBlockRepo.getBlock({
+          userId: recipient.id,
+          blockedUserId: data.userId,
+        });
+        const block2 = await userBlockRepo.getBlock({
+          userId: data.userId,
+          blockedUserId: recipient.id,
+        });
+        if (block1 || block2) throw new HttpError(403, "Forbidden");
+      }
+    }
     return messageService.createMessage(data);
   },
 

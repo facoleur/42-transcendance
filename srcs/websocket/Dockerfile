@@ -1,13 +1,16 @@
-FROM node:22
+FROM node:22-alpine AS base
 WORKDIR /app
-
 COPY app/package*.json ./
-RUN npm ci --include=dev
 
+FROM base AS dev
+RUN npm i
 COPY app/ ./
-
-RUN npm run build
-
 EXPOSE 3001
+CMD ["npm", "run", "dev"]
 
+FROM base AS prod
+RUN npm ci --include=dev
+COPY app/ ./
+EXPOSE 3001
+RUN npm run build
 CMD ["npm", "run", "start"]

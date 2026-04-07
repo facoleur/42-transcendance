@@ -1,17 +1,18 @@
 RM := rm -rf
 
 NAME := concord
-DOCKER_COMPOSE := docker compose -f srcs/docker-compose.yml -f srcs/docker-compose.override.yml
-DOCKER_COMPOSE_PROD := docker compose -f srcs/docker-compose.yml -f srcs/docker-compose.prod.yml --env-file srcs/.env
-SERVICE ?= # USAGE for rules with $(SERVICE): "make logs SERVICE=nginx"
+ENV = set -a && . srcs/.env && set +a
+DOCKER_COMPOSE := $(ENV) && docker compose -f srcs/docker-compose.yml
+SERVICE ?= # Usage: "make logs SERVICE=nginx"
 
-.PHONY: all start stop clean fclean re build create up down recreate restart rebuild logs ps check prune \
-        prod prod-build prod-down prod-logs prod-ps prod-restart prod-rebuild prod-prune
+.PHONY: all start stop clean fclean re build create up down recreate restart rebuild logs ps check prune
 
-# ── Dev (default) ──────────────────────────────────────────
 all: $(NAME)
 
-$(NAME):
+env:
+	@srcs/gen_env.sh
+
+$(NAME): srcs/.env
 	$(DOCKER_COMPOSE) up --watch
 
 build:
@@ -61,28 +62,3 @@ prune: clean
 	$(DOCKER_COMPOSE) down -v --rmi local --remove-orphans
 
 re: prune all
-
-# ── Production ─────────────────────────────────────────────
-prod:
-	$(DOCKER_COMPOSE_PROD) up -d --build
-
-prod-build:
-	$(DOCKER_COMPOSE_PROD) build $(SERVICE)
-
-prod-down:
-	$(DOCKER_COMPOSE_PROD) down
-
-prod-logs:
-	$(DOCKER_COMPOSE_PROD) logs -f $(SERVICE)
-
-prod-ps:
-	$(DOCKER_COMPOSE_PROD) ps
-
-prod-restart:
-	$(DOCKER_COMPOSE_PROD) restart $(SERVICE)
-
-prod-rebuild:
-	$(DOCKER_COMPOSE_PROD) up -d --build $(SERVICE)
-
-prod-prune:
-	$(DOCKER_COMPOSE_PROD) down -v --rmi local --remove-orphans

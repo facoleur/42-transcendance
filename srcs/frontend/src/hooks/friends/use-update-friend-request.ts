@@ -16,7 +16,7 @@ function useUpdateFriendRequest({
       status: "accept" | "reject" | "cancel";
     }) => friendQueries.updateRequest(targetUserId, status),
     onSuccess,
-    invalidate: [queryKeys.friends.all()],
+    invalidate: [queryKeys.friends.all(), queryKeys.dms.all()],
   });
 }
 

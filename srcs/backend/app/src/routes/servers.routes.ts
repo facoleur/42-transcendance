@@ -23,11 +23,13 @@ export async function serverRoutes(app: FastifyInstance) {
 
   app.get("/api/servers/:serverId/me", {
     preHandler: [app.requireAuth, serverHandler.validate],
+    schema: serverSchema.getServerMe,
     handler: serverHandler.getServerMe,
   });
 
   app.patch("/api/servers/:serverId/users/:targetUserId", {
     preHandler: [app.requireAuth, serverHandler.validate],
+    schema: serverSchema.updateServerUser,
     handler: serverHandler.updateServerUser,
   });
 

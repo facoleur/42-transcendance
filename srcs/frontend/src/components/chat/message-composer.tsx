@@ -1,5 +1,3 @@
-"use client";
-
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useTranslations } from "next-intl";
@@ -7,7 +5,7 @@ import { useRef, useState } from "react";
 
 type MessageComposerProps = {
   channelName: string;
-  onSend: (text: string) => void;
+  onSend: (message: string) => void;
 };
 
 export const MessageComposer = ({

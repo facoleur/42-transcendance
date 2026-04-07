@@ -15,7 +15,6 @@
   "alreadyJoined": "Already Joined",
   "viewProfile": "View Profile",
   "makeAdmin": "Make Admin",
-  "makeOwner": "Make Owner",
   "banMember": "Ban Member",
   "banMemberDescription": "Are you sure you want to ban {username}? They will no longer be able to access this server.",
   "promoteMember": "Promote to Admin",
@@ -48,5 +47,6 @@
   "unbanMember": "Unban",
   "noBannedMembers": "No banned members",
   "kickMemberDescription": "Are you sure you want to kick {username}? They will be removed from this server but can rejoin.",
-  "promoteMemberDescription": "Are you sure you want to promote {username} to Admin? They will gain full moderation permissions."
+  "promoteMemberDescription": "Are you sure you want to promote {username} to Admin? They will gain full moderation permissions.",
+  "joinServerError": "You can't join this server."
 }

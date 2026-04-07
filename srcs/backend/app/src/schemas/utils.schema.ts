@@ -12,23 +12,6 @@ export const channelErrors = {
       message: "Channel name already exists",
     },
   },
-
-  // required: {
-  //     description: 'Required',
-  //     type: 'object',
-  //     properties: {
-  //         statusCode: { type: "number", const: 400 },
-  //         message: {
-  //             type: "string",
-  //             enum: ["Channel name required", "Channel type required"]
-  //         }
-  //     },
-  //     required: ["statusCode", "message"],
-  //     example: {
-  //         statusCode: 400,
-  //         message: "Channel name required"
-  //     }
-  // },
 };
 
 export const responseSchema = {

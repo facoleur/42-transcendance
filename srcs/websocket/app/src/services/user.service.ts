@@ -1,5 +1,6 @@
 import { io } from "../server";
 import { websocketEventsEmittedTotal } from "../metrics";
+import { SOCKET_EVENTS } from "../events";
 
 export const userService = {
   async onUserConnected(message: string) {
@@ -34,8 +35,8 @@ async function broadcastPresence(userId: string) {
     if (rooms.length === 0) continue;
 
     // Tell everyone in shared rooms that this user is online
-    websocketEventsEmittedTotal.inc({ event: "user:online" });
-    io.to(rooms).except(`user:${userId}`).emit("user:online", { userId });
+    websocketEventsEmittedTotal.inc({ event: SOCKET_EVENTS.USER_ONLINE });
+    io.to(rooms).except(`user:${userId}`).emit(SOCKET_EVENTS.USER_ONLINE, { userId });
 
     // Tell this user which of their contacts are already online
     const onlineUserIds = new Set<string>();
@@ -49,8 +50,8 @@ async function broadcastPresence(userId: string) {
       }
     }
     onlineUserIds.forEach((onlineUserId) => {
-      websocketEventsEmittedTotal.inc({ event: "user:online" });
-      io.to(`user:${userId}`).emit("user:online", { userId: onlineUserId });
+      websocketEventsEmittedTotal.inc({ event: SOCKET_EVENTS.USER_ONLINE });
+      io.to(`user:${userId}`).emit(SOCKET_EVENTS.USER_ONLINE, { userId: onlineUserId });
     });
   }
 }

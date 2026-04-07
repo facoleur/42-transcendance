@@ -1,6 +1,4 @@
-import { connect } from "node:http2";
 import prisma from "../prisma";
-import { requestRepo } from "./request.repo";
 
 export const userRepo = {
   async createUser(data: { userId: string; username: string; email: string }) {

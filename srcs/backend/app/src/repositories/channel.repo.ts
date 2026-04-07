@@ -1,33 +1,7 @@
-import prisma from "../prisma";
 import type { ChannelType } from "../generated/prisma/enums";
+import prisma from "../prisma";
 
 export const channelRepo = {
-  // async getChannels(data: {
-  //     userId: string,
-  // }) {
-  //     return prisma.channel.findMany({
-  //         where: {
-  //             OR: [
-  //                 {
-  //                     server: {
-  //                         roles: {
-  //                             some: {
-  //                                 user: { id: data.userId }
-  //                             }
-  //                         }
-  //                     }
-  //                 },
-  //                 {
-  //                     serverId: null,
-  //                     users: {
-  //                         some: { id: data.userId }
-  //                     }
-  //                 }
-  //             ]
-  //         }
-  //     });
-  // },
-
   async getUserChannels(data: { userId: string }) {
     return prisma.channel.findMany({
       where: {

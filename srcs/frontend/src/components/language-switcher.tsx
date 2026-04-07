@@ -8,10 +8,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Locale, locales } from "@/i18n/config";
-import { setUserLocale } from "@/i18n/locale";
 import { useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useTransition } from "react";
 
 const localeLabels: Record<Locale, string> = {
   en: "English",
@@ -22,21 +20,14 @@ const localeLabels: Record<Locale, string> = {
 export function LanguageSwitcher() {
   const currentLocale = useLocale();
   const router = useRouter();
-  const [isPending, startTransition] = useTransition();
 
   const handleLocaleChange = (value: string) => {
-    startTransition(async () => {
-      await setUserLocale(value as Locale);
-      router.refresh();
-    });
+    document.cookie = `NEXT_LOCALE=${value}; path=/; max-age=31536000`;
+    router.refresh();
   };
 
   return (
-    <Select
-      value={currentLocale}
-      onValueChange={handleLocaleChange}
-      disabled={isPending}
-    >
+    <Select value={currentLocale} onValueChange={handleLocaleChange}>
       <SelectTrigger>
         <SelectValue />
       </SelectTrigger>

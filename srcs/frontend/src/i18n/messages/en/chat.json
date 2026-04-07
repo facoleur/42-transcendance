@@ -1,4 +1,12 @@
 {
   "messagePlaceholder": "Message {channelName}",
-  "sendMessage": "Send Message"
+  "sendMessage": "Send Message",
+  "emptyChannel": {
+    "title": "Welcome to #{channelName}!",
+    "description": "This is the beginning of the #{channelName} channel."
+  },
+  "emptyDm": {
+    "title": "This is the beginning of your direct message history with {channelName}.",
+    "description": "Only you and {channelName} are in this conversation."
+  }
 }

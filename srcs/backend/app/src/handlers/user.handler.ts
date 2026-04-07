@@ -90,7 +90,16 @@ export const userHandler = {
       username: targetUsername,
     });
     if (!targetUser) throw new HttpError(404, "Not found");
-    if (userId === targetUser.id) throw new HttpError(400, "Bad request");
+    const existingFriend = await userRepo.getUserFriend({
+      userId,
+      targetUserId: targetUser.id,
+    });
+    if (existingFriend)
+      throw new HttpError(400, "You are already friends with this user");
+
+    if (userId === targetUser.id)
+      throw new HttpError(400, "You can't be friend with yourself");
+
     const [block1, block2] = await Promise.all([
       userBlockRepo.getBlock({ userId, blockedUserId: targetUser.id }),
       userBlockRepo.getBlock({ userId: targetUser.id, blockedUserId: userId }),
@@ -111,7 +120,7 @@ export const userHandler = {
       });
       return { statusCode: 200, message: "OK" };
     } else if (existingRequest) {
-      throw new HttpError(400, "Bad request");
+      throw new HttpError(400, "The request already exists");
     } else {
       await requestRepo.createRequest({
         userId,
@@ -223,12 +232,16 @@ export const userHandler = {
     });
   },
 
-  async unblockUser(req: FastifyRequest<{ Body: { targetUserId: string } }>) {
-    const { targetUserId } = req.body;
+  async unblockUser(req: FastifyRequest<{ Params: { targetUserId: string } }>) {
+    const { targetUserId } = req.params;
+
     const userId = req.user!.id;
+
     const targetUser = await userRepo.getUser({ userId: targetUserId });
     if (!targetUser) throw new HttpError(404, "Not found");
+
     if (userId === targetUserId) throw new HttpError(400, "Bad request");
+
     const blockedUser = await userBlockRepo.getBlock({
       userId: userId,
       blockedUserId: targetUserId,
@@ -236,8 +249,8 @@ export const userHandler = {
     if (!blockedUser) throw new HttpError(400, "Bad request");
 
     return userService.unblockUser({
-      userId: req.user!.id,
-      targetUserId: req.body.targetUserId,
+      userId,
+      targetUserId,
     });
   },
 };

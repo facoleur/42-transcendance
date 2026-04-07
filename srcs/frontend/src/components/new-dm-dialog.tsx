@@ -9,6 +9,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import useNewDm from "@/hooks/dms/use-new-dm";
 import useFriends from "@/hooks/friends/use-friends";
 import { useDebounce } from "@/hooks/use-debounce";
 import { getInitials } from "@/lib/utils";
@@ -35,21 +36,19 @@ export const NewDmDialog = ({ children }: NewDmDialogProps) => {
   const filteredFriends = useMemo(() => {
     if (!debouncedQuery) return friends;
     const q = debouncedQuery.toLowerCase();
-    return friends.filter(
-      (f) =>
-        f.username?.toLowerCase().includes(q) ||
-        f.username?.toLowerCase().includes(q),
-    );
+    return friends.filter((f) => f.username?.toLowerCase().includes(q));
   }, [debouncedQuery, friends]);
 
+
+  const fetchDmChannel = useNewDm();
+
   const handleStartDm = useCallback(
-    (friend: Friend) => {
-      // Navigate to DM channel with this friend
-      // Replace with your actual DM route logic
-      router.push(`/channels/me/${friend.id}`);
+    async (friend: Friend) => {
+      const channel = await fetchDmChannel(friend.id);
+      router.push(`/channels/me/${channel.id}`);
       setOpen(false);
     },
-    [router],
+    [fetchDmChannel, router],
   );
 
   return (

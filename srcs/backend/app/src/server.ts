@@ -5,6 +5,8 @@ import fastifyStatic from "@fastify/static";
 import swagger from "@fastify/swagger";
 import swaggerUI from "@fastify/swagger-ui";
 import Fastify, { type FastifyError, type FastifyInstance } from "fastify";
+import path from "node:path";
+import { HttpError } from "./errors";
 import { authPlugin } from "./plugins/auth.plugin";
 import { metricsPlugin } from "./plugins/metrics.plugin";
 import { authRoutes } from "./routes/auth.routes";
@@ -12,17 +14,11 @@ import { channelRoutes } from "./routes/channels.routes";
 import { messageRoutes } from "./routes/messages.routes";
 import { serverRoutes } from "./routes/servers.routes";
 import { userRoutes } from "./routes/users.routes";
-// import { requestRoutes } from "./routes/requests.routes";
-import path from "node:path";
-import { HttpError } from "./errors";
 import { channelSchema } from "./schemas/channel.schema";
 import { messageSchema } from "./schemas/message.schema";
 import { requestSchema } from "./schemas/request.schema";
 import { serverSchema } from "./schemas/server.schema";
 import { userSchema } from "./schemas/user.schema";
-// import { serverBanSchema } from "./schemas/serverBan.schema";
-// import { userBlockSchema } from "./schemas/userBlock.schema";
-// import { serverRoleSchema } from "./schemas/serverRole.schema";
 
 const port = 3000;
 const host = "0.0.0.0";
@@ -39,7 +35,7 @@ class Server {
         },
       },
       logger:
-        process.env.NODE_ENV === "production"
+        process.env.NODE_ENV === "prod"
           ? true
           : {
               transport: {
@@ -74,13 +70,15 @@ class Server {
 
   async setUpServer(): Promise<void> {
     await this.server.register(cors, {
-      origin: "http://localhost",
+      origin: process.env.PUBLIC_URL!,
       credentials: true,
     });
     await this.server.register(swagger);
-    await this.server.register(swaggerUI, {
-      routePrefix: "/api/docs",
-    });
+    if (process.env.NODE_ENV !== "prod") {
+      await this.server.register(swaggerUI, {
+        routePrefix: "/api/docs",
+      });
+    }
     await this.server.register(fastifyStatic, {
       root: path.join(__dirname, "../../../socketdocs"),
       prefix: "/api/socket/docs",

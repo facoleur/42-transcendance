@@ -1,5 +1,6 @@
 "use client";
 
+import { DialogInfo } from "@/components/dialog-info";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -27,6 +28,7 @@ export const AddFriendDialog = ({ trigger }: AddFriendDialogProps) => {
     isPending,
     isSuccess,
     error,
+    clearError,
   } = useSendFriendRequest({
     onSuccess: () => {
       setTargetUsername("");
@@ -36,7 +38,7 @@ export const AddFriendDialog = ({ trigger }: AddFriendDialogProps) => {
   return (
     <Dialog>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
-      <DialogContent>
+      <DialogContent onCloseAutoFocus={clearError}>
         <DialogHeader>
           <DialogTitle>{t("inviteFriends")}</DialogTitle>
         </DialogHeader>
@@ -48,15 +50,10 @@ export const AddFriendDialog = ({ trigger }: AddFriendDialogProps) => {
             placeholder={t("searchFriends")}
           />
           {isSuccess && (
-            <p className="text-sm text-green-500">{t("addFriendSuccess")}</p>
+            <DialogInfo content={t("addFriendSuccess")} type="info" />
           )}
-          {error && (
-            <p className="text-destructive text-sm">
-              {error === "You have blocked this user."
-                ? t("addFriendBlockedError")
-                : t("addFriendError")}
-            </p>
-          )}
+
+          <DialogInfo content={error} type="error" />
         </div>
 
         <DialogFooter>

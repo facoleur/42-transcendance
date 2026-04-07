@@ -72,6 +72,7 @@ export default function FriendsPage() {
             />
           }
           count={displayed.length}
+          countLabel={t(`${activeTab}Count`, { count: displayed.length })}
         >
           {displayed.map((friend) => (
             <FriendListItem

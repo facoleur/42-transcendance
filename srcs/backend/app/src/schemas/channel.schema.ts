@@ -55,6 +55,27 @@ export const channelSchema = {
     required: ["id", "name", "serverId", "type"],
   },
 
+  getDmChannel: {
+    summary: "Get or create a DM channel",
+    tags: ["Channels"],
+    params: {
+      type: "object",
+      properties: {
+        userId: { type: "string", minLength: 1 },
+      },
+      required: ["userId"],
+    },
+    response: {
+      200: {
+        description: "dm channel",
+        $ref: "Channel#",
+      },
+      ...responseSchema.unauthorized,
+      ...responseSchema.badRequest,
+      ...responseSchema.internalServerError,
+    },
+  },
+
   getChannels: {
     summary: "Get channels",
     tags: ["Channels"],
@@ -125,7 +146,7 @@ export const channelSchema = {
   deleteChannel: {
     summary: "Delete a channel",
     tags: ["Channels"],
-    Params: channelParams,
+    params: channelParams,
     response: {
       200: {
         description: "deleted channel",
@@ -142,7 +163,7 @@ export const channelSchema = {
   getChannelMessages: {
     summary: "Get a channel's messages",
     tags: ["Channels"],
-    Params: channelParams,
+    params: channelParams,
     response: {
       200: {
         description: "channel messages",
@@ -160,8 +181,8 @@ export const channelSchema = {
   createChannelMessage: {
     summary: "Create a channel's message",
     tags: ["Channels"],
-    Params: channelParams,
-    Body: createChannelMessageBody,
+    params: channelParams,
+    body: createChannelMessageBody,
     response: {
       200: {
         description: "channel message",
@@ -178,7 +199,7 @@ export const channelSchema = {
   getChannelUsers: {
     summary: "Get a channel's users",
     tags: ["Channels"],
-    Params: channelParams,
+    params: channelParams,
     response: {
       200: {
         description: "channel users",
