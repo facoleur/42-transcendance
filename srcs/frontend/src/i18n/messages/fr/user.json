@@ -1,0 +1,13 @@
+{
+  "userSettings": "Paramètres utilisateur",
+  "profile": "Profil",
+  "bio": "Bio",
+  "bioPlaceholder": "Parlez-nous de vous",
+  "username": "Nom d'utilisateur",
+  "email": "E-mail",
+  "save": "Enregistrer",
+  "cancel": "Annuler",
+  "logout": "Se déconnecter",
+  "privacyPolicy": "Politique de confidentialité",
+  "termsOfService": "Conditions d'utilisation"
+}

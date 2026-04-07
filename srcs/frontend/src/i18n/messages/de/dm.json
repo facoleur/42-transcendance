@@ -1,0 +1,7 @@
+{
+  "notFound": {
+    "title": "Unterhaltung nicht gefunden",
+    "description": "Diese Unterhaltung existiert nicht oder du hast keinen Zugriff darauf.",
+    "returnHome": "Zurück zur Startseite"
+  }
+}

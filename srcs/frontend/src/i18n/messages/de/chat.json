@@ -1,0 +1,12 @@
+{
+  "messagePlaceholder": "Nachricht an {channelName}",
+  "sendMessage": "Nachricht senden",
+  "emptyChannel": {
+    "title": "Willkommen bei #{channelName}!",
+    "description": "Dies ist der Beginn des Kanals #{channelName}."
+  },
+  "emptyDm": {
+    "title": "Dies ist der Beginn deines Direktnachrichtenverlaufs mit {channelName}.",
+    "description": "Nur du und {channelName} sind in dieser Unterhaltung."
+  }
+}
