@@ -10,7 +10,9 @@
 - `make ps`: show status.
 - `make rebuild SERVICE=<service>`: rebuild + recreate one service.
 - `make clean`: stop stack (`down`).
-- `make fclean`: full reset (`down -v --rmi all --remove-orphans`).
+- `make prune`: remove containers + volumes + locally-built images (`down -v --rmi local --remove-orphans`).
+- `make relocal`: clean local stack and rebuild without pulling (`down -v --rmi local --remove-orphans` then `up --build --pull never`).
+- `make fclean`: full reset including pulled images (`down -v --rmi all --remove-orphans`).
 - `make re`: full reset, then start all.
 
 If `SERVICE` is omitted, the target applies to all services.
@@ -32,6 +34,12 @@ docker compose -f srcs/docker-compose.yml exec backend npm install
 - Rebuild required:
 ```bash
 make rebuild SERVICE=<service>
+```
+
+## 3.1 Fresh test rebuild without pulling registry images
+- Use this when you want new containers and freshly rebuilt local images, but do not want to re-pull images such as `postgres:18.3`:
+```bash
+make relocal
 ```
 
 ## 4. Compose file change (ports, env, volumes)

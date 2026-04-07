@@ -80,7 +80,7 @@
         "orientation": "auto",
         "reduceOptions": {
           "calcs": [
-            "lastNotNull"
+            "last"
           ],
           "fields": "",
           "values": false
@@ -167,7 +167,7 @@
         "orientation": "auto",
         "reduceOptions": {
           "calcs": [
-            "lastNotNull"
+            "last"
           ],
           "fields": "",
           "values": false
@@ -663,7 +663,7 @@
         "orientation": "auto",
         "reduceOptions": {
           "calcs": [
-            "lastNotNull"
+            "last"
           ],
           "fields": "",
           "values": false
@@ -750,7 +750,7 @@
         "orientation": "auto",
         "reduceOptions": {
           "calcs": [
-            "lastNotNull"
+            "last"
           ],
           "fields": "",
           "values": false
@@ -918,7 +918,7 @@
         "orientation": "vertical",
         "reduceOptions": {
           "calcs": [
-            "lastNotNull"
+            "last"
           ],
           "fields": "",
           "values": false
@@ -1096,7 +1096,7 @@
         "orientation": "auto",
         "reduceOptions": {
           "calcs": [
-            "lastNotNull"
+            "last"
           ],
           "fields": "",
           "values": false
@@ -1183,7 +1183,7 @@
         "orientation": "auto",
         "reduceOptions": {
           "calcs": [
-            "lastNotNull"
+            "last"
           ],
           "fields": "",
           "values": false
@@ -1716,8 +1716,8 @@
       "targets": [
         {
           "editorMode": "code",
-          "expr": "sum by (interface) (\n  rate(container_network_receive_bytes_total{\n    job=\"cadvisor\",\n    id=\"/\",\n    interface!~\"lo|veth.*\"\n  }[5m])\n)\n",
-          "legendFormat": "RX {{interface}}",
+          "expr": "sum by (container_label_com_docker_compose_service) (\n  rate(container_network_receive_bytes_total{\n    job=\"cadvisor\",\n    id=~\"/docker/[0-9a-f]{64}\",\n    container_label_com_docker_compose_service!=\"\"\n  }[5m])\n)\n",
+          "legendFormat": "RX {{container_label_com_docker_compose_service}}",
           "range": true,
           "refId": "RX (bytes received)"
         },
@@ -1727,14 +1727,14 @@
             "uid": "prometheus-main"
           },
           "editorMode": "code",
-          "expr": "sum by (interface) (\n  rate(container_network_transmit_bytes_total{\n    job=\"cadvisor\",\n    id=\"/\",\n    interface!~\"lo|veth.*\"\n  }[5m])\n)\n",
+          "expr": "sum by (container_label_com_docker_compose_service) (\n  rate(container_network_transmit_bytes_total{\n    job=\"cadvisor\",\n    id=~\"/docker/[0-9a-f]{64}\",\n    container_label_com_docker_compose_service!=\"\"\n  }[5m])\n)\n",
           "instant": false,
-          "legendFormat": "TX {{interface}}",
+          "legendFormat": "TX {{container_label_com_docker_compose_service}}",
           "range": true,
           "refId": "TX (bytes transmitted, i.e. sent)"
         }
       ],
-      "title": "Host Network I/O by Interface",
+      "title": "Service Network I/O (RX/TX)",
       "type": "timeseries"
     },
     {
@@ -1828,7 +1828,7 @@
             "uid": "prometheus-main"
           },
           "editorMode": "code",
-          "expr": "sum by (short_id) (\n  label_replace(\n    rate(container_cpu_usage_seconds_total{\n      job=\"cadvisor\",\n      cpu=\"total\",\n      id=~\".*docker-[0-9a-f]{64}\\\\.scope\"\n    }[5m]),\n    \"short_id\",\n    \"$1\",\n    \"id\",\n    \".*docker-([0-9a-f]{12})[0-9a-f]{52}\\\\.scope\"\n  )\n)\n",
+          "expr": "sum by (container_label_com_docker_compose_service) (\n  rate(container_cpu_usage_seconds_total{\n    job=\"cadvisor\",\n    cpu=\"total\",\n    id=~\"/docker/[0-9a-f]{64}\",\n    container_label_com_docker_compose_service!=\"\"\n  }[5m])\n)\n",
           "instant": false,
           "legendFormat": "__auto",
           "range": true,
@@ -1929,7 +1929,7 @@
             "uid": "prometheus-main"
           },
           "editorMode": "code",
-          "expr": "sum by (short_id) (\n  label_replace(\n    avg_over_time(container_memory_working_set_bytes{\n      job=\"cadvisor\",\n      id=~\".*docker-[0-9a-f]{64}\\\\.scope\"\n    }[5m]),\n    \"short_id\",\n    \"$1\",\n    \"id\",\n    \".*docker-([0-9a-f]{12})[0-9a-f]{52}\\\\.scope\"\n  )\n)\n",
+          "expr": "sum by (container_label_com_docker_compose_service) (\n  avg_over_time(container_memory_working_set_bytes{\n    job=\"cadvisor\",\n    id=~\"/docker/[0-9a-f]{64}\",\n    container_label_com_docker_compose_service!=\"\"\n  }[5m])\n)\n",
           "instant": false,
           "legendFormat": "__auto",
           "range": true,
@@ -2030,8 +2030,8 @@
             "uid": "prometheus-main"
           },
           "editorMode": "code",
-          "expr": "sum by (short_id) (\n  label_replace(\n    changes(container_start_time_seconds{\n      job=\"cadvisor\",\n      id=~\".*docker-[0-9a-f]{64}\\\\.scope\"\n    }[1h]),\n    \"short_id\",\n    \"$1\",\n    \"id\",\n    \".*docker-([0-9a-f]{12})[0-9a-f]{52}\\\\.scope\"\n  )\n)\n",
-          "legendFormat": "{{short_id}}",
+          "expr": "sum by (container_label_com_docker_compose_service) (\n  changes(container_start_time_seconds{\n    job=\"cadvisor\",\n    id=~\"/docker/[0-9a-f]{64}\",\n    container_label_com_docker_compose_service!=\"\"\n  }[1h])\n)\n",
+          "legendFormat": "{{container_label_com_docker_compose_service}}",
           "range": true,
           "refId": "C"
         }
