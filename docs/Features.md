@@ -1,12 +1,13 @@
 # Minimum features
 
-## Users
+## Feature set
+### Users
 - User profile: avatar, username, bio (public profile can be accessed)
 - Change password
 - Change email
 - status (online/offline)
 
-## Servers
+### Servers
 - Server icon
 - Search servers
 - Create server
@@ -16,18 +17,18 @@
 - admins ban users (add to ban list; cannot rejoin)
 - admins add/remove admins
 
-## Friendship
+### Friendship
 - Add friend (all users can be found)
 - Remove friend
 - Direct messages between friends
 
-## Text channels
+### Text channels
 - Create
 - Rename
 - Delete
 - Send message
 
-## Voice channels
+### Voice channels
 (multiple can co-exist)
 - Create
 - Rename
@@ -38,13 +39,12 @@
 - Audio activity detection
 - sound notif when someone (incl ourselves) joining or leaving
 
-## Direct messages
+### Direct messages
 (not group DMs)
 - Send
 - Voice chat
 
 ---
-
 
 ## Explicitly not shipped features
 - Reactions
@@ -57,13 +57,13 @@
 - Bots (?)
 - Roles beyond admin and user
 
-### Real time guarantees
+## Real time guarantees
 - Join and leave events propagated to all clients under 500 ms
 - Voice latency acceptable for conversation under one second
 - Presence state consistent across all connected clients
 - No manual refresh required to recover state
 
-### Accepted technical shortcuts
+## Accepted technical shortcuts
 - No scaling strategy
 - Web only
 - No desktop client
@@ -92,8 +92,4 @@
 
 ### Other possible modules
 - **OAuth (google, github etc login): optional (1)**
-- Content moderation: optional (1)
-- Advanced chat: optional (1)
-- Monitoring: optional (2)
 - **Data export: optional (1)**
-- GDPR: optional (1)
