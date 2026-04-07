@@ -1,9 +1,9 @@
 "use client";
 
-import { useSocketStore } from "@/lib/socket-store";
 import { channelQueries } from "@/services/queries/channels";
 import { messageQueries } from "@/services/queries/messages";
 import { queryKeys } from "@/services/query-keys";
+import { useSocketStore } from "@/stores/socket-store";
 import { Message } from "@/types/messages";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";

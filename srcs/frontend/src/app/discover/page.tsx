@@ -1,7 +1,7 @@
 "use client";
 
-import { SearchInput } from "@/components/friend-list";
-import { ServerCard } from "@/components/server-card";
+import { SearchInput } from "@/components/friend/friend-list";
+import { ServerCard } from "@/components/server/server-card";
 import useDiscoverServers from "@/hooks/servers/use-discover-servers";
 import { useUserServers } from "@/hooks/servers/use-user-servers";
 import { useTranslations } from "next-intl";

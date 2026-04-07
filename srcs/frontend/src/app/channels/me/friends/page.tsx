@@ -1,8 +1,8 @@
 "use client";
 
-import { ChannelHeader } from "@/components/channel-header";
-import { SearchInput } from "@/components/friend-list";
-import { FriendsHeader } from "@/components/friends-header";
+import { ChannelHeader } from "@/components/channel/channel-header";
+import { SearchInput } from "@/components/friend/friend-list";
+import { FriendsHeader } from "@/components/friend/friends-header";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/typography";

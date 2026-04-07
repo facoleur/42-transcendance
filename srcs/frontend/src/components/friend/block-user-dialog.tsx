@@ -1,6 +1,5 @@
 "use client";
 
-import { DialogInfo } from "@/components/dialog-info";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -12,44 +11,43 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { useRemoveFriend } from "@/hooks/friends/use-remove-friend";
+import { DialogInfo } from "@/components/ui/dialog-info";
+import { useBlockUser } from "@/hooks/friends/use-block-user";
+import { Friend } from "@/types/friend";
 import { useTranslations } from "next-intl";
 
-type RemoveFriendDialogProps = {
-  friendId: string;
-  username: string;
+type BlockUserDialogProps = {
+  friend: Friend;
   children: React.ReactNode;
 };
 
-export const RemoveFriendDialog = ({
-  friendId,
-  username,
-  children,
-}: RemoveFriendDialogProps) => {
+export const BlockUserDialog = ({ friend, children }: BlockUserDialogProps) => {
   const t = useTranslations("friend");
-  const { submit: removeFriend, isPending, error } = useRemoveFriend(friendId);
+  const { submit: blockUser, isPending, error } = useBlockUser(friend.id);
 
   return (
     <Dialog>
       <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{t("removeFriendConfirmTitle")}</DialogTitle>
+          <DialogTitle>{t("blockUserConfirmTitle")}</DialogTitle>
           <DialogDescription>
-            {t("removeFriendConfirmDescription", { username })}
+            {t("blockUserConfirmDescription", { username: friend.username })}
           </DialogDescription>
         </DialogHeader>
-        {error && <DialogInfo content={error} type="error" />}
+
+        <DialogInfo content={error} type="error" />
+
         <DialogFooter>
           <DialogClose asChild>
             <Button variant="ghost">{t("cancel")}</Button>
           </DialogClose>
           <Button
             variant="destructive"
-            onClick={() => removeFriend()}
+            onClick={() => blockUser()}
             disabled={isPending}
           >
-            {t("removeFriend")}
+            {t("blockUser")}
           </Button>
         </DialogFooter>
       </DialogContent>

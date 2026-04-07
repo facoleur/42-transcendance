@@ -1,6 +1,6 @@
 "use client";
 
-import { ServerRail } from "@/components/server-rail";
+import { ServerRail } from "@/components/server/server-rail";
 import { Button } from "@/components/ui/button";
 import { BaseServer } from "@/types/server";
 import { IconMenu2, IconUsers } from "@tabler/icons-react";

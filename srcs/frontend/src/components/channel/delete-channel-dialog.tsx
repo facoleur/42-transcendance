@@ -1,6 +1,5 @@
 "use client";
 
-import { DialogInfo } from "@/components/dialog-info";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -11,6 +10,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { DialogInfo } from "@/components/ui/dialog-info";
 import useDeleteChannel from "@/hooks/channels/use-delete-channel";
 import { TextChannel, VoiceChannel } from "@/types/server";
 import { useTranslations } from "next-intl";

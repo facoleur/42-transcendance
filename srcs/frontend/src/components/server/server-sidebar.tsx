@@ -1,7 +1,10 @@
-import { TextChannelItem, VoiceChannelItem } from "@/components/channel-item";
-import { CreateChannelDialog } from "@/components/create-channel-dialog";
-import { LeaveServerDialog } from "@/components/leave-server-dialog";
-import { ServerSettingsDialog } from "@/components/server-settings-dialog";
+import {
+  TextChannelItem,
+  VoiceChannelItem,
+} from "@/components/channel/channel-item";
+import { CreateChannelDialog } from "@/components/channel/create-channel-dialog";
+import { LeaveServerDialog } from "@/components/server/leave-server-dialog";
+import { ServerSettingsDialog } from "@/components/server/server-settings-dialog";
 import { Button } from "@/components/ui/button";
 import { Sidebar } from "@/components/ui/sidebar";
 import { useIsAdmin } from "@/hooks/use-is-admin";

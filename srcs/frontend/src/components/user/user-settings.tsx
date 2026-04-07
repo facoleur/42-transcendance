@@ -1,10 +1,10 @@
 "use client";
 
-import { AvatarStatus } from "@/components/avatar-status";
-import { LanguageSwitcher } from "@/components/language-switcher";
+import { AvatarStatus } from "@/components/ui/avatar-status";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { LanguageSwitcher } from "@/components/user/language-switcher";
 import { useRequireAuth } from "@/hooks/use-require-auth";
 import { useUpdateProfile } from "@/hooks/users/use-update-profile";
 import { useUploadAvatar } from "@/hooks/users/use-upload-avatar";

@@ -113,7 +113,13 @@ export const serverSchema = {
     response: {
       200: {
         description: "updated server member",
-        $ref: "Server#",
+        type: "object",
+        properties: {
+          userId: { type: "string" },
+          serverId: { type: "string" },
+          role: { type: "string", enum: ["admin", "user"] },
+        },
+        required: ["userId", "serverId", "role"],
       },
       ...responseSchema.unauthorized,
       ...responseSchema.forbidden,

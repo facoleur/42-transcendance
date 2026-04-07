@@ -1,8 +1,8 @@
 "use client";
 
-import { useAudioStore } from "@/lib/audio-store";
 import { useAuth } from "@/lib/auth-context";
-import { useSocketStore } from "@/lib/socket-store";
+import { useAudioStore } from "@/stores/audio-store";
+import { useSocketStore } from "@/stores/socket-store";
 import Peer, { MediaConnection } from "peerjs";
 import { useEffect, useRef } from "react";
 import { useSpeakingDetection } from "./speaking-detections";
@@ -148,7 +148,12 @@ export function useVoiceChannel() {
     p.on("call", (call) => {
       setParticipants((prev) => [
         ...prev.filter((p) => p.peerId !== call.peer),
-        { peerId: call.peer, username: call.metadata?.username ?? "Unknown", avatarUrl: "", isSpeaking: false },
+        {
+          peerId: call.peer,
+          username: call.metadata?.username ?? "Unknown",
+          avatarUrl: "",
+          isSpeaking: false,
+        },
       ]);
       call.answer(localStream.current!);
       call.on("stream", (stream) => {

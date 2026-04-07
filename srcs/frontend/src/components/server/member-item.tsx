@@ -1,7 +1,7 @@
 "use client";
 
-import { AvatarStatus } from "@/components/avatar-status";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { AvatarStatus } from "@/components/ui/avatar-status";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/typography";
 import { useSendFriendRequest } from "@/hooks/friends/use-add-friend";

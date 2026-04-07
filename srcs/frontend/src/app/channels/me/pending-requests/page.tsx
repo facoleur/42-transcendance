@@ -1,19 +1,19 @@
 "use client";
 
-import { AddFriendDialog } from "@/components/add-friend-dialog";
-import { ChannelHeader } from "@/components/channel-header";
+import { ChannelHeader } from "@/components/channel/channel-header";
+import { AddFriendDialog } from "@/components/friend/add-friend-dialog";
 import {
   FriendRequestList,
   FriendRequestListItem,
   SearchInput,
-} from "@/components/friend-request-list";
-import { FriendsHeader } from "@/components/friends-header";
+} from "@/components/friend/friend-request-list";
+import { FriendsHeader } from "@/components/friend/friends-header";
 import { Button } from "@/components/ui/button";
 import { useReceivedFriendRequests } from "@/hooks/friends/use-received-friend-request";
 import { useSentFriendRequests } from "@/hooks/friends/use-sent-friend-requests";
 import { useUpdateFriendRequest } from "@/hooks/friends/use-update-friend-request";
 import { useRequireAuth } from "@/hooks/use-require-auth";
-import { useSocketStore } from "@/lib/socket-store";
+import { useSocketStore } from "@/stores/socket-store";
 import { FriendRequest } from "@/types/friend";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";

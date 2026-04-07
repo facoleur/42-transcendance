@@ -63,8 +63,16 @@ export const channelService = {
     channelId: string;
     userId: string;
     name: string;
+    serverId?: string | null;
   }) {
-    return channelRepo.updateChannel(data);
+    const result = await channelRepo.updateChannel(data);
+    if (data.serverId) {
+      pub.publish(
+        "channel:updated",
+        JSON.stringify({ channelId: data.channelId, serverId: data.serverId }),
+      );
+    }
+    return result;
   },
 
   async deleteChannel(data: { channelId: string; serverId: string }) {

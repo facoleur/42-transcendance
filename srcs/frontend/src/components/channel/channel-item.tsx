@@ -1,7 +1,7 @@
 "use client";
 
-import { DeleteChannelDialog } from "@/components/delete-channel-dialog";
-import { RenameChannelDialog } from "@/components/rename-channel-dialog";
+import { DeleteChannelDialog } from "@/components/channel/delete-channel-dialog";
+import { RenameChannelDialog } from "@/components/channel/rename-channel-dialog";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {

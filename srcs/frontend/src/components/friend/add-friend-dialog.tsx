@@ -1,6 +1,5 @@
 "use client";
 
-import { DialogInfo } from "@/components/dialog-info";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -11,6 +10,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { DialogInfo } from "@/components/ui/dialog-info";
 import { Input } from "@/components/ui/input";
 import { useSendFriendRequest } from "@/hooks/friends/use-add-friend";
 import { useTranslations } from "next-intl";

@@ -7,6 +7,7 @@ export const REDIS_EVENTS = {
   SERVER_UPDATED: "server:updated",
   MESSAGE_CREATED: "message:created",
   CHANNEL_CREATED: "channel:created",
+  CHANNEL_UPDATED: "channel:updated",
   CHANNEL_DELETED: "channel:deleted",
   USER_CHANNELS: "user:channels",
   FRIEND_REQUESTS: "friend:requests",
@@ -27,6 +28,7 @@ export const SOCKET_EVENTS = {
 
   // Channels
   CHANNEL_CREATED: "channel:created",
+  CHANNEL_UPDATED: "channel:updated",
   CHANNEL_DELETED: "channel:deleted",
 
   // Messages

@@ -1,13 +1,12 @@
 "use client";
 
-import { DmsList } from "@/components/dms-list";
 import { Sidebar } from "@/components/ui/sidebar";
 import { Label } from "@/components/ui/typography";
+import { DmsList } from "@/components/user/dms-list";
 import useDmList from "@/hooks/dms/use-dms-list";
-import { IconHandLoveYou, IconMessage, IconUsers } from "@tabler/icons-react";
+import { IconHandLoveYou, IconUsers } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
-import { NewDmDialog } from "./new-dm-dialog";
 
 export const MeSidebar = () => {
   const { data: directMessages = [] } = useDmList();

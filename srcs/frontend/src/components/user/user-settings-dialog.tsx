@@ -7,7 +7,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { UserSettings } from "@/components/user-settings";
+import { UserSettings } from "@/components/user/user-settings";
 import { useTranslations } from "next-intl";
 
 type UserSettingsDialogProps = {

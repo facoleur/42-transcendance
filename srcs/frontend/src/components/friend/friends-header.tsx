@@ -1,4 +1,4 @@
-import { TabBar } from "@/components/friend-list";
+import { TabBar } from "@/components/friend/friend-list";
 import { Label } from "@/components/ui/typography";
 
 type FriendsHeaderProps<T extends string> = {

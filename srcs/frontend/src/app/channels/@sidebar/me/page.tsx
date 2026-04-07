@@ -1,6 +1,6 @@
 "use client";
 
-import { MeSidebar } from "@/components/me-sidebar";
+import { MeSidebar } from "@/components/user/me-sidebar";
 
 export default function MeSidebarSlot() {
   return <MeSidebar />;
