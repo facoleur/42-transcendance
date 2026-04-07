@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -52,6 +53,9 @@ export const CreateServerDialog = ({
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{t("createServer")}</DialogTitle>
+          <DialogDescription className="sr-only">
+            {t("createServerDescription")}
+          </DialogDescription>
         </DialogHeader>
 
         <div className="flex flex-col gap-4">

@@ -3,6 +3,7 @@
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
@@ -23,6 +24,9 @@ export const UserSettingsDialog = ({ children }: UserSettingsDialogProps) => {
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{t("userSettings")}</DialogTitle>
+          <DialogDescription className="sr-only">
+            {t("userSettingsDescription")}
+          </DialogDescription>
         </DialogHeader>
         <UserSettings />
       </DialogContent>

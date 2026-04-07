@@ -120,7 +120,6 @@ export const ServerSettingsDialog = ({
             <div className="flex items-center gap-4">
               <UploadImage
                 src={server.logo}
-                shape="square"
                 onUpload={uploadLogo}
                 placeholder={t("uploadLogo")}
               />

@@ -1,6 +1,7 @@
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
@@ -34,6 +35,9 @@ export const FriendProfileDialog = (props: FriendProfileDialogProps) => {
       <DialogTrigger asChild>{props.children}</DialogTrigger>
       <DialogContent>
         <DialogTitle className="sr-only">{props.friend.username}</DialogTitle>
+        <DialogDescription className="sr-only">
+          {t("viewProfileDescription", { username: props.friend.username })}
+        </DialogDescription>
         <div className="flex flex-col gap-4 py-2">
           <div className="relative">
             <Avatar size="xl">

@@ -117,7 +117,12 @@ export const UserControlPanel = ({
             </Button>
 
             <AudioOutputDropdown volume={volume} changeVolume={changeVolume}>
-              <Button variant="ghost" size="icon-sm" className="w-4" tooltip={t("outputOptions")}>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                className="w-4"
+                tooltip={t("outputOptions")}
+              >
                 <IconChevronDown />
               </Button>
             </AudioOutputDropdown>

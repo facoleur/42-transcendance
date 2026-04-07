@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -68,6 +69,9 @@ export const CreateChannelDialog = ({
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{t("createChannel")}</DialogTitle>
+          <DialogDescription className="sr-only">
+            {t("createChannelButtonDescription")}
+          </DialogDescription>
         </DialogHeader>
 
         <RadioGroup

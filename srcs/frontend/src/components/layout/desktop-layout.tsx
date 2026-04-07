@@ -39,9 +39,7 @@ export function DesktopLayout({
       <div className="bg-base-100 flex min-h-0 flex-1 flex-col p-1">
         {children}
       </div>
-      {pathname !== "/channels/me" && (
-        <div className="bg-base-100 flex overflow-hidden p-1">{members}</div>
-      )}
+      <div className="bg-base-100 flex overflow-hidden p-1">{members}</div>
     </div>
   );
 }

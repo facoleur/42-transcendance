@@ -4,6 +4,7 @@
     "offline": "Offline"
   },
   "userSettings": "User Settings",
+  "userSettingsDescription": "Manage your profile, preferences, and account settings.",
   "profile": "Profile",
   "bio": "Bio",
   "language": "Language",
@@ -14,5 +15,9 @@
   "cancel": "Cancel",
   "logout": "Logout",
   "privacyPolicy": "Privacy Policy",
-  "termsOfService": "Terms of Service"
+  "termsOfService": "Terms of Service",
+  "avatarUpload": {
+    "400": "Invalid file. Please upload a valid image.",
+    "413": "File is too large."
+  }
 }

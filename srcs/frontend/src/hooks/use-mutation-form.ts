@@ -35,10 +35,15 @@ function useMutationForm<TInput, TData = unknown>({
     },
     onError: async (error: Response) => {
       setIsSuccess(false);
-      const data = await error.json();
-      const msg = errorMessages?.[error.status] ?? data.message;
-      toast.error(msg);
-      setError(msg);
+      const data = await error.json().catch(() => null);
+      const msg =
+        errorMessages?.[error.status] ??
+        data?.message ??
+        errorMessages?.default;
+      if (msg) {
+        toast.error(msg);
+        setError(msg);
+      }
     },
   });
 

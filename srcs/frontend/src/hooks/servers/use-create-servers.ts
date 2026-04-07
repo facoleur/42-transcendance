@@ -35,6 +35,7 @@ function useCreateServer({
     invalidate: [queryKeys.servers.all(), queryKeys.servers.joined()],
     errorMessages: {
       403: t("errors.create.403"),
+      413: t("errors.create.413"),
     },
   });
 }
