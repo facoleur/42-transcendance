@@ -108,7 +108,6 @@ export function useVoiceChannel() {
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     } catch {
-      console.error("[voice] microphone access denied");
       return;
     }
     localStream.current = stream;
@@ -168,9 +167,7 @@ export function useVoiceChannel() {
       calls.current.set(call.peer, call);
     });
 
-    p.on("error", (err) =>
-      console.error("[voice] PeerJS error:", err.type, err),
-    );
+    p.on("error", () => {});
   }
 
   function leave() {

@@ -17,9 +17,7 @@ export function useAudioElements() {
     el.volume = volume.current;
     document.body.appendChild(el);
     elements.current.set(peerId, el);
-    el.play().catch((err) =>
-      console.warn("[audio] autoplay blocked for", peerId, err),
-    );
+    el.play().catch(() => {});
   }
 
   function stop(peerId: string) {
