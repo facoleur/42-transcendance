@@ -1,7 +1,0 @@
-
-CREATE DATABASE backenddb;
-
-CREATE USER concord WITH ENCRYPTED PASSWORD 'concord';
-
-GRANT ALL PRIVILEGES ON DATABASE backenddb TO concord;
-
