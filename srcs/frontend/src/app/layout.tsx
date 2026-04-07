@@ -1,5 +1,5 @@
 import "@/app/globals.css";
-import ClientProviders from "@/components/client-providers";
+import ClientProviders from "@/components/layout/client-providers";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/auth-context";
 import { SocketInit } from "@/lib/socket-init";

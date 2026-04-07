@@ -1,6 +1,5 @@
 "use client";
 
-import { DialogInfo } from "@/components/dialog-info";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -12,42 +11,45 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { useBlockUser } from "@/hooks/friends/use-block-user";
-import { Friend } from "@/types/friend";
+import { DialogInfo } from "@/components/ui/dialog-info";
+import useLeaveServer from "@/hooks/servers/use-leave-server";
 import { useTranslations } from "next-intl";
 
-type BlockUserDialogProps = {
-  friend: Friend;
+type LeaveServerDialogProps = {
+  serverId: string;
+  serverName: string;
   children: React.ReactNode;
 };
 
-export const BlockUserDialog = ({ friend, children }: BlockUserDialogProps) => {
-  const t = useTranslations("friend");
-  const { submit: blockUser, isPending, error } = useBlockUser(friend.id);
+export const LeaveServerDialog = ({
+  serverId,
+  serverName,
+  children,
+}: LeaveServerDialogProps) => {
+  const t = useTranslations("server");
+  const { submit: leaveServer, isPending, error } = useLeaveServer(serverId);
 
   return (
     <Dialog>
       <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{t("blockUserConfirmTitle")}</DialogTitle>
+          <DialogTitle>{t("leaveServer")}</DialogTitle>
           <DialogDescription>
-            {t("blockUserConfirmDescription", { username: friend.username })}
+            {t("description", { serverName })}
+            <DialogInfo content={error} type="error" />
           </DialogDescription>
         </DialogHeader>
-
-        <DialogInfo content={error} type="error" />
-
         <DialogFooter>
           <DialogClose asChild>
             <Button variant="ghost">{t("cancel")}</Button>
           </DialogClose>
           <Button
             variant="destructive"
-            onClick={() => blockUser()}
+            onClick={() => leaveServer()}
             disabled={isPending}
           >
-            {t("blockUser")}
+            {t("leaveServer")}
           </Button>
         </DialogFooter>
       </DialogContent>

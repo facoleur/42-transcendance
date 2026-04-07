@@ -110,6 +110,7 @@ export const channelHandler = {
         userId: req.user!.id,
         channelId: channel.id,
         name: req.body.name,
+        serverId: channel.serverId,
       });
       return updated;
     } catch (err: any) {

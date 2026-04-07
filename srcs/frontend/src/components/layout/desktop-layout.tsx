@@ -1,6 +1,6 @@
 "use client";
 
-import { ServerRail } from "@/components/server-rail";
+import { ServerRail } from "@/components/server/server-rail";
 import { BaseServer } from "@/types/server";
 
 type Props = {

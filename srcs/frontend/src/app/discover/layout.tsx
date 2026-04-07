@@ -1,7 +1,7 @@
 "use client";
 
-import { ServerRail } from "@/components/server-rail";
-import { UserControlPanel } from "@/components/user-control-panel";
+import { ServerRail } from "@/components/server/server-rail";
+import { UserControlPanel } from "@/components/user/user-control-panel";
 import { useUserServers } from "@/hooks/servers/use-user-servers";
 import { useRequireAuth } from "@/hooks/use-require-auth";
 import { useVoice } from "@/lib/voice-context";

@@ -1,4 +1,4 @@
-import { CreateServerDialog } from "@/components/create-server-dialog";
+import { CreateServerDialog } from "@/components/server/create-server-dialog";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   Tooltip,

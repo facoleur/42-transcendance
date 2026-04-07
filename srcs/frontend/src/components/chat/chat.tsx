@@ -1,6 +1,6 @@
 "use client";
 
-import { ChannelHeader } from "@/components/channel-header";
+import { ChannelHeader } from "@/components/channel/channel-header";
 import { MessageComposer } from "@/components/chat/message-composer";
 import { MessageList } from "@/components/chat/message-list";
 import { Label } from "@/components/ui/typography";

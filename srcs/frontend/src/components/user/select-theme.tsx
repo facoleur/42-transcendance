@@ -1,6 +1,6 @@
 "use client";
 
-import { useAccent } from "@/components/accent-provider";
+import { useAccent } from "@/components/layout/accent-provider";
 
 const ACCENT_THEMES = [
   { id: "rose", label: "Rose", color: "#e11d48" },

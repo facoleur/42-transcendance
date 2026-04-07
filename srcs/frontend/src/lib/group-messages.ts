@@ -1,7 +1,7 @@
 import type { MessageGroup } from "@/types/chat";
 import type { Message } from "@/types/messages";
 
-const MERGE_WINDOW_MS = 5 * 60 * 1000;
+const MERGE_WINDOW_MS = 5 * 60 * 1000; // 5 minutes
 
 export function groupMessages(messages: Message[]): MessageGroup[] {
   const groups: MessageGroup[] = [];

@@ -1,6 +1,5 @@
 "use client";
 
-import { DialogInfo } from "@/components/dialog-info";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -12,44 +11,45 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import useLeaveServer from "@/hooks/servers/use-leave-server";
+import { DialogInfo } from "@/components/ui/dialog-info";
+import { useRemoveFriend } from "@/hooks/friends/use-remove-friend";
 import { useTranslations } from "next-intl";
 
-type LeaveServerDialogProps = {
-  serverId: string;
-  serverName: string;
+type RemoveFriendDialogProps = {
+  friendId: string;
+  username: string;
   children: React.ReactNode;
 };
 
-export const LeaveServerDialog = ({
-  serverId,
-  serverName,
+export const RemoveFriendDialog = ({
+  friendId,
+  username,
   children,
-}: LeaveServerDialogProps) => {
-  const t = useTranslations("server");
-  const { submit: leaveServer, isPending, error } = useLeaveServer(serverId);
+}: RemoveFriendDialogProps) => {
+  const t = useTranslations("friend");
+  const { submit: removeFriend, isPending, error } = useRemoveFriend(friendId);
 
   return (
     <Dialog>
       <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{t("leaveServer")}</DialogTitle>
+          <DialogTitle>{t("removeFriendConfirmTitle")}</DialogTitle>
           <DialogDescription>
-            {t("description", { serverName })}
-            <DialogInfo content={error} type="error" />
+            {t("removeFriendConfirmDescription", { username })}
           </DialogDescription>
         </DialogHeader>
+        {error && <DialogInfo content={error} type="error" />}
         <DialogFooter>
           <DialogClose asChild>
             <Button variant="ghost">{t("cancel")}</Button>
           </DialogClose>
           <Button
             variant="destructive"
-            onClick={() => leaveServer()}
+            onClick={() => removeFriend()}
             disabled={isPending}
           >
-            {t("leaveServer")}
+            {t("removeFriend")}
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -1,21 +1,21 @@
 "use client";
 
-import { AddFriendDialog } from "@/components/add-friend-dialog";
-import { BlockUserDialog } from "@/components/block-user-dialog";
-import { ChannelHeader } from "@/components/channel-header";
+import { ChannelHeader } from "@/components/channel/channel-header";
+import { AddFriendDialog } from "@/components/friend/add-friend-dialog";
+import { BlockUserDialog } from "@/components/friend/block-user-dialog";
 import {
   FriendList,
   FriendListItem,
   SearchInput,
-} from "@/components/friend-list";
-import { FriendsHeader } from "@/components/friends-header";
-import { RemoveFriendDialog } from "@/components/remove-friend-dialog";
+} from "@/components/friend/friend-list";
+import { FriendsHeader } from "@/components/friend/friends-header";
+import { RemoveFriendDialog } from "@/components/friend/remove-friend-dialog";
 import { Button } from "@/components/ui/button";
 import { useBlockedUsers } from "@/hooks/friends/use-blocked-users";
 import useFriends from "@/hooks/friends/use-friends";
 import { useUnblockUser } from "@/hooks/friends/use-unblock-user";
 import { matchesSearch } from "@/lib/match-search";
-import { useSocketStore } from "@/lib/socket-store";
+import { useSocketStore } from "@/stores/socket-store";
 import { Friend } from "@/types/friend";
 import { IconBan, IconUserMinus } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";

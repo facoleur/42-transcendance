@@ -1,5 +1,5 @@
-import { AvatarStatus } from "@/components/avatar-status";
-import { FriendProfileDialog } from "@/components/friend-profile-dialog";
+import { FriendProfileDialog } from "@/components/friend/friend-profile-dialog";
+import { AvatarStatus } from "@/components/ui/avatar-status";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,

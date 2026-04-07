@@ -1,9 +1,9 @@
-import { AudioOutputDropdown } from "@/components/audio-output-dropdown";
-import { AvatarStatus } from "@/components/avatar-status";
+import { AvatarStatus } from "@/components/ui/avatar-status";
 import { Button } from "@/components/ui/button";
 import { ButtonGroup } from "@/components/ui/button-group";
 import { Label } from "@/components/ui/typography";
-import { UserSettingsDialog } from "@/components/user-settings-dialog";
+import { AudioOutputDropdown } from "@/components/user/audio-output-dropdown";
+import { UserSettingsDialog } from "@/components/user/user-settings-dialog";
 import { useUploadAvatar } from "@/hooks/users/use-upload-avatar";
 import { useVoice } from "@/lib/voice-context";
 import { VoiceChannel } from "@/types/server";

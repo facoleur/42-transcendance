@@ -1,7 +1,7 @@
 "use client";
 
-import { ServerAccessDenied } from "@/components/server-access-denied";
-import { ServerSidebar } from "@/components/server-sidebar";
+import { ServerAccessDenied } from "@/components/server/server-access-denied";
+import { ServerSidebar } from "@/components/server/server-sidebar";
 import useServerChannels from "@/hooks/servers/use-server-channels";
 import { useServerChannelsRealtime } from "@/hooks/servers/use-server-channels-realtime";
 import useServerDetail from "@/hooks/servers/use-server-detail";

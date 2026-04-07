@@ -1,6 +1,5 @@
 "use client";
 
-import { DialogInfo } from "@/components/dialog-info";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -10,6 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { DialogInfo } from "@/components/ui/dialog-info";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import useRenameChannel from "@/hooks/channels/use-rename-channel";

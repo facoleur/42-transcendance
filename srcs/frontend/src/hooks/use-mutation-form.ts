@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useState } from "react";
 import { QueryKey, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useCallback, useState } from "react";
 import { ZodSchema } from "zod";
 
 function statusMessage(status: number): string {
@@ -17,7 +17,6 @@ type Options<TInput, TData> = {
   mutationFn: (data: TInput) => Promise<TData>;
   onSuccess?: (data: TData) => void | Promise<void>;
   invalidate?: QueryKey[];
-  /** Override error messages per HTTP status code, or "default" for everything else. */
   errorMessages?: Partial<Record<number | "default", string>>;
 };
 
@@ -50,9 +49,7 @@ function useMutationForm<TInput, TData = unknown>({
             setError(data.message);
             return;
           }
-        } catch {
-          // fall through to status-based message
-        }
+        } catch {}
         const msg =
           errorMessages?.[err.status] ??
           errorMessages?.["default"] ??

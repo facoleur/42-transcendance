@@ -1,6 +1,6 @@
 "use client";
 
-import { useSocketStore } from "@/lib/socket-store";
+import { useSocketStore } from "@/stores/socket-store";
 import { useEffect } from "react";
 
 export function SocketInit() {

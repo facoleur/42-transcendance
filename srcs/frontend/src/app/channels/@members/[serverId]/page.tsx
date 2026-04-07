@@ -1,6 +1,6 @@
 "use client";
 
-import { ServerMembersSidebar } from "@/components/server-members-sidebar";
+import { ServerMembersSidebar } from "@/components/server/server-members-sidebar";
 import { useParams } from "next/navigation";
 
 export default function ServerMembersSlot() {

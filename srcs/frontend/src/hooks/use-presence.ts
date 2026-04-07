@@ -1,7 +1,7 @@
 "use client";
 
-import { useSocketStore } from "@/lib/socket-store";
 import { queryKeys } from "@/services/query-keys";
+import { useSocketStore } from "@/stores/socket-store";
 import type { Friend } from "@/types/friend";
 import type { UserStatus } from "@/types/user";
 import { useQueryClient } from "@tanstack/react-query";

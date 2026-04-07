@@ -18,6 +18,7 @@ const handlers: Record<string, (message: string) => void> = {
   [REDIS_EVENTS.SERVER_UPDATED]: serverService.serverUpdated,
   [REDIS_EVENTS.MESSAGE_CREATED]: messageService.messageCreated,
   [REDIS_EVENTS.CHANNEL_CREATED]: channelService.channelCreated,
+  [REDIS_EVENTS.CHANNEL_UPDATED]: channelService.channelUpdated,
   [REDIS_EVENTS.CHANNEL_DELETED]: channelService.channelDeleted,
   [REDIS_EVENTS.USER_CHANNELS]: userService.onUserConnected,
   [REDIS_EVENTS.FRIEND_REQUESTS]: friendService.onFriendRequestUpdated,

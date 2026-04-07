@@ -23,6 +23,16 @@ export const channelService = {
     }
   },
 
+  channelUpdated(message: string) {
+    const { channelId, serverId } = JSON.parse(message);
+    if (serverId) {
+      emitToRoom(`server:${serverId}`, SOCKET_EVENTS.CHANNEL_UPDATED, {
+        channelId,
+        serverId,
+      });
+    }
+  },
+
   channelDeleted(message: string) {
     const { channelId, serverId } = JSON.parse(message);
     if (serverId) {
