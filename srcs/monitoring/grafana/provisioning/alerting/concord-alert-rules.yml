@@ -875,7 +875,7 @@ groups:
           type: prometheus
           uid: prometheus-main
         editorMode: code
-        expr: (sum by (container_label_com_docker_compose_service) (changes(container_start_time_seconds{job="cadvisor",id=~"/docker/[0-9a-f]{64}",container_label_com_docker_compose_service!=""}[1h])))
+        expr: (sum by (container_label_com_docker_compose_service) (changes(container_start_time_seconds{job="cadvisor",id=~".*docker[-/][0-9a-f]{64}([.]scope)?$",container_label_com_docker_compose_service!=""}[1h])))
           or on() vector(0)
         instant: true
         intervalMs: 1000
@@ -960,7 +960,7 @@ groups:
           type: prometheus
           uid: prometheus-main
         editorMode: code
-        expr: (sum by (container_label_com_docker_compose_service) (container_memory_working_set_bytes{job="cadvisor",id=~"/docker/[0-9a-f]{64}",container_label_com_docker_compose_service=~"backend|websocket|postgres|redis|nginx"}))
+        expr: (sum by (container_label_com_docker_compose_service) (container_memory_working_set_bytes{job="cadvisor",id=~".*docker[-/][0-9a-f]{64}([.]scope)?$",container_label_com_docker_compose_service=~"backend|websocket|postgres|redis|nginx"}))
           or on() vector(0)
         instant: true
         intervalMs: 1000
@@ -1046,7 +1046,7 @@ groups:
           type: prometheus
           uid: prometheus-main
         editorMode: code
-        expr: (sum(container_memory_working_set_bytes{job="cadvisor",id=~"/docker/[0-9a-f]{64}"})
+        expr: (sum(container_memory_working_set_bytes{job="cadvisor",id=~".*docker[-/][0-9a-f]{64}([.]scope)?$"})
           / clamp_min(max(machine_memory_bytes{job="cadvisor"}), 1)) or on() vector(0)
         instant: true
         intervalMs: 1000
