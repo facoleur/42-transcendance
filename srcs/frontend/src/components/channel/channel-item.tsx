@@ -87,7 +87,7 @@ function ChannelDropdownActions({
 type ChannelItemProps<T> = {
   channel: T;
   isAdmin: boolean;
-  isActive: boolean;
+  isActive?: boolean;
 };
 
 export function TextChannelItem({
