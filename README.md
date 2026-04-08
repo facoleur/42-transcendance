@@ -16,6 +16,7 @@ Concord is our **`ft_transcendence`** project at Ecole 42 Lausanne: a Discord-li
 | Friends | add/remove friends, request accept/reject/cancel, friend updates
 | Presence | online/offline status over websocket events
 | Voice channels | Socket.IO room signaling + PeerJS/WebRTC peer connection flow for live voice, including join/leave events and in-call audio controls
+| Internationalization | app-wide `next-intl` translations with English, French, and German dictionaries plus a user-facing language switcher
 | Analytics dashboard | dedicated analytics API + UI, realtime updates, and CSV/PDF export flows
 | Monitoring | metrics endpoints and exporters on backend and infra, dashboards, and alerting
 | API documentation | Swagger docs for HTTP + generated socket docs
@@ -75,13 +76,14 @@ Concord is our **`ft_transcendence`** project at Ecole 42 Lausanne: a Discord-li
 | Standard user management and authentication | Major | 2 | Identity and access control are mandatory foundations. | Profile update, avatar upload, auth middleware, Keycloak integration. | Chika, Facoleur |
 | Organization system | Major | 2 | Server-centric organization model is central to the app. | Servers as organizations with membership and role-based actions. | Facoleur, Chika |
 | Backend as microservices | Major | 2 | Separate HTTP and realtime responsibilities to keep services maintainable. | Dedicated backend API + websocket service + shared Redis pub/sub. | Facoleur, Chika, Ilia |
-| Advanced analytics dashboard with data visualization | Major | 2 | Provide product/usage insight beyond core chat features. | Dedicated analytics API + UI, interactive charts, realtime updates, CSV/PDF export. | Ilia |
+| Advanced analytics dashboard with data visualization | Major | 2 | Provide product/usage insight. | Dedicated analytics API + UI, interactive charts, realtime updates, CSV/PDF export. | Ilia |
 | Monitoring with Prometheus and Grafana | Major | 2 | Observe and debug a multi-service deployment faster. | Prometheus scraping, Grafana dashboards, alert rules, exporters. | Francis |
 | Use an ORM for the database | Minor | 1 | Standardize persistence access and reduce SQL boilerplate. | Prisma schema/client in backend. | Chika |
 | Custom design system | Minor | 1 | Keep UI components consistent and reusable across screens. | Reusable UI primitives. | Facoleur |
+| Support for multiple languages | Minor | 1 | A more accessible UI, Concord being a project at 42, a multilingual school context. | `next-intl` i18n system with complete `en`/`fr`/`de` translations and a language switcher. | Facoleur |
 | File upload and management | Minor | 1 | Required for server logos and user avatars with safe handling. | Validated avatar/server-logo upload pipeline. | Facoleur, Chika |
 
-Total: **19 points**.
+Total: **20 points**.
 
 ## Technical stack
 The project is containerized and split into dedicated services:
@@ -99,13 +101,14 @@ The project is containerized and split into dedicated services:
 - `Next.js 16` + `React 19` + `TypeScript`
 - `@tanstack/react-query` for server-state/cache workflows
 - `zustand` for voice channel state and global websocket state
-- `next-intl` for i18n scaffolding
+- `next-intl` for app-wide i18n, split message namespaces, and locale-aware rendering (`en`, `fr`, `de`)
 - `PeerJS` + WebRTC client flow for voice channels
 - `mdx-js` for rendering mdx files (legal pages)
 - `hark` for voice detection
 - `shadcn` for base UI compnents and tailwind css for styling
 - `zod` for schema validation
 - custom reusable UI layer in `srcs/frontend/src/components/ui`
+- language switching UI in `srcs/frontend/src/components/user/language-switcher.tsx`
 
 ### Backend and Realtime
 - `Fastify` API (`srcs/backend/app`)
