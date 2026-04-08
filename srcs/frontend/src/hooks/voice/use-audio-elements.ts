@@ -13,11 +13,13 @@ export function useAudioElements() {
     const el = document.createElement("audio");
     el.srcObject = stream;
     el.autoplay = true;
-    el.muted = deafened.current;
+    el.muted = true;
     el.volume = volume.current;
     document.body.appendChild(el);
     elements.current.set(peerId, el);
-    el.play().catch(() => {});
+    el.play().then(() => {
+      el.muted = deafened.current;
+    }).catch(() => {});
   }
 
   function stop(peerId: string) {

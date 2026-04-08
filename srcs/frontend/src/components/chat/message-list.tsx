@@ -30,6 +30,8 @@ const MessageList = ({ messages }: MessageListProps) => {
 
   return (
     <div ref={parentRef} className="h-full overflow-y-auto">
+      <div style={{ minHeight: "100%", display: "flex", flexDirection: "column" }}>
+      <div style={{ flex: 1 }} />
       <div
         style={{
           height: rowVirtualizer.getTotalSize(),
@@ -56,6 +58,7 @@ const MessageList = ({ messages }: MessageListProps) => {
             </div>
           );
         })}
+      </div>
       </div>
     </div>
   );

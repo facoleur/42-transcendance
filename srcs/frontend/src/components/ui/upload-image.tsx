@@ -42,6 +42,7 @@ export function UploadImage({ src, placeholder, onUpload }: UploadImageProps) {
         {displayed ? (
           <div className="relative h-20 w-20">
             <Image
+              loading="eager"
               src={displayed}
               alt="Preview"
               width={200}

@@ -42,7 +42,9 @@ const DeleteServerDialog = ({
           {t("deleteServer")}
         </Button>
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent
+        aria-describedby={t("deleteServerDescription", { serverName })}
+      >
         <DialogHeader>
           <DialogTitle>{t("confirmDeleteServer")}</DialogTitle>
           <DialogDescription>
@@ -113,7 +115,9 @@ export const ServerSettingsDialog = ({
         <DialogHeader>
           <DialogTitle>{t("serverSettings")}</DialogTitle>
         </DialogHeader>
-
+        <DialogDescription className="sr-only">
+          {t("serverSettings")}
+        </DialogDescription>
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-2">
             <Label>{t("serverLogo")}</Label>

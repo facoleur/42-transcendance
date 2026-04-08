@@ -7,7 +7,7 @@ import { VoiceProvider } from "@/lib/voice-context";
 import { NextIntlClientProvider } from "next-intl";
 import { Rubik } from "next/font/google";
 
-const rubik = Rubik({ subsets: ["latin"], variable: "--font-sans" });
+const rubik = Rubik({ subsets: ["latin"], variable: "--font-sans", preload: false });
 
 export default function RootLayout({
   children,
@@ -17,9 +17,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={rubik.variable} suppressHydrationWarning>
       <link rel="icon" href="/favicon.png" sizes="any" />
-      <body
-        className={`${rubik.variable} bg-base-200 text-base-800 mx-auto w-full antialiased`}
-      >
+      <body className={`${rubik.className} bg-base-200 text-base-800 mx-auto w-full antialiased`}>
         <ClientProviders>
           <AuthProvider>
             <NextIntlClientProvider>
