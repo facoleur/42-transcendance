@@ -77,6 +77,12 @@ services:
         condition: service_healthy
       postgres:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/metrics >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 40s
 
   websocket:
     <<: *defaults
@@ -175,7 +181,10 @@ services:
     build: ./analytics
     container_name: analytics
     depends_on:
-      - postgres
+      postgres:
+        condition: service_healthy
+      backend:
+        condition: service_healthy
     ports:
       - "${ANALYTICS_PORT}:${ANALYTICS_PORT}"
     environment:
@@ -201,8 +210,8 @@ services:
       - ./analytics-ui/app:/app
       - /app/node_modules
     environment:
-      - VITE_ANALYTICS_BASE_URL=${VITE_ANALYTICS_BASE_URL}
-      - VITE_ANALYTICS_WS_URL=${VITE_ANALYTICS_WS_URL}
+      - VITE_ANALYTICS_BASE_URL=${PUBLIC_URL}/api/analytics
+      - VITE_ANALYTICS_WS_URL=${PUBLIC_URL}
 
   prometheus:
     <<: *defaults
@@ -275,8 +284,7 @@ services:
     command:
       - --store_container_labels=true
       - --whitelisted_container_labels=com.docker.compose.project,com.docker.compose.service,com.docker.compose.container-number
-      - --docker=unix:///run/user/${DOCKER_UID:-1000}/docker.sock
-      - --containerd=/run/user/${DOCKER_UID:-1000}/docker/containerd/containerd.sock
+      - --docker=unix:///var/run/docker.sock
       - "--disable_metrics=disk,referenced_memory"
       - --v=1 # logs verbosity level 0-10
     volumes:
@@ -286,8 +294,6 @@ services:
       - /sys:/sys:ro
       - /var/lib/docker:/var/lib/docker:ro
       - /dev/disk/:/dev/disk:ro
-      - /run/user/${DOCKER_UID:-1000}/docker.sock:/run/user/${DOCKER_UID:-1000}/docker.sock
-      - /run/user/${DOCKER_UID:-1000}/docker/containerd/containerd.sock:/run/user/${DOCKER_UID:-1000}/docker/containerd/containerd.sock
 
 networks:
   concord:
