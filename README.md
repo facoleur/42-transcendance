@@ -39,7 +39,7 @@ Concord is our **`ft_transcendence`** project at Ecole 42 Lausanne: a Discord-li
 - led most frontend work (navigation, server/channel UI, chat screens, member/friend interactions)
 - implemented voice-channel client flow and major realtime UI integration
 - contributed to backend/websocket integration and deployment fixes
-- challenge handled: stabilizing voice + websocket behavior behind HTTPS/reverse proxy
+- challenge handled: making the app responsive even though the model app – Discord – isn't, handling realtime for all events, devops (build system)
 
 ### Chika ([@coffor](https://gitlab.com/chioffor))
 - implemented large parts of backend routes, handlers, schemas, and services
@@ -49,8 +49,8 @@ Concord is our **`ft_transcendence`** project at Ecole 42 Lausanne: a Discord-li
 
 ### Ilia ([@ichpakov](https://github.com/iliachpak))
 - contributed initial architecture structure and technical direction documentation
-- implemented an analytics service with realtime update service wiringe and a frontend dashboard structure with reusable chart/stat blocks, filter/header sections, and a realtime client hook
-- added data export for analytics outputs (CSV/PDF)
+- implemented an analytics service with realtime update service wiring and a frontend dashboard structure with reusable chart/stat blocks, filter/header sections, and a realtime client hook
+- added data export for analytics outputs (CSV/PDF/JSON)
 - challenge handled: integrating a new analytics pipeline into an already evolving stack, while keeping API contracts stable
 
 ### Francis ([@fallan](https://gitlab.com/hullow))
@@ -188,16 +188,14 @@ make prod
 
 ### Service endpoints (dev defaults)
 - App: `https://localhost:1443`
+- Analytics: `https://localhost:1443/analytics/`
 - API docs (Swagger): `https://localhost:1443/api/docs`
-- Socket docs (AsyncAPI static export): `https://localhost:1443/api/socket/docs`
 - PeerJS signaling endpoint (proxied): `https://localhost:1443/peerjs`
 - Keycloak admin: `https://localhost:1443/admin/`
 - Keycloak host port: `http://localhost:18080`
 - Monitoring (Grafana): `http://localhost:3002`
 
-Note:
-- HTTPS uses a self-signed certificate in dev; your browser will warn on first access.
-- HTTP traffic is redirected to HTTPS by nginx.
+Note: HTTPS uses a self-signed certificate in dev; your browser will warn on first access.
 
 ### Useful make targets
 ```bash
@@ -212,7 +210,7 @@ make prod-logs
 
 ## Resources
 ### Project documents
-- Build workflow: `docs/BUILD.md`
+- Build workflow: `docs/Build.md`
 - Feature scope: `docs/Features.md`
 - Incident triage using monitoring: `docs/monitoring-incident-triage-runbook.md`
 - Architecture notes: `docs/architecture/ARCHITECTURE.en.md`
