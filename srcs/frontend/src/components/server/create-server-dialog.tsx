@@ -67,7 +67,6 @@ export const CreateServerDialog = ({
           <div className="flex flex-col gap-1">
             <Label>{t("serverIcon")}</Label>
             <UploadImage
-              shape="square"
               placeholder={t("uploadLogo")}
               onUpload={(file) => setLogoFile(file)}
             />
