@@ -1,7 +1,7 @@
+import { type FastifyInstance, type FastifyRequest } from "fastify";
 import fp from "fastify-plugin";
-import { type FastifyRequest, type FastifyInstance } from "fastify";
-import { authService } from "../services/auth.service";
 import { HttpError } from "../errors";
+import { authService } from "../services/auth.service";
 
 export const authPlugin = fp(async (server: FastifyInstance) => {
   server.addHook("onRequest", async (req, reply) => {
@@ -27,7 +27,7 @@ export const authPlugin = fp(async (server: FastifyInstance) => {
       const cookieOpts = {
         httpOnly: true,
         sameSite: "lax" as const,
-        secure: process.env.NODE_ENV === "prod",
+        secure: true,
         path: "/",
       };
 

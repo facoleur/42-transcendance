@@ -40,10 +40,9 @@ export const useSocketStore = create<SocketStore>((set, get) => ({
     socket.on("disconnect", () => set({ connected: false }));
 
     socket.onAny((event, payload) => {
-      if (process.env.NODE_ENV !== "production")
-        get()
-          .listeners.get(event)
-          ?.forEach((h) => h(payload));
+      get()
+        .listeners.get(event)
+        ?.forEach((h) => h(payload));
     });
 
     set({ socket });

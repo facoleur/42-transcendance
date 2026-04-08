@@ -7,8 +7,6 @@ import { messageService } from "./message.service";
 import { serverService } from "./server.service";
 import { userService } from "./user.service";
 
-const DEBUG = process.env.NODE_ENV !== "prod";
-
 const handlers: Record<string, (message: string) => void> = {
   [REDIS_EVENTS.SERVER_CREATED]: serverService.serverCreated,
   [REDIS_EVENTS.SERVER_JOINED]: serverService.serverJoined,
@@ -49,16 +47,13 @@ sub.on("error", (err) => console.log("[redis] sub error:", err.message));
 sub.on("message", (channel, message) => {
   websocketRedisMessagesTotal.inc({ channel });
 
-  if (DEBUG) {
-    try {
-      console.log(`[redis->ws] ${channel}`, JSON.parse(message));
-    } catch {
-      console.log(`[redis->ws] ${channel}`, message);
-    }
+  try {
+    console.log(`[redis->ws] ${channel}`, JSON.parse(message));
+  } catch {
+    console.log(`[redis->ws] ${channel}`, message);
   }
 
   const handler = handlers[channel];
   if (handler) handler(message);
-  else if (DEBUG)
-    console.warn(`[redis->ws] no handler for channel: ${channel}`);
+  else console.log(`[redis->ws] no handler for channel: ${channel}`);
 });

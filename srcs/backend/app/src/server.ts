@@ -34,20 +34,17 @@ class Server {
           removeAdditional: false,
         },
       },
-      logger:
-        process.env.NODE_ENV === "prod"
-          ? true
-          : {
-              transport: {
-                target: "pino-pretty",
-                options: {
-                  colorize: true,
-                  ignore: "pid,hostname,reqId",
-                  translateTime: "SYS:standard",
-                  singleLine: true,
-                },
-              },
-            },
+      logger: {
+        transport: {
+          target: "pino-pretty",
+          options: {
+            colorize: true,
+            ignore: "pid,hostname,reqId",
+            translateTime: "SYS:standard",
+            singleLine: true,
+          },
+        },
+      },
     });
   }
 
@@ -74,11 +71,9 @@ class Server {
       credentials: true,
     });
     await this.server.register(swagger);
-    if (process.env.NODE_ENV !== "prod") {
-      await this.server.register(swaggerUI, {
-        routePrefix: "/api/docs",
-      });
-    }
+    await this.server.register(swaggerUI, {
+      routePrefix: "/api/docs",
+    });
     await this.server.register(fastifyStatic, {
       root: path.join(__dirname, "../../../socketdocs"),
       prefix: "/api/socket/docs",
