@@ -1,7 +1,6 @@
 RM := rm -rf
 NAME := concord
 ENV = set -a && . srcs/.env && set +a
-export DOCKER_UID := $(shell id -u)
 DOCKER_COMPOSE := $(ENV) && docker compose -f srcs/docker-compose.yml
 SERVICE ?= # Usage: "make logs SERVICE=nginx"
 
